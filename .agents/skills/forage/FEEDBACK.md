@@ -1602,3 +1602,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 2026-11-28 Let It Brew：https://blog.mushroom.cv/blog/let-it-brew-mac-agent-sleep-power-thermal-guide/；任务感知Mac保活，15项原始纯决策断言通过，官方swift test缺Testing未执行；不把释放保活写成暂停进程、强制睡眠或自动唤醒。20%含边界仅电池、接电≠充电、热压力≠摄氏温控；九类接入一次配置，Amphetamine通用自动化比较修正。未安装服务或改电源，Blog/公众号/索引核验，KB回读继续。原样恢复先前目录丢失的wallstreet文章，无重建草稿或索引。
 
 - 2026-11-29 801-30B：https://blog.mushroom.cv/blog/801-30b-pretraining-rsi-report-release-boundaries/；预训练RSI研究解读，16文件发布物/完整PDF/公开元数据及表格算术核对；权重comingsoon、TinySFT gatedauto，不接受条款不下载受限内容；不称可部署模型或推理实测。区分总量激活量/训练唯一token、评测阶段、harness与均分权重；没有因果夸大。Blog/M2/索引核验完成，KB回读继续；保留远程主分支未合并的LetItBrew及wallstreet，无重建旧草稿或索引。
+
+## 2026-11-29 — Perplexity Teammates automation metrics
+- https://blog.mushroom.cv/blog/perplexity-teammates-27x-automation-workflow-boundaries/；CEO原帖Reader核对27x运行量/9x十日，不等于交付或效率实测；11月25帮助文档纠正仅Max网页的旧描述，Enterprise权限/责任归属/额度独立核对。本文为资料研究与验收方法，无付费产品登录、Slack发送、长期运行或benchmark。官方Nov24并行视觉合格封面+3LittleM图。Blog/M2/索引核验；保留全部1053旧路由，总1054；801正常合并保留，不重复旧稿或索引。
