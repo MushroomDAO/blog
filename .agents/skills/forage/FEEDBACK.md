@@ -1605,3 +1605,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-29 — Perplexity Teammates automation metrics
 - https://blog.mushroom.cv/blog/perplexity-teammates-27x-automation-workflow-boundaries/；CEO原帖Reader核对27x运行量/9x十日，不等于交付或效率实测；11月25帮助文档纠正仅Max网页的旧描述，Enterprise权限/责任归属/额度独立核对。本文为资料研究与验收方法，无付费产品登录、Slack发送、长期运行或benchmark。官方Nov24并行视觉合格封面+3LittleM图。Blog/M2/索引核验；保留全部1053旧路由，总1054；801正常合并保留，不重复旧稿或索引。
+
+## 2026-11-29 — Teammates capability research added in place
+- User requested preceding capability research be recorded/published. Same slug, bilingualcapabilitymatrix and automation/API/localexecution/approval/Resume boundaries added; custompublishingintegrationnotclaimedoutofbox. No paidruntime. Same4assets; samecurrentdraftupdated via draft/update, no draft/add; remotefulltext3imagescovermetadata verified. Same1054routespreserved. Incremental2languagecontentrecordsupdatedonce/readback; KBfinalmine/readback andledger. ExistingPR307updated, protectedmain normalreviewstillrequired.
