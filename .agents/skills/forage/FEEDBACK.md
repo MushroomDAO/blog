@@ -1608,3 +1608,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-29 — Teammates capability research added in place
 - User requested preceding capability research be recorded/published. Same slug, bilingualcapabilitymatrix and automation/API/localexecution/approval/Resume boundaries added; custompublishingintegrationnotclaimedoutofbox. No paidruntime. Same4assets; samecurrentdraftupdated via draft/update, no draft/add; remotefulltext3imagescovermetadata verified. Same1054routespreserved. Incremental2languagecontentrecordsupdatedonce/readback; KBfinalmine/readback andledger. ExistingPR307updated, protectedmain normalreviewstillrequired.
+
+## 2026-11-29 — OntoBricks Databricks graph boundaries
+- https://blog.mushroom.cv/blog/ontobricks-databricks-knowledge-graph-license-boundaries/；固定0.9.3源码6cd27ce5a72dca1690cb573defa83dd3e145017e。DatabricksLicense/sourceavailable，不按MITApache通用开源写。审查本体/映射/NoLLM、Delta视图仍有物化索引、镜像副本/权限身份、模型样本与Neo4j/GitHub路径；MCP有显式类动作。原始SPARQLvalidator78测试通过1标记警告，合成输入与原套件monkeypatch边界，无云端构图/LLM/后端/MCP/性能实测。合格FLUX10601封面+3小M图；Blog/M2/索引核验，KB与账本；保留全部旧发布路由，不重建旧文章草稿。
