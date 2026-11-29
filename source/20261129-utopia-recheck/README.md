@@ -1,0 +1,3 @@
+# Utopia existing-publication recheck
+
+Task1315876d-6c7f-4d38-94da-a7e94b43e87f. Reused September7 bilingual article and matched existing dual-timeline cover (manually reviewed). Exact live title, list475 and two cover variants verified. No article change or deployment, no new images/draft or reembedding. Read-only manifest check0changed/2unchanged; existing vectors and publicsearch verified. Remote12draftsnomatch/get40007/published48001: recorded, keep historical credential and uncertainty. Current README captured; no runtime, benchmark or offline-deployment test. Original article contains historical claims and setup instructions, not a newly tested current deployment guide.
