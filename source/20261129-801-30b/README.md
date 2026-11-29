@@ -1,0 +1,11 @@
+# 801-30B report and release audit
+
+Primary repo GAIR-NLP/801-30B, pin8b5dc7dc50abf1b896afa8e0488dc081006e243b. Original source is the repository identifier, not a verified HuggingFace weight ID. Canonical GitHub source was located and exact-source/entity ledgers checked; only rawincomingKB hit. No old article/M2receipt/draft to reuse. Remote published API48001 recorded; no matching draft.
+
+GitHub clone contains16trackedfiles (report/license/README/figures), no weights/modelconfig or training/inferenceimplementation. README Release says comingsoon. Public HF modelsearch801-30B returned empty, not treated as proof no private/future weights exist. Current README link points to SII-GAIR-NLP dataset (publicmetadata captured SHA9bd19f1d59ec52ff87b38a4f9ac593adfe4d977e, gatedauto; rawcard401, no publiccardlicensefield). No gatedaccess request or termsacceptance, no trainingparquet read. GitHubApache2 not extrapolated to separate gateddata or promisedweights.
+
+PDF text extracted through macOS PDFKit. Original PDF,README,LICENSE hashes preserved. Source measurements and benchmarks are authorreported. Arithmetic-check.json recomputes averages from displayed table9 values only; the illustrative first3column mean is not a new benchmark/leaderboard. Displayprecision is acknowledged. No weights,inference,trainingrerun,datainspection,memory,latency orenergy test. Actualmodelbaseline versusTinySFT versusfullyposttrained comparisons andharnessbudgets separated.
+
+Officialteaser manually viewed; it is text-heavy chartart, so no banner adoption. LocalFLUX10501 photo manually andmachineverified. ThreeLittleMfigures manually viewed, originals preserved underassets/, compressedcopies inarticle.
+
+Preservation: prior livecatalog had1052routes includingLetItBrew anditsdirectURLreturnedexpectedtitle. Localmain lackedLetItBrew whilePR303pending, so a normal localmerge preserves its unchangedarticle+4assets forrebuild. Initialcommentary mistook thelocal1051articlecountforamissingliveroute; correctedafterfullfeedcheck. This is preservation, not restoration or a newoldtopicpublication. Nooldtopicdraft/index recreated. CurrentnewBlog,images,list/carousel,M2fullremote,Vectorize/search,KBreadback androuteproofs archived. No broadreset/adminbypass.
