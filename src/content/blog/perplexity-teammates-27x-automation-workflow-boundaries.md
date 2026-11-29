@@ -1,13 +1,13 @@
 ---
-title: "Perplexity Teammates：27倍运行量之后，怎样验收AI同事？"
-titleEn: "Perplexity Teammates: What 27x Automation Runs Really Mean"
+title: "Perplexity Teammates：能力范围、自动化边界与27倍运行量"
+titleEn: "Perplexity Teammates: Capabilities and Automation Limits"
 description: "Perplexity披露Teammates上线三周自动化运行量达到首日的27倍，但运行次数不等于有效交付。本文核对CEO原帖、帮助文档和更新日志，纠正仅Max网页可用的旧信息，解释持续职责、多Agent协作、额度计费与企业权限，并给出以交付验收、人工返工和成本为核心的试用方法，区分官方能力说明、独立分析与未实测范围。"
 descriptionEn: "Perplexity says Teammates automation runs grew 27x. Check current access, credit costs and owner controls, then evaluate accepted work rather than activity."
-wechatTitle: "Teammates：27倍运行量不等于交付量"
-wechatDigest: "核对最新开放范围、额度和权限，用有效交付而非自动化次数评价AI同事。"
+wechatTitle: "Teammates：能做什么，哪些环节还要人？"
+wechatDigest: "从调研、写作到业务操作，逐项核对AI同事的能力、接入条件与持续运行边界。"
 pubDate: "2026-11-29"
 updatedDate: "2026-11-29"
-lastPublishedAt: "2026-11-29T08:37:50.312599+00:00"
+lastPublishedAt: "2026-11-29T16:15:36.691197+00:00"
 category: "Tech-News"
 tags: ["Perplexity", "Teammates", "AI Agent", "工作流自动化", "多Agent协作"]
 heroImage: "../../assets/images/perplexity-teammates-27x-automation-workflow-boundaries-banner.jpg"
@@ -32,6 +32,56 @@ Aravind Srinivas的原帖说，面向外部用户的自动化运行量相对上�
 “超过人工消息数”同样比较了两种不同单位。假日期间人工消息本来就可能减少，定时任务仍会执行。这个交叉点支持“后台活动不再完全依赖实时聊天”的观察，尚不能证明AI创造的业务价值已经超过人。
 
 ![小M分别记录自动化运行次数与经过验收的交付物，提醒两种单位不能直接互换](../../assets/images/perplexity-teammates-27x-automation-workflow-boundaries-fig-01.png)
+
+## Teammates具体能做哪些工作？
+
+下面是11月29日公开文档支持的能力范围。它们仍受账号、连接器、执行环境及权限限制；本次没有登录付费产品进行验证。
+
+| 能力 | 可以交办的工作 | 需要的条件 |
+|---|---|---|
+| 调研分析 | 跟踪新闻与竞品、对比资料、制作带引用的研究报告 | 信息源可访问，结论需要验收 |
+| 文件与内容生产 | 写报告、表格、PPT、文案，制作网页或应用原型 | 使用Computer的文件、代码和媒体能力 |
+| 工程协作 | 调查Issue、复现问题、改代码、提PR，跟进检查与评审 | 仓库授权、相关工具和可用执行环境 |
+| 业务系统操作 | 处理邮件、整理反馈、建立Linear工单、更新项目记录 | 接入对应账号并允许相关读写 |
+| 浏览器操作 | 查看登录后的后台、填表、测试网站流程 | 云端桌面，部分步骤需要人工接管 |
+| 持续监控 | 按时间或事件检查信息、在变化时启动后续工作 | 设置触发条件，保持连接和额度可用 |
+| 多Agent协作 | 拆分任务、并行执行、汇总与相互检查 | 并行能力与套餐、模式及额度有关 |
+| 角色与上下文 | 延续职责、记住偏好，共享Project资料 | 明确职责与项目范围，不等于永久保存全部历史 |
+
+Teammates建立在Computer之上。Computer提供文件制作和工具执行，Teammates增加持续职责与协作。单个工具支持某种操作，不代表Agent在任意复杂业务里都能可靠地完成它。
+
+能力来源：https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer
+Teammates说明：https://www.perplexity.ai/help-center/en/articles/2026102601-perplexity-teammates
+
+## 持续运行、外部写入和本机访问有哪些限制？
+
+Computer自动化支持定时和事件触发：定时最密每15分钟，事件入口包括新邮件、Slack消息、日历变化、Drive文件与Linear活动。普通后台运行通常启动一个新的隔离Agent，不带此前对话上下文；需要制作文件、操作浏览器或沿用对话的任务会采用另一种运行方式。不能把“持续职责”理解成每一次后台运行都天然记得上一轮细节。
+
+官方Slack文档说明，应用可以发送消息、处理文件和会话，但读取范围受被加入的会话与账号权限约束。没有现成连接器时，Computer还可通过自定义API凭证访问第三方服务。这条路径支持安全代理转发的API请求，不支持把SSH密钥当成通用远程执行入口。新保存的API凭证默认可为Always allow，因而“结果交人审阅”不等于每一次对外写入前都会确认。
+
+云端桌面与用户本机是分开的电脑。双重验证、SSO等步骤可能要求人接管；接管期间Agent不能同时操作该桌面。Personal Computer另有访问本机文件与应用、在支持硬件上使用Local或Hybrid模式的能力，需要单独配置，不能据此承诺Teammates整套流程已完全离线运行。
+
+额度也约束持续工作：活动任务耗尽额度可能暂停，定时触发时无额度可能跳过该次运行。补足额度后，部分暂停任务需要手动Resume，不能默认所有积压工作都会自动补跑。
+
+自动化：https://www.perplexity.ai/help-center/en/articles/11521526-perplexity-tasks
+Slack：https://www.perplexity.ai/help-center/en/articles/14016915-using-perplexity-in-slack
+API凭证：https://www.perplexity.ai/help-center/en/articles/20260716-using-custom-api-credentials-in-computer
+云端桌面：https://www.perplexity.ai/help-center/en/articles/2026111201-using-the-cloud-desktop-in-computer
+本机执行：https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer
+
+## 用在选题、写作与发布流程里，哪些可以先交给它？
+
+按这些能力，我建议先试“选题研究员”：固定几个信息源，让它提交带一手链接、日期和历史差异的候选清单，再记录一周的漏报、重复与人工修改时间。这是适配判断和试用方案，不是产品实测结果。
+
+| 工作 | 本文的适配判断 |
+|---|---|
+| GitHub、模型与论文选题雷达 | 适合先试，重点核对来源、去重和新变化 |
+| 双语文章、表格与内容草稿 | 能力覆盖，仍需事实和编辑验收 |
+| 跟进Issue、PR与项目待办 | 有官方描述的工作路径，依赖授权 |
+| 自有知识库、Blog、公众号连续发布 | 需要另接工具、凭证、查重与失败恢复，不能当作开箱即用 |
+| 本地模型、显存、电量与温度管理 | 需要本机执行和控制层，单靠云端Teammate不够 |
+
+以自有发布流程为例，云端Teammate不会自动拥有本机仓库、环境变量和脚本。可以研究用受控API接入现有发布器，但需要验证媒体上传、原稿复用、发布状态回读与失败补偿。Agent能写文章，是内容生产能力；同一篇最终稿能安全、完整地到达多个平台，是另一项工程验收。
 
 ## AI同事和一次性任务有什么差别？
 
@@ -146,6 +196,56 @@ We recovered the post, not an audited dataset. It supplies no starting count, ac
 Comparing automated runs with human messages adds a second measurement problem: they are different activities. Human messaging can decline over a holiday while scheduled checks continue. The crossover is consistent with background work becoming less dependent on live prompting. It does not establish that AI delivered more useful work than people.
 
 ![Little M keeps automation-run counts separate from reviewed deliverables](../../assets/images/perplexity-teammates-27x-automation-workflow-boundaries-fig-01.png)
+
+## What work can Teammates actually handle?
+
+The following scope is documented as of November29. Access, permissions and execution environments still apply. We did not test these workflows in a paid account.
+
+| Capability | Work to delegate | Conditions |
+|---|---|---|
+| Research | News tracking, competitive comparisons, cited reports | Accessible sources and reviewed conclusions |
+| Files and content | Reports, spreadsheets, slides, copy, websites and app prototypes | Computer tools and media capabilities |
+| Engineering | Investigate issues, reproduce bugs, change code, open PRs and address review | Repository authorization and a usable environment |
+| Business apps | Handle email, organize feedback, create tickets and update records | Connected accounts and permitted operations |
+| Browser work | Use account dashboards, fill forms and test website flows | Cloud Desktop and possible human intervention |
+| Monitoring | Start follow-up work on schedules or events | Working triggers, connections and credits |
+| Coordination | Decompose tasks, work in parallel and consolidate results | Applicable mode, plan and compute allowance |
+| Context | Retain a role and preferences and share Project materials | Explicit scope, without assuming permanent history |
+
+Computer supplies execution and artifact tools; Teammates adds continuing responsibility and collaboration. An available tool operation is not evidence of reliable completion of every larger business process.
+
+Computer: https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer
+Teammates: https://www.perplexity.ai/help-center/en/articles/2026102601-perplexity-teammates
+
+## Where do unattended operation and integration stop?
+
+Computer supports schedules as frequent as15minutes and events from email, Slack, Calendar, Drive and Linear. Ordinary background runs generally start fresh isolated agents without the earlier conversation. Tasks needing documents, browser control or conversation context use an attended execution path. A persistent role should not be mistaken for automatic context continuity in every run.
+
+Slack operations can include posting and files, subject to conversation membership and account permissions. Custom API credentials extend access beyond built-in connectors, but only for supported requests through the secure proxy; this credential facility does not support SSH keys. Newly saved API credentials can default to Always allow, so returning a result for review does not establish approval before every external write.
+
+The Cloud Desktop is separate from the user's computer. Login or2FA may need intervention, and the agent cannot operate that desktop while a human controls it. Personal Computer separately provides local files, apps and supported Local or Hybrid execution; that requires configuration and does not establish an entirely offline Teammates workflow.
+
+Credits also bound continuity: active tasks can pause and scheduled runs can be skipped when credits are unavailable. Some paused tasks require manual Resume after replenishment. Do not assume automatic catch-up of every missed run.
+
+Automations: https://www.perplexity.ai/help-center/en/articles/11521526-perplexity-tasks
+Slack: https://www.perplexity.ai/help-center/en/articles/14016915-using-perplexity-in-slack
+API credentials: https://www.perplexity.ai/help-center/en/articles/20260716-using-custom-api-credentials-in-computer
+Cloud Desktop: https://www.perplexity.ai/help-center/en/articles/2026111201-using-the-cloud-desktop-in-computer
+Local execution: https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer
+
+## How does this fit a research-to-publication workflow?
+
+Our suggested first role is a research scout: watch a small approved source list and submit candidates with primary links, dates and changes against earlier records. Track missed items, duplicates and editing effort for a week. This is a proposed evaluation, not a completed trial.
+
+| Work | Our fit assessment |
+|---|---|
+| Repository, model and paper monitoring | A useful starting pilot; inspect sources and deduplication |
+| Bilingual copy, tables and drafts | Within the described scope, with factual and editorial review |
+| Issues, PRs and project follow-up | Documented workflow, dependent on access |
+| Knowledge-base, Blog and WeChat publishing | Requires integration, credentials, deduplication and recovery |
+| Local models, GPU memory, battery and temperature | Requires a local execution and control layer |
+
+A cloud teammate does not automatically inherit a local repository, environment variables or publishing scripts. A controlled API could bridge to an existing publisher, but media upload, reuse of prior drafts, publication readback and failure compensation need testing. Producing an article and delivering the same final version safely across platforms are separate acceptance criteria.
 
 ## What changes when an agent owns a responsibility?
 
