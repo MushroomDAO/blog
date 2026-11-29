@@ -1600,3 +1600,5 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 2026-11-27 wallstreet-explainer: https://blog.mushroom.cv/blog/wallstreet-explainer-agent-video-production-guide/；Agent视频制作流程，MIT代码文档与第三方素材分开；八站审片，edge-tts联网。八项时间线断言通过，自带starter缺字体失败；独立夹具原样渲染器三帧和2秒无声H264及完整解码通过，不称完整自动生产实测。Blog、公众号、双语索引核验，KB回读继续。
 
 - 2026-11-28 Let It Brew：https://blog.mushroom.cv/blog/let-it-brew-mac-agent-sleep-power-thermal-guide/；任务感知Mac保活，15项原始纯决策断言通过，官方swift test缺Testing未执行；不把释放保活写成暂停进程、强制睡眠或自动唤醒。20%含边界仅电池、接电≠充电、热压力≠摄氏温控；九类接入一次配置，Amphetamine通用自动化比较修正。未安装服务或改电源，Blog/公众号/索引核验，KB回读继续。原样恢复先前目录丢失的wallstreet文章，无重建草稿或索引。
+
+- 2026-11-29 801-30B：https://blog.mushroom.cv/blog/801-30b-pretraining-rsi-report-release-boundaries/；预训练RSI研究解读，16文件发布物/完整PDF/公开元数据及表格算术核对；权重comingsoon、TinySFT gatedauto，不接受条款不下载受限内容；不称可部署模型或推理实测。区分总量激活量/训练唯一token、评测阶段、harness与均分权重；没有因果夸大。Blog/M2/索引核验完成，KB回读继续；保留远程主分支未合并的LetItBrew及wallstreet，无重建旧草稿或索引。

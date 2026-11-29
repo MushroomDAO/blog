@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "801-30b-pretraining-rsi-report-release-boundaries",
+    "query": "801-30B 预训练 RSI Tiny SFT",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "801-30b-pretraining-rsi-report-release-boundaries",
+          "title": "801-30B: Pretraining RSI and What Is Actually Released",
+          "url": "/blog/801-30b-pretraining-rsi-report-release-boundaries/",
+          "language": "en",
+          "excerpt": "801-30B: Pretraining RSI and What Is Actually Released Explore 801-30B pretraining RSI, small feedback loops and agent benchmarks, with checks on unreleased weights, gated SFT data and limits of reported averages. 预训练 MoE AI Agent RSI 模型评测 What is actually available? How can an u",
+          "score": 0.5978005
+        },
+        {
+          "article_id": "ornith-1-coding-agent-model-mac-mini-local-inference",
+          "title": "Ornith-1.0: Self-Improving Coding Agent Model — 9B Beats 35B, 60 t/s on Mac mini",
+          "url": "/blog/ornith-1-coding-agent-model-mac-mini-local-inference/",
+          "language": "en",
+          "excerpt": "Ornith-1.0: Self-Improving Coding Agent Model — 9B Beats 35B, 60 t/s on Mac mini deepreinforce-ai open-sources Ornith-1.0: RL jointly optimizes scaffold and answer — the 9B outperforms Qwen3.5-35B on Terminal-Bench and NL2Repo; the 35B MoE surpasses Qwen3.5-397B. APEX-I-Compact M",
+          "score": 0.5048773
+        },
+        {
+          "article_id": "meta-muse-glimmer-30b-local-agent-dense-multimodal-apache",
+          "title": "Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮",
+          "url": "/blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache/",
+          "language": "zh",
+          "excerpt": "Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮 Meta 开源 Muse Glimmer 30B，29.6B 参数 Dense 架构，图像+文本输入，131K 上下文，由 Muse Spark 蒸馏，重点训练 Agent、多步推理、Tool Use、Coding 和失败恢复。4bit 量化不到 20GB，24GB 显存可跑，RTX 5090 配合 DFlash 推测解码达 233 tok/s，M4 Max 约 37.8 tok/s，M5 Max 约 50.2 tok/s。SWE-Bench Verified 76",
+          "score": 0.49998468
+        },
+        {
+          "article_id": "audio8-tts-preview-0.6b-multilingual-zero-shot-voice-cloning-dualAR",
+          "title": "Audio8 TTS Preview 0.6B：0.6B 参数打赢 4.6B 的 TTS 模型——11 语言零样本声音克隆",
+          "url": "/blog/audio8-tts-preview-0.6b-multilingual-zero-shot-voice-cloning-dualAR/",
+          "language": "zh",
+          "excerpt": "Audio8 TTS Preview 0.6B：0.6B 参数打赢 4.6B 的 TTS 模型——11 语言零样本声音克隆 Audio8 TTS Preview 是一个 0.6B 参数的多语言文本转语音模型，采用 DualAR 架构（慢 AR 预测语义 token + 快 AR 预测声学码本），支持 11 种语言（含粤语）零样本声音克隆。Seed-TTS 英语 WER 1.506，以 0.6B 参数规模超越 Fish S2 Pro（4.6B）、Higgs Audio v2（4.7B）。Apache 2.0，HuggingFace 开放权重。 一、基本信息",
+          "score": 0.49815992
+        },
+        {
+          "article_id": "s1-deepresearch-long-horizon-research-agent",
+          "title": "32B 小模型逼近 GPT-5.2：S1-DeepResearch 如何用数据而非参数训练长程研究 Agent",
+          "url": "/blog/s1-deepresearch-long-horizon-research-agent/",
+          "language": "zh",
+          "excerpt": "32B 小模型逼近 GPT-5.2：S1-DeepResearch 如何用数据而非参数训练长程研究 Agent ScienceOne 开源 S1-DeepResearch-32B，能连续调用工具 150+ 轮、跨 20 个基准逼近 GPT-5.2/Claude-4.6/GLM-5，却只用 SFT、不用 RL。它的秘密是一套图谱驱动的轨迹构造范式：知识图谱出题、Agent 跑轨迹、五维验证过滤。本文拆解方法、跑分，并梳理业界对深度研究 Agent 的反思。 AI Agent Deep Research 深度研究 长程任务 轨迹数据 Qwen3 开源模型 S",
+          "score": 0.4966506
+        },
+        {
+          "article_id": "grpo-small-model-engineering-guide",
+          "title": "GRPO微调小模型工程指南：80美元训练，超越o3的完整路径",
+          "url": "/blog/grpo-small-model-engineering-guide/",
+          "language": "zh",
+          "excerpt": "GRPO微调小模型工程指南：80美元训练，超越o3的完整路径 GRPO（Group Relative Policy Optimization）让小模型在垂直任务上碾压frontier大模型成为可能。本文整合 ART、ms-swift、OpenClaw-RL 等开源仓库，以及 ART·E（Qwen 2.5 14B超越o3，$80训练）、MCP·RL等6个真实工程案例，给出完整的工程路径：任务选择→数据构造→奖励函数设计→训练循环→监控与避坑。 GRPO 强化学习 小模型 Qwen 微调 LLM训练 AI工程 Mycelium 为什么 GRPO 适合小模型专",
+          "score": 0.494678
+        },
+        {
+          "article_id": "btl-3-lora-adapter-qwen-programming-agent-tool-calling-training",
+          "title": "934MB Adapter, 27B Base, 95% Code Pass Rate: How BTL-3's LoRA Was Trained",
+          "url": "/blog/btl-3-lora-adapter-qwen-programming-agent-tool-calling-training/",
+          "language": "en",
+          "excerpt": "934MB Adapter, 27B Base, 95% Code Pass Rate: How BTL-3's LoRA Was Trained LoRA PEFT Agent Tool Use Fine-tuning Qwen RL 934 MB Adapter, 27B Base, 95% Code Pass Rate — How BTL-3 Was Built with LoRA The Math Behind LoRA BTL-3's LoRA Configuration Reinforcement Learning Training: RL-",
+          "score": 0.49331143
+        },
+        {
+          "article_id": "minimind-64m-llm-training-from-scratch-guide",
+          "title": "MiniMind 64M: Learn LLM Training From Scratch",
+          "url": "/blog/minimind-64m-llm-training-from-scratch-guide/",
+          "language": "en",
+          "excerpt": "MiniMind 64M: Learn LLM Training From Scratch Explore MiniMind's 64M training pipeline, model architecture, cost caveats and local random-weight checks, with a practical learning and validation workflow. MiniMind 小语言模型 预训练 SFT PyTorch 开源 What does “1/2700 of GPT-3” compare? Which",
+          "score": 0.49142066
+        },
+        {
+          "article_id": "openrsi-frontis-ma1-recursive-self-improvement-ai4ai-mle",
+          "title": "openrsi-frontis-ma1-recursive-self-improvement-ai4ai-mle",
+          "url": "/blog/openrsi-frontis-ma1-recursive-self-improvement-ai4ai-mle/",
+          "language": "en",
+          "excerpt": "openrsi-frontis-ma1-recursive-self-improvement-ai4ai-mle FrontisAI/OpenRSI, arXiv:2607.28568, CC BY-NC 4.0, Python. An open full-stack system that turns recursive self-improvement (RSI) from a philosophical concept into an executable engineering problem. Core: uses machine learni",
+          "score": 0.48565474
+        },
+        {
+          "article_id": "vibethinker-small-model-training-guide",
+          "title": "VibeThinker-3B 拆解：微博团队如何用 7800 美元训出打赢 DeepSeek R1 的小模型，以及你能复刻什么",
+          "url": "/blog/vibethinker-small-model-training-guide/",
+          "language": "zh",
+          "excerpt": "VibeThinker-3B 拆解：微博团队如何用 7800 美元训出打赢 DeepSeek R1 的小模型，以及你能复刻什么 微博AI团队开源的VibeThinker系列用「频谱到信号」训练范式，让1.5B小模型在数学竞赛上超越400倍大的DeepSeek R1，训练成本仅7800美元。本文拆解其完整训练管线SSP，分析如何模仿这套方法训练你自己的专项小模型。 小模型 模型训练 强化学习 蒸馏 推理模型 开源 VibeThinker 微博AI 原始资源 一、VibeThinker 做到了什么？ VibeThinker-1.5B（2025 年 11 月）",
+          "score": 0.485179
+        }
+      ]
+    }
+  }
+]
