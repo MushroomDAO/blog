@@ -15,3 +15,5 @@ OfficialGameboyexample screenshot viewed: letterboxedcaptioned, separateexample,
 ## Verified publication
 
 Deployment52f9da76 exacttitle/list1/carousel1/5imagevariants verified2026-11-30T02:44:50.600413+00:00; catalog1058retainsall1057priorroutes. CurrentremoteWeChatdraft fulltext/3orderedimages/cover/title/author/digest/source/comments1and0 verified2026-11-30T02:45:48.634Z. Twoincrementalvectorsacceptedonce; IDs/publicsearch verified2026-11-30T02:46:52.194717+00:00. KBfinalmine/readback5rows currentmedia+semanticmarker verified2026-11-30T02:47:14.902554+00:00; ledgerexportcompleted. Core6d64d28bpushed; fullproofcommitfollows. Fivecurrentand35priorinputsunchanged.
+
+PR311 https://github.com/MushroomDAO/blog/pull/311 OPEN/BLOCKED. Ordinary squashmerge rejected bybasebranchpolicy. Normalreviewrequired beforefuturemainrebuild toretainthispublication. No bypass.
