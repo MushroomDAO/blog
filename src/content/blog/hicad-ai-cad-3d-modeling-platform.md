@@ -15,6 +15,8 @@ heroImage: "../../assets/images/hicad-ai-cad-platform-banner.jpg"
 
 ---
 
+> **一句话结论**：HiCAD 用一句话生成可调参的 JSCAD 模型，浏览器里预览并导出 STL 或 OBJ。GPL v3，给不会 CAD 但要 3D 打印的人；本地要 Node 18、pnpm 9 和一个 AI 密钥，注册还要激活码。
+
 ## 它解决的问题
 
 CAD 软件一直有一道很高的入门门槛：学 Fusion 360、SolidWorks 或 OpenSCAD 需要几十到几百小时的练习，才能把脑子里的形状变成模型文件。
@@ -191,9 +193,29 @@ location /api {
 
 HiCAD 做的事情很直接：**用 AI 把「会说话」和「会 CAD」之间的门槛彻底打掉**。技术选型务实（Vue 3 + NestJS + Three.js + lowdb），没有过度工程化，本地能跑，生产能部署，代码结构清晰。对于想快速把想法变成可打印实体的人，值得一试。
 
+## 常见问题
+
+### 不装 Fusion 360 或 SolidWorks 能用吗？
+
+能。描述一句话后生成 JSCAD，Three.js 在浏览器里预览，滑块改尺寸，再导出 STL 或 OBJ，交给 Cura、PrusaSlicer 这类切片软件。文中也给了在线体验页，不一定先在本机装一套。
+
+### 本地要准备什么？
+
+Node.js 18 或更高，pnpm 9 或更高。复制环境变量示例，至少填一个 AI 密钥，用 AI_ADAPTER 在 DeepSeek、OpenAI、Qwen 之间切换，然后安装并启动，打开本机 3000 端口。首次注册要激活码，文中说向微信公众号「趣谈AI」回复 HiCAD 获取。
+
+### GPL v3 对二次开发意味着什么？
+
+文中写的是 GPL v3，并把二次开发落在已经抽好的 AI 适配器上：换成自己的模型，只要实现对应接口。复杂模型，比如机械臂和坦克，走意图分析再确定性生成，避免一次生成就定位错。
+
+### 现在还缺哪些功能？
+
+已经做完的包括自然语言建模、双阶段精准建模、Monaco 编辑器、模板市场和 STL、OBJ 导出。路线图里还没做的有 Docker 一键部署、更多模型类型、协同编辑和版本历史。
+
 © 2026 Author: Mycelium Protocol
 
 <!--EN-->
+
+> **TL;DR**: HiCAD turns one sentence into an adjustable JSCAD model you preview in the browser and export as STL or OBJ. GPL v3, for people who want to 3D-print without learning CAD; locally you need Node 18, pnpm 9, an AI key, and an activation code.
 
 ## HiCAD: Describe in Natural Language, Get a 3D-Printable Parametric Model
 
@@ -247,5 +269,23 @@ This separation of "understanding" from "generating" is the core architectural i
 ### Bottom Line
 
 HiCAD removes the barrier between "being able to describe a shape" and "being able to model it." Practical tech stack, clean architecture, self-hostable. GPL v3 open-source.
+
+## FAQ
+
+### Can you use it without installing Fusion 360 or SolidWorks?
+
+Yes. A sentence becomes JSCAD, Three.js previews it in the browser, sliders change dimensions, and you export STL or OBJ for a slicer such as Cura or PrusaSlicer. The article also points at a live demo, so a local install is not the only way to try it.
+
+### What does a local run need?
+
+Node.js 18 or newer and pnpm 9 or newer. Copy the env example, fill at least one AI key, switch DeepSeek, OpenAI, or Qwen with AI_ADAPTER, then install and start on port 3000. First registration needs an activation code. The article says reply HiCAD to the WeChat account 趣谈AI.
+
+### What does GPL v3 mean for building on it?
+
+The article states GPL v3 and points extension work at the AI adapter layer: swap in your own model by implementing the interface. Complex models such as a robot arm or a tank go through intent analysis and then deterministic code, to avoid a single-pass positioning error.
+
+### What is still on the roadmap?
+
+Done: natural-language modeling, the two-phase precise path, the Monaco editor, the template market, and STL and OBJ export. Not done: one-command Docker, more model types, collaborative editing, and version history.
 
 © 2026 Author: Mycelium Protocol

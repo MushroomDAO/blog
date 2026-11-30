@@ -27,6 +27,13 @@ description: |
 
 # SEO + GEO 内容优化 Skill
 
+> **2026-11-30 站点约定（先读这段）**
+> - 模板：`docs/TEMPLATE.md`；自动体检：`node scripts/geo-lint.mjs`（全站）/ `--file <md>`（单篇）/ `--json`。
+> - FAQ 只用 `## 常见问题` + `### 问题`（英文 `## FAQ` + `### Question`）：`src/lib/faq-schema.ts` 据此自动生成 FAQPage JSON-LD。
+> - 正文第一行是 `> **一句话结论**：…`（英文 `> **TL;DR**: …`）。
+> - 文章自动按标签归入专题页 `/topics/<hub>/`（`src/data/topics.ts`），专题页带 CollectionPage + ItemList + FAQPage schema，并进 sitemap 和 llms.txt。
+> - **补老文章时不要改 `updatedDate`**：首页轮播按最近活动日期排序，批量改会把老文章顶进轮播。
+
 > **核心目标**：让文章既能被搜索引擎收录（SEO），又能被 AI 引擎引用（GEO）。
 
 ## 研究背景
