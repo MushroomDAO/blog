@@ -1626,3 +1626,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-30 — Typeflux Mac inputs and agent permissions
 - https://blog.mushroom.cv/blog/typeflux-mac-agent-voice-local-cloud-permissions/；独立素材按mylxsw/typeflux处理，非Inkling归属或同名开发框架。AGPL3/macOS13+声明，v1.0.1与main核对区分；本地语音/模型/存储/工具联网分层，权限模式例外、宿主命令普通账户范围明确。三个原Python工作流测试和十项自定义Swift行为断言通过，无真实语音/模型/桌面/性能测试。全1059旧路由保留，匹配封面3小M，公众号全文配图/KB/索引核验。
+
+## 2026-11-30 — Unkernel real Linux Wasm and size/boot scope
+- https://blog.mushroom.cv/blog/unkernel-linux-wasm-browser-size-boot-runtime-guide/；内核Wasm/用户ARM64kwemu分层，当前release单核11.27MiB/gzip4.11、镜像另计，不接受3.6MB完整系统口径。两次真实Node来宾base/Alpine启动与uname/文件/gzip/无网络/正常关机通过，128MiB来宾配置不是RSS或浏览器秒开基准；作者70ms/0.3s起点分别说明。MIT SDK与GPL内核分开，Wisp/下载/持久盘边界明确。全部1060旧路由及50旧输入保留，最终11202封面3小M，Blog/M2/KB/索引核验。
