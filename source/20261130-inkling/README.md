@@ -13,3 +13,5 @@ Officialtextlogo inspected/notadopted; quantqualitygraphsnotusedashero. FLUX1100
 ## Verified publication
 
 Deploymentaa7aa168 exacttitle/list3/carousel1/5imagevariants verified2026-11-30T05:14:13.742131+00:00; catalog1059retainsall1058priorroutes. CurrentremoteWeChatdraft fulltext/3orderedimages/cover/title/author/digest/source/comments1and0 verified2026-11-30T05:15:10.437Z. Twoincrementalvectorsacceptedonce; IDs/publicsearch verified2026-11-30T05:16:01.215283+00:00. KBfinalmine/readback5rows currentmedia+semanticmarker verified2026-11-30T05:16:23.388857+00:00; ledgerexportcompleted. Core9cd33f6bpushed; proofcommitfollows. Fivecurrentand40priorinputsunchanged.
+
+PR314 https://github.com/MushroomDAO/blog/pull/314 OPEN/BLOCKED. Ordinary squashmerge rejected bybasebranchpolicy. Normalreviewrequired beforefuturemainrebuild toretainthispublication. No bypass.
