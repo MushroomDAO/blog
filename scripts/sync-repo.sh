@@ -63,6 +63,24 @@ if [ "$BRANCH" != "main" ]; then
   git checkout main || { log "切回 main 失败，跳过对齐"; exit 1; }
 fi
 
+# ---- skill 镜像 ----------------------------------------------------------
+# Claude Code 读的是 .claude/skills/（未跟踪的镜像），真相源是 .agents/skills/。以前只有
+# bootstrap-machine.sh 会刷新镜像，pull 下来的 skill 改动在 mini 上一直不生效——
+# 2026-11-30 发现 mini 的镜像停在 09-27，微信机器人照着两个月前的发布流程干活。
+# 每次对齐后都刷一次（rsync 幂等，没变化时几乎零开销）。
+mirror_skills() {
+  $DRY && return 0
+  [ -d .agents/skills ] || return 0
+  mkdir -p .claude/skills
+  local d name changed=0
+  for d in .agents/skills/*/; do
+    name=$(basename "$d")
+    if [ -n "$(rsync -a --delete --itemize-changes "$d" ".claude/skills/$name/" 2>/dev/null)" ]; then changed=$((changed+1)); fi
+  done
+  [ "$changed" -gt 0 ] && log "已刷新 $changed 个 skill 镜像（.agents/skills → .claude/skills）"
+  return 0
+}
+
 # ---- 2. 对齐 --------------------------------------------------------------
 git fetch -q origin 2>/dev/null || { log "fetch 失败（网络？），退出"; exit 0; }
 BEHIND=$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)
@@ -70,6 +88,7 @@ AHEAD=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
 
 if [ "$BEHIND" = "0" ] && [ "$AHEAD" = "0" ]; then
   log "已同步（$(git log --oneline -1)）"
+  mirror_skills
   exit 0
 fi
 
@@ -99,4 +118,5 @@ if [ "$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)" != "0" ];
   fi
 fi
 
+mirror_skills
 log "完成"
