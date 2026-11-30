@@ -86,6 +86,24 @@ npm run build && npm start
 
 ---
 
+## 常见问题
+
+### 怎样在自己的机器上跑？
+
+克隆仓库后执行 npm install，把 .env.example 复制成 .env 并填入 ANTHROPIC_API_KEY，再 npm run build 和 npm start。本地 WebChat 在 localhost 的 18789 端口，路径是 /webchat。
+
+### 它覆盖哪些市场？
+
+预测市场包括 Polymarket、Kalshi 等；现货和衍生品包括 Binance、Bybit、Hyperliquid 等 7 家，另有 Solana DEX 和 5 条 EVM 链。文中写 1000 多个市场、118 条以上策略，杠杆最高 200 倍。
+
+### 没人看着就能拿去实盘吗？
+
+它的设计是自主扫描、下单和管理风险，但文章写明：没有充分测试之前，不应该拿它跑实盘。
+
+### 和写死规则的交易脚本有什么区别？
+
+推理引擎是 Claude，策略在运行时由模型判断，不是一套固定规则。另外有机器对机器的支付协议，Agent 之间可以结算，不必等人审批。
+
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
 
 <!--EN-->
@@ -148,5 +166,23 @@ Not everyone will run it with real money (nor should they without thorough testi
 When an agent can autonomously manage cash flows, "AI assistant" is no longer the right frame. CloddsBot is an early, actually-deployable node in the Agent Economy.
 
 ---
+
+## FAQ
+
+### How do I run it myself?
+
+Clone the repo, npm install, copy .env.example to .env, set ANTHROPIC_API_KEY, then npm run build and npm start. The local WebChat is on port 18789 at /webchat.
+
+### Which markets does it cover?
+
+Prediction markets include Polymarket and Kalshi. Spot and derivatives include seven venues such as Binance, Bybit, and Hyperliquid, plus Solana DEXs and five EVM chains. The article says 1000+ markets, 118+ strategies, and leverage up to 200x.
+
+### Should it trade live unattended?
+
+The design is autonomous scanning, execution, and risk control. The article also says not to run it with real money before thorough testing.
+
+### How is it different from a hardcoded trading script?
+
+Claude is the reasoning engine, so strategy is a runtime judgment rather than a fixed ruleset. An agent commerce protocol also lets agents settle with each other without a human approval step.
 
 > © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.

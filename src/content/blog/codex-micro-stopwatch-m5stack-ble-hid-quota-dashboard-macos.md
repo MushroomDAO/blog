@@ -25,6 +25,8 @@ Stars：7 · Forks：3
 
 ---
 
+> **一句话结论**：这个项目把 M5Stack StopWatch 做成 Codex 的物理控制器，带 BLE 麦克风、额度仪表和四个 Agent 触控槽，MIT 许可。给已有这块圆屏表和 Mac 的人；重度使用续航大约 5 小时。
+
 ## 一、它在做什么
 
 一句话：**把 M5Stack StopWatch 变成桌面上的 Codex 物理控制器**——语音输入、额度监控、Agent 状态，都在腕表大小的圆屏上。
@@ -126,6 +128,24 @@ tools/typeless_bridge/install_launch_agent.sh
 
 ---
 
+## 常见问题
+
+### 需要什么硬件和系统？
+
+硬件是 M5Stack StopWatch，芯片 ESP32-S3，466×466 圆形 AMOLED。固件用 ESP-IDF v5.5.x 编译烧录。桌面端是 macOS 上的 Swift Bridge，装好后要在辅助功能里允许这个 Bridge，并蓝牙配对名称以 M5Codex 开头的设备。
+
+### 语音会先存成文件再送走吗？
+
+不会。麦克风以 16 kHz 的 IMA-ADPCM 经 BLE 流到 Mac，变成系统里的虚拟输入设备，Typeless 或任何接受系统麦克风的应用直接用。链路断开会提示重录，不会把有缺口的音频静默接上。
+
+### 续航有多久？
+
+2026 年 8 月 17 日到 18 日的实测，从 86% 用到 0% 花了 4 小时 20 分 51 秒，其中有常亮和频繁语音。按满电估算大约 5 小时这一档。固件会降频、按需开麦、1 分钟降亮度、3 分钟息屏，无外接电源 15 分钟关机。
+
+### 从旧固件升级要注意什么？
+
+从 v0.9.x 升到 v0.10.x 时 HID 描述符变了，要在 macOS 里忽略旧设备再配对一次。v0.10.0 起一条 BLE 同时走标准键盘、媒体键和 Codex 的厂商报文。许可证是 MIT。
+
 *Mycelium Protocol — 追踪 AI 系统的底层演化*
 
 ---
@@ -137,6 +157,8 @@ tools/typeless_bridge/install_launch_agent.sh
 ---
 
 <!--EN-->
+
+> **TL;DR**: This project turns an M5Stack StopWatch into a physical Codex controller with a BLE mic, a quota dashboard, and four agent touch slots, under MIT. For people who already have that round watch and a Mac; heavy use in the article lasted on the order of five hours.
 
 ## M5Stack StopWatch as a Codex Physical Controller: BLE Mic + Quota Dashboard + Four-Way Agent Touch
 
@@ -254,6 +276,24 @@ The repo includes `AGENTS.md` at root — lets Codex and other coding agents imm
 This is the most complete "Codex-dedicated hardware peripheral" implementation I've seen — not an oscilloscope or decoration, but a physical interface layer that genuinely changes the vibe coding workflow: eyes on screen, hand on the watch, mouth talking, Codex executing.
 
 ---
+
+## FAQ
+
+### What hardware and OS does it need?
+
+An M5Stack StopWatch: ESP32-S3 and a 466 by 466 round AMOLED. Firmware builds with ESP-IDF v5.5.x. The desktop side is a Swift bridge on macOS. After install, allow it under Accessibility and pair the Bluetooth device whose name starts with M5Codex.
+
+### Does the mic record a file and then upload it?
+
+No. Audio is 16 kHz IMA-ADPCM streamed over BLE and exposed as a Core Audio input. Typeless, or any app that accepts the system mic, uses it directly. A broken link asks you to record again instead of splicing a gap.
+
+### How long does the battery last?
+
+A test from 17 to 18 August 2026 ran from 86 percent to empty in 4 hours, 20 minutes, and 51 seconds, with the screen on and frequent voice use. Full-charge estimate in the article is about five hours. The firmware downclocks, powers the mic on demand, dims after one minute, sleeps after three, and shuts down after 15 minutes unplugged.
+
+### What breaks when upgrading old firmware?
+
+v0.9.x to v0.10.x changes the HID descriptor, so forget the old device in macOS and pair again. From v0.10.0 one BLE link carries a standard keyboard, consumer keys, and the Codex vendor report. The license is MIT.
 
 *Mycelium Protocol — tracking the deep evolution of AI systems*
 

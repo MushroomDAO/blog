@@ -1,0 +1,61 @@
+{
+  "pin": "cffb31524592f9175651e2b71329191d1972905f",
+  "entries": [
+    {
+      "path": "video_gen/2026-11-19-h3-image-easyfix",
+      "bilingual": true,
+      "project": false,
+      "tools": []
+    },
+    {
+      "path": "vfx/2026-11-19-vork-mirage-vs-blender",
+      "bilingual": true,
+      "project": false,
+      "tools": []
+    },
+    {
+      "path": "blender/2026-11-20-motionbricks",
+      "bilingual": true,
+      "project": false,
+      "tools": []
+    },
+    {
+      "path": "blender/2026-11-20-hairmesh-anime-hair",
+      "bilingual": true,
+      "project": false,
+      "tools": []
+    },
+    {
+      "path": "blender/2026-11-21-anymachine-rigs",
+      "bilingual": true,
+      "project": false,
+      "tools": [
+        "overlap_check.py"
+      ]
+    },
+    {
+      "path": "godot/2026-11-19-tall-grass",
+      "bilingual": true,
+      "project": true,
+      "tools": [
+        "ref_model_out.txt",
+        "ref_model.py",
+        "make_art.py"
+      ]
+    },
+    {
+      "path": "godot/2026-11-20-sprite-stacking",
+      "bilingual": true,
+      "project": false,
+      "tools": []
+    }
+  ],
+  "referenceChecks": 9,
+  "referenceResult": "all matched using original tolerances; script prints, own wrapper asserts 9 OK",
+  "notRun": [
+    "Godot engine or rendering",
+    "Blender overlap scan",
+    "external models/services",
+    "CPU performance benchmark"
+  ]
+}

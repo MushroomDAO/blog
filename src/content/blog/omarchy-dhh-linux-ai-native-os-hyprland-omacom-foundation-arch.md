@@ -26,6 +26,8 @@ Stars：28,045 · Forks：2,857
 
 ---
 
+> **一句话结论**：Omarchy 是 DHH 做的 AI 原生 Linux，基于 Arch、Hyprland 和 Quickshell，MIT 许可。给想把编程 Agent 装进系统层的人；要接受 Arch 的维护成本，以及这套预设配置。
+
 ## 一、它是什么
 
 Ruby on Rails 的作者 David Heinemeier Hansson（DHH）做了一个 Linux 发行版。
@@ -133,6 +135,24 @@ Claude Code 是 IDE 插件，Codex 是 CLI，Berd 是桌面工作台——但没
 
 ---
 
+## 常见问题
+
+### 怎么安装，要多久？
+
+下载 ISO，用 balenaEtcher 写到 U 盘，关掉 Secure Boot，再回答几个问题。文中说最快不到 1 分钟，慢也不超过 5 分钟。默认全盘加密，可以和 Windows 双启动，但要先关掉 BitLocker。
+
+### 能商用吗？谁在出钱维护？
+
+仓库许可证是 MIT。2026 年 8 月 Omacom Foundation 宣布以 800 万美元独立资助，文中把它从 37signals 的内部孵化写成有独立资金的开源系统。
+
+### 开箱有哪些 Agent，能跑本地模型吗？
+
+9 个惰性启动器：Claude Code、Codex、OpenCode、Antigravity、Copilot、Crush、Grok、Pi、Oh My Pi，第一次调用才下载。Install 里的 AI 菜单可以直接装 LM Studio 或 Ollama。
+
+### 不熟悉 Arch 或 Hyprland 适合装吗？
+
+文中把代价写明了：Arch 有维护成本，Hyprland 需要适应，有主见意味着接受 DHH 已经选好的软件和配置。它面向本来就用 Linux、又重度用编程 Agent 的人。
+
 *Mycelium Protocol — 追踪 AI 系统的底层演化*
 
 ---
@@ -144,6 +164,8 @@ Claude Code 是 IDE 插件，Codex 是 CLI，Berd 是桌面工作台——但没
 ---
 
 <!--EN-->
+
+> **TL;DR**: Omarchy is DHH's AI-native Linux on Arch, Hyprland, and Quickshell, under MIT. For people who want coding agents built into the OS; you take on Arch's upkeep and the preset choices.
 
 ## Omarchy: DHH's AI-Native Linux — 9 Agents Out of the Box, $8M Omacom Foundation Backing
 
@@ -266,6 +288,24 @@ Claude Code is an IDE plugin. Codex is a CLI. Berd is a desktop workbench. But n
 The tradeoff is obvious: Arch means maintenance overhead, Hyprland has a learning curve, and "opinionated" means accepting DHH's choices. But if you're already a Linux user and a heavy AI coding agent user, Omarchy is the most complete integration of both into a single system available today.
 
 ---
+
+## FAQ
+
+### How do you install it, and how long does it take?
+
+Write the ISO with balenaEtcher, turn off Secure Boot, and answer a few prompts. The article says the fast case is under a minute and the slow case is still within five. Full-disk encryption is the default, and dual-boot with Windows requires BitLocker off first.
+
+### Can you use it commercially, and who funds it?
+
+The repository license is MIT. In August 2026 the Omacom Foundation announced an $8 million endowment, which the article treats as independent funding rather than a project that lives only inside 37signals.
+
+### Which agents ship with it, and can it run a local model?
+
+Nine lazy launchers: Claude Code, Codex, OpenCode, Antigravity, Copilot, Crush, Grok, Pi, and Oh My Pi. They download on first use. The Install > AI menu can install LM Studio or Ollama.
+
+### Is it a fit if you do not already use Arch or Hyprland?
+
+The article names the costs: Arch means upkeep, Hyprland takes getting used to, and an opinionated system means accepting DHH's choices. The intended reader already uses Linux and coding agents heavily.
 
 *Mycelium Protocol — tracking the deep evolution of AI systems*
 
