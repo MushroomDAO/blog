@@ -15,3 +15,5 @@ Publication results are recorded after actual public Blog title/list/carousel/im
 ## Verified result
 
 Blog https://blog.mushroom.cv/blog/typeflux-mac-agent-voice-local-cloud-permissions/ exact title/list4/carousel1/5 image variants verified 2026-11-30T05:34:21.890557+00:00; deploy a9904bb3. Catalog 1059→1060, zero lost;45 prior published inputs unchanged. Current remote full draft verified 2026-11-30T05:34:49.894Z: prCUE631thH1cmNLi42prKSyFG-XZCvKvF1E-fhHqa173Il0zqLCJVuQcABg9L9c. Semantic IDs and public search verified 2026-11-30T05:34:43.471549+00:00. KB final readback 2026-11-30T05:35:03.187905+00:00, 4 rows with current draft/semantic markers. Full originals remain local; final compressed body assets59768/68929/59945B and cover93256B viewed.
+
+Repository: https://github.com/MushroomDAO/blog/pull/315. Ordinary squash merge rejected by base-branch policy; no admin/auto/force bypass. Branch is pushed, production channels verified. A future main rebuild must preserve this still-unmerged published content.
