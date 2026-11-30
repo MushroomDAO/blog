@@ -7,6 +7,8 @@ category: "Tech-Experiment"
 heroImage: "../../assets/images/mage-vl-microsoft-codec-native-streaming-video-understanding-model-banner.jpg"
 ---
 
+> **一句话结论**：Mage-VL 是微软的 4B 多模态模型，用视频编解码器的方式砍掉重复画面 token，视频理解高于同尺寸的 Qwen3-VL-4B。权重 Apache 2.0；社区 MLX 4-bit 移植在文中的 M4、16GB 机器上可以跑。
+
 视频理解模型有一个反常识的问题：它们很会做难题（离线推理、复杂 VQA），但对于"有没有进球"这种人类 0.1 秒就能判断的事情，它们又慢又贵。
 
 这就是微软 Mage-VL 论文里提到的 **Moravec 悖论**——AI 擅长对人类困难的任务，却在人类轻松的感知任务上失灵。
@@ -203,7 +205,27 @@ Mage-VL 做了一件在大模型时代不常见的事：**借鉴了 40 年视频
 
 ---
 
+## 常见问题
+
+### 它和均匀抽帧有什么不同？
+
+Mage-ViT 按编解码器的办法保留关键帧的 patch，预测帧只留运动明显的 patch。文中的结果是视觉 token 减少超过 75%，同等准确率下推理最快约 3.5 倍。4B 模型在列出的视频基准上高于 Qwen3-VL-4B。
+
+### Mac 上能跑吗？
+
+社区的 MLX 移植有 4-bit，权重大约 3.1GB。文中写 M4、16GB 上图片推理 30.6 tok/s，视频 11.2 tok/s。另一份 Swift 移植在 M5 Max 上，图片峰值 11.7GB，16 帧视频峰值 23GB。
+
+### 许可证和权重在哪？
+
+Apache 2.0。权重是 microsoft/Mage-VL，代码在 microsoft/Mage，发布日期 2026-07-29。官方 PyTorch 路径用 Transformers，并且要打开 trust_remote_code。
+
+### 它会一直解说整段视频吗？
+
+不会。主动流式感知是同一个 checkpoint 里的门控，只在有重要事件时才开口，部署成本和普通视觉语言模型一样。图片理解和 Qwen3-VL-4B 大致持平，空间任务高出一截。
+
 <!--EN-->
+
+> **TL;DR**: Mage-VL is Microsoft's 4B multimodal model. It drops redundant visual tokens the way a video codec does, and it beats same-size Qwen3-VL-4B on video understanding. The weights are Apache 2.0. A community 4-bit MLX port runs on the M4 with 16GB cited in the article.
 
 ## Mage-VL: Microsoft Rebuilt Multimodal AI with Video Codec Logic — 4B Params, Beats Qwen3-VL-4B on Video
 
@@ -293,6 +315,24 @@ model = AutoModelForCausalLM.from_pretrained(
 ```
 
 ---
+
+## FAQ
+
+### How is this different from sampling frames evenly?
+
+Mage-ViT keeps patches on keyframes and only the motion-heavy patches on predicted frames. The article reports more than 75% fewer visual tokens and up to about 3.5× faster inference at matched accuracy. At 4B it leads Qwen3-VL-4B on the video benchmarks listed.
+
+### Can I run it on a Mac?
+
+The community MLX port has a 4-bit build around 3.1GB. On an M4 with 16GB the article cites 30.6 tok/s for images and 11.2 tok/s for video. A Swift port on an M5 Max peaks at 11.7GB for an image and 23GB for 16 video frames.
+
+### Where are the weights, and what is the license?
+
+Apache 2.0. Weights are microsoft/Mage-VL, code is microsoft/Mage, released 2026-07-29. The official PyTorch path uses Transformers with trust_remote_code.
+
+### Does it narrate the whole video?
+
+No. Active streaming is a gate inside the same checkpoint: it speaks only when something important happens, at the deployment cost of an ordinary vision-language model. Image scores are roughly level with Qwen3-VL-4B, while spatial tasks are higher.
 
 ## Resources
 

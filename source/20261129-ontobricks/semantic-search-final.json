@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "ontobricks-databricks-knowledge-graph-license-boundaries",
+    "query": "OntoBricks Databricks 本体 图谱 R2RML",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "ontobricks-databricks-knowledge-graph-license-boundaries",
+          "title": "OntoBricks：表变知识图谱前，先看许可、数据流与权限",
+          "url": "/blog/ontobricks-databricks-knowledge-graph-license-boundaries/",
+          "language": "zh",
+          "excerpt": "OntoBricks：表变知识图谱前，先看许可、数据流与权限 OntoBricks把Unity Catalog表映射为知识图谱，提供本体设计、R2RML映射、推理及MCP入口。本文核对0.9.3源码、Databricks许可和三种图引擎的数据流，说明数据不出工作区的条件、用户身份与快照刷新边界，并运行原始SPARQL校验器测试，区分本地语法验证与未完成的云端构图实测。 OntoBricks Databricks 知识图谱 本体工程 MCP R2RML 四步构图，分别把什么变成了什么？ AI生成SQL，是否意味着必须持续依赖LLM？ 三种图引擎，是否都等于",
+          "score": 0.6076929
+        },
+        {
+          "article_id": "microsoft-trellis2-native-3d-generation-o-voxel-pbr",
+          "title": "TRELLIS.2：微软 4B 参数图像转 3D 生成模型，引入原生 O-Voxel 表示",
+          "url": "/blog/microsoft-trellis2-native-3d-generation-o-voxel-pbr/",
+          "language": "zh",
+          "excerpt": "TRELLIS.2：微软 4B 参数图像转 3D 生成模型，引入原生 O-Voxel 表示 微软开源的 4B 参数 3D 生成模型。引入 O-Voxel（无等值面约束的稀疏体素）解决复杂拓扑问题，支持开放曲面、非流形几何和内部封闭结构。H100 上 512³ 约 3 秒，1024³ 约 17 秒。支持完整 PBR 材质（颜色/粗糙度/金属度/透明度），MIT License，arXiv 2512.14692，当前 10.4k stars。 3D生成 微软 O-Voxel PBR材质 图像转3D 生成模型 Mycelium 核心创新：O-Voxel 表示 ",
+          "score": 0.5221147
+        },
+        {
+          "article_id": "utopia-deeplethe-enterprise-world-model-bitemporal-knowledge-graph",
+          "title": "Utopia：开源企业世界模型，用双时态知识图谱让「知识如何演变」成为一等公民",
+          "url": "/blog/utopia-deeplethe-enterprise-world-model-bitemporal-knowledge-graph/",
+          "language": "zh",
+          "excerpt": "Utopia：开源企业世界模型，用双时态知识图谱让「知识如何演变」成为一等公民 deeplethe/utopia 自称「世界首个开源企业世界模型」。一个 Rust 二进制 + Postgres，提供双时态知识图谱（两条时间线：事件发生时间 + 系统认知时间）、本体驱动推理、冲突检测、决策账本和 Ontology2SQL（BIRD benchmark SOTA），支持离线部署和 DeepSeek/Qwen/Ollama 等任意兼容 endpoint。 AI 知识图谱 企业AI Rust RAG 开源 本体 双时态 Agent 知识工程 一句话定位 核心设计",
+          "score": 0.5072409
+        },
+        {
+          "article_id": "ai-knowledge-graph-robert-mcdermott-unstructured-text-to-interactive-graph",
+          "title": "AI Knowledge Graph：把任意文本扔进去，LLM 自动生成可交互知识图谱",
+          "url": "/blog/ai-knowledge-graph-robert-mcdermott-unstructured-text-to-interactive-graph/",
+          "language": "zh",
+          "excerpt": "AI Knowledge Graph：把任意文本扔进去，LLM 自动生成可交互知识图谱 robert-mcdermott/ai-knowledge-graph 用 LLM 把非结构化文本转换成主谓宾三元组，经过实体标准化和关系推断，生成带社区检测的可交互 HTML 知识图谱。支持 Ollama 本地跑，兼容任意 OpenAI 兼容端点，2.7K stars，Apache-2.0。 知识图谱 LLM 信息提取 可视化 Ollama Python 开源 Mycelium 它做的事 四阶段处理流程 Phase 1：三元组提取 Phase 2：实体标准化 Pha",
+          "score": 0.5065503
+        },
+        {
+          "article_id": "microsoft-trellis2-image-to-3d-o-voxel-pbr-native-compact",
+          "title": "TRELLIS.2：微软图生 3D 续作，O-Voxel 打破拓扑限制，4B 参数，3 秒 512³ 分辨率",
+          "url": "/blog/microsoft-trellis2-image-to-3d-o-voxel-pbr-native-compact/",
+          "language": "zh",
+          "excerpt": "TRELLIS.2：微软图生 3D 续作，O-Voxel 打破拓扑限制，4B 参数，3 秒 512³ 分辨率 microsoft/TRELLIS.2 是 TRELLIS（CVPR'25 Spotlight）的续作，10745 stars，MIT，Python。核心创新：O-Voxel「无场」稀疏体素结构取代等值面场，天然支持开放表面（衣物/叶片）、非流形几何、内部封闭结构；4B 参数模型 512³ 分辨率 H100 上约 3 秒，1024³ 约 17 秒；完整 PBR 材质（Base Color/Roughness/Metallic/Opacity）；网",
+          "score": 0.50648165
+        },
+        {
+          "article_id": "llm-dock-docker-compose-local-llm-dashboard",
+          "title": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板",
+          "url": "/blog/llm-dock-docker-compose-local-llm-dashboard/",
+          "language": "zh",
+          "excerpt": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板 LLM-Dock 是一个管理本地 LLM 推理服务的 Web 面板：自动扫描 HuggingFace 缓存发现模型，llama.cpp 跑 GGUF、vLLM 跑 safetensors，3300-3400 端口段自动分配，一键起停，自动注册进 Open WebUI，还能在面板里直接跑 llama-bench 并把结果存库对比。前提是 Linux + NVIDIA。 本地推理 Docker llama.cpp vLLM 运维 开源 Open Web",
+          "score": 0.5030714
+        },
+        {
+          "article_id": "marble-os-taxonomy-children-curriculum-knowledge-graph",
+          "title": "Marble 开源儿童课程知识图谱：1590 个微话题 + 3221 条前置关系，对齐主流课标",
+          "url": "/blog/marble-os-taxonomy-children-curriculum-knowledge-graph/",
+          "language": "zh",
+          "excerpt": "Marble 开源儿童课程知识图谱：1590 个微话题 + 3221 条前置关系，对齐主流课标 withmarbleapp/os-taxonomy 是 Marble 开源的儿童小学阶段学习知识图谱：1590 个可教授微话题（科学/数学/英语等8科）+ 3221 条有向前置依赖边 + 对齐 NGSS/Common Core/英国课程标准。纯 JSON 数据，ODbL 1.0 + CC BY-SA 4.0 双许可，可用于构建 AI 家教、自适应学习路径和课程分析工具。3849 stars。 教育科技 知识图谱 课程数据 AI家教 开源数据集 自适应学习 儿童",
+          "score": 0.49649706
+        },
+        {
+          "article_id": "knowhere-2-document-parsing-agentic-rag",
+          "title": "Knowhere 2.0：双通道文档解析 + 层级原生记忆，让 RAG 读懂文档结构",
+          "url": "/blog/knowhere-2-document-parsing-agentic-rag/",
+          "language": "zh",
+          "excerpt": "Knowhere 2.0：双通道文档解析 + 层级原生记忆，让 RAG 读懂文档结构 Knowhere，Ontos-AI出品，3.5k stars，2026-05-07开源。2026-09版本2.0上线双通道解析：Vision Page（视觉页面）+ Text Track（文本轨）融合为同一层级原生记忆模式，既保留文本结构精度，又让复杂PDF/PPT被视觉模型整页理解。支持超长PDF（数百页）和图纸集路由，输出结果绑定到文档、章节、源页、相关资产，天然适配Agentic RAG。 open-source rag document-parsing agen",
+          "score": 0.4937113
+        },
+        {
+          "article_id": "bytedance-bernini-video-model-deployment-guide",
+          "title": "ByteDance Open-Sources Bernini: Unified Video Generation & Editing with MLLM Semantic Planning + DiT Rendering",
+          "url": "/blog/bytedance-bernini-video-model-deployment-guide/",
+          "language": "en",
+          "excerpt": "ByteDance Open-Sources Bernini: Unified Video Generation & Editing with MLLM Semantic Planning + DiT Rendering ByteDance open-sources Bernini, a unified video model framework pairing a Qwen2.5-VL semantic planner with a Wan2.2 DiT renderer — now in the top tier on video editing l",
+          "score": 0.4809034
+        },
+        {
+          "article_id": "lance-bytedance-3b-multimodal-unified",
+          "title": "字节开源 Lance：3B 参数搞定图像视频六合一，VBench 登顶统一模型榜",
+          "url": "/blog/lance-bytedance-3b-multimodal-unified/",
+          "language": "zh",
+          "excerpt": "字节开源 Lance：3B 参数搞定图像视频六合一，VBench 登顶统一模型榜 字节跳动智能创作实验室开源 Lance：3B 激活参数，统一支持图像理解/生成/编辑与视频理解/生成/编辑六项任务。GenEval 0.90 并列第一，VBench 85.11 登顶统一模型，Apache 2.0 开源。 多模态 字节跳动 Lance 图像生成 视频生成 开源 3B 统一模型 六项能力，一个模型 基准成绩 技术要点",
+          "score": 0.48025036
+        }
+      ]
+    }
+  }
+]

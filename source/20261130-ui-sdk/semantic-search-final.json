@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "ui-sdk-agent-ui-behaviors-and-permissions",
+    "query": "UI SDK Vercel 界面 组件 权限",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "ui-sdk-agent-ui-behaviors-and-permissions",
+          "title": "UI SDK：让Agent既会搭界面，也能按权限操作组件",
+          "url": "/blog/ui-sdk-agent-ui-behaviors-and-permissions/",
+          "language": "zh",
+          "excerpt": "UI SDK：让Agent既会搭界面，也能按权限操作组件 UI SDK是Vercel Labs面向Agent的界面行为库，把焦点、键盘导航、选择和弹层组合成跨框架组件，并通过snapshot、query、act暴露状态与动作。本文核对Apache许可、Beta状态、权限默认值、确认标记与批量操作边界，区分官方设置页基准和本地原始测试，给出适合先试的小范围接入方法。 UI SDK Vercel Agent 前端开发 无障碍 WebMCP 它把界面拆成了什么？ Agent怎样操作这些组件？ 默认权限，哪些地方需要主动配置？ 批量动作失败，会自动回滚吗？ 官网",
+          "score": 0.74166256
+        },
+        {
+          "article_id": "agent-browser-accessibility-snapshots-reliable-actions",
+          "title": "Vercel agent-browser：让网页操作可定位、可检查",
+          "url": "/blog/agent-browser-accessibility-snapshots-reliable-actions/",
+          "language": "zh",
+          "excerpt": "Vercel agent-browser：让网页操作可定位、可检查 agent-browser 把网页整理成带元素引用的无障碍树，让编码智能体从命令行打开页面、定位控件、填写表单，并在操作后读取状态。本文核对 Vercel Labs 官方代码与文档，解释 Rust CLI、后台守护进程和 CDP 的协作方式，通过本地合成表单检查操作反馈，分析会话隔离、动态页面、视觉补充与工程接入边界。 agent-browser Vercel Browser Automation Accessibility Rust 它解决的是什么问题？ Rust CLI、守护进程和浏",
+          "score": 0.5335197
+        },
+        {
+          "article_id": "omni-open-source-company-ai-agent-permission-aware",
+          "title": "Omni 调研：企业级开源 Agent，权限跟着数据走，不是搜到什么就给看什么",
+          "url": "/blog/omni-open-source-company-ai-agent-permission-aware/",
+          "language": "zh",
+          "excerpt": "Omni 调研：企业级开源 Agent，权限跟着数据走，不是搜到什么就给看什么 调研自托管开源公司级 AI Agent Omni：接入 Google Drive、Gmail、Slack、Confluence、Jira、HubSpot 等企业常用工具，核心设计是「权限感知的公司上下文」——索引信息的可见范围严格继承自源系统的权限，不会因为被索引过就绕开原本的访问控制。混合检索（BM25全文+pgvector语义）全部收在一个 Postgres 里，不需要额外的 Elasticsearch 或专用向量库。沙箱代码执行走隔离 Docker 网络+只读根文件系统",
+          "score": 0.5174538
+        },
+        {
+          "article_id": "openpanels-local-ai-agent-visual-workspace",
+          "title": "OpenPanels: A Local Visual Workspace for AI Agents, Five Panels from Writing to Publishing",
+          "url": "/blog/openpanels-local-ai-agent-visual-workspace/",
+          "language": "en",
+          "excerpt": "OpenPanels: A Local Visual Workspace for AI Agents, Five Panels from Writing to Publishing mooqii open-sources OpenPanels, a local-first visual workspace for AI agents, written in Rust, MIT license. Five panels cover the full pipeline from knowledge management and document writin",
+          "score": 0.502772
+        },
+        {
+          "article_id": "nvidia-openshell-agent-runtime",
+          "title": "NVIDIA OpenShell：给自主 Agent 配上可执行的权限边界",
+          "url": "/blog/nvidia-openshell-agent-runtime/",
+          "language": "zh",
+          "excerpt": "NVIDIA OpenShell：给自主 Agent 配上可执行的权限边界 NVIDIA OpenShell采用Apache-2.0开源，通过沙箱、独立Supervisor、网络策略和凭证代理约束Agent。本文介绍0.1.x架构、Mac与Linux部署条件、OpenCode接入流程，并实测v0.1.5策略验证器的通过、越界和无法验证三种结果，同时区分策略检查与真实运行安全的边界。 NVIDIA OpenShell AI Agent 沙箱 权限策略 开源工具 OpenShell解决的是哪一层问题？ Gateway、Sandbox与Supervisor怎样",
+          "score": 0.5018791
+        },
+        {
+          "article_id": "rnskill-agent-content-workflow-license-guide",
+          "title": "rnskill：把内容创作经验写成Agent技能",
+          "url": "/blog/rnskill-agent-content-workflow-license-guide/",
+          "language": "zh",
+          "excerpt": "rnskill：把内容创作经验写成Agent技能 rnskill 将选题、中文改写、小说分镜、配音剪辑与交付检查整理为可读取的 Agent 技能。本文核对仓库结构、混合许可和安装方式，解释直接粘贴原文与完整安装的差别，并记录办公引用脚本的离线请求验证，帮助按任务选用，明确外部工具、账号和额度的边界，避免把作者涨粉案例当成效果保证，或把公开源码误当成可任意商用的授权。 rnskill Agent Skills 内容创作 工作流 开源许可 rnskill 收录了什么？ 没有 GitHub，直接给 AI 读文本行吗？ 工程上怎样按需接入？ 本次实际验证到哪一步",
+          "score": 0.5011507
+        },
+        {
+          "article_id": "persona-vrm-avatar-ai-voice-mcp",
+          "title": "Persona：给AI语音助手装上一张会动的脸，通过MCP连接Codex",
+          "url": "/blog/persona-vrm-avatar-ai-voice-mcp/",
+          "language": "zh",
+          "excerpt": "Persona：给AI语音助手装上一张会动的脸，通过MCP连接Codex xikhar 开源了 Persona，一个跨平台桌面 VRM 角色应用，监听 Codex/ChatGPT 的音频输出，实时驱动嘴型同步和肢体动画。通过 MCP 暴露动画控制接口，AI Agent 可以直接调用 play_animation 让角色表达情绪。3天 680 星，MIT，支持 Linux/Windows/macOS。 VRM AI语音 MCP 桌面应用 Electron Three.js Codex Mycelium 它做什么 隐私优先的音频捕获 MCP 接口：Agent",
+          "score": 0.49863178
+        },
+        {
+          "article_id": "jakub-krehel-interface-skills",
+          "title": "Jakub Krehel 的 teardown：技术拆解图实测与 14 项界面技能",
+          "url": "/blog/jakub-krehel-interface-skills/",
+          "language": "zh",
+          "excerpt": "Jakub Krehel 的 teardown：技术拆解图实测与 14 项界面技能 jakubkrehel/skills 是一套 MIT 开源的界面设计工程技能，涵盖排版、颜色、布局、无障碍、文案、状态检查与技术插图。本文拆解 14 项技能如何协作、如何安装到 Codex 或 Claude Code，以及审阅、改代码和视觉验证的边界，并记录安装校验、随附脚本检查与 ESM 项目接入时遇到的兼容问题。 Agent Skills 界面设计 设计工程 无障碍 Codex Claude Code 这条命令究竟装了什么？ 14 项技能怎样分工？ 为什么它强调“证据",
+          "score": 0.4947623
+        },
+        {
+          "article_id": "pixel-perfect-ui-frontend-guide",
+          "title": "Pixel Perfect：585★ 的 React 组件库，让前端 UI 直接变好看",
+          "url": "/blog/pixel-perfect-ui-frontend-guide/",
+          "language": "zh",
+          "excerpt": "Pixel Perfect：585★ 的 React 组件库，让前端 UI 直接变好看 Pixel Perfect（585★）是一个精心设计的 React 组件库，330+ 组件全部可复制粘贴直接用。玻璃拟态按钮、3D 按钮、金属质感、鼠标轨迹特效……本文带你快速上手，用它优化你的网站前端 UI。 前端UI React 组件库 玻璃拟态 动画效果 shadcn GSAP 网站设计 为什么值得用 不是「基础功能」组件库 330+ 组件，覆盖主流效果类型 技术栈现代 快速上手 方法一：直接访问网站，复制组件代码 方法二：通过 shadcn registry ",
+          "score": 0.49293143
+        },
+        {
+          "article_id": "step5-preview-vllm-verl-deployment",
+          "title": "Step-5 Preview 部署指南：vLLM 专用镜像与 verl RL 边界",
+          "url": "/blog/step5-preview-vllm-verl-deployment/",
+          "language": "zh",
+          "excerpt": "Step-5 Preview 部署指南：vLLM 专用镜像与 verl RL 边界 Step-5 Preview 已提供 vLLM 专用镜像与部署配方，FP8 示例采用四张 B300 或八张 H200。本文核对模型页、镜像与 verl 强化学习 PR，解释 TP、EP、DP、长上下文与 NVFP4 的配置差异，给出接口验收步骤，并区分可下载权重、定制推理环境与仍处于草稿阶段的 LoRA 强化学习实现。 Step-5 Preview vLLM verl MoE 模型部署 强化学习 Step-5 Preview 是多大的模型？ 应该选择哪种硬件与并行方式？ ",
+          "score": 0.49001977
+        }
+      ]
+    }
+  }
+]

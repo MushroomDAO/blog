@@ -18,6 +18,8 @@ Bespoke Labs 发布了 **Bespoke Nimble**，一个基于 Qwen3.5-9B 的 LoRA 决
 
 ---
 
+> **一句话结论**：Bespoke Nimble 是挂在 Qwen3.5-9B 上的开源 LoRA 决策模型：不写文章，只在你给的选项上读 logprob。Apple Silicon 可本地跑，未量化约 18GB；仓库没有 SPDX 许可证标注。
+
 ## 它解决的问题
 
 用大模型做判断有两种路子：
@@ -175,6 +177,24 @@ python examples/basic_scoring.py
 
 ---
 
+## 常见问题
+
+### Mac 上能本地跑吗？
+
+可以。需要 Apple Silicon，以及 Python 3.12 的原生 macOS Python，才能用 Metal。未量化权重是 18GB；文中说 64GB 内存比 24GB 更从容。目前没有官方量化版。
+
+### 它和 Jev 差在哪？
+
+两者都读候选概率、不写长文。Nimble 公开了数据、配方和权重，Jev 只被用来打分，并没有被蒸馏。自报准确率是 Nimble 90.1%，Jev 1.13.0 为 93.2%。
+
+### 输入有什么硬限制？
+
+Schema 必须是平的，字段只能是 enum 或 boolean，单个字段最多 26 个选项，context 加 schema 不能超过 2048 tokens。不接受图片，也不能让模型自己写文字。同一提示里的字段互相看不见答案。
+
+### 可以商用吗？
+
+文中写 GitHub 没有 SPDX license 标注，商用前要自己确认。概率也不等于正确率。作者提醒开源权重仅供学习研究，不要直接用于生产。
+
 **仓库**：github.com/bespokelabsai/nimble  
 **模型**：huggingface.co/bespokelabs/Bespoke-Nimble-9B  
 **作者**：Bespoke Labs + Maheswaran Sathiamoorthy
@@ -188,6 +208,8 @@ Bespoke Labs released **Bespoke Nimble**, a LoRA decision model based on Qwen3.5
 This article is a full engineering teardown.
 
 ---
+
+> **TL;DR**: Bespoke Nimble is an open LoRA decision model on Qwen3.5-9B. It does not write prose; it scores the options you supply by reading logprobs. It runs locally on Apple Silicon at about 18GB unquantized, and the repo has no SPDX license label.
 
 ## The problem it solves
 
@@ -342,6 +364,24 @@ This recipe can be ported to any Qwen-series model and extended with domain-spec
 > Open-source code and model are for learning and research only. Do not deploy directly in production systems.
 
 ---
+
+## FAQ
+
+### Can I run it on a Mac?
+
+Yes, on Apple Silicon with Python 3.12 from native macOS Python so Metal works. The unquantized weights are 18GB. The article says a 64GB machine has more room than 24GB for the merge step. There is no official quant yet.
+
+### How is it different from Jev?
+
+Both read candidate probabilities and skip long-form text. Nimble publishes data, recipe, and weights. Jev was used only as a scorer, not distilled. Self-reported accuracy is 90.1% for Nimble and 93.2% for Jev 1.13.0.
+
+### What are the hard input limits?
+
+The schema must be flat, each field an enum or boolean, at most 26 options per field, and context plus schema must stay within 2,048 tokens. No images, no free-text generation. Fields in one prompt cannot see each other's answers.
+
+### Can I use it commercially?
+
+The article says the GitHub repo has no SPDX license label, so check before commercial use. A probability is not an accuracy rate. The author also says the open weights are for learning and research, not direct production.
 
 **Repository**: github.com/bespokelabsai/nimble  
 **Model**: huggingface.co/bespokelabs/Bespoke-Nimble-9B  

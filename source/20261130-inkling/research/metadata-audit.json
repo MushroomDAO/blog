@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-11-30T05:06:42.153487+00:00",
+  "scope": "HFAPI/configgitblob consistency, loop/quant configuration and model-shard byte sums; no tensors loaded or numerical generation",
+  "rows": [
+    {
+      "branch": "sc_2.10bpw",
+      "revision": "899a0bfd07ec431b414b5347d3f0b5a8148ce7fb",
+      "bpw": 2.1,
+      "weightsBytes": 7833043927,
+      "decimalGB": 7.83,
+      "GiB": 7.3,
+      "shards": 1,
+      "configurationBlobMatches": true,
+      "visionBits": 6,
+      "mtpBits": 2
+    },
+    {
+      "branch": "sc_2.60bpw",
+      "revision": "7bf223d5b1b1b505bf4531a5d614801891e13d63",
+      "bpw": 2.59,
+      "weightsBytes": 9392829319,
+      "decimalGB": 9.39,
+      "GiB": 8.75,
+      "shards": 2,
+      "configurationBlobMatches": true,
+      "visionBits": 6,
+      "mtpBits": 3
+    },
+    {
+      "branch": "sc_3.10bpw",
+      "revision": "2af67b34f142f9bbea330dd506acedf23d475803",
+      "bpw": 3.1,
+      "weightsBytes": 11061844949,
+      "decimalGB": 11.06,
+      "GiB": 10.3,
+      "shards": 2,
+      "configurationBlobMatches": true,
+      "visionBits": 6,
+      "mtpBits": 3
+    },
+    {
+      "branch": "sc_3.60bpw",
+      "revision": "91947fcbe5fc5a5486ca85f23979d39808a4d58f",
+      "bpw": 3.59,
+      "weightsBytes": 12621636429,
+      "decimalGB": 12.62,
+      "GiB": 11.75,
+      "shards": 2,
+      "configurationBlobMatches": true,
+      "visionBits": 6,
+      "mtpBits": 4
+    },
+    {
+      "branch": "sc_4.10bpw",
+      "revision": "695fb8e18d3fead8bf87a5db15038fd6da236435",
+      "bpw": 4.1,
+      "weightsBytes": 14290655437,
+      "decimalGB": 14.29,
+      "GiB": 13.31,
+      "shards": 2,
+      "configurationBlobMatches": true,
+      "visionBits": 6,
+      "mtpBits": 4
+    },
+    {
+      "branch": "sc_5.10bpw",
+      "revision": "c5096665f698357a69c2b0eedf4ad090ce08ad7a",
+      "bpw": 5.08,
+      "weightsBytes": 17348303002,
+      "decimalGB": 17.35,
+      "GiB": 16.16,
+      "shards": 3,
+      "configurationBlobMatches": true,
+      "visionBits": 6,
+      "mtpBits": 4
+    }
+  ],
+  "runtime": {
+    "main": "8c593e4e5c88da76a4aaf8f1b1838bb7c1fce4e0",
+    "mainVersion": "__version__ = \"1.6.7\"",
+    "mainHasInklingArchitecture": false,
+    "dev": "58ae302767e128f24b1debfc70e67a0d36159de4",
+    "devVersion": "__version__ = \"1.6.7\"",
+    "devHasInklingArchitecture": true,
+    "matching168Tags": ""
+  },
+  "effectiveLayerApplications": 48,
+  "notMeasured": [
+    "peakVRAM",
+    "generation",
+    "speed",
+    "quality",
+    "vision",
+    "MTP",
+    "1Mcontext"
+  ]
+}

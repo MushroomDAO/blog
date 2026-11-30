@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "unkernel-linux-wasm-browser-size-boot-runtime-guide",
+    "query": "Unkernel Linux 浏览器 WebAssembly 内核 启动",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "unkernel-linux-wasm-browser-size-boot-runtime-guide",
+          "title": "Unkernel：把Linux搬进浏览器，3.6MB与秒开要分开看",
+          "url": "/blog/unkernel-linux-wasm-browser-size-boot-runtime-guide/",
+          "language": "zh",
+          "excerpt": "Unkernel：把Linux搬进浏览器，3.6MB与秒开要分开看 Unkernel把真实Linux内核编译成WebAssembly，在浏览器或Node中运行未修改的ARM64用户程序。本文核对最新发布资产、内核与kwemu的分工、JSPI兼容性、网络代理和存储方式，并实际启动基础系统与Alpine，解释3.6MB、秒开、运行内存和完整发行版下载量为何不能混为一个指标。 Unkernel Linux WebAssembly 浏览器 ARM64 开发工具 真Linux内核，为何用户程序仍需要模拟？ 3.6MB指什么，当前版本到底有多大？ “不到1秒”从哪一",
+          "score": 0.7025791
+        },
+        {
+          "article_id": "llmconfig-local-inference-yaml-llama-cpp-whisper-cpp",
+          "title": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp",
+          "url": "/blog/llmconfig-local-inference-yaml-llama-cpp-whisper-cpp/",
+          "language": "zh",
+          "excerpt": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp 调研本地推理配置工具 llmconfig：一份 YAML + 一个 CLI，统一管理文本(llama.cpp)、图像(stable-diffusion.cpp)、语音(whisper.cpp)三套本地推理后端的下载/启动/停止/重启/监控。硬件感知，NVIDIA/Apple Silicon/AMD/Intel GPU/CPU 运行时自动选配置。跑起来的模型是 OpenAI API 的直接替代品，可选 gateway ",
+          "score": 0.5450716
+        },
+        {
+          "article_id": "ui-sdk-agent-ui-behaviors-and-permissions",
+          "title": "UI SDK：让Agent既会搭界面，也能按权限操作组件",
+          "url": "/blog/ui-sdk-agent-ui-behaviors-and-permissions/",
+          "language": "zh",
+          "excerpt": "UI SDK：让Agent既会搭界面，也能按权限操作组件 UI SDK是Vercel Labs面向Agent的界面行为库，把焦点、键盘导航、选择和弹层组合成跨框架组件，并通过snapshot、query、act暴露状态与动作。本文核对Apache许可、Beta状态、权限默认值、确认标记与批量操作边界，区分官方设置页基准和本地原始测试，给出适合先试的小范围接入方法。 UI SDK Vercel Agent 前端开发 无障碍 WebMCP 它把界面拆成了什么？ Agent怎样操作这些组件？ 默认权限，哪些地方需要主动配置？ 批量动作失败，会自动回滚吗？ 官网",
+          "score": 0.5287912
+        },
+        {
+          "article_id": "abyssal-garden-webgpu-procedural-underwater-world",
+          "title": "Abyssal Garden：97KiB代码里的可游览海底世界",
+          "url": "/blog/abyssal-garden-webgpu-procedural-underwater-world/",
+          "language": "zh",
+          "excerpt": "Abyssal Garden：97KiB代码里的可游览海底世界 Abyssal Garden是Noniv开源的WebGPU海底世界，用程序生成海带、礁石、鱼群和声音，无需下载贴图、模型或音频素材。本文核对MIT许可、单文件体积、GPU与CPU的生成分工、动态画质和碰撞边界，记录字节一致的本地重建与低画质浏览器启动检查，并说明作者帧率数据、实际运行资源和工程复用各自能证明什么。 WebGPU 程序化生成 创意编程 浏览器 开源项目 Abyssal Garden 怎么打开？ 为什么一个HTML能装下海底？ “97KB”究竟是哪一种体积？ 小文件为什么还需要动",
+          "score": 0.5279685
+        },
+        {
+          "article_id": "browser-use-jev-ultrafast-dom-web-agent",
+          "title": "jev-ultrafast：browser-use × TypeSafe Jev，DOM 结构化状态代替截图，Google Flights 7.1 秒",
+          "url": "/blog/browser-use-jev-ultrafast-dom-web-agent/",
+          "language": "zh",
+          "excerpt": "jev-ultrafast：browser-use × TypeSafe Jev，DOM 结构化状态代替截图，Google Flights 7.1 秒 browser-use/jev-ultrafast，19K+ stars，Python，browser-use 官方出品。核心思路：把浏览器状态变成编号元素表格，用 TypeSafe Jev 一次请求同时决策「操作类型 + 目标元素」，只有需要输入文字时才调小 LLM。默认 Agent 循环零截图，browser protocol 调用从 1092 次降到 101 次，任务时间中位数从 9.45s 降到 ",
+          "score": 0.5223286
+        },
+        {
+          "article_id": "llm-dock-docker-compose-local-llm-dashboard",
+          "title": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板",
+          "url": "/blog/llm-dock-docker-compose-local-llm-dashboard/",
+          "language": "zh",
+          "excerpt": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板 LLM-Dock 是一个管理本地 LLM 推理服务的 Web 面板：自动扫描 HuggingFace 缓存发现模型，llama.cpp 跑 GGUF、vLLM 跑 safetensors，3300-3400 端口段自动分配，一键起停，自动注册进 Open WebUI，还能在面板里直接跑 llama-bench 并把结果存库对比。前提是 Linux + NVIDIA。 本地推理 Docker llama.cpp vLLM 运维 开源 Open Web",
+          "score": 0.5132116
+        },
+        {
+          "article_id": "browsentic-ai-agent-real-browser-control-mcp",
+          "title": "browsentic：让 AI Agent 直接操控你已登录的真实浏览器——无 headless、免 API Key",
+          "url": "/blog/browsentic-ai-agent-real-browser-control-mcp/",
+          "language": "zh",
+          "excerpt": "browsentic：让 AI Agent 直接操控你已登录的真实浏览器——无 headless、免 API Key imshaikot/browsentic，21 stars，MIT，TypeScript。浏览器扩展 + 本地 Daemon + MCP Server 三件套，把 Claude Code、Codex、Antigravity 等 Agent CLI 接入你正在用的真实浏览器，带着你的登录态、Cookie、历史记录操控任意站点。52 个页面工具，Pairing Code 双端验证，全程 127.0.0.1 不出本机，无需 API Key。 o",
+          "score": 0.5126396
+        },
+        {
+          "article_id": "browser-harness-self-healing-cdp-agent-skill-chrome-automation",
+          "title": "browser-harness：一个会自己写代码的浏览器 Agent 工具——每次运行都在让自己变聪明",
+          "url": "/blog/browser-harness-self-healing-cdp-agent-skill-chrome-automation/",
+          "language": "zh",
+          "excerpt": "browser-harness：一个会自己写代码的浏览器 Agent 工具——每次运行都在让自己变聪明 browser-use/browser-harness 是一个通过 Chrome DevTools Protocol（CDP）直接控制真实浏览器的 Agent 工具——没有 Selenium、没有 Playwright 包装层，一条 WebSocket 到底。Agent 遇到不会的操作，就地写 helper 函数，下次复用；遇到特定网站的操作，自动生成 domain skill 文件并归档。核心代码约 1000 行，4 个核心文件。是 Claude C",
+          "score": 0.5111228
+        },
+        {
+          "article_id": "webclaw-rust-web-scraper-llm-guide",
+          "title": "Webclaw 开发者使用指南：用 Rust 爬虫给 AI 喂干净的 Markdown",
+          "url": "/blog/webclaw-rust-web-scraper-llm-guide/",
+          "language": "zh",
+          "excerpt": "Webclaw 开发者使用指南：用 Rust 爬虫给 AI 喂干净的 Markdown Webclaw 是一款 Rust 编写的本地优先网页内容提取工具，MCP 一键接入 Claude/Cursor，自动去噪输出 LLM 专用 Markdown，支持单页抓取、全站爬虫、批量爬取、页面对比、品牌元素提取，AGPL-3.0 开源，1500+ Stars。 网页抓取 MCP Claude Code Rust RAG LLM工具 开源工具 AI Agent 为什么网页内容对 LLM 来说这么\"脏\"？ 快速安装 方式一：MCP 客户端一键配置（推荐） 方式二：Ho",
+          "score": 0.50764227
+        },
+        {
+          "article_id": "nvidia-openshell-agent-runtime",
+          "title": "NVIDIA OpenShell：给自主 Agent 配上可执行的权限边界",
+          "url": "/blog/nvidia-openshell-agent-runtime/",
+          "language": "zh",
+          "excerpt": "NVIDIA OpenShell：给自主 Agent 配上可执行的权限边界 NVIDIA OpenShell采用Apache-2.0开源，通过沙箱、独立Supervisor、网络策略和凭证代理约束Agent。本文介绍0.1.x架构、Mac与Linux部署条件、OpenCode接入流程，并实测v0.1.5策略验证器的通过、越界和无法验证三种结果，同时区分策略检查与真实运行安全的边界。 NVIDIA OpenShell AI Agent 沙箱 权限策略 开源工具 OpenShell解决的是哪一层问题？ Gateway、Sandbox与Supervisor怎样",
+          "score": 0.5057441
+        }
+      ]
+    }
+  }
+]
