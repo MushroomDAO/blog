@@ -1614,3 +1614,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-30 — UI SDK behaviors and agent bridge
 - https://blog.mushroom.cv/blog/ui-sdk-agent-ui-behaviors-and-permissions/；Vercel Labs固定12af339be047274c80aceec4d5a809f91ab19653、core0.1.0-beta.20、Apache2/Beta。区分行为拼装和结构化组件桥接、UI SDK与AI SDK、默认许可/确认回调/读可见性/部分失败/浏览器WebMCP支持。原始4文件150测试通过，jsdom合成环境与原spy明确，不声称真实浏览器或模型基准。官方三次设置页结果单独归因；匹配封面3小M图，完整旧1055路由保留，新1056；Blog/草稿全文图片封面/索引核验，KB与账本同步。
+
+## 2026-11-30 — Harrymonkey game-dev notebook
+- https://blog.mushroom.cv/blog/harrymonkey-game-dev-reproduction-notebook/；固定cffb31524592f9175651e2b71329191d1972905f，7条双语记录、1复现6收藏，AnyMachine另附工具。作者作品MIT不重授权第三方，区别工程/工具/外链。运行原纯Python参考模型9项在0.06像素/±1帧容差内吻合，35对36帧差异明确；无Godot/Blender/渲染/性能/外部模型实测。独立收藏集导览，旧sprite-stacking上游文复用链接。匹配照片封面3小M图、Blog/M2全文配图/索引核验、KB与账本；全部1056旧路由保留。
