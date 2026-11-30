@@ -1620,3 +1620,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-30 — Exo research vs current runtime
 - https://blog.mushroom.cv/blog/exo-self-improving-harness-runtime-boundaries/；固定961f6bb6be6948caf729907b6991764c724b5d5f，MIT，伯克利/a16z/Braintrust作者研究；主线托管多harness与早期自改示例分开。权重不变/guardian构建不等于正确性、收益需摊薄学习成本且有quest反例。恢复按harness区别、宿主模块不受guest出网策略、共享globalvault和未完成能力明确。原始2文件10检查通过，另2组依赖缺失/peer冲突未加载未计通过；无真实Agent/VM/自重启/基准。10901封面人工发现微字拒绝，10902替代，3小M图；渠道/索引/KB核验，完整1057旧路由保留。
+
+## 2026-11-30 — Inkling 2 Mini EXL3 branches and loader
+- https://blog.mushroom.cv/blog/inkling-2-mini-exl3-quants-runtime-memory-guide/；区分ThinkingMachines官方模型与turboderp量化；6档SC配置/Blob与分片字节核对，7.83–17.35十进制GB不当显存。循环24存储48层应用、3.4B激活/5.4B有效计算明确。main/dev同报1.6.7但dev才有Inkling架构，模型卡要求1.6.8或dev且未见1.6.8tag。没有张量下载/加载/速度/显存/质量/视觉/MTP/1M测试；Typeflux线索待链接不编归属。合格11001封面3小M图，Blog/M2全文配图/索引/KB核验；全部1058旧路由保留。
