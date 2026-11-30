@@ -1,0 +1,39 @@
+✅ Access token obtained
+ℹ️  已群发列表读不到（freepublish: 48001 api unauthorized rid: 6b0bbd19-45a2cee1-0faa3c56）
+   草稿箱只反映「还没发的」：发布后草稿会被手工删掉，所以
+   「草稿箱里没有」不等于「没发过」。已发的靠本地发布记录 + MemPalace 兜底。
+账本：blog 1052 篇 + 公众号草稿箱 12 条 + 本地发布记录 1034 条 + MemPalace 4774 抽屉
+
+── 查：https://github.com/deeplethe/utopia
+   ❌ [BLOG  ] Utopia：开源企业世界模型，用双时态知识图谱让「知识如何演变」成为一等公民
+      一手源相同: deeplethe/utopia
+   ❌ [知识库] # Utopia：开源企业世界模型，双时态知识图谱  **Summary**: deeplethe/utopia 是 D
+      一手源相同: deeplethe/utopia
+   ⚠️  [知识库] # deeplethe/utopia  **Summary**: deeplethe/utopia **Type**:
+      标题相似度 50%
+   ❌ [知识库] # Utopia：开源企业世界模型，双时态知识图谱  **Summary**: deeplethe/utopia 是 D
+      一手源相同: deeplethe/utopia
+
+── 查：Utopia
+   ❌ [BLOG  ] rise-meaning-economy-capital-social-instinct.md
+      正文出现实体名「utopia」
+   ❌ [BLOG  ] Utopia：开源企业世界模型，用双时态知识图谱让「知识如何演变」成为一等公民
+      正文出现实体名「utopia」
+   ❌ [发过 2026-09-07] Utopia：开源企业世界模型，用双时态知识图谱让「知识如何演变」成为一等公民
+      正文出现实体名「utopia」
+   ❌ [知识库] # Utopia：开源企业世界模型，双时态知识图谱  **Summary**: deeplethe/utopia 是 D
+      正文出现实体名「utopia」
+   ❌ [知识库] published/general/94ed75e9|Utopia;DeepLethe;Rust|2026-09-07:
+      正文出现实体名「utopia」
+   ❌ [知识库] # deeplethe/utopia  **Summary**: deeplethe/utopia **Type**:
+      正文出现实体名「utopia」
+   ❌ [知识库] # Utopia：开源企业世界模型，双时态知识图谱  **Summary**: deeplethe/utopia 是 D
+      正文出现实体名「utopia」
+
+```dedup-result
+{"duplicate":true,"localLedgersRead":true,"wechatError":""}
+```
+查到重复或疑似重复 —— 先人工确认再决定写不写。
+注意：
+  · 公众号/发过记录有、blog 没有 ＝ 上次 blog 那步失败了，应该补发 blog 而不是重写。
+  · 几本账不一致本身就是信号，说明上次的发布流程中途断了，先把断的那段补上。
