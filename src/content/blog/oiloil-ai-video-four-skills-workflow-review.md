@@ -7,7 +7,7 @@ wechatTitle: "Oil视频工作流：四个环节如何接力"
 wechatDigest: "从选题到平台草稿，先接好可复查的交接，再逐步自动化重复劳动。"
 pubDate: "2026-11-30"
 updatedDate: "2026-11-30"
-lastPublishedAt: "2026-11-30T14:45:53.764578+00:00"
+lastPublishedAt: "2026-11-30T14:52:39Z"
 category: "Tech-News"
 tags: ["ai视频", "agent skills", "视频剪辑", "Oil Studio", "工作流", "自媒体"]
 heroImage: "../../assets/images/oiloil-ai-video-four-skills-workflow-review-banner.jpg"
