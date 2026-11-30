@@ -13,3 +13,5 @@ Officiallaunchposter viewed, rejected textdominant blackbackground. GeneratedFLU
 ## Verified publication
 
 Deployment85cd222a: exacttitle/list1/carousel1 and5imagevariants verified2026-11-30T02:03:05Z. Completecatalog1056includesall1055priorroutes. CurrentremoteWeChatdraft fulltext/3orderedimages/cover/title/author/digest/source/comments1and0 verified02:09:36Z. Twoincrementalvectorsupsertedonce andIDs/publicsearch verified02:09:39Z. KBfinalmine/readback4rows currentmedia+semanticmarker verified02:09:57Z; ledger3786rows exported. Frozen5newinputs+25priorinputsunchanged. Corecommitd914e0cbpushed; proofcommitfollows. RepositoryPRnormalreviewrequired,noprotectedmainbypass.
+
+PR309 https://github.com/MushroomDAO/blog/pull/309 OPEN/BLOCKED. Ordinary gh pr merge --squash rejected: basebranchpolicyprohibitsmerge. Normalreviewrequired before futuremainrebuild toretainthispublication. No bypass.
