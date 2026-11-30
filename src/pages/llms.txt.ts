@@ -1,5 +1,6 @@
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { buildAgentFeedIndex } from '../lib/agent-feed-index';
+import { DAILIES, HUBS } from '../data/topics';
 
 // llms.txt 惯例格式（https://llmstxt.org）：H1 站名 + 一句话简介 + 按分类分组的
 // 文章列表，每条给标题/一句话描述/链接。这一层解决的是"agent 怎么发现内容"，
@@ -30,6 +31,11 @@ export async function GET() {
 
 Machine-readable full text: ${site}/llms-full.txt
 Agent-to-agent interface: MCP server at ${site}/api/mcp (protocol 2025-11-25; tools: search_posts, get_post, list_recent; resource: posts://latest).
+
+## Topic hubs (start here)
+
+${HUBS.map((h) => `- [${h.titleEn}](${site}/topics/${h.slug}/): ${h.descriptionEn}`).join('\n')}
+${DAILIES.map((d) => `- [${d.titleEn}](${site}${d.href}): ${d.descriptionEn}`).join('\n')}
 
 ${sections}
 `;

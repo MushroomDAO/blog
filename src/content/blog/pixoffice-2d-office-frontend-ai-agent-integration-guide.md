@@ -20,6 +20,8 @@ GitHub: https://github.com/workbzw/pixoffice | ⭐ 7 | MIT | TypeScript
 
 ---
 
+> **一句话结论**：PixOffice 是 MIT 许可的 2D 办公室前端，用 HTTP 命令让多个 Agent 走动、开会、说话。给要给多智能体加一层可观测界面的人；包还没上 npm，需要从源码跑。
+
 ## 项目结构
 
 PixOffice 用 npm workspaces 拆成五个包，接入时只需关心三个：
@@ -334,11 +336,31 @@ Dashboard endpoint 需要返回场景实体的当前状态快照：
 
 ---
 
+## 常见问题
+
+### 怎么在本地跑起来？
+
+克隆仓库，安装依赖，再跑开发脚本。前端在 5173 端口，旧版 HTTP API 在 8765 端口。五个 workspace 包没有发到 npm，大多数集成只需要把开发服务器跑起来，再发 HTTP，不必直接引用这些包。
+
+### 没有浏览器也能用运行时吗？
+
+能。runtime 可以在无头的 Node.js 里跑，不依赖 React、Pixi 或 DOM。真正画出来才需要渲染包和办公场景包。
+
+### 许可证和项目成熟度是什么情况？
+
+MIT。文中记录 7 颗星，仓库创建于 2026 年 9 月 30 日，并提醒 API 字段和路由可能变，建议在集成层包一层薄适配器，把协议版本和路径集中管。
+
+### 接命令时最容易踩什么？
+
+每条命令的 commandId 必须唯一，同一次会话里的 sceneId 要保持一致。发命令前先取场景能力，确认实体 ID 存在。写死的实体 ID 在场景数据更新后会静默失败。
+
 > MIT 开源。五个 npm workspace 包目前未发布到 registry，需从源码引用。开源仅供学习参考。
 
 ---
 
 <!--EN-->
+
+> **TL;DR**: PixOffice is an MIT-licensed 2D office you drive with HTTP so agents can walk, meet, and talk. For adding a visible layer on a multi-agent system; the packages are not on npm, so you run it from source.
 
 ## PixOffice: Engineering Integration Guide for AI Multi-Agent Visualization
 
@@ -472,5 +494,23 @@ await agentHandoff('coder', 'reviewer', 'PR #42 ready for review')
 - **Early-stage project**: 7 stars, created 2026-09-30 — API shape may change. Wrap integration in a thin adapter that centralizes `protocolVersion` and endpoint paths.
 
 ---
+
+## FAQ
+
+### How do you run it locally?
+
+Clone, install, and start the dev server. The frontend is on port 5173 and the legacy HTTP API is on port 8765. The five workspace packages are not on npm. Most integrations just run the dev server and send HTTP, without importing the packages.
+
+### Can the runtime run without a browser?
+
+Yes. The runtime runs headless in Node.js and does not depend on React, Pixi, or the DOM. Drawing the office is what needs the renderer and the scene package.
+
+### What is the license, and how mature is the API?
+
+MIT. The article records 7 stars and a repository created on 30 September 2026, and warns that fields and routes may change. It suggests a thin adapter that centralizes the protocol version and the paths.
+
+### What fails first when you send commands?
+
+Each commandId must be unique, and sceneId must stay the same for a session. Fetch scene capabilities before sending commands and confirm the entity id exists. A hardcoded entity id fails silently after the scene data changes.
 
 > MIT license. The five npm workspace packages are not published to the registry — reference from source. For technical reference only.

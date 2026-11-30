@@ -22,6 +22,8 @@ AllenAI 的 **[TMax](https://github.com/hamishivi/tmax)**（Hamish Ivison 等）
 
 ---
 
+> **一句话结论**：TMax 是 AllenAI 开源的终端 Agent 强化学习配方，Apache 2.0，含数据、训练代码和权重。TMax-9B 在 Terminal-Bench 2.0 上到 27%，只用结果信号，给要复现训练的团队。
+
 ## 核心结果
 
 TMax-9B（Qwen3.5-9B，RL 微调）在 Terminal-Bench 2.0 达到 **27%**，这个数字的含义：
@@ -127,6 +129,24 @@ uv run harbor run \
 
 对于想在终端 Agent 方向做研究的团队，TMax 是目前最好的起点：有基准数据、有可扩展的数据生成、有可复现的训练配方、有开源模型权重做 baseline 对比。
 
+## 常见问题
+
+### 开源了哪些东西，许可证是什么？
+
+Apache 2.0。公开的有数据生成、训练和评测代码，模型 TMax-4B 与 TMax-9B，数据集 TMax-15K-Harbor，以及论文。两个模型的基座都是 Qwen3.5，9B 是主力。
+
+### 27% 是在什么基准上？
+
+TMax-9B 在 Terminal-Bench 2.0 上达到 27%。文中说这个基准用真实环境和程序化验证器，配方是只看结果的强化学习，没有过程奖励。评测还列了轻量版和 SWE-bench。
+
+### 数据集有多大？
+
+1.5 万条任务：1 万条传统任务加 5 千条多模态复杂任务。文中写这比此前最大的终端 Agent 数据集大 2.5 倍。任务按难度、人设和验证器组合出来。
+
+### 文中怎么把模型在本地拉起来做评测？
+
+最简路径是用 vLLM 0.19.1 启动 allenai/tmax-9b，示例里张量并行为 8、端口 8008，再用 Harbor 跑 Terminal-Bench 2.0。训练侧是 open-instruct 的分支，先做监督微调，再做分布式 PPO。
+
 仓库：[github.com/hamishivi/tmax](https://github.com/hamishivi/tmax) · 论文：[arXiv 2606.23321](https://arxiv.org/abs/2606.23321) · 模型：[allenai/tmax](https://huggingface.co/collections/allenai/tmax)
 
 ---
@@ -142,6 +162,8 @@ uv run harbor run \
 ---
 
 <!--EN-->
+
+> **TL;DR**: TMax is AllenAI's open RL recipe for terminal agents, Apache 2.0, with data, training code, and weights. TMax-9B reaches 27% on Terminal-Bench 2.0 using outcome-only rewards, for teams reproducing the training.
 
 ## TMax: AllenAI's Open RL Recipe for Terminal Agents — 27% on Terminal-Bench 2.0 with 9B Parameters
 
@@ -239,6 +261,24 @@ License: Apache 2.0.
 The compositional sampler approach is worth borrowing beyond this specific project: treating tasks as products of orthogonal axes gives you explicit control over difficulty distribution and task-type coverage, which is exactly what you need when training with RL.
 
 For teams working on terminal agents, TMax is the strongest available starting point: reproducible benchmark data, scalable data generation, open training recipe, and open model weights for comparison.
+
+## FAQ
+
+### What is open, and under what license?
+
+Apache 2.0. The release includes data-generation, training, and eval code, TMax-4B and TMax-9B, the TMax-15K-Harbor dataset, and the paper. Both models start from Qwen3.5. The 9B is the main result.
+
+### What does 27% refer to?
+
+TMax-9B scores 27% on Terminal-Bench 2.0. The article describes that benchmark as real environments with programmatic verifiers, and the recipe as outcome-only RL with no process reward. The eval list also includes a lite bench and SWE-bench.
+
+### How big is the dataset?
+
+15,000 tasks: 10,000 conventional plus 5,000 harder multimodal ones. The article says that is 2.5 times the largest prior terminal-agent dataset. Tasks are sampled across difficulty, persona, and verifier.
+
+### How does the article start the model for a local eval?
+
+The short path serves allenai/tmax-9b with vLLM 0.19.1. The sample command sets tensor parallel to 8 and port 8008, then runs Terminal-Bench 2.0 through Harbor. Training is a fork of open-instruct: supervised fine-tuning, then distributed PPO.
 
 Repository: [github.com/hamishivi/tmax](https://github.com/hamishivi/tmax) · Paper: [arXiv 2606.23321](https://arxiv.org/abs/2606.23321) · Models: [allenai/tmax](https://huggingface.co/collections/allenai/tmax)
 

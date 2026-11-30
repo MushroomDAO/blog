@@ -21,6 +21,8 @@ AI Agent 从研究话题变成工程学科，有一个重要的信号：大学�
 
 ---
 
+> **一句话结论**：斯坦福 2026 年秋季 CS329Z，Diyi Yang、Michael Ryan、John Yang 主讲，11 周 22 讲，第一周从零写 RAG 和工具调用。给想按工程课学 Agent 的人，评测和安全是正课。
+
 ## 课程定位：从单一模型到复合 AI 系统
 
 课程第一讲的标题是「What Are Agentic Systems?」，核心问题是：**从单一模型到复合 AI 系统，什么时候复合系统赢？**
@@ -223,6 +225,24 @@ MCP（Model Context Protocol）出现在第 4 讲的必读清单里。这个协�
 
 ---
 
+## 常见问题
+
+### 这是教人怎么用 ChatGPT 的课吗？
+
+不是。文中说第一周就让学生从零实现 RAG 流水线和工具调用，第二份作业要求写 LLM-as-Judge 和错误分析。
+
+### 两份作业分别做什么？
+
+作业一是写一个能检索论文、调用工具并完成推理的 Agent，不调用现成框架。作业二转向评测：代码评分器、LLM-as-Judge，以及系统的错误分析。
+
+### 课里有 MCP 和安全吗？
+
+有。MCP 规范出现在第 4 讲的必读里。安全单独占一整讲，覆盖提示注入、间接注入、去匿名化，以及沙箱、权限模型和输出护栏。
+
+### 谁讲，什么时候开？
+
+2026 年秋季，主讲是 Diyi Yang、Michael Ryan 和 John Yang。本文拆的是 11 周 22 讲的结构，官网写在文末的课程链接里。
+
 ## 课程链接
 
 官方网站：[cs329z.stanford.edu](https://cs329z.stanford.edu/)
@@ -242,6 +262,8 @@ This isn't an "AI Overview" or "How to Use ChatGPT" course. From week one, stude
 This article breaks down all 11 weeks and 22 lectures.
 
 ---
+
+> **TL;DR**: Stanford's Fall 2026 CS329Z, taught by Diyi Yang, Michael Ryan, and John Yang, is 11 weeks and 22 lectures, and week one builds RAG and tool calling from scratch. For people learning agents as engineering; evaluation and safety are regular lectures.
 
 ## Course Positioning: From Single Models to Compound AI Systems
 
@@ -394,6 +416,24 @@ Evaluation is often underestimated in AI engineering. CS329Z allocating a full w
 **Safety is a first-class citizen.** A dedicated lecture covers specific attack types (prompt injection, indirect injection, deanonymization) and defenses (sandboxing, permission models, output guardrails). The course frames prompt injection as a "Frontier Security Challenge" — not optional content.
 
 ---
+
+## FAQ
+
+### Is this a how-to-use-ChatGPT course?
+
+No. Week one has students implement a RAG pipeline and tool calling from scratch, and the second assignment asks for an LLM-as-judge plus error analysis.
+
+### What do the two assignments cover?
+
+The first is an agent that retrieves papers, calls tools, and reasons, built without an existing agent framework. The second is evaluation: a code grader, an LLM-as-judge, and a systematic error analysis.
+
+### Does the syllabus include MCP and security?
+
+Yes. Lecture 4, in week 2, is tool use, and its required reading is the MCP specification. A separate lecture covers prompt injection, indirect injection, deanonymization, sandboxes, permission models, and output guardrails.
+
+### Who teaches it, and when?
+
+Fall 2026, taught by Diyi Yang, Michael Ryan, and John Yang. This article is a breakdown of the 11-week, 22-lecture structure; the course site is in the link section.
 
 ## Link
 
