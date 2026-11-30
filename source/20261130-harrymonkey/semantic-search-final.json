@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "harrymonkey-game-dev-reproduction-notebook",
+    "query": "Harrymonkey Godot 游戏 复现 笔记",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "harrymonkey-game-dev-reproduction-notebook",
+          "title": "Harrymonkey：独立游戏开发的复现笔记与素材边界",
+          "url": "/blog/harrymonkey-game-dev-reproduction-notebook/",
+          "language": "zh",
+          "excerpt": "Harrymonkey：独立游戏开发的复现笔记与素材边界 Harrymonkey Resource把独立游戏开发中的技术线索整理成双语笔记，区分收藏与带工程的复现。本文检查固定版本的七条记录、Godot高草工程和Blender附带工具，实际重算九项弹簧与踩踏指标，解释原作者MIT许可、第三方代码归属与环境依赖，帮助开发者判断哪些能直接试、哪些仍要去上游验证。 Harrymonkey 独立游戏 Godot Blender 技术复现 开源 七条记录，哪些是收藏，哪些有工程？ 为什么先看高草交互这个例子？ 九项重算，证明了什么？ 收藏条目里附了脚本，就等于完整",
+          "score": 0.69384813
+        },
+        {
+          "article_id": "godogen-ai-game-generator-claude-code-godot-bevy-babylon",
+          "title": "Godogen：用 Claude Code 一句话生成完整游戏，支持 Godot/Bevy/Babylon.js",
+          "url": "/blog/godogen-ai-game-generator-claude-code-godot-bevy-babylon/",
+          "language": "zh",
+          "excerpt": "Godogen：用 Claude Code 一句话生成完整游戏，支持 Godot/Bevy/Babylon.js htdt/godogen 是基于 Claude Code / Codex 打造的全链路 AI 游戏生成流水线。描述一个游戏，Agent 自动构建项目、生成资产、运行引擎、并用运行中的游戏证明结果。支持 Godot 4（C#）、Bevy（Rust）、Babylon.js（TypeScript），5.2K stars，MIT 协议。 AI游戏生成 Claude Code Godot Bevy Babylon.js Codex 开源 Myceliu",
+          "score": 0.54495746
+        },
+        {
+          "article_id": "godogen-autonomous-game-dev-godot-bevy-claude",
+          "title": "Godogen: Describe a Game, Get a Playable Game — Autonomous Dev Pipeline with Claude Code and Codex",
+          "url": "/blog/godogen-autonomous-game-dev-godot-bevy-claude/",
+          "language": "en",
+          "excerpt": "Godogen: Describe a Game, Get a Playable Game — Autonomous Dev Pipeline with Claude Code and Codex Godogen (3,200+ stars) turns a one-line game idea into a complete, playable Godot or Bevy project. It plans, codes, generates assets, runs the engine, checks screenshots, and self-r",
+          "score": 0.51601446
+        },
+        {
+          "article_id": "opengame-agent-game-studio-remix-verification-guide",
+          "title": "OpenGame：Agent游戏工作台，一键复刻要看哪些证据",
+          "url": "/blog/opengame-agent-game-studio-remix-verification-guide/",
+          "language": "zh",
+          "excerpt": "OpenGame：Agent游戏工作台，一键复刻要看哪些证据 OpenGame 把游戏模板、编程Agent、素材生成与试玩检查整合为本地工作台。本文核对官方仓库、架构、成本和发布边界，并在真实浏览器中验证Tidebreaker的开始、转向、跳跃、暂停与重开，揭示3D标签、状态标记和平台上线之间的差别，帮助创作者从可验证的游戏原型起步，审慎判断免费、一键复刻与商业变现宣传。 OpenGame AI游戏 编程Agent 游戏开发 开源工具 OpenGame 到底替你做哪一段？ 免费的是工作台，哪些环节仍有成本？ 25 个模板和上百款游戏，应该怎么理解？ 一个",
+          "score": 0.5087385
+        },
+        {
+          "article_id": "ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust",
+          "title": "ai-memory：让 AI 编程助手真正记住「上次做到哪了」，跨工具无缝交接，Rust 实现，Wiki 存 Git",
+          "url": "/blog/ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust/",
+          "language": "zh",
+          "excerpt": "ai-memory：让 AI 编程助手真正记住「上次做到哪了」，跨工具无缝交接，Rust 实现，Wiki 存 Git akitaonrails/ai-memory 是一个 Rust 实现的 AI 编程助手长期记忆方案，3953 stars，MIT 许可证。核心能力：用生命周期 Hook 自动捕获每次 Claude Code/Codex/Cursor 等会话的精华，会话结束时编译为结构化 Wiki 页面存入 Git 仓库（纯 Markdown，可 grep、可 Obsidian 同步）；下次无论用哪个工具打开同一目录，都能收到「上次做到哪里」的交接块。支持",
+          "score": 0.4926943
+        },
+        {
+          "article_id": "hermit-harness-adapter-evolution",
+          "title": "Hermit：不改模型，让 Agent 的外部适配器持续演化",
+          "url": "/blog/hermit-harness-adapter-evolution/",
+          "language": "zh",
+          "excerpt": "Hermit：不改模型，让 Agent 的外部适配器持续演化 Hermit 用任务反馈演化 Agent 外部适配器，保留原模型与运行框架。本文核对 GEPA、SkillOpt、MetaWorld Model、Harness² 和 Continual Harness，实跑离线训练、评测与部署，解释结构检查和性能筛选的区别，并介绍 Mac、Python 版本、隔离限制及试点建议。 Hermit AI Agent 持续学习 RSI 开源 Hermit 学的是什么，和训练模型有什么区别？ 五种已支持方法该怎样选？ 训练循环中，谁负责判断更新是否更好？ 怎样在 M",
+          "score": 0.4905203
+        },
+        {
+          "article_id": "801-30b-pretraining-rsi-report-release-boundaries",
+          "title": "801-30B：一次预训练里的Agent自改进，权重仍待发布",
+          "url": "/blog/801-30b-pretraining-rsi-report-release-boundaries/",
+          "language": "zh",
+          "excerpt": "801-30B：一次预训练里的Agent自改进，权重仍待发布 801-30B 报告讨论如何让 Agent 改进一场无法轻易重跑的预训练，通过调试、后训练潜力评估与经验量化建立小循环。本文核对官方仓库、论文和受限数据集的公开元数据，区分三百亿总参数与三十亿激活参数，拆解四项 Agent 评测均分，并说明权重仍待发布、成绩未经本地复现，帮助读者先借鉴工程方法，再判断部署条件。 预训练 MoE AI Agent RSI 模型评测 先看发布状态：现在到底能拿到什么？ 一次不能重来的训练，怎样自我改进？ 30B-A3B 与 11.8T tokens，分别意味着什么",
+          "score": 0.48957703
+        },
+        {
+          "article_id": "gamescaling-game-agents-cpt",
+          "title": "GameScaling：游戏数据能把小模型训练成通用玩家吗？",
+          "url": "/blog/gamescaling-game-agents-cpt/",
+          "language": "zh",
+          "excerpt": "GameScaling：游戏数据能把小模型训练成通用玩家吗？ GameScaling用120组实验研究游戏Agent的持续预训练，开放0.8B到27B八个权重。本文拆解跨游戏泛化、实时评测、200ms动作协议和源码离线测试，区分推理开源与未公开训练数据。 GameScaling 游戏智能体 Qwen3.5 具身智能 持续预训练 它与本地编程模型 Flint 有什么关系？ 多玩游戏，真的会更通用吗？ 为什么必须同时看暂停与实时两种分数？ 开放了哪些模型，显存怎样估算？ 从截图到动作，工程接口有哪些坑？ 怎样先做一个可复核的最小验证？ 常见问题 它可以复现完",
+          "score": 0.48792472
+        },
+        {
+          "article_id": "glimpse-visual-reasoning-game-bug-review",
+          "title": "Glimpse：让视频验收回到具体画面",
+          "url": "/blog/glimpse-visual-reasoning-game-bug-review/",
+          "language": "zh",
+          "excerpt": "Glimpse：让视频验收回到具体画面 Glimpse 是 Elorian 发布的视觉推理研究预览，可回看视频并定位疑点。本文核实官方入口、公开评测和开源状态，区分游戏验收案例与可复现基准，提供录像分段、规则输入、时间戳证据、人工复核及缺陷回归的工程方案。视觉定位不等于源码定位，模型信心也不是经过校准的正确率，所有流程建议与未验证范围均有明确说明。 Vision Language Model Video Understanding Game QA AI Agent Glimpse 开源了吗，应该去哪里找？ 公开结果能证明它最擅长找游戏 Bug 吗？ 怎样",
+          "score": 0.48557347
+        },
+        {
+          "article_id": "trust-pyramid-agent-quality-gates-evidence-guide",
+          "title": "Trust Pyramid：让编程Agent交证据，别只交一句完成了",
+          "url": "/blog/trust-pyramid-agent-quality-gates-evidence-guide/",
+          "language": "zh",
+          "excerpt": "Trust Pyramid：让编程Agent交证据，别只交一句完成了 Trust Pyramid把编程Agent常犯的错误变成项目专用检查，用静态规则、运行验证、AI审阅和CI门禁形成证据链。本文拆解可信基线、红绿测试、默认轻量配置与升级流程，复跑测试并记录Python兼容问题，说明哪些防绕过机制确有局部证据，哪些仍依赖分支保护、人工批准与真实项目验收，避免把工具包装误读为质量保证。 Trust Pyramid Agent Quality Gates Code Review CI “信任金字塔”到底把信任放在哪里？ 为什么CI不能用这次PR自己带来的规则",
+          "score": 0.48261905
+        }
+      ]
+    }
+  }
+]

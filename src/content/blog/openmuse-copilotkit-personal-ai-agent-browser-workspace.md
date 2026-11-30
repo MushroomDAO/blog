@@ -145,11 +145,31 @@ OpenMuse 回答了一个很具体的问题：**「如果我想自部署一个带
 
 MIT 许可，可 fork 可改可商用，Alpha 阶段的稳定性需要预期管理，但作为起点使用价值是真实的。
 
+## 常见问题
+
+### 怎样在本地跑起来？
+
+克隆仓库，复制环境变量示例并填上 DATABASE_URL 和 AI 的 API Key，然后 pnpm install、pnpm dev。生产环境可以把 API 和 task worker 拆开，两边共用同一个数据库和 DATA_DIR。
+
+### Linux 工作区是必须的吗？
+
+不是。终端和文件系统在一个可选的 Linux 容器里，默认部署不含，要额外配置。持久化的 Chromium 和后台任务才是标配。
+
+### 它会自己发邮件吗？
+
+内置了 Gmail 和 Google Calendar，可以读取。发邮件、改日历这类外部写入必须人工确认，不会悄悄执行。
+
+### 许可证和完成度？
+
+MIT，2026-09-22 开源，文中标成 Alpha，部分文档还不完整。Agent 后端要能说 AG-UI，不绑定某一种模型。数据留在你这边，数据库、worker 和浏览器的运维也在你这边。
+
 > MIT，开源仅供学习研究参考。
 
 ---
 
 <!--EN-->
+
+> **TL;DR**: OpenMuse is CopilotKit's open personal-agent template: a browser profile and background tasks persist, and a Linux workspace is optional. The license is MIT and the project is still Alpha. Sending email or editing a calendar needs a human confirm, and you run the stack yourself.
 
 ## OpenMuse: CopilotKit's Open-Source Personal AI Agent
 
@@ -235,5 +255,23 @@ Both share the same DATABASE_URL and DATA_DIR.
 OpenMuse answers a concrete question: "If I want to self-host a personal agent with a real workstation, what does the minimum viable version look like?"
 
 Browser persistence + durable task engine + SQL leases are the engineering delta between a "chat assistant" and an "assistant that actually does work." Packaging these into a forkable MIT template is genuinely useful. As an alternative to closed personal AI products, the trade-off is real: you own the data and the stack, but you also own the operations.
+
+## FAQ
+
+### How do I run it locally?
+
+Clone the repo, copy the env example, fill DATABASE_URL and an AI API key, then pnpm install and pnpm dev. In production you can split the API from the task worker; both share the same database and DATA_DIR.
+
+### Is the Linux workspace required?
+
+No. The terminal and file system live in an optional Linux container and are not in the default deploy. The persistent Chromium profile and background tasks are the standard pieces.
+
+### Will it send email on its own?
+
+Gmail and Google Calendar are built in and can be read. External writes, including sending mail or changing the calendar, require a human confirmation and do not run silently.
+
+### What is the license and the maturity?
+
+MIT, open-sourced 2026-09-22, and marked Alpha, with some docs still incomplete. The agent backend must speak AG-UI and is not tied to one model. You keep the data, and you also keep the database, worker, and browser.
 
 > MIT. For learning and research reference only.

@@ -13,6 +13,8 @@ heroImage: "../../assets/images/pixelfx-pixel-effects-guide-banner.jpg"
 lastPublishedAt: "2026-10-31T06:46:31Z"
 ---
 
+> **一句话结论**：pixelfx 用 JavaScript 画了 232 款二维像素特效，可在网页里实时播放，也能导出透明 PNG 精灵图。给要改特效、接游戏的人用；代码和特效是 MIT，画廊字体 Patch Pixel 不在这份许可里。
+
 pixelfx是一套可以用代码修改的二维像素特效库：既能放进网页游戏实时播放，也能先导出精灵图，再交给其他游戏引擎。它把现成效果、预览工具和Agent改稿流程放在同一个仓库里。
 
 原始项目是Patch发布的 `patch-gg/pixelfx`，代码与特效采用MIT许可。此次核查确认了232款特效、20个分类和27套命名色板；画廊字体另有许可，后文单独说明。
@@ -167,6 +169,8 @@ https://blog.mushroom.cv/blog/gamefactory-3a-open-source-coding-agent-game-gener
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
 
 <!--EN-->
+
+> **TL;DR**: pixelfx draws 232 2D pixel effects in JavaScript. You can play them in a web page or export transparent PNG sprite sheets. It is for people editing effects and wiring them into a game. Code and effects are MIT; the gallery font Patch Pixel is outside that license.
 
 pixelfx is a collection of editable, code-drawn 2D pixel effects. Developers can play them in JavaScript games or export sprite sheets for other engines. Ready-made effects, inspection tools and an agent authoring workflow live in the same repository.
 

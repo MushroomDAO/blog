@@ -17,6 +17,8 @@ heroImage: "../../assets/images/livekit-full-duplex-ai-voice-video-call-banner.j
 
 ---
 
+> **一句话结论**：这篇讲怎么用 LiveKit Agents 搭全双工语音或视频通话：说话可被打断，STT、LLM、TTS 都能换。核心库 Apache-2.0；云端有免费额度，也可以改成 LiveKit Server 加本地开源推理。
+
 ## 全双工和半双工有什么区别
 
 普通语音助手大多是**半双工**的：用户说完 → 检测到静音停止 → AI 开始处理 → AI 回复。在这个模型里，AI 说话期间不监听用户，用户也没法打断。
@@ -572,6 +574,24 @@ LiveKit Server 本地启动后，`.env` 里的 `LIVEKIT_URL` 改成 `ws://localh
 
 ---
 
+## 常见问题
+
+### 免费额度够做演示吗？
+
+文中列出 LiveKit Cloud 每月 10 万分钟、阿里云实时识别新用户每月 10 小时、Cartesia 每月 10 万字符。作者认为叠在一起够 demo 和早期测试。
+
+### 能不依赖云 API 吗？
+
+可以。LiveKit Server、FunASR 或 faster-whisper、Ollama 加 Qwen2.5、Kokoro-TTS 或 Fish Speech 可以换掉对应云组件，Agent 的代码逻辑不变。算力瓶颈在大模型。
+
+### 本地大概要什么机器？
+
+文中的一体机例子是 Mac mini M4 Pro、24GB 统一内存，同时跑 Qwen2.5-14B、faster-whisper 和 Kokoro-TTS。Kokoro 可以只靠 CPU；Qwen2.5-14B int4 的推荐配置是 24GB 显存。
+
+### 和半双工语音助手有什么区别？
+
+全双工在 AI 说话时麦克风仍然开着，用户可以打断。LiveKit Agents 靠 preemptive_generation 和 TurnDetector 做到这一点。核心仓库协议是 Apache-2.0。
+
 ## 延伸阅读
 
 - [livekit/agents 官方文档](https://docs.livekit.io/agents/)
@@ -595,6 +615,8 @@ LiveKit Server 本地启动后，`.env` 里的 `LIVEKIT_URL` 改成 `ws://localh
 > Examples: [livekit-examples/python-agents-examples](https://github.com/livekit-examples/python-agents-examples) · 50+ scenarios
 
 ---
+
+> **TL;DR**: This guide builds a full-duplex voice or video call with LiveKit Agents: the user can interrupt, and STT, the LLM, and TTS are swappable. The core repo is Apache-2.0. Cloud free tiers exist, and the same agent can move to LiveKit Server plus local open-source inference.
 
 ### Full-Duplex vs Half-Duplex
 
@@ -822,6 +844,24 @@ Local inference typically **beats cloud latency** on STT and LLM by eliminating 
 | Custom voice cloning | Fish Speech (open-source clone) instead of Cartesia |
 
 ---
+
+## FAQ
+
+### Are the free tiers enough for a demo?
+
+The article lists 100,000 LiveKit Cloud minutes a month, 10 hours of Aliyun streaming STT a month for new users, and 100,000 Cartesia characters a month. Together, the author says that covers demos and early tests.
+
+### Can I avoid cloud APIs?
+
+Yes. LiveKit Server, FunASR or faster-whisper, Ollama with Qwen2.5, and Kokoro-TTS or Fish Speech replace the cloud pieces. The agent logic stays the same. The LLM is the compute bottleneck.
+
+### What machine does local inference need?
+
+The all-in-one example is a Mac mini M4 Pro with 24GB unified memory running Qwen2.5-14B, faster-whisper, and Kokoro-TTS. Kokoro can run on CPU. Qwen2.5-14B int4 is listed with 24GB VRAM as the recommended setup.
+
+### How is this different from a half-duplex voice bot?
+
+In full duplex the microphone stays open while the AI speaks, so the user can interrupt. LiveKit Agents does this with preemptive_generation and TurnDetector. The core repo is Apache-2.0.
 
 GitHub: [livekit/agents](https://github.com/livekit/agents)  
 Playground: [agents-playground.livekit.io](https://agents-playground.livekit.io)  

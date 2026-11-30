@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OntoBricks — Knowledge Graph Builder for Databricks</title>
+  <meta name="description" content="OntoBricks turns your Databricks tables into a living knowledge graph. Design ontologies, map to Unity Catalog, reason with OWL/SWRL/SHACL, query with GraphQL, and serve to AI agents via MCP." />
+  <meta name="author" content="Benoit Cayla" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OntoBricks — Knowledge Graph Builder for Databricks" />
+  <meta property="og:description" content="Turn Databricks tables into a materialized knowledge graph. Design ontologies, reason over data, query with GraphQL, and serve to AI agents via MCP." />
+  <meta property="og:image" content="assets/img/screenshot-graph.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="OntoBricks home">
+        <img src="assets/img/logo.svg" alt="" class="brand-mark" width="34" height="34" />
+        <span class="brand-name">Onto<span class="brand-accent">Bricks</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="install.html">Deploy</a>
+        <a href="getting-started.html">Guide</a>
+        <a href="documentation/index.html">Docs</a>
+        <a href="#videos">Videos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-github" href="https://github.com/databrickslabs/ontobricks" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          <span class="gh-label">GitHub</span>
+          <span class="gh-stars" data-github-stars aria-label="GitHub stars"></span>
+        </a>
+      </div>
+
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <a id="top"></a>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <canvas id="graphCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="pill">
+          <span class="pill-dot"></span>
+          Databricks Labs · Source-available
+        </span>
+        <h1 class="hero-title">
+          Turn your Databricks tables<br />
+          into a <span class="grad-text">living knowledge graph</span>
+        </h1>
+        <p class="hero-sub">
+          OntoBricks designs ontologies, maps them to Unity Catalog tables, materializes or virtualizes triples into a
+          triple store, reasons over the graph, and serves it to your apps and AI agents —
+          the full pipeline in <strong>four clicks</strong>.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#start">
+            Get started
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#videos">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Watch demos
+          </a>
+        </div>
+        <div class="hero-stack" aria-label="Technologies">
+          <span>OWL / RDFS</span><i></i>
+          <span>R2RML</span><i></i>
+          <span>Lakebase · Lakehouse · Neo4j</span><i></i>
+          <span>OWL 2 RL · SWRL · SHACL</span><i></i>
+          <span>GraphQL · SPARQL</span><i></i>
+          <span>MCP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PIPELINE STRIP ===================== -->
+    <section class="strip">
+      <div class="container strip-inner">
+        <div class="strip-step"><span class="strip-num">01</span><div><h4>Design</h4><p>Ontologies in OWL — visually or LLM-generated</p></div></div>
+        <div class="strip-arrow" aria-hidden="true">→</div>
+        <div class="strip-step"><span class="strip-num">02</span><div><h4>Map</h4><p>Entities to Unity Catalog tables via R2RML</p></div></div>
+        <div class="strip-arrow" aria-hidden="true">→</div>
+        <div class="strip-step"><span class="strip-num">03</span><div><h4>Reason</h4><p>OWL 2 RL, SWRL rules &amp; SHACL checks</p></div></div>
+        <div class="strip-arrow" aria-hidden="true">→</div>
+        <div class="strip-step"><span class="strip-num">04</span><div><h4>Serve</h4><p>GraphQL API &amp; MCP for AI agents</p></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What it does</span>
+          <h2>Semantic web power, Databricks-native</h2>
+          <p class="section-lead">
+            OntoBricks brings ontologies, reasoning, and graph exploration to the Lakehouse —
+            without leaving Unity Catalog or writing a single triple by hand.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon icon-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.8 11 15.6M16.5 7.8 13 15.6M8 6h8"/></svg>
+            </div>
+            <h3>Visual ontology design</h3>
+            <p>Drag-and-drop entities, relationships, and class hierarchies in <strong>Ontology Studio</strong>. Or import FIBO, CDISC, IOF and other OWL/RDFS standards.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon icon-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="8" height="6" rx="1"/><rect x="13" y="14" width="8" height="6" rx="1"/><path d="M7 10v2a2 2 0 0 0 2 2h4"/></svg>
+            </div>
+            <h3>AI-assisted mapping</h3>
+            <p>An LLM wizard writes the SQL that binds ontology entities to your tables, column by column — then auto-maps everything else in a single batch.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 12 3 7M12 12l9-5M12 12v10"/></svg>
+            </div>
+            <h3>Materialized or virtual triples</h3>
+            <p>Materialize triples into the backend you choose — <strong>Lakebase</strong> (Postgres), <strong>Lakehouse</strong> (Delta) or <strong>Neo4j</strong> — incremental by default and no manual SQL, or keep them <strong>virtual</strong> with a live pass-through view over the Lakehouse.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/><circle cx="12" cy="12" r="3.5"/></svg>
+            </div>
+            <h3>Formal reasoning</h3>
+            <p>Run OWL 2 RL deductive closure, SWRL business rules, transitive/symmetric expansion, and W3C SHACL data-quality validation over the graph.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon icon-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="5" cy="8" r="1.6"/><circle cx="19" cy="8" r="1.6"/><circle cx="5" cy="16" r="1.6"/><circle cx="19" cy="16" r="1.6"/><path d="M12 6v4M12 14v4M10.3 11l-3.7-2M13.7 11l3.7-2M10.3 13l-3.7 2M13.7 13l3.7 2"/></svg>
+            </div>
+            <h3>Typed GraphQL API</h3>
+            <p>A GraphQL schema is generated from your ontology at runtime — traverse nested relationships in a GraphiQL playground, per project.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon icon-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6l1 4H8zM7 7h10l1 14H6z"/><path d="M10 12h4M10 16h4"/></svg>
+            </div>
+            <h3>MCP for AI agents</h3>
+            <p>Expose the knowledge graph to LLM agents through the Model Context Protocol — connect from Cursor, Claude Desktop, or the Databricks Playground.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The pipeline</span>
+          <h2>From metadata to knowledge graph in four clicks</h2>
+          <p class="section-lead">LLM-powered automation handles the heavy lifting — you stay in control at every step.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-badge">1</div>
+            <div class="step-body">
+              <h3>Import metadata</h3>
+              <p>Fetch table and column metadata straight from Unity Catalog. OntoBricks reads your schema so it understands what it's modeling.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-badge">2</div>
+            <div class="step-body">
+              <h3>Generate the ontology</h3>
+              <p>A three-stage wizard detects entities from Data Assets and the Knowledge Store, you review the catalog, then relations and axioms merge in — append-only.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-badge">3</div>
+            <div class="step-body">
+              <h3>Auto-map to tables</h3>
+              <p>Generate R2RML mappings for every entity and relationship, with multi-pass column matching and partial-mapping detection.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-badge">4</div>
+            <div class="step-body">
+              <h3>Synchronize &amp; explore</h3>
+              <p>Materialize triples into the store, then query with GraphQL or SPARQL, or explore the interactive, WebGL-powered knowledge graph.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCREENSHOTS ===================== -->
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Inside the app</span>
+          <h2>See it in action</h2>
+        </div>
+
+        <div class="shot-tabs" role="tablist" aria-label="Screenshots">
+          <button class="shot-tab is-active" role="tab" aria-selected="true" data-shot="ontology">Ontology design</button>
+          <button class="shot-tab" role="tab" aria-selected="false" data-shot="mapping">Semantic mapping</button>
+          <button class="shot-tab" role="tab" aria-selected="false" data-shot="graph">Knowledge graph</button>
+        </div>
+
+        <figure class="shot-frame reveal">
+          <div class="shot-dots"><span></span><span></span><span></span></div>
+          <img id="shotOntology" class="shot-img is-active" src="assets/img/screenshot-ontology.png" alt="OntoBricks visual ontology editor showing entities, relationships and attributes on an interactive canvas" loading="lazy" />
+          <img id="shotMapping" class="shot-img" src="assets/img/screenshot-mapping.png" alt="OntoBricks semantic mapping view binding ontology entities to Databricks tables with SQL and column assignment" loading="lazy" />
+          <img id="shotGraph" class="shot-img" src="assets/img/screenshot-graph.png" alt="OntoBricks interactive knowledge graph exploration with nodes, edges and entity details" loading="lazy" />
+          <figcaption id="shotCaption">Design your ontology visually — entities, relationships, inheritance, icons and constraints on an interactive canvas.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEOS ===================== -->
+    <section class="section section-alt" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Watch &amp; learn</span>
+          <h2>Videos from the datacorner channel</h2>
+          <p class="section-lead">
+            Walkthroughs, release highlights, and deep dives.
+            <a href="https://www.youtube.com/playlist?list=PLKfteaVK9fpYvx_9fYfzCl1ZQhvUOkR2E" target="_blank" rel="noopener" data-playlist-link>View the full playlist ↗</a>
+          </p>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GET STARTED ===================== -->
+    <section class="section" id="start">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get started</span>
+          <h2>Up and running in minutes</h2>
+        </div>
+
+        <div class="start-grid">
+          <div class="start-panel reveal">
+            <div class="code-tabs" role="tablist" aria-label="Installation method">
+              <button class="code-tab is-active" role="tab" aria-selected="true" data-tab="local">Local development</button>
+              <button class="code-tab" role="tab" aria-selected="false" data-tab="apps">Databricks Apps</button>
+            </div>
+
+            <div class="code-block is-active" data-panel="local">
+              <div class="code-head">
+                <span class="code-file">bash</span>
+                <button class="copy-btn" data-copy="local-code">Copy</button>
+              </div>
+              <pre id="local-code"><code><span class="c-cm"># Clone the repository</span>
+git clone https://github.com/databrickslabs/ontobricks
+cd ontobricks
+
+<span class="c-cm"># Install dependencies with uv</span>
+uv sync --frozen --extra lakebase
+
+<span class="c-cm"># Configure your Databricks credentials</span>
+cp .env.example .env
+<span class="c-cm"># edit .env → host, token, SQL warehouse ID</span>
+
+<span class="c-cm"># Start the app → http://localhost:8000</span>
+scripts/start.sh</code></pre>
+            </div>
+
+            <div class="code-block" data-panel="apps">
+              <div class="code-head">
+                <span class="code-file">bash</span>
+                <button class="copy-btn" data-copy="apps-code">Copy</button>
+              </div>
+              <pre id="apps-code"><code><span class="c-cm"># Authenticate against your workspace</span>
+databricks auth login --host https://&lt;workspace&gt;
+
+<span class="c-cm"># Deploy as a native Databricks App</span>
+make deploy
+
+<span class="c-cm"># Then bind the sql-warehouse & volume resources</span>
+<span class="c-cm"># in Compute → Apps → ontobricks → Resources</span></code></pre>
+            </div>
+          </div>
+
+          <div class="start-req reveal">
+            <h3>Prerequisites</h3>
+            <ul class="req-list">
+              <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Python 3.10+</li>
+              <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> A Databricks workspace with Apps enabled</li>
+              <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> A SQL Warehouse (classic or serverless for builds; Lakehouse//RT optional for reads)</li>
+              <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> A Unity Catalog catalog/schema (Volume still used for Lakehouse graphs and export bundles)</li>
+              <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Databricks Lakebase Autoscaling (registry + Knowledge Store)</li>
+            </ul>
+            <div class="req-links">
+              <a class="btn btn-primary" href="install.html">Full install guide →</a>
+              <a class="btn btn-ghost" href="getting-started.html">Getting started →</a>
+              <a class="btn btn-ghost" href="https://github.com/databrickslabs/ontobricks" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ARCHITECTURE ===================== -->
+    <section class="section section-alt" id="architecture">
+      <div class="container arch-wrap">
+        <div class="arch-text reveal">
+          <span class="eyebrow">Under the hood</span>
+          <h2>Built on open standards &amp; the Lakehouse</h2>
+          <p>
+            OntoBricks stitches together semantic-web standards, graph databases, and formal reasoning
+            on top of the Databricks Platform. Ontologies compile to R2RML, mappings become Spark SQL,
+            and triples land in Lakebase, Delta or Neo4j — all governed by Unity Catalog.
+          </p>
+          <ul class="arch-list">
+            <li><strong>Multi-engine backend</strong> — Lakebase (Postgres), Lakehouse (Delta) or Neo4j, per domain. Split Build vs Query warehouses for Lakehouse//RT reads.</li>
+            <li><strong>Version lifecycle</strong> — domains move through DRAFT → IN-REVIEW → PUBLISHED with audit trails, optional GitHub mirror.</li>
+            <li><strong>Managed-synced mode</strong> — delegate bulk movement to Lakeflow snapshot pipelines.</li>
+          </ul>
+        </div>
+        <figure class="arch-fig reveal">
+          <img src="assets/img/architecture.jpg" alt="OntoBricks technical architecture: OWL ontology to R2RML mapping to triple store, reasoning engine, GraphQL and MCP, all on the Databricks Platform" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== CONTRIBUTORS ===================== -->
+    <section class="section" id="contributors">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Community</span>
+          <h2>Built by contributors</h2>
+          <p class="section-lead">
+            OntoBricks is source-available under the Databricks License and welcomes contributions.
+            <a href="https://github.com/databrickslabs/ontobricks/graphs/contributors" target="_blank" rel="noopener" data-contributors-link>See everyone on GitHub ↗</a>
+          </p>
+        </div>
+        <div class="contrib-grid" id="contributorsGrid" aria-label="Project contributors" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== WHAT'S NEW / RELEASE ===================== -->
+    <section class="section section-alt" id="release">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Latest release</span>
+          <h2>What's new in OntoBricks 0.9.0</h2>
+          <p class="section-lead">
+            Released October 2026 — Lakehouse//RT reads, a staged Generate wizard, and a faster Explorer.
+            <a href="https://github.com/databrickslabs/ontobricks/blob/main/releases/ReleaseNotes_V0.9.0.md" target="_blank" rel="noopener">Read the full release notes ↗</a>
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <h3>Lakehouse//RT graph queries</h3>
+            <p>Point Knowledge Graph <strong>reads</strong> at a serverless Lakehouse//RT warehouse over the Statement Execution API. Builds stay on a classic or serverless warehouse that still accepts DDL.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>Three-stage Ontology Generate</h3>
+            <p>Detect entities, review and lock the catalog, then complete relations, attributes, and axioms with checkpoints. The merge <strong>appends</strong> to the existing ontology instead of replacing it.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>Knowledge Store</h3>
+            <p>Parsed documents live in Lakebase Postgres — not a Unity Catalog Volume. Generate and Mapping share the same corpus; no <code>READ VOLUME</code> grant is required.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>GitHub domain mirror</h3>
+            <p>Each instance can push domain configuration (OWL, R2RML, SHACL, layouts, rules) to one GitHub repository. Lakebase stays the source of truth; Load from GitHub restores domains through OBX import.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>SPARQL playground &amp; faster Explorer</h3>
+            <p>Run SPARQL against the graph and inspect the generated SQL. Graph status no longer blocks first paint; adjacency indexes, paged BFS, and a canvas stopwatch cut preview and expansion time.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>Studio, jobs, rules &amp; entity DQ</h3>
+            <p>Designer is now <strong>Studio</strong>. Bind Databricks Jobs as class actions, run SWRL on one entity, and check a node against inherited SHACL shapes — from Explorer or MCP.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <h2>Ready to build your knowledge graph?</h2>
+        <p>Source-available, Databricks-native, and yours to explore.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/databrickslabs/ontobricks" target="_blank" rel="noopener">Star it on GitHub <span class="gh-stars gh-stars-cta" data-github-stars aria-label="GitHub stars">★</span></a>
+          <a class="btn btn-ghost btn-lg" href="#videos">Watch the demos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/img/logo.svg" alt="" class="brand-mark" width="30" height="30" />
+          <span class="brand-name">Onto<span class="brand-accent">Bricks</span></span>
+        </a>
+        <p>Knowledge Graph Builder for Databricks.<br />A Databricks Labs project.</p>
+        <a class="btn btn-primary footer-contact" href="mailto:benoit.cayla@databricks.com?subject=OntoBricks">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m3 6 9 7 9-7"/></svg>
+          Contact us
+        </a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h5>Project</h5>
+          <a href="https://github.com/databrickslabs/ontobricks" target="_blank" rel="noopener">GitHub repository</a>
+          <a href="https://github.com/databrickslabs/ontobricks/tree/main/docs" target="_blank" rel="noopener">Documentation</a>
+          <a href="https://github.com/databrickslabs/ontobricks/issues" target="_blank" rel="noopener">Report an issue</a>
+          <a href="https://github.com/databrickslabs/ontobricks/blob/master/LICENSE.txt" target="_blank" rel="noopener">License (Databricks)</a>
+        </div>
+        <div>
+          <h5>Learn</h5>
+          <a href="install.html">Install step by step</a>
+          <a href="getting-started.html">Getting started</a>
+          <a href="documentation/index.html">Documentation</a>
+          <a href="#videos">Video walkthroughs</a>
+        </div>
+        <div>
+          <h5>Standards</h5>
+          <a href="https://www.w3.org/OWL/" target="_blank" rel="noopener">OWL</a>
+          <a href="https://www.w3.org/TR/shacl/" target="_blank" rel="noopener">SHACL</a>
+          <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> OntoBricks · Databricks Labs · Databricks License</p>
+      <p class="footer-made">Built by <a href="https://www.youtube.com/playlist?list=PLKfteaVK9fpYvx_9fYfzCl1ZQhvUOkR2E" target="_blank" rel="noopener" data-playlist-link>datacorner</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/config.js?v=2"></script>
+  <script src="assets/js/main.js?v=2"></script>
+</body>
+</html>

@@ -16,6 +16,8 @@ lang: zh-CN
 
 ---
 
+> **一句话结论**：Meta Astryx 是为 AI Agent 准备的 React 设计系统，170 多个组件，自带 MCP 和压缩文档的 CLI。协议 MIT，但是 Beta：必须 React 19 和 StyleX，没有 React Native，接口以后可能改。
+
 ## 为什么 Meta 选择这个时机开源
 
 Meta 内部 UI 基础设施从未以完整系统形态对外开放。Astryx 的开源时机与 Meta 对 AI Agent 的战略押注直接相关：当 AI 开始写更多前端代码，设计系统需要变成机器可读的合约，而不只是给人看的文档网站。
@@ -201,11 +203,31 @@ Astryx 的组件数量和质量对于一个 React 设计系统来说是扎实的
 
 Beta 期不适合新生产项目直接采用（React 19 硬要求 + API 可能变更），但如果你在 React 19 上做新项目，或者在设计自己的组件库/工具的机读接口，Astryx 的架构设计决策值得细看。
 
+## 常见问题
+
+### React 18 的项目能直接用吗？
+
+不能降级。React 和 react-dom 都要求 19.0.0 及以上，还要把 StyleX 当作构建依赖。文中写它和 Tailwind 生态不兼容。
+
+### Agent 怎么读组件规范？
+
+内置 MCP Server，目前只有 search 和 get 两个工具。CLI 可以用 --dense 去掉给人看的叙述，也可以用 init 的 agents 特性生成一份上下文包。
+
+### 许可证和稳定程度？
+
+MIT。2026-06-28 开源，状态是 Beta，正式版前可能有破坏性变更。TypeScript 覆盖大约 75%，没有 React Native，跨端在另一个项目 react-strict-dom。
+
+### 和 shadcn/ui 的主要差别？
+
+文中的对比是：Astryx 有 170 多个组件，并把 MCP 和 CLI 当成一等接口。shadcn/ui 大约 50 个组件，没有这套 AI 原生接口，也不依赖 StyleX。
+
 > 代码仅供学习研究，请遵守 MIT 协议。Beta 阶段 API 不稳定，生产使用前请评估版本锁定策略。
 
 ---
 
 <!--EN-->
+
+> **TL;DR**: Meta Astryx is a React design system aimed at AI agents, with 170+ components plus an MCP server and a CLI that can emit compact docs. It is MIT and still Beta: React 19 and StyleX are required, there is no React Native, and the API may still change.
 
 ## Meta Astryx: React Design System Built for AI Agents
 
@@ -285,5 +307,23 @@ All other major systems (shadcn/ui, Base UI, Radix, MUI, Fluent) are built for "
 ### Bottom Line
 
 The component quality is solid after 8 years of internal polish (a11y, theme switching, edge cases all battle-tested across 13,000 Meta apps). The reason to pay close attention is the MCP Server + `--dense` CLI architecture — a serious design choice about what "developer tool" means when AI is a primary consumer. The production adoption bar is currently high (React 19 + StyleX + Beta), but if you're designing your own library/SDK's machine-readable interface, Astryx's design decisions are worth studying.
+
+## FAQ
+
+### Will it run on a React 18 app?
+
+No. React and react-dom both require 19.0.0 or newer, and StyleX is a build dependency. The article says it is not compatible with the Tailwind ecosystem.
+
+### How does an agent read the components?
+
+A built-in MCP server exposes search and get. The CLI --dense flag strips human-oriented prose, and init with the agents feature writes a context pack.
+
+### What is the license and maturity?
+
+MIT. It was open-sourced on 2026-06-28 and is still Beta, so breaking changes are possible. TypeScript coverage is about 75%. There is no React Native; cross-platform work is the separate react-strict-dom project.
+
+### How does it differ from shadcn/ui?
+
+The comparison table lists Astryx at 170+ components with MCP and CLI as first-class interfaces. shadcn/ui is about 50 components, without that AI-native interface, and it does not depend on StyleX.
 
 > Code for learning and research use. MIT license. Beta API is unstable — evaluate version pinning strategy before production adoption.

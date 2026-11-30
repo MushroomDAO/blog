@@ -1,0 +1,10 @@
+curl: (35) Recv failure: Connection reset by peer
+Traceback (most recent call last):
+  File "/Users/jason/Dev/mycelium/blog/source/20261130-unkernel/verify-public.py", line 20, in <module>
+    a,d=get(BASE+html.unescape(p));assert a.status==200 and a.headers.get('Content-Type','').startswith('image/');assets.append({'url':BASE+p,'status':a.status,'contentType':a.headers['Content-Type'],'bytes':len(d)})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jason/Dev/mycelium/blog/source/20261130-unkernel/verify-public.py", line 8, in get
+    subprocess.run(['curl','-fsSL','--compressed','--max-time','120','-A','Mycelium-Publish-Verification','-H','Cache-Control: no-cache','-D',str(h),'-o',str(body),u],check=True)
+  File "/Users/jason/.pyenv/versions/3.12.14/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['curl', '-fsSL', '--compressed', '--max-time', '120', '-A', 'Mycelium-Publish-Verification', '-H', 'Cache-Control: no-cache', '-D', '/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/tmpvftkuuia/headers', '-o', '/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/tmpvftkuuia/body', 'https://blog.mushroom.cv/_astro/unkernel-linux-wasm-browser-size-boot-runtime-guide-banner.BbYJjJPW.jpg']' returned non-zero exit status 35.

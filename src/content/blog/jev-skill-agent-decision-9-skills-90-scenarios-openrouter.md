@@ -12,6 +12,8 @@ lang: zh-CN
 
 [jev-skill](https://github.com/wuyoscar/jev-skill) 是一个 SKILL.md 格式的 Agent Skill 集合，今天刚开源（2026-09-20），把 TypeSafe 的 Jev 决策 API 打包成 9 个可安装的场景专用 Skill，覆盖 90 个标注决策场景，14 条真实 API I/O 示例。目标场景：Claude Code、Codex、OpenCode 等 Agent 系统。
 
+> **一句话结论**：jev-skill 把 Jev 的决策 API 包成 9 个 Skill，覆盖 90 个场景，给编程 Agent 做分类、打分和路由。没有本地权重，必须走 OpenRouter；没有 key 时禁止静默降级。
+
 **仓库**：github.com/wuyoscar/jev-skill | **License**：MIT | **Stars**：34
 
 ---
@@ -153,7 +155,27 @@ jev-skill 做的事情很具体：把一个需要自己写 prompt 工程才能�
 
 ---
 
+## 常见问题
+
+### 可以在本地跑 Jev 吗？
+
+不行。仓库没有可下载的本地权重，真实调用要设置 OPENROUTER_API_KEY，经 OpenRouter 访问 TypeSafe 的 Jev。
+
+### 没有 API Key 时会怎样？
+
+禁止静默降级。只能提示用户去拿 key，或者由宿主 Agent 模拟，并且必须标明 mode 为 agent_simulation、jev_called 为 false。
+
+### 它和 Kev 是同一个项目吗？
+
+不是。Kev 是本地开源 LoRA；jev-skill 是 TypeSafe 商业 Jev 的 Agent 接入层。许可证是 MIT。
+
+### 它能替 Agent 写方案吗？
+
+不能。Jev 只做分类、打分和路由，不生成文字，每次调用也没有会话记忆。规划和工具执行仍由宿主 Agent 完成。
+
 <!--EN-->
+
+> **TL;DR**: jev-skill packages the Jev decision API as 9 installable skills covering 90 scenarios, so a coding agent can classify, score, and route. There are no local weights: calls go through OpenRouter, and silent fallback is forbidden when the key is missing.
 
 ## jev-skill: Plug Jev Decision Intelligence into Your Agent
 
@@ -228,3 +250,21 @@ When `OPENROUTER_API_KEY` is absent, the agent is **forbidden from silent fallba
 jev-skill standardizes the interface between agent systems and calibrated decision outputs. The value is in providing a consistent, labeled boundary between "what Jev says with a probability" and "what the agent guessed" — including the explicit rule that you can't blur that line when the API key is absent. Very new repo; worth watching before integrating.
 
 > Skills for research and learning only. Real Jev API calls via OpenRouter incur charges — check TypeSafe pricing before deploying.
+
+## FAQ
+
+### Can I run Jev locally?
+
+No. The repo ships no downloadable weights. A real call needs OPENROUTER_API_KEY and goes through OpenRouter to TypeSafe's Jev.
+
+### What happens with no API key?
+
+Silent fallback is forbidden. The agent must ask for a key, or simulate with the host model and label the output mode agent_simulation and jev_called false.
+
+### Is this the same project as Kev?
+
+No. Kev is a local open-source LoRA. jev-skill is the agent adapter for TypeSafe's commercial Jev. The license is MIT.
+
+### Can it write plans for the agent?
+
+No. Jev only classifies, scores, and routes. It does not generate text, and each call is stateless. Planning and tool execution stay with the host agent.
