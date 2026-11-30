@@ -147,6 +147,12 @@ if [ ! -f "$(python3 -c "import os;print(os.path.normpath('$hero_path'))")" ]; t
   echo "      bash .agents/skills/banner-creator/generate-banner.sh \"$SLUG\" \"<english scene prompt>\""
   fm_fail=1
 fi
+# GEO 结构（scripts/geo-lint.mjs）：2026-12-01 起的新文章缺「一句话结论 / TL;DR」或
+# 中英文 FAQ（≥3 问）直接拦下；其余项（标题/描述长度、一手源链接）只提示。规则见 docs/TEMPLATE.md。
+geo_rc=0
+geo_out=$(node "$REPO_ROOT/scripts/geo-lint.mjs" --file "$MD_FILE" --strict --new-post 2>&1) || geo_rc=$?
+echo "$geo_out" | grep -E '\[(ERROR|WARN)|^score' | sed 's/^/  /' || true
+[ "$geo_rc" -eq 0 ] || { echo "  ✗ GEO lint failed (ERROR lines above; format in docs/TEMPLATE.md)"; fm_fail=1; }
 # WeChat 搜一搜 rules (docs/WECHAT-SOUSOU-RULES.md): wechatTitle/wechatDigest
 # are required for articles dated 2026-09-25+; older ones only get warnings.
 node pipeline/m2/wechat-lint.js "$MD_FILE" || fm_fail=1
