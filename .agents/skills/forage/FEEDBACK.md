@@ -1623,3 +1623,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-30 — Inkling 2 Mini EXL3 branches and loader
 - https://blog.mushroom.cv/blog/inkling-2-mini-exl3-quants-runtime-memory-guide/；区分ThinkingMachines官方模型与turboderp量化；6档SC配置/Blob与分片字节核对，7.83–17.35十进制GB不当显存。循环24存储48层应用、3.4B激活/5.4B有效计算明确。main/dev同报1.6.7但dev才有Inkling架构，模型卡要求1.6.8或dev且未见1.6.8tag。没有张量下载/加载/速度/显存/质量/视觉/MTP/1M测试；Typeflux线索待链接不编归属。合格11001封面3小M图，Blog/M2全文配图/索引/KB核验；全部1058旧路由保留。
+
+## 2026-11-30 — Typeflux Mac inputs and agent permissions
+- https://blog.mushroom.cv/blog/typeflux-mac-agent-voice-local-cloud-permissions/；独立素材按mylxsw/typeflux处理，非Inkling归属或同名开发框架。AGPL3/macOS13+声明，v1.0.1与main核对区分；本地语音/模型/存储/工具联网分层，权限模式例外、宿主命令普通账户范围明确。三个原Python工作流测试和十项自定义Swift行为断言通过，无真实语音/模型/桌面/性能测试。全1059旧路由保留，匹配封面3小M，公众号全文配图/KB/索引核验。
