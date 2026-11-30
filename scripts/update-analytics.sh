@@ -105,7 +105,7 @@ echo "=== $(date) — updating blog analytics ==="
 # 部署前必须基于最新 origin/main（另一台机器可能刚发布了文章；从旧树部署会把它抹掉）。
 # 规则见 docs/PUBLISHING-RULES.md；真正的拦截在 scripts/deploy-site.sh。
 [ "$(git branch --show-current)" = "main" ] || { echo "❌ 不在 main 上，跳过（部署只能从 main）"; exit 1; }
-git pull --rebase -q origin main || { echo "❌ git pull --rebase 失败，跳过本次更新"; exit 1; }
+git pull --rebase --autostash -q origin main || { echo "❌ git pull --rebase 失败，跳过本次更新"; exit 1; }
 
 echo "[1/4] fetching latest Cloudflare Web Analytics snapshot…"
 python3 pipeline/analytics/fetch-analytics.py
