@@ -1,0 +1,381 @@
+Building for debugging...
+[0/17] /private/tmp/letitbrew-research-20261128/.build/arm64-apple-macosx/debug/LetItBrewPackageTests.derived/runner.swift
+[1/17] Write sources
+[8/17] Write letitbrew-entitlement.plist
+[10/17] Write sources
+[11/17] Write swift-version--1AB21518FC5DEDBE.txt
+[13/52] Compiling LetItBrewCore AgentChildProcesses.swift
+[14/52] Compiling LetItBrewCore AgentID.swift
+[15/52] Compiling LetItBrewCore AgentInstallRegistry.swift
+[16/52] Compiling LetItBrewCore AgentSessionVisibilityPolicy.swift
+[17/55] Compiling LetItBrewCore HookInstallReport.swift
+[18/55] Compiling LetItBrewCore HookPayload.swift
+[19/55] Compiling LetItBrewCore HookRecordID.swift
+[20/55] Compiling LetItBrewCore HookReducer.swift
+[21/55] Compiling LetItBrewCore ReasonLog.swift
+[22/55] Compiling LetItBrewCore SessionRecord.swift
+[23/55] Compiling LetItBrewCore SessionStore.swift
+[24/55] Compiling LetItBrewCore AtomicFile.swift
+[25/55] Compiling LetItBrewCore ClaudeHooks.swift
+[26/55] Compiling LetItBrewCore ClaudeStyleHooks.swift
+[27/55] Compiling LetItBrewCore CodexHooks.swift
+[28/55] Emitting module LetItBrewCore
+[29/55] Compiling LetItBrewCore ManualSession.swift
+[30/55] Compiling LetItBrewCore OpenCodePlugin.swift
+[31/55] Compiling LetItBrewCore PMSet.swift
+[32/55] Compiling LetItBrewCore PiExtension.swift
+[33/55] Compiling LetItBrewCore PowerAssertions.swift
+/private/tmp/letitbrew-research-20261128/Sources/LetItBrewCore/ProcessAncestry.swift:87:16: warning: 'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination. [#DeprecatedDeclaration]
+ 85 |         var buffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
+ 86 |         guard proc_pidpath(pid, &buffer, UInt32(buffer.count)) > 0 else { return nil }
+ 87 |         return String(cString: buffer)
+    |                `- warning: 'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination. [#DeprecatedDeclaration]
+ 88 |     }
+ 89 | 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[34/55] Compiling LetItBrewCore PowerSource.swift
+/private/tmp/letitbrew-research-20261128/Sources/LetItBrewCore/ProcessAncestry.swift:87:16: warning: 'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination. [#DeprecatedDeclaration]
+ 85 |         var buffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
+ 86 |         guard proc_pidpath(pid, &buffer, UInt32(buffer.count)) > 0 else { return nil }
+ 87 |         return String(cString: buffer)
+    |                `- warning: 'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination. [#DeprecatedDeclaration]
+ 88 |     }
+ 89 | 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[35/55] Compiling LetItBrewCore ProcessAncestry.swift
+/private/tmp/letitbrew-research-20261128/Sources/LetItBrewCore/ProcessAncestry.swift:87:16: warning: 'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination. [#DeprecatedDeclaration]
+ 85 |         var buffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
+ 86 |         guard proc_pidpath(pid, &buffer, UInt32(buffer.count)) > 0 else { return nil }
+ 87 |         return String(cString: buffer)
+    |                `- warning: 'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination. [#DeprecatedDeclaration]
+ 88 |     }
+ 89 | 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[36/55] Compiling LetItBrewCore CopilotCancellation.swift
+[37/55] Compiling LetItBrewCore CopilotHooks.swift
+[38/55] Compiling LetItBrewCore CursorHooks.swift
+[39/55] Compiling LetItBrewCore Decision.swift
+[40/55] Compiling LetItBrewCore HookSessionUpdater.swift
+[41/55] Compiling LetItBrewCore KeepAwakeDemand.swift
+[42/55] Compiling LetItBrewCore KimiHooks.swift
+[43/55] Compiling LetItBrewCore LidHold.swift
+[44/55] Compiling LetItBrewCore ExactFileSnapshot.swift
+[45/55] Compiling LetItBrewCore ExactFileTarget.swift
+[46/55] Compiling LetItBrewCore ExactTargetPreparation.swift
+[47/55] Compiling LetItBrewCore HookFile.swift
+[48/55] Compiling LetItBrewCore SessionTrackingPolicy.swift
+[49/55] Compiling LetItBrewCore SleepSetting.swift
+[50/55] Compiling LetItBrewCore SleepWatchdog.swift
+[51/145] Compiling letitbrew HookCommand.swift
+[52/145] Emitting module letitbrew
+[53/145] Compiling letitbrew main.swift
+[54/145] Compiling LetItBrewCoreTests ManualSessionDemandTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[55/145] Compiling LetItBrewCoreTests OpenCodePluginTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[56/145] Compiling LetItBrewCoreTests PMSetTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[57/148] Compiling LetItBrewCoreTests HookMarkerIsolationTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[58/148] Compiling LetItBrewCoreTests HookPayloadTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[59/148] Compiling LetItBrewCoreTests HookRecordIDTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[60/148] Compiling LetItBrewCoreTests HookReducerTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[61/148] Emitting module LetItBrewCoreTests
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[62/148] Compiling LetItBrewCoreTests ClaudeHooksReportTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[63/148] Compiling LetItBrewCoreTests ClaudeHooksTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[64/148] Compiling LetItBrewCoreTests ClaudeSessionLifecycleTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[65/148] Compiling LetItBrewCoreTests CodexHooksTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[66/148] Compiling LetItBrewCoreTests AgentChildProcessesTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[67/148] Compiling LetItBrewAppCore AgentExactPreparation.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[68/148] Compiling LetItBrewAppCore AgentExactRefreshCoordinator.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[69/148] Compiling LetItBrewAppCore AgentHelperBatchRunner.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[70/148] Compiling LetItBrewDaemonCore RuntimeSigningIdentity.swift
+[71/148] Compiling LetItBrewDaemonCore DaemonSleepDebt.swift
+[72/148] Compiling LetItBrewDaemonCore DaemonProtocol.swift
+[73/148] Emitting module LetItBrewDaemonCore
+[74/148] Compiling LetItBrewDaemonCore BackgroundServiceEligibility.swift
+[75/148] Compiling LetItBrewDaemonCore DaemonHoldCoordinator.swift
+[76/148] Compiling LetItBrewDaemonCore DaemonSleepControl.swift
+[77/148] Compiling LetItBrewAppCore AgentLaunchConnectionPolicy.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[78/148] Compiling LetItBrewAppCore AgentLaunchOutcomeCoordinator.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[79/148] Compiling LetItBrewAppCore AgentLiveDiskReader.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[80/148] Compiling LetItBrewAppCore AgentUninstallHooksCoordinator.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[81/148] Compiling letitbrew WatchCommand.swift
+[82/148] Compiling LetItBrewCoreTests ProcessAncestryTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[83/148] Compiling LetItBrewCoreTests ReasonLogTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[84/148] Compiling LetItBrewCoreTests SessionRecordTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[85/148] Compiling LetItBrewCoreTests PiExtensionTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[86/148] Compiling LetItBrewCoreTests PortedAgentHooksTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[87/148] Compiling LetItBrewCoreTests PowerAssertionsTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[88/148] Compiling LetItBrewAppCore AlertPolicy.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[89/148] Compiling LetItBrewAppCore AutomaticHookMutationPolicy.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[90/148] Compiling LetItBrewAppCore AutomaticUpdateCoordinator.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[91/148] Compiling LetItBrewAppCore DaemonRecoveryPolicy.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[92/148] Compiling LetItBrewCoreTests SessionStoreTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[93/148] Compiling LetItBrewCoreTests SessionTrackingPolicyTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[94/148] Compiling LetItBrewCoreTests SleepWatchdogTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[95/153] Compiling letitbrew InstallCommand.swift
+[96/153] Compiling LetItBrewCoreTests HookSessionUpdaterTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[97/153] Compiling LetItBrewCoreTests KeepAwakeDemandTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+[98/153] Compiling LetItBrewCoreTests LidHoldTests.swift
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewCoreTests/AgentChildProcessesTests.swift:3:8: error: no such module 'Testing'
+ 1 | import Darwin
+ 2 | import Foundation
+ 3 | import Testing
+   |        `- error: no such module 'Testing'
+ 4 | @testable import LetItBrewCore
+ 5 | 
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[99/153] Emitting module LetItBrewDaemonCoreTests
+/private/tmp/letitbrew-research-20261128/Tests/LetItBrewDaemonCoreTests/BackgroundServiceEligibilityTests.swift:2:8: error: no such module 'Testing'
+ 1 | import Foundation
+ 2 | import Testing
+   |        `- error: no such module 'Testing'
+ 3 | @testable import LetItBrewDaemonCore
+ 4 | 
+error: fatalError

@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "typeflux-mac-agent-voice-local-cloud-permissions",
+    "query": "Typeflux Mac 语音输入 本地 云端 权限",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "typeflux-mac-agent-voice-local-cloud-permissions",
+          "title": "Typeflux：把Mac语音输入、启动器和Agent放到同一个入口",
+          "url": "/blog/typeflux-mac-agent-voice-local-cloud-permissions/",
+          "language": "zh",
+          "excerpt": "Typeflux：把Mac语音输入、启动器和Agent放到同一个入口 Typeflux把Mac启动器、语音输入、AI助手、剪贴板和截图录屏合在一起，支持本地语音模型及自选模型服务。本文核对mylxsw官方仓库、最新发布版和权限源码，解释会话本地保存为何不等于全离线、默认审批与宿主命令的区别，并报告三个原仓库工作流测试和十项独立断言的实际测试范围，帮助选择合适的使用方式。 Typeflux macOS 语音输入 AI Agent 本地模型 开源工具 Typeflux到底把哪些工具放在一起？ 支持本地模型，是否意味着全程离线？ Agent能操作Mac，权限怎",
+          "score": 0.7360722
+        },
+        {
+          "article_id": "agentear-local-voice-input-preview",
+          "title": "AgentEar：把语音输入接到本地知识库，预览版该怎么用？",
+          "url": "/blog/agentear-local-voice-input-preview/",
+          "language": "zh",
+          "excerpt": "AgentEar：把语音输入接到本地知识库，预览版该怎么用？ AgentEar 把 Mac 语音输入、本地转写、剪贴板和 Markdown 知识库串起来，也支持可选的本地理解、语音对话和指令。本文结合 README 与指定预览版，说明安装、模型下载、隐私边界和验收范围，并核对 DMG 哈希、签名与 Apple 公证，区分历史能力与本次 macOS 26 核心预览，方便选型。 AgentEar 语音输入 本地AI macOS 知识库 开源 它和普通语音输入法有什么不同？ README 和这个预览包，哪些地方不能混着看？ 怎么安装、先验证哪一步？ 这次我们实",
+          "score": 0.6078501
+        },
+        {
+          "article_id": "aham-voice-meeting-recording-guide",
+          "title": "Aham Voice：Mac 本地会议录音，转写+说话人分离全离线，纪要接自己的大模型",
+          "url": "/blog/aham-voice-meeting-recording-guide/",
+          "language": "zh",
+          "excerpt": "Aham Voice：Mac 本地会议录音，转写+说话人分离全离线，纪要接自己的大模型 Aham Voice 是一款 macOS 本地优先的会议录音转写工具（MIT 开源）：FunASR 离线转写 + CAM++ 说话人分离 + emotion2vec 情绪标注全部本地跑，音频不上传；会议纪要接你自己的 OpenAI 兼容大模型 API，Key 只存本机。适合任何不想把录音上传到陌生服务器的 Mac 用户。 macOS 会议录音 本地AI 转写 说话人分离 隐私 开源工具 FunASR 项目信息 为什么值得一用 功能全景 1. 本地离线转写 2. 说话人",
+          "score": 0.58829266
+        },
+        {
+          "article_id": "qora-voca-zh-small-offline-mandarin-tts-guide",
+          "title": "qora-voca-zh：450万参数普通话TTS，先检查有没有少读",
+          "url": "/blog/qora-voca-zh-small-offline-mandarin-tts-guide/",
+          "language": "zh",
+          "excerpt": "qora-voca-zh：450万参数普通话TTS，先检查有没有少读 qora-voca-zh 是只有450万参数、三种固定音色的本地普通话语音合成模型。本文核对代码、模型卡、训练数据和许可，并在Mac CPU上实际运行发布版PyTorch与ONNX权重，检查语音输出、文件大小和中文前端。重点揭示混合英文与数字被省略、训练耗时口径和部署依赖差异，帮助团队判断离线朗读场景是否适合采用。 qora-voca-zh 语音合成 本地AI ONNX 普通话 450 万参数，为什么能直接输出语音？ 不加载预训练权重，是否等于不依赖大模型？ 发布权重在 Mac CPU",
+          "score": 0.58409196
+        },
+        {
+          "article_id": "atticus-mac-voice-assistant",
+          "title": "Atticus Mac：本地语音识别、快捷动作与模型协作的桌面助手",
+          "url": "/blog/atticus-mac-voice-assistant/",
+          "language": "zh",
+          "excerpt": "Atticus Mac：本地语音识别、快捷动作与模型协作的桌面助手 Atticus 是 MIT 开源的 macOS 语音助手，结合 Apple 设备端识别、快速指令、学习式快捷方式与模型推理。本文核对源码、系统要求、Claude 和自定义服务器路线，解释免费软件与付费模型、本地音频与云端上下文的区别，并检查安装行为、会议归档、权限确认及本地编译结果，给出循序渐进的桌面使用验收建议。 Atticus macOS 语音助手 Claude Code 开源 它和给聊天模型加个麦克风，有什么区别？ 本地与云端，数据分别去哪里？ 真正控制 Mac，靠的是哪些部件？ ",
+          "score": 0.5803364
+        },
+        {
+          "article_id": "voicebox-local-ai-voice-studio-elevenlabs-alternative",
+          "title": "Voicebox：把 ElevenLabs 和 WisprFlow 装进一个本地运行的开源 App",
+          "url": "/blog/voicebox-local-ai-voice-studio-elevenlabs-alternative/",
+          "language": "zh",
+          "excerpt": "Voicebox：把 ElevenLabs 和 WisprFlow 装进一个本地运行的开源 App jamiepine/voicebox 是一个完全本地运行的 AI 语音工作室，集成 7 种 TTS 引擎（Qwen3-TTS、LuxTTS、Chatterbox、TADA、Kokoro）、Whisper 语音输入、MCP Server 和 Claude Code 集成，支持 Apple Silicon / CUDA / ROCm，MIT 开源。 AI 语音合成 TTS 本地AI 开源 MCP Tauri Whisper 它解决的具体问题 7 种 TTS 引",
+          "score": 0.57567006
+        },
+        {
+          "article_id": "tencent-auk-speech-model-mlx-apple-silicon",
+          "title": "腾讯开源 AuK：1.5B 语音生成+编辑大一统模型，Mac 能跑到多小内存？",
+          "url": "/blog/tencent-auk-speech-model-mlx-apple-silicon/",
+          "language": "zh",
+          "excerpt": "腾讯开源 AuK：1.5B 语音生成+编辑大一统模型，Mac 能跑到多小内存？ 腾讯混元开源 AuK，1.5B 扩散 Transformer 用一句自然语言指令统一 16 项语音任务（零样本克隆、内容编辑、变调变速、降噪分离），MIT 协议、GitHub 939 星。官方 MLX 分支给出 Mac 实测数据：8-bit + 顺序加载可压到 6.1GB，但这条路径还在未合并的实验分支上。 AuK 腾讯混元 语音生成 TTS MLX Apple Silicon 开源模型 语音编辑 AuK 到底是什么？ 三段训练配方 + 4.5 倍蒸馏，是怎么做到的？ 16 ",
+          "score": 0.574605
+        },
+        {
+          "article_id": "apfel-apple-silicon-local-ai",
+          "title": "apfel: 在 Apple Silicon Mac 上零成本调用本地 Apple Intelligence",
+          "url": "/blog/apfel-apple-silicon-local-ai/",
+          "language": "zh",
+          "excerpt": "apfel: 在 Apple Silicon Mac 上零成本调用本地 Apple Intelligence apfel 是一款开源 CLI 工具，让开发者在 Apple Silicon Mac 上直接调用 Apple Foundation Model，无需 API Key、完全本地化运行。 apple-intelligence macOS CLI local-LLM MCP 什么是 apfel？ 核心价值 主要功能 🖥️ 多样化交互方式 🔧 UNIX 集成 🌐 OpenAI 兼容服务器 🛠️ MCP 工具支持 💬 上下文管理 技术要求与限制 环境要求 ",
+          "score": 0.569415
+        },
+        {
+          "article_id": "viddub-intel-mac-youtube-auto-dubbing-guide",
+          "title": "VidDub：手把手教你用 Intel MacBook 给 YouTube 视频自动配音",
+          "url": "/blog/viddub-intel-mac-youtube-auto-dubbing-guide/",
+          "language": "zh",
+          "excerpt": "VidDub：手把手教你用 Intel MacBook 给 YouTube 视频自动配音 VidDub 是全开源的 YouTube 视频自动中文配音 + 多平台发布管线：下载 → Whisper 转写 → AI 翻译 → CosyVoice2 配音 → ffmpeg 合成 → 一键发布到 B站/抖音/快手/小红书。本文专为 16GB 内存 Intel MacBook 用户提供完整手把手操作指南，包含 macOS 环境配置、国内网络处理、模型选择建议和常见报错解决方案。 AI配音 YouTube 开源 视频处理 Whisper MacBook 多平台发布 ",
+          "score": 0.56930244
+        },
+        {
+          "article_id": "agentear-v0-28-1-settings-fix-local-voice-input",
+          "title": "AgentEar v0.28.1 发布：只修设置窗口重叠，但免费本地语音输入的功能值得重新梳理",
+          "url": "/blog/agentear-v0-28-1-settings-fix-local-voice-input/",
+          "language": "zh",
+          "excerpt": "AgentEar v0.28.1 发布：只修设置窗口重叠，但免费本地语音输入的功能值得重新梳理 AgentEar v0.28.1（2026-10-27）只重排设置窗口下半区：窗口加宽到 620 点，标题与下拉框不再互相压住。本文梳理这款 Apache-2.0 免费、全本地的 macOS 语音输入的功能：右 Command 录音、SenseVoice 转写、Markdown 知识库、语音指令与对话，以及版本边界。 AgentEar 语音输入 本地ASR SenseVoice macOS Apache-2.0 开源 v0.28.1 到底改了什么？ 上一版 v",
+          "score": 0.56276345
+        }
+      ]
+    }
+  }
+]

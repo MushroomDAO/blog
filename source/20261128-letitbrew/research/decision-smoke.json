@@ -1,0 +1,97 @@
+{
+  "cases" : [
+    {
+      "case" : "working holds",
+      "holdLidClosed" : true,
+      "holdSystem" : true,
+      "reason" : "1 working"
+    },
+    {
+      "case" : "all idle releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "all agents idle"
+    },
+    {
+      "case" : "no sessions releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "no agent sessions"
+    },
+    {
+      "case" : "last working retains hold",
+      "holdLidClosed" : true,
+      "holdSystem" : true,
+      "reason" : "1 working"
+    },
+    {
+      "case" : "battery15 releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "battery 15%"
+    },
+    {
+      "case" : "battery20 inclusive releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "battery 20%"
+    },
+    {
+      "case" : "battery21 holds",
+      "holdLidClosed" : true,
+      "holdSystem" : true,
+      "reason" : "1 working"
+    },
+    {
+      "case" : "AC battery15 still holds",
+      "holdLidClosed" : true,
+      "holdSystem" : true,
+      "reason" : "1 working"
+    },
+    {
+      "case" : "connected-only unplugged releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "battery power"
+    },
+    {
+      "case" : "connected-only AC holds",
+      "holdLidClosed" : true,
+      "holdSystem" : true,
+      "reason" : "1 working"
+    },
+    {
+      "case" : "thermal serious releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "thermal pressure"
+    },
+    {
+      "case" : "thermal critical releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "thermal pressure"
+    },
+    {
+      "case" : "thermal fair holds",
+      "holdLidClosed" : true,
+      "holdSystem" : true,
+      "reason" : "1 working"
+    },
+    {
+      "case" : "untrusted power releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "battery state unknown"
+    },
+    {
+      "case" : "waiting without running approval releases",
+      "holdLidClosed" : false,
+      "holdSystem" : false,
+      "reason" : "agents waiting for you"
+    }
+  ],
+  "checks" : 15,
+  "passed" : 15,
+  "scope" : "Original pure decide function, synthetic state snapshots only; no IOKit hardware or power changes"
+}

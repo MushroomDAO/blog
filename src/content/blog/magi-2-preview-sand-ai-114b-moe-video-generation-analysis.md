@@ -20,6 +20,8 @@ heroImage: "../../assets/images/magi-2-preview-sand-ai-114b-moe-video-generation
 
 ---
 
+> **一句话结论**：MAGI-2 Preview 是 Sand.ai 以 Apache 2.0 开源的视频模型，总参数 114B、每次只激活约 6B。给想自托管的团队；现在只有未蒸馏基础版，官方最低要 8 张 Hopper GPU。
+
 ## Sand.ai 是谁
 
 Sand.ai 是一家专注视频生成的 AI 公司，2025 年以 MAGI-1（自回归视频生成）进入公众视野。MAGI-1 把视频切分成时间块，用自回归去噪建模时间因果关系，支持流式生成和视频续写。
@@ -412,6 +414,24 @@ MAGI-2 Preview 是研究预发布，官方明确说了不是最终产品版本�
 
 ---
 
+## 常见问题
+
+### 单张消费级显卡或一张 H100 能跑吗？
+
+文中的官方最低要求是 8 张 NVIDIA Hopper，H100 SXM5 80GB 或 H100 NVL 94GB。权重合计约 308GB。当前开源的基础版在 8 张 H100 上，一条视频大约要 15 到 30 分钟。
+
+### 许可证允许拿去做产品吗？
+
+推理代码和完整权重都是 Apache 2.0，文中的结论是商业使用不需要另拿授权。训练代码、完整数据管道和蒸馏训练方案没有开放。
+
+### 10 秒 1080P 约 0.5 元是自己部署的成本吗？
+
+不是。那是尚未发布的蒸馏版、Sand.ai 官方 API 的成本目标。现在开源的基础版是 100 步 preview 再加 5 步 refiner，云上成本远高于这个数。
+
+### 现在能生成多长？
+
+当前版本时长固定 10 秒，音频和视频一起生成，再用 ffmpeg 混进 mp4。蒸馏版在文中的状态是即将推出，还不能当已发布的权重用。
+
 官方仓库：[github.com/SandAI-org/MAGI-2-preview](https://github.com/SandAI-org/MAGI-2-preview)  
 技术博客：[sand.ai/blog/magi-2-preview](https://sand.ai/blog/magi-2-preview)  
 模型权重：[huggingface.co/sand-ai/MAGI-2-preview](https://huggingface.co/sand-ai/MAGI-2-preview)  
@@ -430,6 +450,8 @@ API 平台：[platform.sand.ai](https://platform.sand.ai)
 ---
 
 <!--EN-->
+
+> **TL;DR**: MAGI-2 Preview is Sand.ai's Apache 2.0 video model: 114B parameters, about 6B active per generation. For teams that want to self-host; the open weights are the undistilled preview, and the stated minimum is eight Hopper GPUs.
 
 ## MAGI-2 Preview: 114B MoE for Video Generation — Architecture Analysis and Full Self-Hosting Guide
 
@@ -707,6 +729,24 @@ This is standard commercial open-source (same pattern as Mistral, DeepSeek): you
 The real window opens when the distilled weights ship. That's when self-hosting unit economics shift — and when the $0.07/clip cost story becomes testable against real hardware.
 
 ---
+
+## FAQ
+
+### Can one consumer GPU, or a single H100, run it?
+
+The article quotes an official minimum of eight NVIDIA Hopper GPUs, H100 SXM5 80GB or H100 NVL 94GB. Weights total about 308GB. The open base model is estimated at 15 to 30 minutes per video on eight H100s.
+
+### Can you ship a product on this license?
+
+Inference code and the full weights are Apache 2.0, and the article treats commercial use as allowed without a separate license. Training code, the full data pipeline, and the distillation recipe are not released.
+
+### Is the 0.5 yuan per 10-second 1080p clip the self-host cost?
+
+No. That figure is the cost target for the unreleased distilled model on Sand.ai's own API. The open base model is 100 preview steps plus 5 refiner steps, and cloud cost is far higher.
+
+### How long a clip can the current weights make?
+
+The current version is fixed at 10 seconds, with audio generated alongside the video and muxed into mp4 with ffmpeg. Distilled weights are described as coming soon.
 
 Repository: [github.com/SandAI-org/MAGI-2-preview](https://github.com/SandAI-org/MAGI-2-preview)  
 Technical blog: [sand.ai/blog/magi-2-preview](https://sand.ai/blog/magi-2-preview)  

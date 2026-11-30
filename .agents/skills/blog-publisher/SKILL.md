@@ -409,7 +409,16 @@ Do not use `pipeline/m1/publisher.py` to save the article when the final slug ma
 
 ### 4. Run SEO/GEO Check
 
-Read and apply `.agents/skills/seo-geo/SKILL.md`.
+Read and apply `.agents/skills/seo-geo/SKILL.md`. Article skeleton: `docs/TEMPLATE.md`.
+
+**Hard gate (from 2026-12-01)**: `scripts/publish-blog.sh` runs `node scripts/geo-lint.mjs --file <md> --strict --new-post`.
+New posts fail to publish unless they have:
+- `> **一句话结论**：…` as the first thing in the Chinese body, and `> **TL;DR**: …` first in the English body
+- `## 常见问题` with ≥3 `### 问题` in Chinese, and `## FAQ` with ≥3 `### Question` in English
+  (this exact format is what the layout turns into FAQPage JSON-LD — don't use other FAQ formats)
+- at least one tag from a topic hub (`src/data/topics.ts`) when the article fits one, so it shows up on `/topics/<hub>/`
+
+Run `node scripts/geo-lint.mjs --file <md>` while writing to see all items.
 
 Minimum checks:
 - `description` and `descriptionEn` exist
@@ -576,7 +585,7 @@ Required article traits:
 - bilingual content separated by `<!--EN-->`
 - BLUF at the start of Chinese and English sections
 - one question-style heading
-- FAQ for articles over 1000 words, optional for shorter posts
+- FAQ (`## 常见问题` / `## FAQ`, ≥3 `###` questions each) — required for every new post since 2026-12-01
 - original/source data when available
 - source link at the end for GitHub/project/news posts
 - Mycelium Protocol copyright block

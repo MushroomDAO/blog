@@ -16,6 +16,8 @@ heroImage: "../../assets/images/god-agent-town-setup-guide-banner.jpg"
 
 ---
 
+> **一句话结论**：GOD 是开源的 AI Agent 小镇实时控制台，可在浏览器里暂停时间、向居民发问、注入指令并重置世界。面向要本地搭可交互仿真的人；需 Python 3.11+ 和兼容 OpenAI 的模型接口，协议 Apache 2.0。
+
 ## 这是什么？
 
 想象你是一个城市模拟游戏里的上帝：你可以随时暂停时间，对任何一个 NPC 说一句话，然后看他们按照你改变的轨迹继续生活——但这里的每个居民，都是由 LLM 驱动的真实 AI Agent。
@@ -479,5 +481,23 @@ Python 3.11+ · FastAPI · React 18 · Vite 6 · SQLite · local WebSocket
 Fully local — only the LLM endpoint is external.
 
 ---
+
+## FAQ
+
+### Which model does the guide recommend?
+
+GPT-4o or GPT-4 for character consistency and for following an injected instruction. DeepSeek-V3 is the cheaper option that still works. Local Ollama at llama3.1-70b or larger is worth a try, with shallower role-play.
+
+### What does a small town cost in API fees?
+
+Ten residents for 50 steps is about $1–3 on GPT-4o, depending on how much they talk. The article says DeepSeek is roughly one tenth of that.
+
+### Can the scenario and the dialogue be in Chinese?
+
+Yes. The wizard and the console switch between Chinese and English, and both the scenario text and resident dialogue can be Chinese.
+
+### Do profile edits apply on the next run, and can I share a replay?
+
+god.sh new-run restarts from the latest agent profiles and clears the previous replay. Sharing a replay is not in the current alpha. The local replay lives in SQLite and can be backed up by hand. Setup needs Python 3.11+, Node.js 18+, about 1GB of disk, and the license is Apache 2.0.
 
 > © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
