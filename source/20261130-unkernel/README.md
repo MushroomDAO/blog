@@ -13,3 +13,5 @@ Full prior live catalog download first timed out; retry HTTP1.1 with a cache-bus
 ## Verified publication
 
 Blog https://blog.mushroom.cv/blog/unkernel-linux-wasm-browser-size-boot-runtime-guide/ exact title/list6/carousel1/5imagevariants verified 2026-11-30T06:35:21.864556+00:00; deploy85236f1b. Catalog1060→1061 zero lost;50priorpublishedinputsunchanged. Current full remote draft verified 2026-11-30T06:36:27.667Z: prCUE631thH1cmNLi42prBsVL9FHak1sGATsNHlY55oSV24WtZOiHO-Yfgf6sKdR. Semantic IDs/publicsearch 2026-11-30T06:35:23.103496+00:00. Final KB readback 2026-11-30T06:36:43.000156+00:00, 5rows with currentdraft/semanticmarkers. Final11202cover93434B and3bodyPNGs66671/73795/72078B viewed.
+
+Repository: https://github.com/MushroomDAO/blog/pull/316. Ordinary squash merge rejected by base-branch policy, no admin/auto/force bypass. Branch pushed and production channels verified. Future main rebuild must retain this published content until normal merge.
