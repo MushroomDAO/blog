@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "12af339be047274c80aceec4d5a809f91ab19653",
+  "files": 4,
+  "passed": 150,
+  "durationSeconds": 21.42,
+  "environment": "Vitest5.0.3/jsdom30.1.2 originalsource selectedtests; syntheticDOM/spies/layout/toolstandins",
+  "notTested": [
+    "realbrowser",
+    "paidmodelbenchmark",
+    "fiveframeworkintegration",
+    "productionapp",
+    "securitycertification"
+  ],
+  "command": "/tmp/ui-sdk-test-env/node_modules/.bin/vitest run packages/core/test/agent-server.test.ts packages/core/test/agent-toggle-value.test.ts packages/core/test/agent-marks.test.ts packages/core/test/agent-security.test.ts --reporter=verbose",
+  "repo": "/tmp/ui-sdk-research-20261130"
+}

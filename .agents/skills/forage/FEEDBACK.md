@@ -1611,3 +1611,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-29 — OntoBricks Databricks graph boundaries
 - https://blog.mushroom.cv/blog/ontobricks-databricks-knowledge-graph-license-boundaries/；固定0.9.3源码6cd27ce5a72dca1690cb573defa83dd3e145017e。DatabricksLicense/sourceavailable，不按MITApache通用开源写。审查本体/映射/NoLLM、Delta视图仍有物化索引、镜像副本/权限身份、模型样本与Neo4j/GitHub路径；MCP有显式类动作。原始SPARQLvalidator78测试通过1标记警告，合成输入与原套件monkeypatch边界，无云端构图/LLM/后端/MCP/性能实测。合格FLUX10601封面+3小M图；Blog/M2/索引核验，KB与账本；保留全部旧发布路由，不重建旧文章草稿。
+
+## 2026-11-30 — UI SDK behaviors and agent bridge
+- https://blog.mushroom.cv/blog/ui-sdk-agent-ui-behaviors-and-permissions/；Vercel Labs固定12af339be047274c80aceec4d5a809f91ab19653、core0.1.0-beta.20、Apache2/Beta。区分行为拼装和结构化组件桥接、UI SDK与AI SDK、默认许可/确认回调/读可见性/部分失败/浏览器WebMCP支持。原始4文件150测试通过，jsdom合成环境与原spy明确，不声称真实浏览器或模型基准。官方三次设置页结果单独归因；匹配封面3小M图，完整旧1055路由保留，新1056；Blog/草稿全文图片封面/索引核验，KB与账本同步。
