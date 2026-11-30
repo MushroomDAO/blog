@@ -24,6 +24,8 @@ HowToLiveBetter 把这两件事同时做了：**498 条建议，每条注明花�
 
 ---
 
+> **一句话结论**：HowToLiveBetter 是 Unlicense 的中文生活指南，498 条按性价比排序，每条写明成本、收益、证据等级和来源。给想按证据做选择的人；A 级 323 条，极高性价比 88 条，另有 39 处待核实。
+
 ## 每条建议长什么样
 
 以"把家里的食盐换成低钠盐"为例：
@@ -158,6 +160,24 @@ HowToLiveBetter 把这两件事同时做了：**498 条建议，每条注明花�
 
 ---
 
+## 常见问题
+
+### 每条建议的证据有多硬？
+
+分三档：A 级 323 条，来自荟萃分析、大型队列或随机试验，并带具体数字；B 级 126 条，有研究但难量化或样本小；C 级 49 条，是作者经验或共识，没有直接文献。另有 45 条标了争议，39 处标了待核实。
+
+### 怎么只看最值得先做的？
+
+在线检索页可以按关键词、章节、证据等级，以及花钱、花时间、要毅力三个成本维度筛选。只看证据 A 是 323 条；性价比「极高」是 88 条，定义是收益大，且钱、时间、毅力三项成本都为零。
+
+### 寿命、金钱和自由能放在一起比吗？
+
+不能。全书分开优化寿命、时间与精力、金钱、人身自由，明确不做跨口径换算。受益对象也分四档，从自己到陌生人，不同档的收益不合并计算。
+
+### 许可证是什么？
+
+文首写的是 Unlicense。同一仓库还附了在线检索页，可以按证据等级和成本筛选，不必先把全书读完。
+
 开源代码与模型仅供学习、勿直接用于工作。
 
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
@@ -177,6 +197,8 @@ HowToLiveBetter does both at once: **498 tips, each stating what it costs, what 
 Launched September 7, 2026. Hit 2,366 stars and 195 forks within three weeks. A live filterable search page is already open.
 
 ---
+
+> **TL;DR**: HowToLiveBetter is an Unlicense Chinese life guide: 498 tips ranked by value, each with cost, benefit, evidence grade, and a source. For people choosing by evidence; 323 are grade A, 88 are top-value, and 39 are still marked to verify.
 
 ## What each entry looks like
 
@@ -264,6 +286,24 @@ The first-aid chapter states plainly: 79.2% of out-of-hospital cardiac arrests i
 For entries involving strangers, the guide spells out the liability protections, the self-protection moves, and the risks, but doesn't make the decision for you.
 
 ---
+
+## FAQ
+
+### How strong is the evidence on each tip?
+
+Grade A is 323 entries from meta-analyses, large cohorts, or randomized trials with numbers. Grade B is 126. Grade C is 49, author experience or consensus with no direct paper. Forty-five entries are marked contested, and 39 are marked TODO.
+
+### How do you see only the highest-value tips?
+
+The search page filters by keyword, chapter, evidence grade, and three costs: money, time, and willpower. Grade A is 323 entries. Top value is 88, defined as large benefit with zero money, time, and willpower cost.
+
+### Can lifespan, money, and freedom be ranked on one scale?
+
+No. The guide optimizes lifespan, time and effort, money, and personal freedom separately, and refuses to convert across them. Benefits to yourself, family, acquaintances, and strangers are not added together.
+
+### What is the license?
+
+The header states Unlicense. The same project ships a live search page so you can filter by evidence grade and cost without reading the whole guide first.
 
 *Open-source code is for learning purposes only — do not use directly in production work.*
 

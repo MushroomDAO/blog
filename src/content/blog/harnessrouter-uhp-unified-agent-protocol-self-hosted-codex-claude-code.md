@@ -31,6 +31,8 @@ GitHub：HarnessRouter/harnessrouter
 
 ---
 
+> **一句话结论**：HarnessRouter 社区版用一个 Docker 容器把 Claude Code、Codex 和 Hermes 收成同一套 UHP 接口，数据留在本机。协议 Apache 2.0；默认口令必须改，里面各 Agent 仍受各自上游条款约束。
+
 ## 一、核心能力
 
 ### 统一 Harness 协议（UHP）
@@ -170,6 +172,24 @@ HarnessRouter 解决的是一个实际问题：AI 编码 Agent 正在碎片化�
 
 ---
 
+## 常见问题
+
+### 怎样在自己的机器上启动？
+
+拉镜像后一条 docker run 即可，镜像大约 700MB，数据放在名为 harnessrouter 的卷里。默认只绑定本机 3000 端口。初始用户名和密码都是 harnessrouter，必须马上修改。
+
+### 第一次打开为什么连不上？
+
+容器要先安装 Claude Code、Codex 和 Hermes 的命令行，大约 30 秒，这段时间访问会被拒绝。之后启动大约几秒就就绪。密钥不离开容器，也没有遥测和云端账号。
+
+### 社区版和里面的 Agent 是同一份许可证吗？
+
+容器本身是 Apache 2.0。Claude Code 适用 Anthropic 的条款，Hermes 要自己核对上游许可。这两个都不打进公开镜像，而是第一次启动时从上游安装。Codex 在日志里标的是 Apache-2.0。
+
+### 四个 Starter Kit 是做什么的？
+
+Slides、Sheets、Dashboards、Videos，在控制台里一键启动。Dashboard 只用只读 SQL 账户，每条语句执行前都会检查。删掉会话，对应的工作文件会一起消失。
+
 > **关于 Mycelium**
 >
 > 菌丝协议。持续追踪 AI 工具、系统和实验的内容节点。
@@ -177,6 +197,8 @@ HarnessRouter 解决的是一个实际问题：AI 编码 Agent 正在碎片化�
 ---
 
 <!--EN-->
+
+> **TL;DR**: HarnessRouter Community Edition puts Claude Code, Codex, and Hermes behind one UHP API in a single Docker container, and keeps data on your machine. The container is Apache 2.0. Change the default password immediately; each bundled agent still has its own upstream terms.
 
 ## HarnessRouter: Single-Container Self-Hosted Multi-Agent Scheduler — UHP Unified Protocol for Claude Code, Codex, and Hermes
 
@@ -263,6 +285,24 @@ All four follow the same model: **a session is a document**. The document is a f
 Default password must be changed immediately — the container warns on every start until you do. First start takes ~30 seconds for CLI installation; `localhost:3000` refuses connections during this window, which is normal. Docker Compose mode binds to all interfaces by default — change one line for loopback-only. Each embedded agent has its own license terms beyond HarnessRouter's Apache 2.0.
 
 ---
+
+## FAQ
+
+### How do I start it locally?
+
+Pull the image, about 700MB, and run one container with the data volume. The default publish binds only to localhost port 3000. The first username and password are both harnessrouter, and you must change them immediately.
+
+### Why does the page refuse connections at first?
+
+The container installs the Claude Code, Codex, and Hermes CLIs on first boot, about 30 seconds, and rejects connections until that finishes. Later starts are ready in a few seconds. Keys stay in the container; there is no telemetry and no cloud account.
+
+### Is everything under one license?
+
+The container is Apache 2.0. Claude Code follows Anthropic's terms, and Hermes needs its own upstream check. Those two are not redistributed in the image; they install from upstream on first launch. The log labels Codex as Apache-2.0.
+
+### What are the four starter kits?
+
+Slides, Sheets, Dashboards, and Videos, launched from the console. Dashboards use a SELECT-only account and check each SQL statement before it runs. Deleting a session deletes the work files that belong to it.
 
 *Mycelium Protocol — tracking the deep evolution of AI systems*
 

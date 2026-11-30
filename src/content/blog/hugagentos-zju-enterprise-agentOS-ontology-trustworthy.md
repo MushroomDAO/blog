@@ -171,6 +171,24 @@ HugAgentOS 的独特性在于**本体 + 可信推理**这条线。如果你需�
 
 ---
 
+## 常见问题
+
+### 个人电脑要装 Docker 吗？
+
+不用。社区版可以用文中的安装脚本在本机跑，需要 Python 3.11+、Node.js 20+ 和 Git，以及任意 OpenAI 兼容 API 或本地模型。默认地址是 127.0.0.1 的 3001 端口，初始账号和密码都是 admin。
+
+### 可以拿社区版做成对外的 SaaS 吗？
+
+许可证是 Apache 2.0 加附加条款，禁止作为竞争性多租户 SaaS 运营。自用和企业内部部署不受这条限制。
+
+### 和 Open WebUI、Dify 有什么不同？
+
+差别在领域本体：构建、启动和运行时都做规则检查，违规会返回规则、证据和修复指导。如果只要一个轻量的本地 RAG 聊天，文章认为 Open WebUI 更合适。
+
+### 社区版和企业版差在哪？
+
+社区版已有对话、Plan Mode、个人子 Agent、私有知识库和三层个人记忆。团队权限、SSO、合规审计和白标在企业版。
+
 ## 参考资源
 
 - **GitHub**：[ZJU-REAL/HugAgentOS](https://github.com/ZJU-REAL/HugAgentOS)
@@ -343,6 +361,24 @@ ZJU REAL Lab has the academic background for this direction (ontology engineerin
 50 Stars, just open-sourced two days ago, but the architectural thinking is worth watching — especially for enterprises under pressure to answer "how does AI meet compliance requirements?"
 
 ---
+
+## FAQ
+
+### Do I need Docker on a single machine?
+
+No. The community edition installs with the script in the article. You need Python 3.11+, Node.js 20+, Git, and any OpenAI-compatible API or a local model. The default address is 127.0.0.1 port 3001, and the initial username and password are both admin.
+
+### Can I run the community edition as a public SaaS?
+
+The license is Apache 2.0 plus extra terms that forbid operating it as a competing multi-tenant SaaS. Self-use and internal company deployment are not under that ban.
+
+### How is it different from Open WebUI or Dify?
+
+The difference is the domain ontology: rules are checked at build, startup, and runtime, and a violation returns the rule, evidence, and a fix. For a light local RAG chat, the article says Open WebUI is the lighter choice.
+
+### What does enterprise add over community?
+
+Community already has chat, Plan Mode, personal sub-agents, a private knowledge base, and three-tier personal memory. Team permissions, SSO, compliance audit, and white-label sit in the enterprise edition.
 
 ## References
 

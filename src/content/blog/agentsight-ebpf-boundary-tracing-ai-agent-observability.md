@@ -129,6 +129,24 @@ README 结尾那句话点得挺准：随着 AI agent 越来越自主、越来越
 
 ---
 
+## 常见问题
+
+### Mac 上能用到完整的 eBPF 捕获吗？
+
+不能。完整的 record 要 Linux，内核 4.1 以上、推荐 5.0 以上，并且要 sudo 或 CAP_BPF。macOS 和 Windows 只能跑 top、vis、report、bind，读的是 Claude、Codex、Gemini 自己的本地会话文件，没有内核事件，也没有 TLS 明文。
+
+### 要改 Agent 代码或装 SDK 吗？
+
+不要。它在 SSL 库调用点和内核上观测，论文里的 CPU 开销低于 3%。Claude Code、Node.js 和 Bun 静态链接了自己的 SSL 库，默认钩子挂不上，要用 record 带上命令，或手动指定二进制路径。Cursor 这类 Electron 应用走不通这条 eBPF 路径。
+
+### 抓到的 prompt 会上传吗？
+
+不会。record 写成当前目录下的 SQLite，monitor 放在用户主目录，top 只显示、不落盘。库里有 prompt、模型响应、文件路径和 HTTP 头，文中要求把这些库当敏感文件，不要提交进仓库。
+
+### 许可证是什么，开箱能跟哪些 Agent？
+
+MIT，实现是 Rust 加 C。开箱包括 Claude Code、Gemini CLI、Kimi Code、Grok Build，以及 aider、open-interpreter 这类 Python 工具，也可以对任意命令录制。
+
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
 
 <!--EN-->
@@ -251,5 +269,23 @@ This is the same concern that runs through this blog: once you hand execution au
 And both can be done on your own machine, without handing your prompts or your code to any third-party platform.
 
 ---
+
+## FAQ
+
+### Does the full eBPF capture work on a Mac?
+
+No. Full record needs Linux, kernel 4.1 or newer and preferably 5.0 or newer, plus sudo or CAP_BPF. macOS and Windows can run top, vis, report, and bind, which read Claude, Codex, and Gemini's own local session files. That path has no kernel events and no TLS plaintext.
+
+### Do you have to patch the agent or install an SDK?
+
+No. It watches SSL-library calls and the kernel. The paper's CPU overhead is under 3 percent. Claude Code, Node.js, and Bun statically link their own SSL, so the default hook misses them; use record with the command, or pass the binary path. Electron IDE agents such as Cursor are not an eBPF path.
+
+### Are captured prompts uploaded?
+
+No. record writes a SQLite file in the working directory, monitor keeps its database under the home directory, and top does not persist. Those files contain prompts, model responses, paths, and HTTP headers, and the article says to treat them as sensitive and not commit them.
+
+### What is the license, and which agents work out of the box?
+
+MIT, implemented in Rust and C. Out of the box: Claude Code, Gemini CLI, Kimi Code, Grok Build, Python tools such as aider and open-interpreter, plus any command you pass to record.
 
 > © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.

@@ -23,6 +23,8 @@ Diogo Almeida 在 OpenAI 工作的那些年，参与了 RLHF（来自人类反�
 
 ---
 
+> **一句话结论**：Jev 是 TypeSafe 的商用决策模型，不写文字，只做判断、选择和打分，并给出校准概率。输入按量计费、输出免费，权重不开源；复杂推理和需要解释的任务仍然要留给通用大模型。
+
 ## 什么是 System One Model
 
 在 Kahneman 的框架里，System 1 是快速直觉，System 2 是慢速推理。TypeSafe 借用这个命名，但含义有本质区别：
@@ -192,6 +194,24 @@ TypeSafe 的赌注是：当每次 AI 决策的成本从 $0.10 降到 $0.0004，�
 
 ---
 
+## 常见问题
+
+### Jev 能写邮件或解释理由吗？
+
+不能。它不生成文字，只返回带概率的判断、选择或打分。按文中所写，截至 2026-09-15 的发布，也不支持图像输入。
+
+### 怎么用，怎么收费？
+
+权重不开源。输入是每百万 token 0.042 美元，输出免费，文中按平均请求估算每次决策约 0.0004 美元。要到官网申请 Early Access，通过后再用控制台或 API。
+
+### 它比通用大模型更准吗？
+
+在 TypeSafe 自己的工作流评估里，Jev 准确率是 67.8%，对比模型最高 74.1%，发票类任务明显落后。优势在速度和成本：自测峰值大约快 193.6 倍、便宜 444.6 倍。
+
+### 什么不该交给它？
+
+需要推理链的法律分析、多步数学，以及规则本身就能写成代码的判断。边界模糊、必须人工看的场景，文章也说仍要人来审。
+
 ## 开源代码与模型仅供学习、勿直接用于工作。
 
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
@@ -210,6 +230,8 @@ His answer: we've been using the wrong tool. Enterprise workflows don't need "ge
 On September 15, 2026, TypeSafe AI emerged from stealth with **Jev**, its first System One Model, announcing a $40M seed round led by DCVC.
 
 ---
+
+> **TL;DR**: Jev is TypeSafe's commercial decision model. It does not write text; it returns a calibrated judgment, selection, or score. Input is metered and output is free, the weights are closed, and anything that needs an explanation or a reasoning chain still belongs to a general LLM.
 
 ## What Is a System One Model
 
@@ -375,6 +397,24 @@ TypeSafe's bet: when the cost of an AI decision drops from $0.10 to $0.0004, it 
 Whether that plays out depends on whether accuracy can catch up to the benchmark leaders. The gap between 67.8% and 74.1% is exactly the moat they need to fill.
 
 ---
+
+## FAQ
+
+### Can Jev write email or explain a decision?
+
+No. It does not generate text. It returns a probability-backed judgment, selection, or score. As of the 2026-09-15 launch described here, it also does not take images.
+
+### How do I get it, and what does it cost?
+
+The weights are not open. Input is $0.042 per million tokens, output is free, and the article estimates about $0.0004 per decision at a typical request size. Access starts with an Early Access request, then the console or the API.
+
+### Is it more accurate than a frontier LLM?
+
+On TypeSafe's own workflow eval, Jev scores 67.8% against a best comparison model at 74.1%, and it lags on invoice-style tasks. The gain is speed and cost: their peak figures are about 193.6x faster and 444.6x cheaper.
+
+### What should I not send to it?
+
+Legal analysis and multi-step math that need a reasoning chain, plus rules you can already write in code. The article also says fuzzy cases still need a human review.
 
 *Open-source code is for learning purposes only — do not use directly in production work.*
 

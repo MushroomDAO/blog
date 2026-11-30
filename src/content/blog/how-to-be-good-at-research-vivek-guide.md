@@ -15,6 +15,8 @@ heroImage: "../../assets/images/how-to-be-good-at-research-vivek-guide-banner.jp
 
 ---
 
+> **一句话结论**：Anthropic 研究员 Vivek 把研究品味拆成七条可练的操作：先定义成功、预测主流答案再找漏洞、读基础来源、标出最弱推理、先做最小版本。写给正在练选题判断的博士生和研究者。
+
 ## 背景：一篇爆款研究指南
 
 一篇发在 X/Twitter 的长文，在几天内获得 540 万阅读量和 3 万书签——这不是常见的事。
@@ -173,6 +175,24 @@ Andrej Karpathy 的版本是：**在全规模训练之前，先让模型在单�
 
 ---
 
+## 常见问题
+
+### 这篇文章在讲什么？
+
+它整理 Vivek 2026 年 6 月 10 日发在 X 上的长文《How to be good at research》。核心说法是研究品味可以练，靠持续预测、观察和反思，不是读完几篇论文就有。
+
+### 七条原则里能直接照做的是哪些？
+
+文末速查表收成七步：先定义成功再动手，预测主流答案再找漏洞，读经典而不是热门，写下推理并标出最弱一环，先做最简单版本，主动列出最强的三个反驳，把品味练习当主业。
+
+### 只适合做 AI Safety 的人吗？
+
+不限方向。文中说这几条在任何研究环境都适用，并提醒中国 AI 圈别只追热点，突破常常来自读别人不读的东西。做对齐或可解释性的人，作者建议去读英文原版。
+
+### 它和「多读同一批论文」有什么不同？
+
+原则三认为共同阅读清单会产出共同想法。它建议选基础来源和相邻领域，而不是跟热点清单。品味来自先预测结果、再和真实结果对照。
+
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权。  
 > 基于 Vivek (@itsreallyvivek) 的 X/Twitter 文章《How to be good at research》（2026-06-10）整理
 
@@ -217,6 +237,24 @@ Active adversarial self-review. Confirmation bias is real — once you have a co
 Research taste accumulates through repeated predict → observe → compare loops. A researcher with good taste can estimate — before running an experiment — whether a direction is worth pursuing. That judgment is worth more than any efficiency tool.
 
 ---
+
+## FAQ
+
+### What is this article distilling?
+
+Vivek's 10 June 2026 X article, How to be good at research. The claim is that research taste is trainable through predict, observe, and reflect loops, not something you get by finishing a reading list.
+
+### Which of the seven principles can you apply immediately?
+
+The English section lists them in order: define success before you start, predict the common answer and find what it misses, read foundational sources, show the reasoning and flag the weakest link, shrink the problem, list the three strongest objections, and treat taste-building as core work.
+
+### Is this only for AI safety researchers?
+
+The Chinese section says the principles apply in any research setting, and warns against chasing whatever is hot. People in alignment or interpretability are pointed to the English original.
+
+### How is this different from reading the same papers as everyone else?
+
+Principle 3 says a shared reading list produces shared ideas. The advice is to prefer foundational and adjacent sources, and to train taste by predicting outcomes before you see them.
 
 > © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).  
 > Based on Vivek (@itsreallyvivek)'s X article "How to be good at research" (2026-06-10)
