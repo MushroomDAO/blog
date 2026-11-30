@@ -46,6 +46,8 @@ MiniMax H3 开源了，但只开源了一部分。
 
 ---
 
+> **一句话结论**：H3-Context-IR 把自然语言和多模态素材译成 H3-Base 能执行的结构化表示，只走官方 API，不开源。给想用口语驱动 MiniMax H3 视频的人；离线只能按提示词指南自己做预处理。
+
 ## 一、H3-Context-IR 是什么
 
 ### 全称：Context Intermediate Representation（上下文中间表示）
@@ -232,6 +234,24 @@ H3-Context-IR 对输入的文本、图像、视频进行内容审核，这个设
 - [h3.c：MiniMax-H3 的 Mac 原生推理引擎](/blog/h3c-minimax-h3-metal-inference/)
 - [MiniMax H3 视频生成的本地加速工程实践](/blog/minimax-h3-video-generation-local-acceleration-engineering-guide/)
 
+## 常见问题
+
+### H3-Context-IR 开源了吗，能离线跑吗？
+
+没有。官方理由是它依赖多阶段工作流和多个托管模型与服务，不在这次开源里。H3-Base 开源，这一层只走 API。离线或网络隔离的环境只能按提示词写作指南自己组 prompt。
+
+### 不接这个 API，怎么接近官方效果？
+
+文中写了两条路：先调用 H3-Context-IR API，拿到结构化表示再交给 H3-Base；或者按两份提示词写作指南，手动写成 H3-Base 期望的格式。
+
+### 生成结果和我说的不一样，问题出在哪？
+
+这一层是黑盒，看不到自然语言被译成了什么。偏差可能在翻译，也可能在 H3-Base 执行。文中说不满意时改用手动构建 prompt 来排查。它还会在不偏离原意时补上没写的细节。
+
+### 会多慢一点吗？
+
+会在 H3-Base 推理之前多一次网络请求。文中说延迟敏感的实时创作要把这个往返算进去。内容审核也放在翻译阶段，而不是等生成完再查。
+
 *Mycelium Protocol — 追踪 AI 系统的底层演化*
 
 ---
@@ -243,6 +263,8 @@ H3-Context-IR 对输入的文本、图像、视频进行内容审核，这个设
 ---
 
 <!--EN-->
+
+> **TL;DR**: H3-Context-IR turns natural language and multimodal inputs into the structured form H3-Base can run. It is API-only and not open source. For people driving MiniMax H3 video by description; offline use means writing the prompt yourself from the guide.
 
 ## H3-Context-IR: MiniMax H3's Non-Open-Source "Intent Translation Layer" — Why It's the Real Creative Entry Point
 
@@ -359,6 +381,24 @@ H3-Context-IR + H3-Base is an **intent-translation layer + execution layer** sep
 
 - [h3.c: A Native Mac Inference Engine for MiniMax-H3](/blog/h3c-minimax-h3-metal-inference/)
 - [Local Acceleration Engineering for MiniMax H3 Video Generation](/blog/minimax-h3-video-generation-local-acceleration-engineering-guide/)
+
+## FAQ
+
+### Is H3-Context-IR open source, and can it run offline?
+
+No. The stated reason is that it depends on a multi-stage workflow and several hosted models and services, so it was left out of the open release. H3-Base is open; this layer is API-only. Air-gapped use means writing prompts from the official guides.
+
+### How do you get close to the official result without that API?
+
+Two paths are in the article: call the H3-Context-IR API and pass the structured result into H3-Base, or follow the two prompt-writing guides and build H3-Base's expected format by hand.
+
+### If the video misses what you said, where did it go wrong?
+
+The layer is a black box, so you cannot see the translated form. The miss can be the translation or H3-Base's execution. The article says to debug by writing the prompt manually. It also fills in details you left unspecified, as long as that stays near the original intent.
+
+### Does it add latency?
+
+Yes, one extra network round trip before H3-Base inference. The article says latency-sensitive work has to count that. Content checks also happen in the translation stage, not after the video exists.
 
 *Mycelium Protocol — tracking the deep evolution of AI systems*
 

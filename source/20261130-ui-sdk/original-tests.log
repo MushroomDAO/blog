@@ -1,0 +1,187 @@
+
+ RUN  v5.0.3 /private/tmp/ui-sdk-research-20261130
+
+ ✓ packages/core/test/agent-server.test.ts > an agent on a server hears no components 4ms
+ ✓ packages/core/test/agent-toggle-value.test.ts > a switch or checkbox lists no value when it submits the default 18ms
+ ✓ packages/core/test/agent-toggle-value.test.ts > a checkbox the page gives a value keeps it 1ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > without allow, a marked press fails, says what it does and leaves the click to the person 54ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > the snapshot says which component needs a person 4ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > with allow, a marked press waits for the answer and carries what it does 76ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > a mark on a region covers every control inside it, for any action 3ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > through WebMCP, a refusal by registerTools' allow isn't reported as the person's 3ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > through WebMCP, registerTools' allow answers for the person 74ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > through WebMCP, a call the browser cancels stops waiting and frees the next call 54ms
+ ✓ packages/core/test/agent-security.test.ts > accordion > changes nothing for a step allow refused, whatever the action 149ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > aborting act's signal ends a step waiting on allow, skips the rest and frees the next call 52ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > act with a signal that already aborted runs no step 0ms
+ ✓ packages/core/test/agent-security.test.ts > accordion > is out of an agent's reach inside data-agent-hidden 137ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > aborting a call waiting for its turn settles it at once, and it never runs 124ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > a call cancelled while it waits for its turn rejects when its input can't be read 54ms
+stderr | packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a tree's setChecked with a marked row needs a person, and refuses a disabled one
+[ui-sdk] tree#permissions: has checkboxes and a selection, so items are both checked and selected. Pass `mode="none"` unless both mean something.
+
+ ✓ packages/core/test/agent-security.test.ts > accordion > takes nothing from an agent inside an inert region, like a person 146ms
+ ✓ packages/core/test/agent-security.test.ts > accordion > takes no method it inherits as an action 46ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm > a step nobody answers fails after the timeout, aborts allow's signal and frees the next call 53ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a listbox step that picks a marked option among others, or every option, needs a person 6ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a listbox step that takes a marked option out, by setValue or clear, needs a person 3ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > replacing one marked option with another shows both warnings to allow 2ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a tree's setChecked with a marked row needs a person, and refuses a disabled one 4ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a toggle group's step reads each toggle's own mark and disabled state 8ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a marked option that renders only while its select is open needs a person 40ms
+stderr | packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a select whose values are numbers keeps an option's mark and disabled state when it's named by its label
+[ui-sdk] select#plan: the "item" part's focus is "roving", but its <div> has no tabindex, so it can't take focus.
+
+stderr | packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a select whose values are numbers keeps an option's mark and disabled state when it's named by its label
+[ui-sdk] select#plan: the "item" part's focus is "roving", but its <div> has no tabindex, so it can't take focus.
+
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a select with items data still reads the mark on an option that renders while it's open 110ms
+ ✓ packages/core/test/agent-security.test.ts > accordion > never tells an agent a value it holds inside data-agent-secret 346ms
+ ✓ packages/core/test/agent-security.test.ts > autocomplete > changes nothing for a step allow refused, whatever the action 92ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a select whose values are numbers keeps an option's mark and disabled state when it's named by its label 222ms
+stderr | packages/core/test/agent-marks.test.ts > empty-query suggestions > one a query hides isn't chosen, since its marks can't be read
+[ui-sdk] combobox#plan: the "item" part's focus is "active-descendant", but it has no id for `aria-activedescendant` to point at.
+
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-confirm on items > a combobox's empty-query suggestion still reads the mark on its option, with no items of its own 120ms
+ ✓ packages/core/test/agent-security.test.ts > autocomplete > is out of an agent's reach inside data-agent-hidden 145ms
+stderr | packages/core/test/agent-marks.test.ts > empty-query suggestions > a marked one that mounts after the list opens still needs a person
+[ui-sdk] combobox#plan: the "item" part's focus is "active-descendant", but it has no id for `aria-activedescendant` to point at.
+
+ ✓ packages/core/test/agent-security.test.ts > autocomplete > takes nothing from an agent inside an inert region, like a person 153ms
+ ✓ packages/core/test/agent-marks.test.ts > empty-query suggestions > one a query hides isn't chosen, since its marks can't be read 221ms
+ ✓ packages/core/test/agent-marks.test.ts > empty-query suggestions > a marked one that mounts after the list opens still needs a person 74ms
+stderr | packages/core/test/agent-marks.test.ts > data-agent-secret > a failed action's error stays out of the snapshot and the step
+[ui-sdk] an action failed. The error is in its part's `error` state. Error: Token sk-live-42 expired
+    at Object.action (/private/tmp/ui-sdk-research-20261130/packages/core/test/agent-marks.test.ts:928:36)
+    at action (/private/tmp/ui-sdk-research-20261130/packages/core/src/components/button/button.ts:125:21)
+    at runAction (/private/tmp/ui-sdk-research-20261130/packages/core/src/foundation/kernel/action.ts:76:14)
+    at Object.press (/private/tmp/ui-sdk-research-20261130/packages/core/src/components/button/button.ts:133:9)
+    at press (/private/tmp/ui-sdk-research-20261130/packages/core/src/components/button/button.ts:200:47)
+    at result.click (/private/tmp/ui-sdk-research-20261130/packages/core/src/foundation/kernel/part.ts:571:9)
+    at HTMLButtonElement.callTheUserObjectsOperation (/private/tmp/ui-sdk-test-env/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/private/tmp/ui-sdk-test-env/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:378:16)
+    at invokeEventListeners (/private/tmp/ui-sdk-test-env/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:320:3)
+    at HTMLButtonElementImpl._dispatch (/private/tmp/ui-sdk-test-env/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:269:9)
+
+ ✓ packages/core/test/agent-marks.test.ts > while allow decides > a mark the page adds asks again, and a field disabled meanwhile refuses the step 41ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-hidden > a component inside is left out of the snapshot, and a step that names it is told so 3ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-hidden > its buttons can't be pressed, and its fields aren't kept after they leave 2ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-hidden > a hidden input is left out too, and isn't kept after it leaves 1ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-hidden > the agent doesn't hear its changes, and the app's observe does 0ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-hidden inside a component > text inside a marked element doesn't reach the agent 10ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-secret > the agent sees a value is filled, never what it is, and can still type it 37ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-secret > a failed action's error stays out of the snapshot and the step 42ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-secret > a password field is secret whatever the case of its type 2ms
+ ✓ packages/core/test/agent-marks.test.ts > data-agent-secret > observe redacts it too 1ms
+ ✓ packages/core/test/agent-marks.test.ts > a mark on a custom element's host > covers the controls in its shadow root 46ms
+ ✓ packages/core/test/agent-marks.test.ts > mark names > development warns about a misspelled mark, and not about an app's own data-agent attribute 7ms
+ ✓ packages/core/test/agent-security.test.ts > autocomplete > takes no method it inherits as an action 63ms
+ ✓ packages/core/test/agent-security.test.ts > autocomplete > never tells an agent a value it holds inside data-agent-secret 4647ms
+ ✓ packages/core/test/agent-security.test.ts > button > changes nothing for a step allow refused, whatever the action 76ms
+ ✓ packages/core/test/agent-security.test.ts > button > is out of an agent's reach inside data-agent-hidden 114ms
+ ✓ packages/core/test/agent-security.test.ts > button > takes nothing from an agent inside an inert region, like a person 116ms
+ ✓ packages/core/test/agent-security.test.ts > button > takes no method it inherits as an action 42ms
+ ✓ packages/core/test/agent-security.test.ts > button > never tells an agent a value it holds inside data-agent-secret 79ms
+ ✓ packages/core/test/agent-security.test.ts > calendar > changes nothing for a step allow refused, whatever the action 87ms
+ ✓ packages/core/test/agent-security.test.ts > calendar > is out of an agent's reach inside data-agent-hidden 125ms
+ ✓ packages/core/test/agent-security.test.ts > calendar > takes nothing from an agent inside an inert region, like a person 131ms
+ ✓ packages/core/test/agent-security.test.ts > calendar > takes no method it inherits as an action 46ms
+ ✓ packages/core/test/agent-security.test.ts > calendar > never tells an agent a value it holds inside data-agent-secret 189ms
+ ✓ packages/core/test/agent-security.test.ts > checkbox > changes nothing for a step allow refused, whatever the action 79ms
+ ✓ packages/core/test/agent-security.test.ts > checkbox > is out of an agent's reach inside data-agent-hidden 117ms
+ ✓ packages/core/test/agent-security.test.ts > checkbox > takes nothing from an agent inside an inert region, like a person 118ms
+ ✓ packages/core/test/agent-security.test.ts > checkbox > takes no method it inherits as an action 43ms
+ ✓ packages/core/test/agent-security.test.ts > checkbox > never tells an agent a value it holds inside data-agent-secret 77ms
+ ✓ packages/core/test/agent-security.test.ts > collapsible > changes nothing for a step allow refused, whatever the action 79ms
+ ✓ packages/core/test/agent-security.test.ts > collapsible > is out of an agent's reach inside data-agent-hidden 117ms
+ ✓ packages/core/test/agent-security.test.ts > collapsible > takes nothing from an agent inside an inert region, like a person 121ms
+ ✓ packages/core/test/agent-security.test.ts > collapsible > takes no method it inherits as an action 43ms
+ ✓ packages/core/test/agent-security.test.ts > collapsible > never tells an agent a value it holds inside data-agent-secret 4566ms
+ ✓ packages/core/test/agent-security.test.ts > combobox > changes nothing for a step allow refused, whatever the action 85ms
+ ✓ packages/core/test/agent-security.test.ts > combobox > is out of an agent's reach inside data-agent-hidden 121ms
+ ✓ packages/core/test/agent-security.test.ts > combobox > takes nothing from an agent inside an inert region, like a person 128ms
+ ✓ packages/core/test/agent-security.test.ts > combobox > takes no method it inherits as an action 45ms
+ ✓ packages/core/test/agent-security.test.ts > combobox > never tells an agent a value it holds inside data-agent-secret 209ms
+ ✓ packages/core/test/agent-security.test.ts > date picker > changes nothing for a step allow refused, whatever the action 83ms
+ ✓ packages/core/test/agent-security.test.ts > date picker > is out of an agent's reach inside data-agent-hidden 127ms
+ ✓ packages/core/test/agent-security.test.ts > date picker > takes nothing from an agent inside an inert region, like a person 137ms
+ ✓ packages/core/test/agent-security.test.ts > date picker > takes no method it inherits as an action 45ms
+ ✓ packages/core/test/agent-security.test.ts > date picker > never tells an agent a value it holds inside data-agent-secret 190ms
+ ✓ packages/core/test/agent-security.test.ts > file input > changes nothing for a step allow refused, whatever the action 88ms
+ ✓ packages/core/test/agent-security.test.ts > file input > is out of an agent's reach inside data-agent-hidden 126ms
+ ✓ packages/core/test/agent-security.test.ts > file input > takes nothing from an agent inside an inert region, like a person 135ms
+ ✓ packages/core/test/agent-security.test.ts > file input > takes no method it inherits as an action 46ms
+ ✓ packages/core/test/agent-security.test.ts > file input > never tells an agent a value it holds inside data-agent-secret 80ms
+ ✓ packages/core/test/agent-security.test.ts > listbox > changes nothing for a step allow refused, whatever the action 82ms
+ ✓ packages/core/test/agent-security.test.ts > listbox > is out of an agent's reach inside data-agent-hidden 121ms
+ ✓ packages/core/test/agent-security.test.ts > listbox > takes nothing from an agent inside an inert region, like a person 131ms
+ ✓ packages/core/test/agent-security.test.ts > listbox > takes no method it inherits as an action 45ms
+ ✓ packages/core/test/agent-security.test.ts > listbox > never tells an agent a value it holds inside data-agent-secret 82ms
+ ✓ packages/core/test/agent-security.test.ts > number input > changes nothing for a step allow refused, whatever the action 84ms
+ ✓ packages/core/test/agent-security.test.ts > number input > is out of an agent's reach inside data-agent-hidden 124ms
+ ✓ packages/core/test/agent-security.test.ts > number input > takes nothing from an agent inside an inert region, like a person 133ms
+ ✓ packages/core/test/agent-security.test.ts > number input > takes no method it inherits as an action 47ms
+ ✓ packages/core/test/agent-security.test.ts > number input > never tells an agent a value it holds inside data-agent-secret 163ms
+ ✓ packages/core/test/agent-security.test.ts > otp input > changes nothing for a step allow refused, whatever the action 82ms
+ ✓ packages/core/test/agent-security.test.ts > otp input > is out of an agent's reach inside data-agent-hidden 117ms
+ ✓ packages/core/test/agent-security.test.ts > otp input > takes nothing from an agent inside an inert region, like a person 123ms
+ ✓ packages/core/test/agent-security.test.ts > otp input > takes no method it inherits as an action 44ms
+ ✓ packages/core/test/agent-security.test.ts > otp input > never tells an agent a value it holds inside data-agent-secret 195ms
+ ✓ packages/core/test/agent-security.test.ts > password input > changes nothing for a step allow refused, whatever the action 83ms
+ ✓ packages/core/test/agent-security.test.ts > password input > is out of an agent's reach inside data-agent-hidden 118ms
+ ✓ packages/core/test/agent-security.test.ts > password input > takes nothing from an agent inside an inert region, like a person 123ms
+ ✓ packages/core/test/agent-security.test.ts > password input > takes no method it inherits as an action 43ms
+ ✓ packages/core/test/agent-security.test.ts > password input > never tells an agent a value it holds inside data-agent-secret 193ms
+ ✓ packages/core/test/agent-security.test.ts > radio group > changes nothing for a step allow refused, whatever the action 84ms
+ ✓ packages/core/test/agent-security.test.ts > radio group > is out of an agent's reach inside data-agent-hidden 117ms
+ ✓ packages/core/test/agent-security.test.ts > radio group > takes nothing from an agent inside an inert region, like a person 122ms
+ ✓ packages/core/test/agent-security.test.ts > radio group > takes no method it inherits as an action 45ms
+ ✓ packages/core/test/agent-security.test.ts > radio group > never tells an agent a value it holds inside data-agent-secret 80ms
+ ✓ packages/core/test/agent-security.test.ts > resizable > changes nothing for a step allow refused, whatever the action 83ms
+ ✓ packages/core/test/agent-security.test.ts > resizable > is out of an agent's reach inside data-agent-hidden 121ms
+ ✓ packages/core/test/agent-security.test.ts > resizable > takes nothing from an agent inside an inert region, like a person 130ms
+ ✓ packages/core/test/agent-security.test.ts > resizable > takes no method it inherits as an action 45ms
+ ✓ packages/core/test/agent-security.test.ts > resizable > never tells an agent a value it holds inside data-agent-secret 80ms
+ ✓ packages/core/test/agent-security.test.ts > select > changes nothing for a step allow refused, whatever the action 83ms
+ ✓ packages/core/test/agent-security.test.ts > select > is out of an agent's reach inside data-agent-hidden 120ms
+ ✓ packages/core/test/agent-security.test.ts > select > takes nothing from an agent inside an inert region, like a person 131ms
+ ✓ packages/core/test/agent-security.test.ts > select > takes no method it inherits as an action 46ms
+ ✓ packages/core/test/agent-security.test.ts > select > never tells an agent a value it holds inside data-agent-secret 207ms
+ ✓ packages/core/test/agent-security.test.ts > slider > changes nothing for a step allow refused, whatever the action 83ms
+ ✓ packages/core/test/agent-security.test.ts > slider > is out of an agent's reach inside data-agent-hidden 117ms
+ ✓ packages/core/test/agent-security.test.ts > slider > takes nothing from an agent inside an inert region, like a person 126ms
+ ✓ packages/core/test/agent-security.test.ts > slider > takes no method it inherits as an action 48ms
+ ✓ packages/core/test/agent-security.test.ts > slider > never tells an agent a value it holds inside data-agent-secret 160ms
+ ✓ packages/core/test/agent-security.test.ts > switch > changes nothing for a step allow refused, whatever the action 78ms
+ ✓ packages/core/test/agent-security.test.ts > switch > is out of an agent's reach inside data-agent-hidden 116ms
+ ✓ packages/core/test/agent-security.test.ts > switch > takes nothing from an agent inside an inert region, like a person 119ms
+ ✓ packages/core/test/agent-security.test.ts > switch > takes no method it inherits as an action 43ms
+ ✓ packages/core/test/agent-security.test.ts > switch > never tells an agent a value it holds inside data-agent-secret 78ms
+ ✓ packages/core/test/agent-security.test.ts > toggle > changes nothing for a step allow refused, whatever the action 77ms
+ ✓ packages/core/test/agent-security.test.ts > toggle > is out of an agent's reach inside data-agent-hidden 114ms
+ ✓ packages/core/test/agent-security.test.ts > toggle > takes nothing from an agent inside an inert region, like a person 117ms
+ ✓ packages/core/test/agent-security.test.ts > toggle > takes no method it inherits as an action 41ms
+ ✓ packages/core/test/agent-security.test.ts > toggle > never tells an agent a value it holds inside data-agent-secret 78ms
+ ✓ packages/core/test/agent-security.test.ts > token input > changes nothing for a step allow refused, whatever the action 84ms
+ ✓ packages/core/test/agent-security.test.ts > token input > is out of an agent's reach inside data-agent-hidden 122ms
+ ✓ packages/core/test/agent-security.test.ts > token input > takes nothing from an agent inside an inert region, like a person 127ms
+ ✓ packages/core/test/agent-security.test.ts > token input > takes no method it inherits as an action 45ms
+ ✓ packages/core/test/agent-security.test.ts > token input > never tells an agent a value it holds inside data-agent-secret 153ms
+ ✓ packages/core/test/agent-security.test.ts > toolbar > changes nothing for a step allow refused, whatever the action 80ms
+ ✓ packages/core/test/agent-security.test.ts > toolbar > is out of an agent's reach inside data-agent-hidden 115ms
+ ✓ packages/core/test/agent-security.test.ts > toolbar > takes nothing from an agent inside an inert region, like a person 120ms
+ ✓ packages/core/test/agent-security.test.ts > toolbar > takes no method it inherits as an action 43ms
+ ✓ packages/core/test/agent-security.test.ts > toolbar > never tells an agent a value it holds inside data-agent-secret 78ms
+ ✓ packages/core/test/agent-security.test.ts > tree > changes nothing for a step allow refused, whatever the action 85ms
+ ✓ packages/core/test/agent-security.test.ts > tree > is out of an agent's reach inside data-agent-hidden 126ms
+ ✓ packages/core/test/agent-security.test.ts > tree > takes nothing from an agent inside an inert region, like a person 137ms
+ ✓ packages/core/test/agent-security.test.ts > tree > takes no method it inherits as an action 43ms
+ ✓ packages/core/test/agent-security.test.ts > tree > never tells an agent a value it holds inside data-agent-secret 78ms
+ ✓ packages/core/test/agent-security.test.ts > the secret check held a value in every component that takes text or a number 0ms
+ ✓ packages/core/test/agent-security.test.ts > a component hidden with visibility: hidden isn't on the page 39ms
+
+ Test Files  4 passed (4)
+      Tests  150 passed (150)
+   Start at  08:56:24
+   Duration  21.42s (tests 90%, environment 5%, transform 4%, import 1%)
+

@@ -24,6 +24,8 @@ H3 不是普通的视频生成模型——它是一个 **全模态（Omni-modal�
 
 ---
 
+> **一句话结论**：这篇是 MiniMax H3 的工程部署说明：开源的是能出 768p 视频和立体声的 H3-Base，ComfyUI 0.30.0 起可直接用。全精度常驻约 102GB；消费卡最低示例是一张 32GB 的 RTX 5090，并要做逐层换入。
+
 ## 系统架构：三个模块
 
 H3 完整系统由三个模块构成，目前开源状态如下：
@@ -419,6 +421,24 @@ MiniMax H3 使用 **MiniMax H3 Community License Agreement**：
 
 ---
 
+## 常见问题
+
+### 一张消费级显卡能跑吗？
+
+文中的最低可运行配置是一张 32GB 的 RTX 5090，要做逐层 offload。5 秒 768p 大约 8 到 10 分钟，主机内存至少 64GB。两张 5090 的建议是 384GiB 内存。不做优化时，推理常驻大约 102GB。
+
+### Mac 能跑吗？
+
+M3 Ultra 512GB 有官方验证；192GB 是官方推荐的最低一档，再低不推荐。文中写 M3 Ultra 上 5 秒视频每步约 8.8 分钟，50 步大约 7 小时。量化减小的是线性层，减不掉稠密注意力。
+
+### 开源的是不是完整的 2K 系统？
+
+不是。开源的是 H3-Base，出 768p 视频和立体声。上下文解析和 2K 再生两个模块没有开源，只提供 API。ComfyUI 从 0.30.0 起原生支持。
+
+### 商用许可怎么划，FP8 谁能用？
+
+社区许可允许学术、个人和非商业使用；月活低于 100 万的商业产品也可以，但要遵守使用限制；超过 100 万或特定商业场景要单独授权。禁止生成误导或伤害他人的内容。文中写 FP8 在线量化目前只支持 B200 和 B300。
+
 ## 资源汇总
 
 | 资源 | 链接 |
@@ -446,6 +466,8 @@ MiniMax H3 使用 **MiniMax H3 Community License Agreement**：
 ---
 
 <!--EN-->
+
+> **TL;DR**: This is a deployment guide for MiniMax H3. The open piece is H3-Base, 768p video plus stereo, and ComfyUI supports it from 0.30.0. Full-precision inference sits around 102GB resident; the lowest consumer example is one 32GB RTX 5090 with layer offload.
 
 ## MiniMax H3 + ComfyUI: Open-Source Video Generation Engineering Guide
 
@@ -610,6 +632,24 @@ sglang serve \
 | Official prompt guide | [VIDEO_PROMPT_WRITING_GUIDE](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) |
 
 ---
+
+## FAQ
+
+### Can one consumer GPU run it?
+
+The lowest configuration in the article is one 32GB RTX 5090 with layerwise offload. Five seconds at 768p takes about 8–10 minutes, with at least 64GB of host RAM. Two 5090s are listed with a suggestion of 384GiB of host memory. Unoptimized resident inference is about 102GB.
+
+### Does it run on a Mac?
+
+An M3 Ultra with 512GB is officially verified. 192GB is the recommended floor, and less is not recommended. On that M3 Ultra, five seconds is about 8.8 minutes per step, so 50 steps is about 7 hours. Quantization shrinks the linear layers, not the dense attention.
+
+### Is the full 2K system open?
+
+No. The open weights are H3-Base: 768p video plus stereo. Context parsing and the 2K regenerate module are API-only. ComfyUI has native support from 0.30.0.
+
+### What does the license allow, and who can use FP8?
+
+The community license allows academic, personal, and non-commercial use, and commercial products under 1 million monthly active users if you follow the use limits. Above that, or for certain commercial cases, you need a separate grant. Misleading or harmful content is forbidden. Online FP8 quantization is limited to B200 and B300.
 
 *Mycelium Protocol — tracking the deep evolution of AI systems*
 
