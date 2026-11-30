@@ -430,23 +430,26 @@ step_blog_deploy() {
     record_known_error "blog_deploy" "$err" "slug=$slug"; return 1
   fi
 
-  log "Deploying to Cloudflare Pages (branch=main)..."
-  if ! (cd "$BLOG_DIR" && npx wrangler pages deploy dist \
-      --project-name=blog-mushroom \
-      --branch=main \
-      --commit-dirty=true) >> "$LOG_FILE" 2>&1; then
-    local err="wrangler deploy failed"
+  # 先进 origin/main 再部署（docs/PUBLISHING-RULES.md）：以前是先部署后 commit 且不 push，
+  # 线上有、main 没有，下一次任何一台机器从 main 部署都会把这篇抹掉。
+  log "Committing + pushing to origin/main..."
+  (cd "$BLOG_DIR" && \
+    git add "src/content/blog/${slug}.md" && \
+    { for img in src/assets/images/${slug}*; do [ -f "$img" ] && git add "$img"; done; true; } && \
+    { git diff --cached --quiet || git commit -m "feat(blog): publish ${slug}"; } >> "$LOG_FILE" 2>&1 && \
+    { git push origin main >> "$LOG_FILE" 2>&1 || \
+      { git pull --rebase origin main && pnpm build && git push origin main; } >> "$LOG_FILE" 2>&1; }) || {
+    local err="commit/push to origin main failed — not deploying"
+    log "❌ $err"; state_set "$dir" "blog" "failed"
+    record_known_error "blog_deploy" "$err" "slug=$slug"; return 1
+  }
+
+  log "Deploying to Cloudflare Pages via scripts/deploy-site.sh..."
+  if ! bash "$BLOG_DIR/scripts/deploy-site.sh" >> "$LOG_FILE" 2>&1; then
+    local err="deploy-site.sh refused or failed (see log)"
     log "❌ $err"; state_set "$dir" "blog" "failed"
     record_known_error "blog_deploy" "$err" "slug=$slug"; return 1
   fi
-
-  # Git commit
-  log "Committing..."
-  (cd "$BLOG_DIR" && \
-    git add "src/content/blog/${slug}.md" && \
-    { git add "src/assets/images/${slug}-banner.jpg" 2>/dev/null || true; } && \
-    git commit -m "feat(blog): publish ${slug}" >> "$LOG_FILE" 2>&1) || \
-    log "⚠️  git commit skipped (nothing to commit or error)"
 
   state_set "$dir" "blog" "done"
   log "✅ Blog deployed → https://blog.mushroom.cv/blog/${slug}/"

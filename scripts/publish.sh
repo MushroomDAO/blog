@@ -1,4 +1,9 @@
 #!/bin/bash
+
+# 2026-11-30 停用：这个脚本绕过 scripts/deploy-site.sh 直接部署生产，会抹掉另一台机器
+# 已上线但本地没有的文章。发布一律走 scripts/publish-blog.sh（docs/PUBLISHING-RULES.md）。
+echo "❌ $(basename "$0") 已停用：请用 scripts/publish-blog.sh <article.md> [--wechat]（规则见 docs/PUBLISHING-RULES.md）" >&2
+exit 1
 # 一键发布脚本：blog 文章发 blog + 公众号，my 文章发 my + 公众号
 # Usage: ./scripts/publish.sh src/content/blog/xxx.md
 #        ./scripts/publish.sh src/content/my/xxx.md

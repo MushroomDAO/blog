@@ -36,7 +36,7 @@ Project paths:
 - M1 Blog publisher: `pipeline/m1/publisher.py`
 - M2 WeChat publisher: `pipeline/m2/index.js`
 - M3 references, if needed: `pipeline/m3/`
-- Blog deploy: `pnpm build` + `wrangler pages deploy`
+- Blog deploy: `scripts/publish-blog.sh` (deploy-only: `pnpm build && scripts/deploy-site.sh`). **Never run `wrangler pages deploy` directly** — see `docs/PUBLISHING-RULES.md`
 - WeChat draft output: `pipeline/m2/output/`
 
 ## Trigger Words
@@ -447,13 +447,24 @@ Check:
 ls dist/blog | grep SLUG
 ```
 
-### 6. Deploy Once
+### 6. Commit + push to main, THEN deploy (docs/PUBLISHING-RULES.md)
 
-**Always use this exact form** (token + TLS workaround required in this environment):
+Two machines publish to the same site (MacBook + Mac mini WeChat bot), and every deploy
+**replaces the whole site**. So the article must be on `origin/main` before it goes live,
+and production is deployed only from a `main` that equals `origin/main`.
+
+`scripts/publish-blog.sh` does all of this. If you must do it by hand:
 
 ```bash
-source .env && NODE_TLS_REJECT_UNAUTHORIZED=0 npx wrangler pages deploy dist --project-name=blog-mushroom --branch=main --commit-dirty=true
+git pull --rebase origin main
+git add src/content/blog/SLUG.md src/assets/images/SLUG*   # + source/DIR, ledger
+git commit -m "feat(blog): publish SLUG"
+git push origin main            # publish commits go straight to main (author-authorized admin bypass); no PR
+pnpm build
+scripts/deploy-site.sh          # refuses if not synced with origin/main, dirty, stale dist, or would drop a live route
 ```
+
+Never deploy from a `publish/*` or any other branch. Never run `wrangler pages deploy` directly.
 
 ### 7. Validate Blog
 
@@ -469,7 +480,8 @@ Expected:
 
 ### 7.5. Commit & Push Published Article (硬性要求：必须推送到远程 main)
 
-After the deploy validates successfully:
+Already done in step 6 (before deploy). This section only applies to the source marker below.
+Historical form, kept for reference:
 
 ```bash
 git add src/content/blog/SLUG.md
@@ -654,8 +666,8 @@ public/_redirects
 Then rerun:
 
 ```bash
-pnpm build
-npx wrangler pages deploy dist --project-name=blog-mushroom --branch=main --commit-dirty=true
+git add public/_redirects && git commit -m "fix(blog): redirect old slug" && git push origin main
+pnpm build && scripts/deploy-site.sh
 ```
 
 ## Known Failure Cases
@@ -731,17 +743,21 @@ Fix:
 ```bash
 git add src/content/blog/SLUG.md src/assets/images/SLUG-banner.jpg
 git commit -m "feat(blog): publish SLUG (missed commit)"
-git push
-pnpm build
-source .env && NODE_TLS_REJECT_UNAUTHORIZED=0 npx wrangler pages deploy dist \
-  --project-name=blog-mushroom --branch=main --commit-dirty=true
+git push origin main
+pnpm build && scripts/deploy-site.sh
 ```
 
 Prevention:
 - `scripts/publish-blog.sh` now auto-runs `git add + git commit` at step [4.5] after each successful deploy
 - step 7.5 (manual commit reminder) is a fallback; prefer the canonical script
 
-### Protected Git branch
+### Protected Git branch (rule changed 2026-11-30)
 
-Blog deployment uses Cloudflare Pages deploy and does not require direct push to `main`.
-If committing code is needed, use a feature branch and PR.
+`main` has branch protection, but **publish commits (article, images, source/ archive, ledger)
+go straight to `main`** — the author authorized the admin bypass for them. Do NOT open
+`publish/*` or `record/*` PRs and deploy from those branches: the article is then live but
+not on main, and the next deploy from main by the other machine erases it (happened 2026-11-30).
+
+Code changes (templates, scripts, layout) still go through a PR, and are deployed to
+production only after merging. Use `PREVIEW_BRANCH=<name> scripts/deploy-site.sh` for a preview.
+Full rules: `docs/PUBLISHING-RULES.md`.

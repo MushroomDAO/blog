@@ -30,8 +30,8 @@ echo "📂 dist/ 目录已生成，包含所有静态文件"
 # 已有的 wrangler 调用点整体 source .env 后自动带上）——这里的字面量只是 shell
 # 没导出该变量时的兜底，不是权威值，改账号只需要改 .env 这一处。
 echo "☁️  部署到 Cloudflare Pages..."
-CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-7bf23342f21baa5ebfc7bc7b74f5a1f2}" \
-  npx wrangler pages deploy dist --project-name=blog-mushroom --branch=main --commit-dirty=true
+# 统一入口：只从与 origin/main 一致的 main 部署，并做线上路由保护（docs/PUBLISHING-RULES.md）
+bash scripts/deploy-site.sh
 
 # 4. 语义搜索索引
 # deploy.sh 之前只管构建和上传，不碰索引——于是走这条路发的文章会「网页能打开、

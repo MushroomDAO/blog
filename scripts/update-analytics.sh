@@ -102,6 +102,11 @@ fi
 
 echo "=== $(date) — updating blog analytics ==="
 
+# 部署前必须基于最新 origin/main（另一台机器可能刚发布了文章；从旧树部署会把它抹掉）。
+# 规则见 docs/PUBLISHING-RULES.md；真正的拦截在 scripts/deploy-site.sh。
+[ "$(git branch --show-current)" = "main" ] || { echo "❌ 不在 main 上，跳过（部署只能从 main）"; exit 1; }
+git pull --rebase --autostash -q origin main || { echo "❌ git pull --rebase 失败，跳过本次更新"; exit 1; }
+
 echo "[1/4] fetching latest Cloudflare Web Analytics snapshot…"
 python3 pipeline/analytics/fetch-analytics.py
 
@@ -122,7 +127,13 @@ else
   # 不是 if 条件本身，不天然免疫 set -e——真实日志显示脚本正是在这一行因为 push
   # 被拒而整个退出，从没走到过 [4/4] 的部署步骤。加 || 让 push 失败不再杀死脚本，
   # 继续往下走本地部署（本地构建产物不依赖这次 push 是否成功）。
-  git push origin main || echo "  ⚠ push 被拒(non-fast-forward)——继续用本地构建部署"
+  # 2026-11-30：以前 push 被拒也继续用本地构建部署——那就是「从没进 main 的树部署」，
+  # 会抹掉别人刚发布的文章。现在被拒就 pull --rebase、重建、再推；仍失败则不部署。
+  if ! git push origin main; then
+    echo "  ⚠ push 被拒：pull --rebase、重新 build 后再推"
+    git pull --rebase origin main && pnpm build 2>&1 | tail -3 && git push origin main \
+      || { echo "  ❌ 仍无法推到 origin/main——不部署（数据已在本地 commit，下次 cron 会带上）"; exit 1; }
+  fi
   echo "  ✓ committed（push 结果见上）"
 fi
 
@@ -142,29 +153,9 @@ fi
 # set -e 在这条命令上先关掉，读完退出码再手动判断，避免非零码触发 errexit。
 echo "[4/4] deploying to Cloudflare Pages (blog-mushroom)…"
 set +e
-CA="${NODE_EXTRA_CA_CERTS:-${CF_CA_CERT:-}}"
-# account_id 不能写进 wrangler.toml——Pages 项目的配置 schema 不接受这个顶层
-# 字段（`npx wrangler@4 pages deploy` 实测直接报 "Configuration file for Pages
-# projects does not support 'account_id'"，连网络请求都不发）。这行由 #54 引入、
-# main 上的 c6ec09b 已经删掉。（round 2 review 指出：不要断言这条 cron 曾经因为
-# 它失败过——真实日志显示这条 cron 自 #54 合并起还没跑过一次，唯一一次记录到的
-# 失败是上面 [3/4] 的 push non-fast-forward，从没走到过这一步，DEPLOY_STATUS
-# 从未被求值过。这里只是把这个真实存在、可复现的 schema 限制记下来，防止以后
-# 又有人往 wrangler.toml 里加回这一行。）改成按 wrangler 实际支持的方式，部署前
-# 导出环境变量；CLOUDFLARE_ACCOUNT_ID 现在真的从 .env 读（见上面新增的读取块），
-# 这里的字面量只是 .env 缺这一项时的兜底。
-# 注（FU-24 round 2 review 指出）：.env 里的占位符 your_account_id_here 被上面的
-# FU-24 guard 当成"未设置"处理后，也会落到这条兜底——部署会用这个写死在仓库里的
-# account id 悄悄成功，而不是用户以为自己在 .env 里配的那个值。account id 不是密钥，
-# 悄悄成功不算安全问题，但如果这个仓库以后需要部署到另一个 Cloudflare 账号，别忘了
-# 这里还有一条硬编码兜底会覆盖掉一个"看起来配置了但其实是占位符"的 .env。
-export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-7bf23342f21baa5ebfc7bc7b74f5a1f2}"
-if [ -n "$CA" ] && [ -f "$CA" ]; then
-  NODE_EXTRA_CA_CERTS="$CA" npx wrangler pages deploy dist --project-name=blog-mushroom --branch=main --commit-dirty=true 2>&1 | tail -4
-else
-  NODE_TLS_REJECT_UNAUTHORIZED=0 npx wrangler pages deploy dist --project-name=blog-mushroom --branch=main --commit-dirty=true 2>&1 | tail -4
-fi
-DEPLOY_STATUS=${PIPESTATUS[0]}
+# 统一部署入口：main 与 origin/main 一致、源码干净、线上路由保护，见 scripts/deploy-site.sh
+bash scripts/deploy-site.sh
+DEPLOY_STATUS=$?
 set -e
 if [ "$DEPLOY_STATUS" -ne 0 ]; then
   echo "  ⚠⚠⚠ 本地部署失败(退出码 $DEPLOY_STATUS)——没有 CI 兜底了，线上快照会一直是旧的，需要人工重跑一次 ./deploy.sh 或本脚本"
