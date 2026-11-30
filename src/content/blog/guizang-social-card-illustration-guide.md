@@ -18,6 +18,8 @@ GitHub: [op7418/guizang-social-card-skill](https://github.com/op7418/guizang-soc
 
 ---
 
+> **一句话结论**：归藏 Social Card Skill 把文章做成小红书轮播和公众号封面对，不用设计软件。协议 AGPL-3.0；要 Node.js 与 Playwright，风格在杂志风 Editorial 和技术风 Swiss 之间选。
+
 ## 它能做什么
 
 - **小红书轮播图**（3:4 比例，1080×1440）：5-9 张成套，封面 + 内容页，适合「干货」「教程」「旅行」「产品评测」各类内容
@@ -246,6 +248,24 @@ Social Card Skill 的姐妹项目是 [guizang-ppt-skill](https://github.com/op74
 
 ---
 
+## 常见问题
+
+### 它能直接出哪些图？
+
+小红书 3:4 轮播，宽高 1080×1440，一套 5 到 9 张；微信公众号是 21:9 主封面加 1:1 方形封面；另外还有文章封面和截图展示卡。模板 28 种，配色 10 套，用 Playwright 渲染成 PNG。
+
+### 怎么安装，还要装什么？
+
+可以用 npx skills add 安装，或让 Claude Code 把仓库克隆进技能目录。渲染需要 Node.js 和 Playwright 的 Chromium。许可证是 AGPL-3.0。
+
+### Editorial 和 Swiss 怎么选？
+
+想要旅行、随笔、书影评那种杂志感，用 Editorial。想要工具介绍、评测、教程和数据，用 Swiss。
+
+### 没有照片能做吗？哪些内容不适合？
+
+没有图时可以自己传、让它到图库找并说明来源和版权，或用 AI 生成。美食摆盘大片、日常全身穿搭、情感氛围和 Y2K/Kawaii 装饰被标在能力圈之外。横版幻灯片要看姐妹项目 PPT Skill。
+
 ## 资源链接
 
 - [guizang-social-card-skill](https://github.com/op7418/guizang-social-card-skill) — 4791★, AGPL-3.0
@@ -254,6 +274,8 @@ Social Card Skill 的姐妹项目是 [guizang-ppt-skill](https://github.com/op74
 © 2026 Author: Mycelium Protocol
 
 <!--EN-->
+
+> **TL;DR**: Guizang Social Card Skill turns an article into Xiaohongshu carousels and WeChat cover pairs without a design app. The license is AGPL-3.0. You need Node.js and Playwright, and you pick either the Editorial magazine look or the Swiss technical look.
 
 ## AI Illustrations for Your Articles: Complete Guizang Social Card Skill Guide
 
@@ -322,5 +344,23 @@ Turn this AI tool tutorial into a Xiaohongshu set, Swiss style, 6 cards.
 
 - [guizang-social-card-skill](https://github.com/op7418/guizang-social-card-skill) — 4791★
 - [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) — sister project for horizontal presentations
+
+## FAQ
+
+### What images does it actually produce?
+
+Xiaohongshu carousels at 3:4, 1080×1440, in sets of 5 to 9; a WeChat pair of 21:9 plus 1:1; article heroes; and screenshot cards. There are 28 templates and 10 color themes, rendered to PNG with Playwright.
+
+### How do I install it, and what else is required?
+
+Install with npx skills add, or have Claude Code clone the repo into the skills directory. Rendering needs Node.js and Playwright's Chromium. The license is AGPL-3.0.
+
+### When do I pick Editorial versus Swiss?
+
+Editorial is for travel, essays, and reviews that should feel like a magazine. Swiss is for tool write-ups, comparisons, tutorials, and data.
+
+### Can it work without photos, and what is a poor fit?
+
+With no images you can upload your own, let it fetch from a stock site and report the license, or generate some. Plated food photography, full-body outfit shots, mood pieces, and Y2K/Kawaii decoration are outside its range. Horizontal slides belong to the sister PPT skill.
 
 © 2026 Author: Mycelium Protocol
