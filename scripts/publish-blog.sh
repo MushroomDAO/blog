@@ -189,38 +189,16 @@ for required_fn in ethereum agent jidan topic; do
   fi
 done
 
-# ---- 3. deploy ----
-# Prefer a real CA bundle over the insecure TLS bypass. Set CF_CA_CERT (or
-# NODE_EXTRA_CA_CERTS) to your proxy's CA .pem to drop the workaround entirely.
-echo "[3/5] deploying to Cloudflare Pages ($PROJECT)…"
-CA="${NODE_EXTRA_CA_CERTS:-${CF_CA_CERT:-}}"
-if [ -n "$CA" ] && [ -f "$CA" ]; then
-  echo "  🔒 using CA bundle: $CA (secure TLS)"
-  NODE_EXTRA_CA_CERTS="$CA" npx wrangler pages deploy dist \
-    --project-name="$PROJECT" --branch=main --commit-dirty=true 2>&1 | tail -4
-else
-  echo "  ⚠️ no CA bundle set (CF_CA_CERT/NODE_EXTRA_CA_CERTS) — falling back to TLS bypass."
-  echo "     To fix the root cause, point CF_CA_CERT at your proxy CA .pem."
-  NODE_TLS_REJECT_UNAUTHORIZED=0 npx wrangler pages deploy dist \
-    --project-name="$PROJECT" --branch=main --commit-dirty=true 2>&1 | tail -4
-fi
-
-# ---- 4. validate live ----
-echo "[4/5] validating live URL…"
-code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/blog/$SLUG/" || echo 000)
-echo "  https://$DOMAIN/blog/$SLUG/ → $code"
-[ "$code" = "200" ] || echo "  ⚠️ not 200 yet (CDN may lag a few seconds)"
-
-# ---- 4.5. git commit (critical: prevents CF CI/CD rebuild from stripping article from homepage) ----
-echo "[4.5] committing article to git…"
+# ---- 3. commit + push 到 main（先进 main，再部署；规则见 docs/PUBLISHING-RULES.md）----
+# 顺序很关键：以前是「部署 → commit → push」，push 失败或没 push 时，线上有、main 没有，
+# 下一次任何一台机器从 main 部署就把这篇抹掉。现在文章不进 origin/main 就不部署。
+echo "[3/5] committing article to git…"
 git add "$MD_FILE" 2>/dev/null || true
-# also add banner if it lives under assets/images/
-BANNER_PATH="src/assets/images/${SLUG}-banner.jpg"
-[ -f "$BANNER_PATH" ] && git add "$BANNER_PATH" 2>/dev/null || true
-# figure-illustrations if any
-for fig in src/assets/images/${SLUG}-fig-*.png; do
-  [ -f "$fig" ] && git add "$fig" 2>/dev/null || true
+# 本篇的所有配图（banner 扩展名不固定：jpg/png/webp；插图 -fig-NN），以及 frontmatter 里 heroImage 实际指向的文件
+for img in src/assets/images/${SLUG}* public/images/${SLUG}*; do
+  [ -f "$img" ] && git add "$img" 2>/dev/null || true
 done
+[ -f "${hero_path:-}" ] && git add "$hero_path" 2>/dev/null || true
 if git diff --cached --quiet; then
   echo "  ✓ nothing new to commit (already tracked)"
 else
@@ -228,14 +206,30 @@ else
   echo "  ✓ committed"
 fi
 
-# ---- 4.6. git push (critical: push to origin main) ----
-echo "  推送提交到远程 main 分支 (git push origin main)..."
-if git push origin main 2>&1 | tail -3; then
-  echo "  ✓ pushed — 远端与 Cloudflare CI/CD、newsletter 已同步"
-else
-  echo "❌ git push origin main 失败！必须保持主干同步！" >&2
-  exit 1
+
+# 文章发布提交直接推 main（作者授权：发布型提交不走 PR 评审，见 docs/PUBLISHING-RULES.md）。
+# 被拒通常是另一台机器刚发布过：pull --rebase、重新 build 后再推一次。
+push_main() { git push origin main 2>&1 | tail -3; return "${PIPESTATUS[0]}"; }
+echo "  推送到 origin main…"
+if ! push_main; then
+  echo "  ⚠️ push 被拒，可能另一台机器刚发布：pull --rebase 后重新 build 再推"
+  git pull --rebase origin main || { echo "❌ pull --rebase 冲突，已终止（未部署）" >&2; exit 1; }
+  pnpm build 2>&1 | tail -3
+  ls "dist/blog/$SLUG" >/dev/null 2>&1 || { echo "❌ route dist/blog/$SLUG not built" >&2; exit 1; }
+  push_main || { echo "❌ git push origin main 仍失败，未部署（文章没进 main 就上线，下一次部署会被抹掉）" >&2; exit 1; }
 fi
+echo "  ✓ 已进 origin/main @ $(git rev-parse --short HEAD)"
+
+# ---- 3.5. deploy（统一入口，含 main 一致性 + 线上路由保护）----
+echo "[3.5/5] deploying to Cloudflare Pages ($PROJECT)…"
+CF_PAGES_PROJECT="$PROJECT" SITE_URL="https://$DOMAIN" bash "$REPO_ROOT/scripts/deploy-site.sh" || {
+  echo "❌ 部署被拦下或失败（文章已在 origin/main，修正后可单独重跑: pnpm build && scripts/deploy-site.sh）" >&2; exit 1; }
+
+# ---- 4. validate live ----
+echo "[4/5] validating live URL…"
+code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/blog/$SLUG/" || echo 000)
+echo "  https://$DOMAIN/blog/$SLUG/ → $code"
+[ "$code" = "200" ] || echo "  ⚠️ not 200 yet (CDN may lag a few seconds)"
 
 # ---- 4.7. incremental search index (T1.4.1) ----
 # 只索引这次发的这一篇（--slug "$SLUG"），不重新扫全库——diff 阶段免费（只读 manifest KV），

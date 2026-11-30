@@ -138,14 +138,11 @@ if [ "$AHEAD" -gt 0 ]; then
         # `command -v pnpm` 检查会先失败并跳过整段部署，跟这行代码是否存在无关。）
         # CLOUDFLARE_ACCOUNT_ID 现在真的从 .env 读（见上面新增的读取块），这里的
         # 字面量只是 .env 缺这一项时的兜底。
-        export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-7bf23342f21baa5ebfc7bc7b74f5a1f2}"
-        CA="${NODE_EXTRA_CA_CERTS:-${CF_CA_CERT:-}}"
-        if [ -n "$CA" ] && [ -f "$CA" ]; then
-          NODE_EXTRA_CA_CERTS="$CA" npx wrangler pages deploy dist \
-            --project-name=blog-mushroom --branch="$DEPLOY_BRANCH" --commit-dirty=true 2>&1 | tail -4 || DEPLOY_OK=0
+        # 统一入口（docs/PUBLISHING-RULES.md）：main → 带守卫的生产部署；其他分支 → 预览部署，不碰生产
+        if [ "$DEPLOY_BRANCH" = main ]; then
+          bash scripts/deploy-site.sh 2>&1 | tail -6; [ "${PIPESTATUS[0]}" -eq 0 ] || DEPLOY_OK=0
         else
-          NODE_TLS_REJECT_UNAUTHORIZED=0 npx wrangler pages deploy dist \
-            --project-name=blog-mushroom --branch="$DEPLOY_BRANCH" --commit-dirty=true 2>&1 | tail -4 || DEPLOY_OK=0
+          PREVIEW_BRANCH="$DEPLOY_BRANCH" bash scripts/deploy-site.sh 2>&1 | tail -4; [ "${PIPESTATUS[0]}" -eq 0 ] || DEPLOY_OK=0
         fi
       fi
       if [ "$DEPLOY_OK" = 1 ]; then

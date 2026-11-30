@@ -27,10 +27,10 @@ pnpm build            # 构建静态站点到 dist/
 pnpm preview          # 预览构建结果
 
 # 部署
-./deploy.sh           # build + wrangler pages deploy dist
+./deploy.sh           # build + scripts/deploy-site.sh（唯一的生产部署入口，带守卫）
 
 # 发布流程
-./scripts/auto-publish.sh <content.txt>   # Blog + WeChat 一键发布
+./scripts/publish-blog.sh <article.md> --wechat   # Blog + WeChat 一键发布（pull → build → push main → 守卫部署）
 ./publish-xhs.sh <content.txt>            # 小红书一键发布
 
 # M3 测试套件
@@ -109,6 +109,18 @@ pnpm preview          # 预览构建结果
 ### 发布触发词（AI Agent）
 
 当用户说"发布文章"、"发布blog"、"发布公众号"时，读取并执行 `.agents/skills/blog-publisher/SKILL.md` 中的标准流程。
+
+### ⚠️ 两台机器发布不互相覆盖（2026-11-30 作者定，详见 `docs/PUBLISHING-RULES.md`）
+
+每次部署都会**整体替换**线上站点，MacBook 和 Mac mini（微信机器人、cron）都会部署：
+
+- **main 是唯一的发布来源**：先 `git pull --rebase origin main`，再构建；先 push 到 origin/main，再部署。
+- **文章发布提交直接推 main**，不开 `publish/*`、`record/*` PR 等评审（main 有分支保护，作者授权管理员绕过）。
+  绝不从功能分支部署生产，不能出现「线上有、main 没有」。
+- **代码改动走 PR**，合并后才能部署生产；合并前用 `PREVIEW_BRANCH=<名字> scripts/deploy-site.sh` 预览。
+- **只能通过脚本部署**：`scripts/publish-blog.sh`（发文）或 `pnpm build && scripts/deploy-site.sh`（只部署）。
+  禁止直接运行 `wrangler pages deploy`。脚本会拦下：不在 main、和 origin 不一致、有未提交的源码、
+  旧构建、以及会抹掉线上页面的部署。
 
 ### ⚠️ Headless 调用（微信机器人）下禁止 Bash 后台任务
 
