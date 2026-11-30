@@ -4,6 +4,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import { DAILIES, HUBS, postMatchesHub, topicHref } from '../../data/topics';
+import { jsonLdString } from '../../lib/faq-schema';
 
 const posts = await getCollection('blog');
 const hubCounts = new Map(HUBS.map((hub) => [hub.slug, posts.filter((p) => postMatchesHub(p, hub)).length]));
@@ -35,7 +36,7 @@ const ld = {
 			titleEn="Topics: AI Coding Agents, Local LLMs, AI Video and Daily Digests"
 			descriptionEn="Evergreen topic hubs (AI coding agents, local LLMs, AI video generation) plus four daily digests in one place."
 		/>
-		<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+		<script type="application/ld+json" set:html={jsonLdString(ld)} />
 		<style>
 			main { width: 960px; max-width: calc(100% - 2em); margin: 0 auto; padding: 2em 1em 3em; }
 			h1 { font-size: 2em; margin: 0 0 0.3em; }

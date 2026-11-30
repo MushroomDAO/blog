@@ -10,7 +10,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { AD_SLOT_IN_ARTICLE, AD_SLOT_IN_ARTICLE_MID } from '../consts';
 import { hubsForPost } from '../data/topics';
-import { extractFaq, faqPageJsonLd } from '../lib/faq-schema';
+import { extractFaq, faqPageJsonLd, jsonLdString } from '../lib/faq-schema';
 import { getRelatedPosts } from '../lib/related-posts';
 
 type Props = CollectionEntry<'blog'>['data'] & { id?: string };
@@ -104,8 +104,8 @@ const breadcrumbLd = {
 			"articleSection": category,
 			"inLanguage": hasEnglish ? ["zh-CN", "en"] : "zh-CN"
 		})} />
-		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-		{faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+		<script type="application/ld+json" set:html={jsonLdString(breadcrumbLd)} />
+		{faqLd && <script type="application/ld+json" set:html={jsonLdString(faqLd)} />}
 
 		<style>
 			main {

@@ -19,6 +19,8 @@ function stripTags(html: string): string {
 		.replace(/&gt;/g, '>')
 		.replace(/&quot;/g, '"')
 		.replace(/&#39;|&#x27;/g, "'")
+		.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+		.replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
 		.replace(/\s+/g, ' ')
 		.trim();
 }
@@ -33,7 +35,12 @@ function faqSections(html: string): string[] {
 	heads.forEach((h, i) => {
 		if (!/常见问题|FAQ/i.test(h.text)) return;
 		const stop = i + 1 < heads.length ? heads[i + 1].start : html.length;
-		out.push(html.slice(h.end, stop));
+		// FAQ 常是中文部分的最后一节：后面紧跟版权块（blockquote）、分隔线和 <!--EN-->，
+		// 或者 298 篇都有的斜体签名行「*Mycelium Protocol — …*」；下一个 <h2> 已经在英文正文里。不在这里截断，最后一问的答案会吞进版权声明和英文内容。
+		let sec = html.slice(h.end, stop);
+		const cut = sec.search(/<!--EN-->|<hr\b|<blockquote\b|<p><em>Mycelium Protocol —/i);
+		if (cut >= 0) sec = sec.slice(0, cut);
+		out.push(sec);
 	});
 	return out;
 }
@@ -95,6 +102,11 @@ export function extractFaq(html: string, limit = 10): FaqPair[] {
 			question: p.question,
 			answer: p.answer.length > MAX_ANSWER ? `${p.answer.slice(0, MAX_ANSWER)}…` : p.answer,
 		}));
+}
+
+/** 给 <script type="application/ld+json" set:html> 用：转义 <，防止正文里的 </script> 提前闭合标签 */
+export function jsonLdString(obj: unknown): string {
+	return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
 export function faqPageJsonLd(pairs: FaqPair[], url?: string): Record<string, unknown> | null {
