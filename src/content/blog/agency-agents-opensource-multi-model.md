@@ -60,4 +60,22 @@ Agency Agents 代表了 AI 应用从**"通用助理"**向**"专业协作网"**�
 
 ---
 
+## 常见问题
+
+### 它是一套能自己跑的多 Agent 运行时吗？
+
+文中把它写成结构化的系统提示词：每个角色有身份与性格、核心使命、专业规则和交付物模板，不是另一个推理服务。
+
+### 有多少角色，能接到哪些工具？
+
+9 个部门、超过 50 个专业角色，可以直接导入 Claude Code、Cursor、Aider 和 GitHub Copilot。把 .md 角色文件放进 IDE 的配置目录，就可以在对话里召唤。
+
+### 和写一句「你是后端工程师」有什么区别？
+
+角色带行业规则，文中举的例子是 OWASP 和 Core Web Vitals，还带可以直接用的代码模板。目标是把通用模型收成一套有 SOP 的协作网。
+
+### 有中文版本吗？
+
+有。文章写这个项目已经衍生出中文版本，以及面向特定市场的变体。
+
 **项目地址**：[github.com/msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents)

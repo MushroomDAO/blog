@@ -23,6 +23,8 @@ Stars：256 · Forks：12
 
 ---
 
+> **一句话结论**：GameFactory-3A 让编程 Agent 按 Skill 流水线产出可导入 UE5、Blender、Unity 或 three.js 的资产和代码。它不是引擎；Apache 2.0，示例里的本地 CG 视频是 720P。
+
 ## 一、它在做什么
 
 3AGameFactory 的核心命题只有一句话：
@@ -123,6 +125,24 @@ GameFactory-3A/
 
 ---
 
+## 常见问题
+
+### 它本身是游戏引擎吗？
+
+不是。它是给 Claude Code、Codex、Gemini CLI 用的 Skill 和流水线，产出可导入 UE5、Blender、Unity 或 three.js 的资产和代码。许可证是 Apache 2.0，语言是 Python。
+
+### 怎么开始用？
+
+打开上述编程 Agent，进入 GameFactory-3A 目录，先让它读 agent_skills/setting_overview.md，再描述游戏需求。
+
+### 能生成哪些东西？
+
+图像和 T-Pose、3D 物体与场景、动作、音频、CG 视频，以及玩法代码和 UI。3D 主要用 Meshy 和 Hunyuan3D；本地 CG 视频用 MiniMax H3，分辨率是 720P。
+
+### 给仓库加模型一定要有 GPU 吗？
+
+贡献流程有 CPU-only 冒烟测试，不需要 GPU 也能跑通。真正生成资产仍会调用文中那些本地或云端模型。
+
 > **关于 Mycelium**
 >
 > 菌丝协议。持续追踪 AI 工具、系统和实验的内容节点。
@@ -130,6 +150,8 @@ GameFactory-3A/
 ---
 
 <!--EN-->
+
+> **TL;DR**: GameFactory-3A is a skill pipeline that lets a coding agent produce assets and code for UE5, Blender, Unity, or three.js. It is not a game engine. The license is Apache 2.0, and the local CG-video examples are 720P.
 
 ## GameFactory-3A: Coding Agents That Generate 3A Game Assets — UE5, Blender, Unity, three.js, Apache 2.0
 
@@ -240,6 +262,24 @@ The game industry has always lacked a direct path from "I want a fighting game" 
 256 stars, project created six weeks ago, demos already covering four engines and four game types. Worth watching for game developers and AI tooling researchers.
 
 ---
+
+## FAQ
+
+### Is this a game engine?
+
+No. It is a skill and pipeline system for Claude Code, Codex, and Gemini CLI. Outputs are meant to import into UE5, Blender, Unity, or three.js. The license is Apache 2.0 and the language is Python.
+
+### How do I start?
+
+Open one of those coding agents, enter the GameFactory-3A directory, and have it read agent_skills/setting_overview.md before you describe the game.
+
+### What can it generate?
+
+Images and T-poses, 3D objects and scenes, motion, audio, CG video, gameplay code, and UI. 3D work in the piece uses Meshy and Hunyuan3D. Local CG video uses MiniMax H3 at 720P.
+
+### Do I need a GPU to add a model?
+
+The contributor path includes a CPU-only smoke test, so validating a contribution does not need a GPU. Actually generating assets still calls the local or cloud models the article lists.
 
 *Mycelium Protocol — tracking the deep evolution of AI systems*
 

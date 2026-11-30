@@ -11,6 +11,8 @@ heroImage: "../../assets/images/murmur-radio-companion-ai-radio-voice-host-claud
 author: "Mycelium Protocol"
 ---
 
+> **一句话结论**：Murmur 是主动播出的单人 AI 电台：Claude 写稿，托管语音出声，yt-dlp 放歌。给想要背景声音陪伴的人；需要 Node 24 和 Claude Code 订阅，本地语音和第二个模型后端还没做。
+
 ## 一个空缺：主动 + 情感陪伴 + 声音
 
 当前 AI 工具的分布是这样的：要么是"用语音控制 Claude 写代码"，要么是"你问它才答"的消息助手。没有任何工具占据**主动播出 + 情感陪伴 + 声音电台**这个位置。
@@ -165,10 +167,30 @@ murmur --persona PATH      # 指定自定义 persona 文件
 
 Murmur 在做一件没有人做过的事：把 AI 放进电台格式里，让它**主动播出**而不是等待指令，给它一个**持久的声音和性格**，让它随着时间慢慢了解你。这不是 Claude 的新皮肤，而是一种新的人机相处模式——它更像一个你可以随时接话的背景存在，而不是一个你要专门坐下来用的工具。
 
+## 常见问题
+
+### 要什么才能跑起来？
+
+Node.js 24 或更高，全局安装 npm 包 murmur-radio 后执行 murmur。Brain 复用本机 Claude Code 的登录，不需要另备 Anthropic 的 API 密钥。没有 ffmpeg 或 yt-dlp 就只出语言，没有声音端点就只显示文字。
+
+### 声音和音乐是在本机生成的吗？
+
+不是。语音第一版走托管的 fish-speech，本地 TTS 只是已记录的方向。音乐走 yt-dlp，覆盖 YouTube 和 Bilibili，文中说版权和商业场景要自己评估。可以用 stub 参数做不联网的测试。
+
+### 能换成 Claude 以外的模型吗？
+
+目前 Brain 只有 Claude。Codex SDK 作为第二个后端是已记录方向，还没实现。文中也写了 v0 阶段不对公共 API 的稳定性作承诺。
+
+### 人设和记忆能不能自己改？
+
+人设是第一次运行时对话生成的纯文本，可以打开改，系统不会在背后覆盖。记忆分三层：关于你、聊过的话题、播过的歌，对话日志也可以翻。
+
 **GitHub**: [wine-fall/murmur](https://github.com/wine-fall/murmur)  
 **npm**: `npm install -g murmur-radio`
 
 <!--EN-->
+
+> **TL;DR**: Murmur is a radio station for an audience of one: Claude writes the script, a hosted voice speaks it, and yt-dlp plays music. For people who want background company; it needs Node 24 and a Claude Code subscription, and local speech is not built yet.
 
 ## Murmur: A Whole Radio Station for an Audience of One
 
@@ -267,6 +289,24 @@ What remains: **ear-acceptance** — pacing over a real day, real-terminal onboa
 ### Summary
 
 Murmur is doing something no other tool does: putting AI into a radio format so it **broadcasts rather than waits**, giving it a **persistent voice and persona**, and letting the relationship deepen over time. It's not a new skin for Claude — it's a new mode of coexistence with AI, more like a background presence you can always talk to than a tool you sit down to use.
+
+## FAQ
+
+### What do you need to run it?
+
+Node.js 24 or newer, then a global install of the murmur-radio package. The brain reuses the local Claude Code login and does not ask for an Anthropic API key. Missing ffmpeg or yt-dlp means speech only; missing a voice endpoint means text on screen.
+
+### Are the voice and the music generated on your machine?
+
+No. Version 1 of the voice uses a hosted fish-speech endpoint. Local TTS is noted as future work. Music goes through yt-dlp for YouTube and Bilibili, and the article says you have to judge copyright and commercial use yourself. Stub flags exist for an offline test.
+
+### Can the brain be something other than Claude?
+
+Not today. A Codex SDK backend is a recorded direction, not current code. The article also says v0 makes no stability promise for the public API.
+
+### Can you edit the host's personality and memory?
+
+The persona is a plain text file created on first run. You can edit it, and the system does not overwrite it behind you. Memory has three layers: who you are, topics already discussed, and songs already played, plus a conversation log.
 
 **GitHub**: [wine-fall/murmur](https://github.com/wine-fall/murmur)  
 **npm**: `npm install -g murmur-radio`

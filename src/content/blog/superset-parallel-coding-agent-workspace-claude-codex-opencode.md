@@ -22,6 +22,8 @@ GitHub：https://github.com/superset-sh/superset | ⭐ 13,470 | 2025-10-21 创�
 
 ---
 
+> **一句话结论**：Superset 把 Claude Code、Codex、OpenCode 放进各自的 git worktree 并行跑。免费版永久、只限本机；Elastic License 2.0，源码可看、免费用，不能转售。
+
 ## 它解决什么问题
 
 Claude Code 很好用，但你每次只能跑一个任务——它在想，你在等。
@@ -207,6 +209,24 @@ bun run dev                  # 启动开发版桌面 app
 
 ---
 
+## 常见问题
+
+### 免费版够用吗？
+
+免费版是 0 美元、永久，限 1 人，而且只有本机工作区。本机工作区和并行 Agent 不限数量，Claude Code、Codex、OpenCode 都能跑。Pro 是每人每月 15 美元（按年付），换远程访问、Slack 和 Linear，以及 iOS。Enterprise 另计，含 SOC 2 Type II、SAML SSO 和 SCIM。
+
+### 支持哪些系统和哪些 Agent？
+
+桌面是 macOS，Intel 和 Apple Silicon 都有，Linux 是实验性的，iOS 即将上线。文中列为完全支持的包括 Claude Code、Codex、OpenCode、Cursor Agent、Gemini CLI 和 Copilot，并说能在终端里跑的命令行 Agent 就可以用。
+
+### 多个 Agent 会不会改乱同一个目录？
+
+不会共用一个工作目录。每个工作区是一个 git worktree，有自己的文件视图、分支和终端，共享同一份 git 历史。做完在 Superset 里看 diff，再决定合并哪一份。
+
+### 许可证允许拿去卖吗？
+
+不允许转售。Elastic License 2.0 的写法是源码可看、免费用、不能卖。本地开发用 bun，配套脚本会用 Docker 起 Postgres 和 Electric，不需要先注册第三方账号。
+
 ## 相关链接
 
 - GitHub：https://github.com/superset-sh/superset
@@ -223,6 +243,8 @@ bun run dev                  # 启动开发版桌面 app
 ---
 
 <!--EN-->
+
+> **TL;DR**: Superset runs Claude Code, Codex, OpenCode, and other CLI agents in separate git worktrees at the same time. The free plan is permanent and local-only; Elastic License 2.0 lets you read and use the source, not resell it.
 
 ## Superset: One Workspace for 100 Parallel Agents — Claude Code, Codex, OpenCode Running Side by Side
 
@@ -416,6 +438,24 @@ bun run dev                  # launches development desktop app
 ```
 
 ---
+
+## FAQ
+
+### Is the free plan enough?
+
+Free is $0 forever, for one person, and local workspaces only. Local workspaces and parallel agents are unlimited, including Claude Code, Codex, and OpenCode. Pro is $15 per person per month billed yearly, and adds remote access, Slack and Linear, and iOS. Enterprise is custom and includes SOC 2 Type II, SAML SSO, and SCIM.
+
+### Which systems and agents are supported?
+
+The desktop app is macOS, Intel and Apple Silicon. Linux is experimental. iOS is described as coming. Fully supported names include Claude Code, Codex, OpenCode, Cursor Agent, Gemini CLI, and Copilot, plus any CLI agent that already runs in a terminal.
+
+### Will parallel agents overwrite one directory?
+
+No. Each workspace is its own git worktree, with its own files, branch, and terminal, sharing git history. You compare diffs in Superset and merge the one you want.
+
+### Can you resell it?
+
+No. Elastic License 2.0, as stated here, means the source is readable and free to use, not resellable. Local development uses bun, and the setup script starts Postgres and Electric in Docker without a third-party account.
 
 **Links**
 
