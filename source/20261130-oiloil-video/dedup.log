@@ -1,0 +1,18 @@
+❌ Failed to get access token: Token error: {"errcode":40164,"errmsg":"invalid ip 223.204.85.45 ipv6 ::ffff:223.204.85.45, not in whitelist rid: 6b0d8b04-0f3461e8-14baddf5"}
+⚠️  公众号账本没查成（Token error: {"errcode":40164,"errmsg":"invalid ip 223.204.85.45 ipv6 ::ffff:223.204.85.45, not in whitelist rid: 6b0d8b04-0f3461e8-14baddf5"}）
+   本次结果不完整，别当成完整查重。
+账本：blog 1061 篇 + 公众号草稿箱 0 条 + 本地发布记录 1044 条 + MemPalace 4874 抽屉
+
+── 查：https://book.oiloil.org/blog/ai-video-workflow-4-skills
+   ⚠️  [知识库] # 文字版：book.oiloil.org/blog/ai-vi  **Summary**: 文字版：book.oilo
+      标题相似度 30%
+
+── 查：ai-video-workflow-4-skills
+   ⚠️  [BLOG  ] hypit-ai-agent-video-workflow-svml-claude-code-codex.md
+      标题相似度 30%
+   ❌ [知识库] # 文字版：book.oiloil.org/blog/ai-vi  **Summary**: 文字版：book.oilo
+      正文出现实体名「ai-video-workflow-4-skills」
+
+```dedup-result
+{"duplicate":true,"localLedgersRead":true,"wechatError":"Token error: {\"errcode\":40164,\"errmsg\":\"invalid ip 223.204.85.45 ipv6 ::ffff:223.204.85.45, not in whitelist rid: 6b0d8b04-0f3461e8-14baddf5\"}"}
+```
