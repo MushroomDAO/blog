@@ -13,3 +13,5 @@ Originalgrasscomparisoncover inspected: dark/sparsepixelpanelcapture, notadopted
 ## Verified publication
 
 Deploymentc5cafeb9 exacttitle/list1/carousel1/5imagevariants verified2026-11-30T02:18:44Z; livecatalog1057retainsall1056priorroutes02:18:50Z. CurrentremoteWeChatdraft fulltext/3orderedimages/cover/title/author/digest/source/comments1and0 verified02:19:41Z. Twoincrementalvectorsacceptedonce; IDs/publicsearchverified02:20:29Z. KBfinalmineandreadback andledgerexportcompleted. Core35a7dfb6pushed; fullproofcommitfollows. Fivecurrentand30priorinputsunchanged.
+
+PR310 https://github.com/MushroomDAO/blog/pull/310 OPEN/BLOCKED. Ordinary squashmerge rejected bybasebranchpolicy. Normalreviewrequired beforefuturemainrebuild toretainthispublication. No bypass.
