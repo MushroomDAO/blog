@@ -21,6 +21,8 @@ MiniMax 发布了一张社区技术 Spotlight 海报，标题是 **"H3, ACCELERA
 
 ---
 
+> **一句话结论**：这篇拆解 MiniMax H3 的五套开源加速：FastH3、Sol-H3、VDN、PDD 和 LightX2V。只有 Sol-H3 免训练；其余要蒸馏或微调，但不改 backbone。代码仅供学习，不要直接用于工作。
+
 ## 背景：H3 为什么需要加速
 
 MiniMax H3 是一个同时生成视频和同步立体音频的多模态扩散模型（DiT 架构）。多模态意味着音视频 token 一起参与注意力计算——序列更长、显存压力更大、每步推理开销更高。
@@ -186,6 +188,24 @@ MiniMax H3 的"开放权重 + 社区加速"模式，让同一个基础模型在�
 
 ---
 
+## 常见问题
+
+### 五套方案里哪个不用重新训练？
+
+只有 Sol-H3。它在运行时做动态稀疏，并带 fused kernel。另外四套都要蒸馏或微调，但以 LoRA 或轻量头挂在原始 H3 上，不动 backbone。
+
+### 显存紧、又不想改模型，该看哪个？
+
+文中的建议是 Sol-H3，免训练、装上就能用。要更准的稀疏化看 FastH3；长片段看 VDN；把步数压到 4 步或 8 步看 PDD；要覆盖全部任务类型看 LightX2V Turbo。
+
+### 这些加速是不是只能在机房跑？
+
+不是。文中还有 DGX Spark 上的两阶段流程：H3 先出 384p、4 步草稿，再用 LTX-2.5 精修到 768p、3 步。
+
+### 可以直接拿去上生产吗？
+
+文章写明开源代码与模型仅供学习，勿直接用于工作。音视频 token 要一起参与稀疏化，不能把音频分支随便剪掉。
+
 ## 开源代码与模型仅供学习、勿直接用于工作。
 
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
@@ -202,6 +222,8 @@ MiniMax published a community technical spotlight titled **"H3, ACCELERATED."** 
 The spotlight names five open-source acceleration projects. This article breaks down what each one does, why it's faster, and what makes it distinctive.
 
 ---
+
+> **TL;DR**: This teardown covers five open-source speedups for MiniMax H3: FastH3, Sol-H3, VDN, PDD, and LightX2V. Only Sol-H3 is training-free; the others distill or fine-tune without touching the backbone. The code is for learning, not direct production use.
 
 ## Background: Why H3 Needs Acceleration
 
@@ -366,6 +388,24 @@ For users, this translates to real choices:
 MiniMax H3's "open weights + community acceleration" model produced five usable acceleration paths for the same base model within about one month of release.
 
 ---
+
+## FAQ
+
+### Which of the five needs no retraining?
+
+Only Sol-H3. It sparsifies attention at runtime with fused kernels. The other four need distillation or fine-tuning, attached as LoRA or lightweight heads so the H3 backbone stays untouched.
+
+### What if memory is tight and I do not want to change the model?
+
+The article points to Sol-H3: training-free and ready to run. FastH3 is the precision sparsifier, VDN is for long clips, PDD targets 4-step or 8-step decoding, and LightX2V Turbo covers every task type.
+
+### Do these only run in a data center?
+
+No. The piece also describes a DGX Spark pipeline: H3 drafts at 384p in 4 steps, then LTX-2.5 refines to 768p in 3 steps.
+
+### Can I drop this straight into production?
+
+The article says the open code and models are for learning only, not direct work use. Sparsification has to cover video and audio tokens together; the audio branch cannot just be cut.
 
 *Open-source code and models are for learning purposes only — do not use directly in production work.*
 

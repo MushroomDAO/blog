@@ -1,0 +1,11 @@
+PASS 1: replacement preserves final content
+PASS 2: snapshot permissions 0600
+PASS 3: successful write leaves no staging directory
+PASS 4: replacing final symlink leaves target unchanged
+PASS 5: link replaced by regular snapshot
+PASS 6: directory target rejected
+PASS 7: failure cleans staging directory
+PASS 8: download bytes sum layers and cap completion
+PASS 9: download success event recorded
+PASS 10: server error preserved
+10 behavioral assertions passed. Original 2 source files, custom synthetic harness; no app/ASR/LLM/OS UI/network/security certification.

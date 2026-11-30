@@ -312,6 +312,24 @@ F1 已经可以稳定用于生产，P1 的抗漂移设计则让超长视频创�
 
 ---
 
+## 常见问题
+
+### 6GB 显存能生成一分钟视频吗？
+
+文中的最低要求是 6GB 显存，GPU 为 RTX 30、40 或 50 系，支持 fp16 或 bf16，可以跑 13B 模型生成 60 秒、每秒 30 帧。GTX 10 系和 20 系未经测试。系统是 Windows 或 Linux。显存不随片长线性涨，生成时间仍会变长。
+
+### 4090 和笔记本大概多慢？
+
+不开 TeaCache 时，RTX 4090 桌面约 2.5 秒一帧，打开后约 1.5 秒一帧。RTX 3070 Ti 笔记本约 10 到 20 秒一帧，3060 笔记本约 20 到 40 秒一帧。30 秒视频在 4090 加上 TeaCache 时约 22 分钟。
+
+### 能商用吗，去哪下载才是官方的？
+
+Apache 2.0。文中写可以商用，也可以在此基础上训练自己的模型。作者警告 GitHub 仓库是唯一官方站点，没有官方网站服务，不要向仿冒站付钱或从那里下载。Windows 用发布页的整合包，并且要先跑 update.bat。
+
+### F1 和 P1 怎么选？
+
+F1 是 2025 年 5 月发布的前向下一帧版本，适合大约 5 到 30 秒，以及图生视频。P1 是 2025 年 6 月加上规划抗漂移和历史离散化，面向更长的视频和纯文本生成。第一次做健全性检查时要关掉 TeaCache。
+
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接。
 
 <!--EN-->
@@ -365,5 +383,23 @@ Models auto-download from HuggingFace (~30GB).
 Example: *"The girl dances gracefully, with clear movements, full of charm."*
 
 ---
+
+## FAQ
+
+### Can 6GB of VRAM generate a one-minute video?
+
+The stated minimum is 6GB on an RTX 30, 40, or 50 series GPU with fp16 or bf16, running the 13B model for 60 seconds at 30 fps. GTX 10 and 20 series are untested. The OS is Windows or Linux. Memory does not grow linearly with length; time still does.
+
+### How slow is a 4090 versus a laptop?
+
+Without TeaCache, a desktop RTX 4090 is about 2.5 seconds per frame, and about 1.5 with TeaCache. A 3070 Ti laptop is about 10 to 20 seconds per frame, a 3060 laptop about 20 to 40. Thirty seconds on a 4090 with TeaCache is about 22 minutes.
+
+### Can you use it commercially, and where is the real download?
+
+Apache 2.0. The article says commercial use is allowed, including training your own model on top. The author warns that the GitHub repository is the only official site and that lookalike domains are not. On Windows, use the release package and run update.bat first.
+
+### How do you choose between F1 and P1?
+
+F1, released May 2025, is forward next-frame prediction for roughly 5 to 30 seconds and for image-to-video. P1, June 2025, adds planned anti-drift and history discretization for longer clips and pure text-to-video. Turn TeaCache off for the first sanity check.
 
 > © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Free to share and adapt with attribution.

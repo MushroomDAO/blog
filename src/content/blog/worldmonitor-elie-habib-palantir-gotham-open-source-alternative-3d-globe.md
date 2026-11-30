@@ -20,6 +20,8 @@ Palantir 卖给政府的 Gotham 战情室系统，一年授权费动辄数百万
 
 ---
 
+> **一句话结论**：World Monitor 是 Elie Habib 做的开源全球态势看板，用 3D 地球和新闻源 AI 摘要对标战情室。AGPL-3.0，可自托管；基础版不用 API Key，卫星和航班这类高级数据源才要。
+
 ## 核心功能
 
 ### 3D 实时地球仪 + 56 种地图图层
@@ -143,6 +145,24 @@ Palantir Gotham 的护城河从来不是技术——是生态封闭、客户绑�
 
 如果你是政府数字化、应急管理、地缘政治研究、OSINT 分析方向的从业者，或者只是想要一个免费的实时全球动态大屏，World Monitor 是目前最完整的开源选择。
 
+## 常见问题
+
+### 本地怎么启动？
+
+克隆后安装依赖，再跑开发脚本，打开本机 3000 端口。文中说不配环境变量就能跑基础版。桌面版用 Tauri 2，有 macOS 的 Apple Silicon 和 Intel、Windows 的 exe，以及 Linux 的 AppImage。
+
+### 一定要接付费的 AI 吗？
+
+不用。摘要可以走本机 Ollama，也可以在浏览器里用 Transformers.js，还可以选 Groq 或 OpenRouter。卫星、航班这类高级数据源才需要对应的密钥。
+
+### 许可证允许自托管吗？
+
+文中写的是 AGPL-3.0，并强调可以放在自己的基础设施上跑。它用这一点说明同类的地图和态势能力不必买百万美元级授权。
+
+### 只有一个全球新闻界面吗？
+
+同一套代码有六个变体：全球、科技、金融、大宗商品、正向新闻、能源与气候。也可以用 MCP、REST、命令行，以及 Python、Ruby、Go 的 SDK 接到自己的 Agent。列出工具不用密钥，真正调用要认证。
+
 仓库：[github.com/koala73/worldmonitor](https://github.com/koala73/worldmonitor) · 在线体验：[worldmonitor.app](https://www.worldmonitor.app/) · 作者：[Elie Habib](https://github.com/koala73)
 
 ---
@@ -158,6 +178,8 @@ Palantir Gotham 的护城河从来不是技术——是生态封闭、客户绑�
 ---
 
 <!--EN-->
+
+> **TL;DR**: World Monitor is Elie Habib's open-source situation board: a 3D globe and AI briefs over news feeds, aimed at the war-room job. AGPL-3.0 and self-hostable; the basic app needs no API key, and advanced feeds do.
 
 ## World Monitor: One Developer's Open-Source Answer to Palantir's $1M Government War Room — 78K Stars
 
@@ -249,6 +271,24 @@ Palantir Gotham's moat was never the technology — it was ecosystem lock-in, cu
 78K stars, 11K forks, 26-language support, 65+ data providers — this isn't a proof of concept. It's a production-grade system already running. AGPL-3.0, self-hostable, deployable on your own infrastructure.
 
 For anyone in government digitization, emergency management, geopolitical research, OSINT analysis — or anyone who just wants a free real-time global situation display — World Monitor is the most complete open-source option available.
+
+## FAQ
+
+### How do you run it locally?
+
+Clone, install, and start the dev server on port 3000. The article says the basic app runs with no environment variables. The desktop build is Tauri 2, with macOS for Apple Silicon and Intel, a Windows exe, and a Linux AppImage.
+
+### Do you have to pay for an AI API?
+
+No. Briefs can use local Ollama, Transformers.js in the browser, Groq, or OpenRouter. Satellite and flight feeds are the kind of advanced source that needs its own key.
+
+### Does the license allow self-hosting?
+
+The article states AGPL-3.0 and says you can run it on your own infrastructure. That is the point it makes against a million-dollar war-room license.
+
+### Is there only one global-news view?
+
+One codebase has six variants: world, tech, finance, commodity, happy, and energy. You can also attach your own agent through MCP, REST, a CLI, and Python, Ruby, and Go SDKs. Listing tools needs no key; calling them does.
 
 Repository: [github.com/koala73/worldmonitor](https://github.com/koala73/worldmonitor) · Live app: [worldmonitor.app](https://www.worldmonitor.app/) · Author: [Elie Habib](https://github.com/koala73)
 

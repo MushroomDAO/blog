@@ -22,6 +22,8 @@ GitHub: https://github.com/thedotmack/claude-mem | ⭐ 95,630 | Apache-2.0 | Typ
 
 ---
 
+> **一句话结论**：claude-mem 用钩子把 Claude Code 会话压进 SQLite 和 Chroma，下次开会话再注入相关上下文。Apache-2.0，给长期泡在同一仓库的人；默认推向云端，只想本地要改用 host 提供方。
+
 ## 核心机制：5 个生命周期钩子
 
 claude-mem 的工作方式完全依赖 Claude Code 的钩子系统，不修改模型行为，只监听 agent 的生命周期事件：
@@ -153,11 +155,31 @@ npx claude-mem install
 
 ---
 
+## 常见问题
+
+### 怎么安装才会真的挂上钩子？
+
+推荐用 npx 执行 claude-mem install，或在 Claude Code 的插件市场安装 thedotmack/claude-mem。不要用 npm 全局安装，那只装 SDK，不注册钩子。需要 Node.js 20 或更高，Bun 和 uv 会自动装。
+
+### 记忆会不会上传到别人的服务器？
+
+默认安装会让你登录 cmem.ai。文中写有 14 天免费试用，之后记忆压缩退回你自己的 Anthropic 套餐额度。只想本地：安装时指定 host 提供方，或关掉在线加入。prompt 里用 private 标签包住的内容不会进存储。
+
+### 能少用多少 token，支持哪些工具？
+
+文中把三层检索写成大约省 10 倍 token。支持 Claude Code、OpenCode、Antigravity CLI、Oh My Pi、Grok Bot 和 OpenClaw Gateway。没有钩子的工具走日志监听，覆盖率更低。
+
+### 许可证是什么？
+
+Apache-2.0，TypeScript。文中写商业使用无限制，同时提醒默认安装带云端试用，用之前要确认数据流向。观测语言可以改成内置的中文模式。
+
 > Apache-2.0 开源，商业使用无限制。默认安装含 cmem.ai 账号和 14 天云端试用，使用前请确认数据流向。开源仅供学习参考。
 
 ---
 
 <!--EN-->
+
+> **TL;DR**: claude-mem hooks Claude Code sessions, compresses them into SQLite and Chroma, and injects relevant context next time. Apache-2.0, for people who live in one repo; the default install points at the cloud, and local mode means the host provider.
 
 ## claude-mem: Engineering Teardown of the 95K-Star Claude Code Memory Plugin
 
@@ -275,5 +297,23 @@ Restart Claude Code. Note: `npm install -g claude-mem` installs the SDK library 
 **Skip it**: one-off or infrequent Claude Code use — memory accumulation only pays off with sustained usage.
 
 ---
+
+## FAQ
+
+### Which install actually registers the hooks?
+
+The article recommends npx claude-mem install, or the Claude Code plugin marketplace entry for thedotmack/claude-mem. A global npm install only ships the SDK and does not register hooks. You need Node.js 20 or newer. Bun and uv are installed for you.
+
+### Does memory leave the machine?
+
+The default install asks you to sign in to cmem.ai. The article says there is a 14-day free trial, after which compression falls back to your Anthropic plan. For local only, choose the host provider at install, or turn off the online opt-in. Text wrapped in a private tag is not stored.
+
+### How much token use does it claim to save, and which tools work?
+
+The three-layer retrieval is described as about a 10x token saving. Supported: Claude Code, OpenCode, Antigravity CLI, Oh My Pi, Grok Bot, and OpenClaw Gateway. Harnesses without hooks fall back to watching logs, with weaker coverage.
+
+### What is the license?
+
+Apache-2.0, in TypeScript. The article says commercial use is unrestricted, and also says the default install includes a cloud trial, so check where data goes first. Observations can be switched to the built-in Chinese mode.
 
 > Apache-2.0, no commercial restrictions. Default install includes a cmem.ai account and 14-day cloud trial — verify data flow before production use. For technical reference only.

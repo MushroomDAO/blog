@@ -28,6 +28,8 @@ GitHub：https://github.com/browser-use/browser-harness
 
 ---
 
+> **一句话结论**：browser-harness 用一条 CDP 连接控制你已登录的 Chrome，当作编程 Agent 的浏览器插件。不会的步骤可以写进本地脚本下次复用；它不是 Selenium 或 Playwright 外壳。
+
 ## 一、架构：一条 WebSocket，没有中间层
 
 browser-harness 通过 Chrome DevTools Protocol（CDP）直接连接到正在运行的 Chrome 实例，没有 Selenium WebDriver、没有 Playwright 的 Python wrapper——一条 WebSocket 到底。
@@ -174,6 +176,24 @@ browser-harness 和 browser-use（Python 库）是同一家公司的两条产品
 
 ---
 
+## 常见问题
+
+### 它和 Playwright、Selenium 是什么关系？
+
+不经过这两层。它用一条 WebSocket，按 Chrome DevTools Protocol 连到正在运行的 Chrome。核心大约 1000 行，四个核心文件。
+
+### 怎么装到 Claude Code 或 Codex 上？
+
+把文中那段安装提示交给 Agent。它会用 uv 和 Python 3.12 安装，注册 skill，并连上你的浏览器。默认用的是你已经登录的本地 Chrome。
+
+### 和 browser-use 那个 Python 库怎么选？
+
+一次性、要用本人账号的任务，用 browser-harness。要自己写批量自动化，用 browser-use 的 Python 库。需要并行，或网站会拦无头浏览器时，可以接 Browser Use Cloud 的隔离实例。
+
+### 「会自己变聪明」指什么？
+
+遇到 helper 里没有的操作，Agent 可以在当次运行里把函数写进 agent_helpers.py，下次直接调用。针对某个网站的步骤会记到 domain-skills，不用重新推理。
+
 > **关于 Mycelium**
 >
 > 菌丝协议。持续追踪 AI 工具、系统和实验的内容节点。
@@ -181,6 +201,8 @@ browser-harness 和 browser-use（Python 库）是同一家公司的两条产品
 ---
 
 <!--EN-->
+
+> **TL;DR**: browser-harness drives your already logged-in Chrome over one CDP connection, as a browser plugin for a coding agent. Steps it does not know yet can be saved as local helpers and reused. It is not a Selenium or Playwright wrapper.
 
 ## browser-harness: A Browser Agent Tool That Writes Its Own Code — Getting Smarter With Every Run
 
@@ -287,6 +309,24 @@ AX tree is structured semantic data — more reliable than screenshot parsing, D
 **Clear positioning.** It's not trying to replace Python automation scripts or become a standalone agent. It's "a browser arm for agents that already exist" — and that's exactly right.
 
 ---
+
+## FAQ
+
+### How does it relate to Playwright or Selenium?
+
+It skips both. One WebSocket speaks the Chrome DevTools Protocol to a running Chrome. The core is about 1,000 lines across four files.
+
+### How do I attach it to Claude Code or Codex?
+
+Give the agent the install prompt in the article. It installs with uv on Python 3.12, registers the skill, and connects to your browser. The default is your already logged-in local Chrome.
+
+### When do I pick the browser-use Python library instead?
+
+One-off work that needs your own account fits browser-harness. Batch automation you write yourself fits the browser-use Python library. Parallel jobs, or sites that block a plain headless browser, can use an isolated Browser Use Cloud instance.
+
+### What does “it gets smarter” mean?
+
+If a helper is missing, the agent can write the function into agent_helpers.py during the run and call it next time. Site-specific steps land in domain-skills so the next task reads them instead of reasoning from scratch.
 
 *Mycelium Protocol — tracking the deep evolution of AI systems*
 

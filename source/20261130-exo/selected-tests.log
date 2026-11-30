@@ -1,0 +1,19 @@
+
+ RUN  v4.1.2 /private/tmp/exo-research-20261130
+
+ ✓ examples/self-improving-agent/tools/guardian-tools.test.ts > guardian tools > uses the active Exo root for guardian state 1ms
+ ✓ examples/self-improving-agent/tools/guardian-tools.test.ts > guardian tools > registers only rebuild_and_restart_exo 0ms
+ ✓ examples/self-improving-agent/tools/guardian-tools.test.ts > guardian tools > defines the narrow asynchronous rebuild facade with a reason 0ms
+ ✓ examples/self-improving-agent/tools/guardian-tools.test.ts > guardian tools > parses rebuild reasons for the durable update record 0ms
+ ✓ exoharness/typescript/codex/usage.test.ts > Codex usage events > converts captured token counts into a usage event 1ms
+ ✓ exoharness/typescript/codex/usage.test.ts > Codex usage events > sums per-call usage across tool rounds without adding thread totals 0ms
+ ✓ exoharness/typescript/codex/usage.test.ts > Codex usage events > ignores incomplete or invalid token counts 0ms
+ ✓ exoharness/typescript/codex/usage.test.ts > Codex usage events > counts only this resumed turn, including identical successive model calls 0ms
+ ✓ exoharness/typescript/codex/usage.test.ts > Codex usage events > accepts independent token totals and ignores older notifications 0ms
+ ✓ exoharness/typescript/codex/usage.test.ts > Codex usage events > leaves missing pricing unset 0ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  09:38:21
+   Duration  147ms (transform 79ms, setup 0ms, import 110ms, tests 5ms, environment 0ms)
+

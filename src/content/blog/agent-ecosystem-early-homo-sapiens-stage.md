@@ -99,6 +99,24 @@ Agent 生态要完成下一次跃迁，必须补齐四个短板：
 
 ---
 
+## 常见问题
+
+### 这是一篇实证论文吗？
+
+不是。编者说明这不是严谨的科学研究，类比都是猜测和探索。文中把 Agent 当作智能体来对照，同时强调它没有独立意识、自主意志或生命体特征。
+
+### 作者把现在的 Agent 定在哪一阶段？
+
+早期智人。个体已经能拆目标、自己规划和纠错，工具链也进入专业化，但统一语言、大规模集群、共识秩序和代际传承都还没有。
+
+### 要进入下一阶段缺什么？
+
+四件事：跨 Agent 的统一通信语言、超出单一公司或框架的稳定大集群、可信任的共识与规则，以及经验跨实例沉淀。
+
+### 没接工具的大模型在这张表里是哪一层？
+
+无工具的基础大模型对应直立人。有技能工作流、但还没有自主目标的模型，对应晚期直立人或过渡智人。成熟的独立单体 Agent 才标成当下的早期智人。
+
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
 
 <!--EN-->
@@ -189,5 +207,23 @@ These four directions are the most critical research and engineering frontiers i
 > **Current agents = Early Homo sapiens**: individual breakthrough complete, collective civilization four-missing — no shared language, no large clusters, no consensus order, no intergenerational inheritance.
 
 ---
+
+## FAQ
+
+### Is this an empirical paper?
+
+No. The editor's note says it is not rigorous science, and the analogies are exploratory guesses. Agents are treated as an intelligence for comparison, without independent consciousness, will, or the traits of a living being.
+
+### Which stage does the author assign to today's agents?
+
+Early Homo sapiens. Individuals can decompose goals, plan, and correct themselves, and the tool layer is specialized. Shared language, large stable clusters, consensus, and inheritance across instances are still missing.
+
+### What would the next stage require?
+
+Four things: a shared low-loss language, stable clusters beyond one company or framework, trusted cross-agent rules, and experience that persists across instances.
+
+### Where does a plain LLM sit on the chart?
+
+A base model with no tools maps to Homo erectus. A skill-workflow model without its own goals maps to late Homo erectus or the transition. A mature standalone agent is the early Homo sapiens row, which the table marks as the current mainstream.
 
 > © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
