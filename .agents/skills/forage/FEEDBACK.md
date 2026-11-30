@@ -1617,3 +1617,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-30 — Harrymonkey game-dev notebook
 - https://blog.mushroom.cv/blog/harrymonkey-game-dev-reproduction-notebook/；固定cffb31524592f9175651e2b71329191d1972905f，7条双语记录、1复现6收藏，AnyMachine另附工具。作者作品MIT不重授权第三方，区别工程/工具/外链。运行原纯Python参考模型9项在0.06像素/±1帧容差内吻合，35对36帧差异明确；无Godot/Blender/渲染/性能/外部模型实测。独立收藏集导览，旧sprite-stacking上游文复用链接。匹配照片封面3小M图、Blog/M2全文配图/索引核验、KB与账本；全部1056旧路由保留。
+
+## 2026-11-30 — Exo research vs current runtime
+- https://blog.mushroom.cv/blog/exo-self-improving-harness-runtime-boundaries/；固定961f6bb6be6948caf729907b6991764c724b5d5f，MIT，伯克利/a16z/Braintrust作者研究；主线托管多harness与早期自改示例分开。权重不变/guardian构建不等于正确性、收益需摊薄学习成本且有quest反例。恢复按harness区别、宿主模块不受guest出网策略、共享globalvault和未完成能力明确。原始2文件10检查通过，另2组依赖缺失/peer冲突未加载未计通过；无真实Agent/VM/自重启/基准。10901封面人工发现微字拒绝，10902替代，3小M图；渠道/索引/KB核验，完整1057旧路由保留。
