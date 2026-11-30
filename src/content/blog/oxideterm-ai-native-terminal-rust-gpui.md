@@ -15,6 +15,8 @@ heroImage: "../../assets/images/oxideterm-ai-native-terminal-rust-banner.jpg"
 
 ---
 
+> **一句话结论**：OxideTerm 用 GPUI 和纯 Rust SSH，把终端、SFTP、轻量 IDE 和端口转发收进一个本地优先的桌面应用。核心功能不用账号；协议 GPL-3.0，包体约 50–70MB，AI 助手 OxideSens 要自带密钥。
+
 ## 同一个问题，重复解决了三四次
 
 做远程服务器工作，你现在的工具箱大概长这样：
@@ -161,9 +163,29 @@ OxideSens 看到整个 workspace 上下文这个设计，让 AI 能做的事比�
 | 支持平台 | macOS / Windows / Linux |
 | AI 模式 | BYOK（OpenAI/Anthropic/Google/DeepSeek/Ollama） |
 
+## 常见问题
+
+### 它想替代哪些工具？
+
+文章把 SSH 终端、连接与 SFTP、远程编辑和端口转发收进一个应用，本地 shell 也放在同一套界面里。一条 SSH 连接同时服务终端、文件、转发和 IDE。
+
+### 协议、体积和系统要求？
+
+GPL-3.0，Rust 编写，包体大约 50–70MB，支持 macOS、Windows 和 Linux。界面用 GPUI，SSH 用 russh，零 C 依赖，也不依赖 OpenSSL。
+
+### 不注册账号能用吗？
+
+核心的 SSH、SFTP 和终端不需要账号。OxideSens 要自己带密钥，可选 OpenAI、Anthropic、Google、DeepSeek、Ollama 或兼容端点，密钥不经过 OxideTerm 的服务器。
+
+### 和 Warp、Zed 是什么关系？
+
+Warp 有命令补全和团队功能，但是 Electron，有遥测，还要账号。Zed 用同一套 GPUI，定位是代码编辑器，不是远程工作台。文中记录创建于 2026-01-21，当时 958 stars，生态仍早。
+
 © 2026 Author: Mycelium Protocol
 
 <!--EN-->
+
+> **TL;DR**: OxideTerm uses GPUI and a pure-Rust SSH stack to put a terminal, SFTP, a light IDE, and port forwarding in one local-first desktop app. The core tools need no account. The license is GPL-3.0, the package is about 50–70MB, and the OxideSens assistant is bring-your-own-key.
 
 ## OxideTerm: The Zed of Terminals
 
@@ -239,4 +261,23 @@ From that context it can diagnose remote output, run approved commands, inspect 
 
 OxideTerm is early (958 stars, created January 2026). The technical bet — zero Electron + zero OpenSSL + GPUI — is unconventional. But the combination of a workspace-aware AI (OxideSens sees your terminal buffer, open files, port forwarding state simultaneously) with a native-performance app is a genuinely different take on what an AI-era remote development environment should look like. The context width OxideSens has access to is something neither Warp nor Cursor's SSH plugin can match.
 
+## FAQ
+
+### Which tools is it trying to replace?
+
+The article folds the SSH terminal, connection manager plus SFTP, remote editing, and port forwarding into one app, with a local shell in the same UI. One SSH connection serves the terminal, files, forwards, and the IDE.
+
+### What are the license, size, and platforms?
+
+GPL-3.0, written in Rust, about 50–70MB, on macOS, Windows, and Linux. The UI is GPUI, SSH is russh, and there is no C dependency and no OpenSSL.
+
+### Can I use it without an account?
+
+Core SSH, SFTP, and the terminal need no account. OxideSens is bring-your-own-key for OpenAI, Anthropic, Google, DeepSeek, Ollama, or a compatible endpoint. The key does not go through OxideTerm's servers.
+
+### How does it compare with Warp and Zed?
+
+Warp has completions and team features, but it is Electron, has telemetry, and wants an account. Zed shares GPUI and is a code editor, not a remote workspace. The article dates the repo to 2026-01-21 at 958 stars, still early.
+
 © 2026 Author: Mycelium Protocol
+

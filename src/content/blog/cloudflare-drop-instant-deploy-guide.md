@@ -18,6 +18,8 @@ Cloudflare 做了一件之前没人做到这么干净的事：
 
 ---
 
+> **一句话结论**：Cloudflare Drop 把静态网站上线收成拖一个文件夹或 ZIP，不用账号也不用配置，几秒后得到 pages.dev 链接。给要临时分享 HTML 的人；没有后端，也不能绑定自己的域名。
+
 ## 它是什么
 
 Cloudflare Drop 是 Cloudflare 2026 年上线的新产品，核心只有一句话：
@@ -182,6 +184,24 @@ Cloudflare Drop 不是在解决「如何部署复杂应用」的问题，它解�
 
 ---
 
+## 常见问题
+
+### 要注册 Cloudflare 账号吗？
+
+不用。Drop 不需要账号，也不需要配置。不登录就没有管理界面，那个 URL 是唯一凭证，上传记录也不会留下来。
+
+### 能绑自己的域名，或者接数据库吗？
+
+不能。目前只有 pages.dev 子域名，没有自定义域名，也没有后端、数据库或服务端渲染，只托管 HTML、CSS、JS 这类静态文件。
+
+### 和 Cloudflare Pages 差在哪？
+
+文中把 Drop 写成 Pages 的极简版：去掉 Git 集成、版本管理和自定义域名，只留下上线这一个动作。要长期维护或品牌域名，用 Pages；要动态功能，用 Workers。
+
+### Vite 或 Hugo 的项目怎么传？
+
+先在本地构建，再拖构建产物。文中的例子是 Vite 的 dist 目录和 Hugo 的 public 目录，不用装 Wrangler，也不用配 CI。
+
 - 产品入口：[cloudflare.com/drop](https://www.cloudflare.com/drop/)
 - 需要长期项目？→ [Cloudflare Pages](https://pages.cloudflare.com/)
 - 需要后端功能？→ [Cloudflare Workers](https://workers.cloudflare.com/)
@@ -189,6 +209,8 @@ Cloudflare Drop 不是在解决「如何部署复杂应用」的问题，它解�
 © 2026 Author: Mycelium Protocol
 
 <!--EN-->
+
+> **TL;DR**: Cloudflare Drop turns static hosting into dragging a folder or ZIP, with no account and no configuration, and returns a pages.dev URL in seconds. For sharing HTML quickly; there is no backend and no custom domain.
 
 ## Cloudflare Drop: Drag a Folder. Your Site Is Live.
 
@@ -266,6 +288,24 @@ Cloudflare Drop solves a different problem than most deployment tools. It's not 
 Drag it in. It's live.
 
 ---
+
+## FAQ
+
+### Do you need a Cloudflare account?
+
+No. Drop requires no account and no configuration. Without a login there is no management UI, the URL is the only handle, and uploads are not kept as a history.
+
+### Can you attach a custom domain or a database?
+
+No. You get a pages.dev subdomain only. There is no custom domain, no backend, no database, and no server-side rendering. It serves static HTML, CSS, and JS.
+
+### How is this different from Cloudflare Pages?
+
+The article calls Drop a minimal Pages: git integration, version history, and custom domains are gone, and only going live remains. Long-lived sites use Pages. Dynamic behavior uses Workers.
+
+### How do Vite or Hugo projects get uploaded?
+
+Build locally, then drag the output folder. The examples are Vite's dist directory and Hugo's public directory, with no Wrangler install and no CI.
 
 - Try it: [cloudflare.com/drop](https://www.cloudflare.com/drop/)
 - For long-term projects: [Cloudflare Pages](https://pages.cloudflare.com/)
