@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { DAILIES, HUBS, postMatchesHub, topicHref } from '../../data/topics';
+
+const posts = await getCollection('blog');
+const hubCounts = new Map(HUBS.map((hub) => [hub.slug, posts.filter((p) => postMatchesHub(p, hub)).length]));
+
+const pageTitle = '专题汇总：AI 编程 Agent、本地大模型、AI 视频与日更栏目';
+const pageDesc = '按主题整理的常青专题页（AI 编程 Agent、本地大模型、AI 视频生成）和四条日更栏目（以太坊研究、Agent 开发、AI 羊毛与鸡蛋、专题研究）的统一入口。';
+const pageUrl = new URL('/topics/', Astro.site).toString();
+
+const ld = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: pageTitle,
+	description: pageDesc,
+	url: pageUrl,
+	inLanguage: ['zh-CN', 'en'],
+	hasPart: [
+		...HUBS.map((h) => ({ '@type': 'CollectionPage', name: h.title, url: new URL(topicHref(h), Astro.site).toString() })),
+		...DAILIES.map((d) => ({ '@type': 'WebPage', name: d.title, url: new URL(d.href, Astro.site).toString() })),
+	],
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={pageTitle}
+			description={pageDesc}
+			titleEn="Topics: AI Coding Agents, Local LLMs, AI Video and Daily Digests"
+			descriptionEn="Evergreen topic hubs (AI coding agents, local LLMs, AI video generation) plus four daily digests in one place."
+		/>
+		<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+		<style>
+			main { width: 960px; max-width: calc(100% - 2em); margin: 0 auto; padding: 2em 1em 3em; }
+			h1 { font-size: 2em; margin: 0 0 0.3em; }
+			.lede { color: rgb(var(--gray)); margin: 0 0 2em; }
+			h2 { font-size: 1.25em; margin: 2em 0 0.8em; }
+			.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1em; }
+			.card {
+				display: flex; flex-direction: column; gap: 0.4em;
+				padding: 1.1em 1.2em; border-radius: 12px;
+				border: 1px solid rgba(var(--gray), 0.25);
+				background: rgb(var(--surface, 255, 255, 255));
+				color: inherit; text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+			.card-head { display: flex; align-items: center; gap: 0.5em; font-weight: 700; font-size: 1.05em; }
+			.card-icon { font-size: 1.5em; line-height: 1; }
+			.card-en { font-size: 0.8em; color: rgb(var(--gray)); }
+			.card p { margin: 0; font-size: 0.92em; color: rgb(var(--gray-dark)); line-height: 1.5; }
+			.card-count { font-size: 0.8em; color: var(--accent); margin-top: auto; }
+			@media (max-width: 720px) { main { padding: 1em 0.5em 2em; } h1 { font-size: 1.6em; } }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>🧭 专题汇总 <span class="card-en">Topics</span></h1>
+			<p class="lede">按主题把散落的文章串起来。常青专题持续收录新文章；日更栏目每天更新。</p>
+
+			<h2>常青专题 · Evergreen Hubs</h2>
+			<div class="grid">
+				{HUBS.map((hub) => (
+					<a class="card" href={topicHref(hub)}>
+						<span class="card-head"><span class="card-icon" aria-hidden="true">{hub.icon}</span>{hub.title.split('：')[0]}</span>
+						<span class="card-en">{hub.titleEn}</span>
+						<p>{hub.description}</p>
+						<span class="card-count">{hubCounts.get(hub.slug)} 篇文章 →</span>
+					</a>
+				))}
+			</div>
+
+			<h2>日更栏目 · Daily Digests</h2>
+			<div class="grid">
+				{DAILIES.map((d) => (
+					<a class="card" href={d.href}>
+						<span class="card-head"><span class="card-icon" aria-hidden="true">{d.icon}</span>{d.title}</span>
+						<span class="card-en">{d.titleEn}</span>
+						<p>{d.description}</p>
+						<span class="card-count">进入栏目 →</span>
+					</a>
+				))}
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

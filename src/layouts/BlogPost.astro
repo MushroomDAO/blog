@@ -9,6 +9,9 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { AD_SLOT_IN_ARTICLE, AD_SLOT_IN_ARTICLE_MID } from '../consts';
+import { hubsForPost } from '../data/topics';
+import { extractFaq, faqPageJsonLd } from '../lib/faq-schema';
+import { getRelatedPosts } from '../lib/related-posts';
 
 type Props = CollectionEntry<'blog'>['data'] & { id?: string };
 
@@ -37,23 +40,28 @@ function splitAtMiddle(html: string): [string, string] | null {
 const midSplitEn = hasEnglish ? splitAtMiddle(enContent) : null;
 const midSplitCn = hasEnglish ? null : splitAtMiddle(cnContent);
 
-// 相关文章：同 category 或共享 tag，最多显示 3 篇
+// 相关文章：按稀有标签 + slug 关键词打分（见 src/lib/related-posts.ts），最多 3 篇
 const allPosts = await getCollection('blog');
-const currentTags = tags ?? [];
-const related = allPosts
-	.filter((p) => p.id !== id && (
-		p.data.category === category ||
-		(currentTags.length > 0 && p.data.tags?.some((t) => currentTags.includes(t)))
-	))
-	.sort((a, b) => {
-		// 共享 tag 数量越多排越前
-		const aScore = (a.data.tags?.filter((t) => currentTags.includes(t)).length ?? 0) +
-			(a.data.category === category ? 2 : 0);
-		const bScore = (b.data.tags?.filter((t) => currentTags.includes(t)).length ?? 0) +
-			(b.data.category === category ? 2 : 0);
-		return bScore - aScore || b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
-	})
-	.slice(0, 3);
+const currentPost = { id: id ?? '', data: { tags: tags ?? [], category, pubDate } };
+const related = getRelatedPosts(currentPost, allPosts, 3);
+
+// 所属专题：命中专题标签的文章在相关文章上方给出专题入口（站内链接 + 面包屑）
+const postHubs = hubsForPost(currentPost);
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+// FAQPage：从正文 FAQ 区块抽取（中文在前、英文在后），老文章无需逐篇改
+const faqLd = faqPageJsonLd(extractFaq(content), pageUrl);
+const breadcrumbLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: '首页', item: new URL('/', Astro.site).toString() },
+		...(postHubs[0]
+			? [{ '@type': 'ListItem', position: 2, name: postHubs[0].title, item: new URL(`/topics/${postHubs[0].slug}/`, Astro.site).toString() }]
+			: []),
+		{ '@type': 'ListItem', position: postHubs[0] ? 3 : 2, name: title, item: pageUrl },
+	],
+};
 ---
 
 <html lang="zh-CN">
@@ -96,6 +104,8 @@ const related = allPosts
 			"articleSection": category,
 			"inLanguage": hasEnglish ? ["zh-CN", "en"] : "zh-CN"
 		})} />
+		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+		{faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
 
 		<style>
 			main {
@@ -254,6 +264,38 @@ const related = allPosts
 			.mid-article-ad {
 				margin: 2em 0;
 				text-align: center;
+			}
+			/* 所属专题 */
+			.post-topics {
+				max-width: 1400px;
+				margin: 2.5em auto 0;
+				padding: 0 2em;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.6em;
+			}
+			.post-topics-label {
+				font-size: 0.9em;
+				color: rgb(var(--gray));
+			}
+			.post-topic-chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				padding: 0.35em 0.9em;
+				border-radius: 999px;
+				border: 1px solid var(--accent);
+				color: var(--accent);
+				text-decoration: none;
+				font-size: 0.9em;
+			}
+			.post-topic-chip:hover {
+				background: var(--accent);
+				color: #fff;
+			}
+			@media (max-width: 720px) {
+				.post-topics { padding: 0 0.75em; }
 			}
 			/* 相关文章 */
 			.related-posts {
@@ -422,6 +464,18 @@ const related = allPosts
 				{AD_SLOT_IN_ARTICLE && (
 					<div class="in-article-ad">
 						<AdUnit slot={AD_SLOT_IN_ARTICLE} layout="in-article" />
+					</div>
+				)}
+
+				<!-- 所属专题 -->
+				{postHubs.length > 0 && (
+					<div class="post-topics">
+						<span class="post-topics-label">🧭 所属专题 / Topics</span>
+						{postHubs.map((hub) => (
+							<a href={`/topics/${hub.slug}/`} class="post-topic-chip" title={hub.titleEn}>
+								<span aria-hidden="true">{hub.icon}</span> {hub.title.split('：')[0]}
+							</a>
+						))}
 					</div>
 				)}
 

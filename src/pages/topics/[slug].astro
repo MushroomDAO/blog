@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { DAILIES, HUBS, postMatchesHub, type TopicHub } from '../../data/topics';
+
+export async function getStaticPaths() {
+	return HUBS.map((hub) => ({ params: { slug: hub.slug }, props: { hub } }));
+}
+
+const { hub } = Astro.props as { hub: TopicHub };
+const posts = (await getCollection('blog'))
+	.filter((p) => postMatchesHub(p, hub))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const byId = new Map(posts.map((p) => [p.id, p]));
+const featured = hub.featured.map((id) => byId.get(id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+const featuredIds = new Set(featured.map((p) => p.id));
+const rest = posts.filter((p) => !featuredIds.has(p.id));
+
+// 按月分组，方便扫读，也给页面一个清晰的时间结构
+const groups = new Map<string, typeof rest>();
+for (const p of rest) {
+	const key = p.data.pubDate.toISOString().slice(0, 7);
+	groups.set(key, [...(groups.get(key) ?? []), p]);
+}
+
+const pageUrl = new URL(`/topics/${hub.slug}/`, Astro.site).toString();
+const latest = posts[0]?.data.pubDate;
+const otherHubs = HUBS.filter((h) => h.slug !== hub.slug);
+
+const ld = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: hub.title,
+		alternateName: hub.titleEn,
+		description: hub.description,
+		url: pageUrl,
+		inLanguage: ['zh-CN', 'en'],
+		...(latest ? { dateModified: latest.toISOString() } : {}),
+		about: hub.matchTags.slice(0, 8),
+		mainEntity: {
+			'@type': 'ItemList',
+			numberOfItems: posts.length,
+			itemListElement: [...featured, ...rest].slice(0, 50).map((p, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				url: new URL(`/blog/${p.id}/`, Astro.site).toString(),
+				name: p.data.title,
+			})),
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: '首页', item: new URL('/', Astro.site).toString() },
+			{ '@type': 'ListItem', position: 2, name: '专题', item: new URL('/topics/', Astro.site).toString() },
+			{ '@type': 'ListItem', position: 3, name: hub.title, item: pageUrl },
+		],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		'@id': `${pageUrl}#faq`,
+		mainEntity: hub.faq.flatMap((f) => [
+			{ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } },
+			{ '@type': 'Question', name: f.qEn, acceptedAnswer: { '@type': 'Answer', text: f.aEn } },
+		]),
+	},
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={hub.title} description={hub.description} titleEn={hub.titleEn} descriptionEn={hub.descriptionEn} />
+		{ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+		<style>
+			main { width: 960px; max-width: calc(100% - 2em); margin: 0 auto; padding: 2em 1em 3em; }
+			.crumbs { font-size: 0.85em; color: rgb(var(--gray)); margin-bottom: 1em; }
+			.crumbs a { color: inherit; }
+			h1 { font-size: 1.9em; line-height: 1.25; margin: 0 0 0.3em; }
+			.title-en { color: rgb(var(--gray)); margin: 0 0 1.2em; font-size: 1em; font-weight: 400; }
+			.summary {
+				border-left: 4px solid var(--accent);
+				background: rgba(var(--gray-light), 0.5);
+				padding: 1em 1.2em; border-radius: 0 10px 10px 0; margin: 0 0 0.6em; line-height: 1.7;
+			}
+			.summary-en { font-size: 0.92em; color: rgb(var(--gray-dark)); }
+			.meta { font-size: 0.85em; color: rgb(var(--gray)); margin: 0.8em 0 0; }
+			h2 { font-size: 1.3em; margin: 2.2em 0 0.8em; }
+			h3.month { font-size: 1em; color: rgb(var(--gray)); margin: 1.6em 0 0.4em; font-weight: 600; }
+			.featured { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1em; }
+			.f-card { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; border: 1px solid rgba(var(--gray), 0.25); text-decoration: none; color: inherit; }
+			.f-card:hover { border-color: var(--accent); }
+			.f-card img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
+			.f-body { padding: 0.8em 1em 1em; }
+			.f-title { font-weight: 700; margin: 0 0 0.4em; line-height: 1.4; }
+			.f-desc { font-size: 0.88em; color: rgb(var(--gray-dark)); margin: 0; line-height: 1.5; }
+			ul.posts { list-style: none; padding: 0; margin: 0; }
+			ul.posts li { padding: 0.55em 0; border-bottom: 1px dashed rgba(var(--gray), 0.25); }
+			ul.posts a { font-weight: 600; text-decoration: none; }
+			ul.posts a:hover { text-decoration: underline; }
+			ul.posts .d { font-size: 0.85em; color: rgb(var(--gray)); margin-top: 0.2em; line-height: 1.5; }
+			.faq h3 { font-size: 1.05em; margin: 1.3em 0 0.3em; }
+			.faq p { margin: 0 0 0.3em; line-height: 1.7; }
+			.faq .en { font-size: 0.92em; color: rgb(var(--gray-dark)); }
+			.more { display: flex; flex-wrap: wrap; gap: 0.6em; }
+			.more a { padding: 0.4em 0.9em; border-radius: 999px; border: 1px solid rgba(var(--gray), 0.35); text-decoration: none; color: inherit; font-size: 0.92em; }
+			.more a:hover { border-color: var(--accent); color: var(--accent); }
+			@media (max-width: 720px) { main { padding: 1em 0.5em 2em; } h1 { font-size: 1.5em; } }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<nav class="crumbs" aria-label="Breadcrumb"><a href="/">首页</a> › <a href="/topics/">🧭 专题</a> › {hub.title.split('：')[0]}</nav>
+			<h1><span aria-hidden="true">{hub.icon}</span> {hub.title}</h1>
+			<p class="title-en">{hub.titleEn}</p>
+
+			<div class="summary">
+				<p><strong>一句话结论</strong>：{hub.summary}</p>
+				<p class="summary-en"><strong>TL;DR</strong>: {hub.summaryEn}</p>
+			</div>
+			<p class="meta">
+				共 {posts.length} 篇 · {posts.length} articles
+				{latest && <> · 最近更新 <FormattedDate date={latest} /></>}
+			</p>
+
+			{featured.length > 0 && (
+				<section>
+					<h2>⭐ 必读 · Start Here</h2>
+					<div class="featured">
+						{featured.map((p) => (
+							<a class="f-card" href={`/blog/${p.id}/`}>
+								{p.data.heroImage && <Image src={p.data.heroImage} alt="" width={480} height={240} loading="lazy" />}
+								<div class="f-body">
+									<p class="f-title">{p.data.title}</p>
+									<p class="f-desc">{p.data.description}</p>
+								</div>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
+
+			<section>
+				<h2>📚 全部文章 · All Articles</h2>
+				{[...groups].map(([month, items]) => (
+					<>
+						<h3 class="month">{month}</h3>
+						<ul class="posts">
+							{items.map((p) => (
+								<li>
+									<a href={`/blog/${p.id}/`}>{p.data.title}</a>
+									<div class="d">{p.data.description}</div>
+								</li>
+							))}
+						</ul>
+					</>
+				))}
+			</section>
+
+			<section class="faq" id="faq">
+				<h2>❓ 常见问题 · FAQ</h2>
+				{hub.faq.map((f) => (
+					<>
+						<h3>{f.q}</h3>
+						<p>{f.a}</p>
+						<p class="en"><strong>{f.qEn}</strong> {f.aEn}</p>
+					</>
+				))}
+			</section>
+
+			<section>
+				<h2>🧭 其他专题 · More Topics</h2>
+				<div class="more">
+					{otherHubs.map((h) => <a href={`/topics/${h.slug}/`}>{h.icon} {h.title.split('：')[0]}</a>)}
+					{DAILIES.map((d) => <a href={d.href}>{d.icon} {d.title}</a>)}
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
