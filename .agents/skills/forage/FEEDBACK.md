@@ -1642,3 +1642,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-30 — Unkernel real Linux Wasm and size/boot scope
 - https://blog.mushroom.cv/blog/unkernel-linux-wasm-browser-size-boot-runtime-guide/；内核Wasm/用户ARM64kwemu分层，当前release单核11.27MiB/gzip4.11、镜像另计，不接受3.6MB完整系统口径。两次真实Node来宾base/Alpine启动与uname/文件/gzip/无网络/正常关机通过，128MiB来宾配置不是RSS或浏览器秒开基准；作者70ms/0.3s起点分别说明。MIT SDK与GPL内核分开，Wisp/下载/持久盘边界明确。全部1060旧路由及50旧输入保留，最终11202封面3小M，Blog/M2/KB/索引核验。
+
+## 2026-11-30 — Oil Book four-stage video workflow
+- https://blog.mushroom.cv/blog/oiloil-ai-video-four-skills-workflow-review/；原文归属Oil欧呦，公开四仓库核对与独立交接设计，不转载整篇。四个人职责不等于集合八项全自动包，MITskill/付费App分开；封面三画幅和EgoLite草稿分发说明。15项原覆盖逻辑+2项假页面守卫测试通过，无真实剪辑/识别/上传。主干先进origin再canonical部署，1061旧文章及55旧输入保留。公众号实际状态：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。Blog/KB/索引独立推进。
