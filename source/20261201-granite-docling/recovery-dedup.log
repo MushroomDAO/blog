@@ -1,0 +1,34 @@
+❌ Failed to get access token: Token error: {"errcode":40164,"errmsg":"invalid ip 223.204.85.45 ipv6 ::ffff:223.204.85.45, not in whitelist rid: 6b0ed66c-0d7e6e50-25e6d243"}
+⚠️  公众号账本没查成（Token error: {"errcode":40164,"errmsg":"invalid ip 223.204.85.45 ipv6 ::ffff:223.204.85.45, not in whitelist rid: 6b0ed66c-0d7e6e50-25e6d243"}）
+   本次结果不完整，别当成完整查重。
+账本：blog 1063 篇 + 公众号草稿箱 0 条 + 本地发布记录 1044 条 + MemPalace 4892 抽屉
+
+── 查：https://huggingface.co/ibm-granite/granite-docling-v2-500m
+   ❌ [BLOG  ] Granite Docling V2 500M：把页面变成可追溯的结构
+      一手源相同: ibm-granite/granite-docling-v2-500m
+   ❌ [知识库] --- name: Granite Docling V2 500M research and publication d
+      一手源相同: ibm-granite/granite-docling-v2-500m
+   ⚠️  [知识库] blog/general/project_granite-docling-v2-500m-doclang-|DocLan
+      标题相似度 33%
+   ⚠️  [知识库] blog/general/project_granite-docling-v2-500m-doclang-|DocLan
+      标题相似度 33%
+
+── 查：granite-docling-v2-500m
+   ❌ [BLOG  ] Granite Docling V2 500M：把页面变成可追溯的结构
+      正文出现实体名「granite-docling-v2-500m」
+   ❌ [知识库] # Granite Docling V2文档解析  **Summary**: IBM的Granite Docling V
+      正文出现实体名「granite-docling-v2-500m」
+   ❌ [知识库] --- name: Granite Docling V2 500M research and publication d
+      正文出现实体名「granite-docling-v2-500m」
+   ❌ [知识库] ME94.0%/20502pages supersedes webreader94.9%/16205cachedtabl
+      正文出现实体名「granite-docling-v2-500m」
+   ❌ [知识库] blog/general/project_granite-docling-v2-500m-doclang-|DocLan
+      正文出现实体名「granite-docling-v2-500m」
+   ❌ [知识库] # 🔗 来源：Hugging Face · ibm-grani  **Summary**: 🔗 来源：Hugging
+      正文出现实体名「granite-docling-v2-500m」
+   ❌ [知识库] blog/general/project_granite-docling-v2-500m-doclang-|DocLan
+      正文出现实体名「granite-docling-v2-500m」
+
+```dedup-result
+{"duplicate":true,"localLedgersRead":true,"wechatError":"Token error: {\"errcode\":40164,\"errmsg\":\"invalid ip 223.204.85.45 ipv6 ::ffff:223.204.85.45, not in whitelist rid: 6b0ed66c-0d7e6e50-25e6d243\"}"}
+```
