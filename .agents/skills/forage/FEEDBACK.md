@@ -1645,3 +1645,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-11-30 — Oil Book four-stage video workflow
 - https://blog.mushroom.cv/blog/oiloil-ai-video-four-skills-workflow-review/；原文归属Oil欧呦，公开四仓库核对与独立交接设计，不转载整篇。四个人职责不等于集合八项全自动包，MITskill/付费App分开；封面三画幅和EgoLite草稿分发说明。15项原覆盖逻辑+2项假页面守卫测试通过，无真实剪辑/识别/上传。主干先进origin再canonical部署，1061旧文章及55旧输入保留。公众号实际状态：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。Blog/KB/索引独立推进。
+
+## 2026-12-01 — Granite Docling V2 500M
+- https://blog.mushroom.cv/blog/granite-docling-v2-500m-doclang-local-guide/；按固定原始模型卡94.0%/20502页，不混用网页缓存94.9%。真实MacMPS FP32单英文页推理及DocLang/Markdown/JSON导出通过，无中文/复杂表格/坐标精度/速度内存测试。H100吞吐官方条件单列。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。KB和Blog分别推进。

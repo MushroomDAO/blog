@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "granite-docling-v2-500m-doclang-local-guide",
+    "query": "Granite Docling V2 500M 文档结构",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "granite-docling-v2-500m-doclang-local-guide",
+          "title": "Granite Docling V2 500M：把页面变成可追溯的结构",
+          "url": "/blog/granite-docling-v2-500m-doclang-local-guide/",
+          "language": "zh",
+          "excerpt": "Granite Docling V2 500M：把页面变成可追溯的结构 Granite Docling V2 500M把页面图像转换为保留位置、阅读顺序和表格结构的DocLang。核对模型卡、参数规模与官方吞吐条件，说明密度路由、特殊token解码和格式导出的接入约定，并区分本地验证与官方评测，帮助团队判断它适合放在文档入库流程的哪个位置，避免将小模型误解为低内存保证。 OCR 文档解析 本地AI RAG IBM Granite 它比普通OCR多做了什么？ 500M意味着多少内存？ 官方分数和速度应该怎样读？ 接入时，哪些设置容易丢结构？ 适合放在什么位",
+          "score": 0.7534659
+        },
+        {
+          "article_id": "knowhere-2-document-parsing-agentic-rag",
+          "title": "Knowhere 2.0：双通道文档解析 + 层级原生记忆，让 RAG 读懂文档结构",
+          "url": "/blog/knowhere-2-document-parsing-agentic-rag/",
+          "language": "zh",
+          "excerpt": "Knowhere 2.0：双通道文档解析 + 层级原生记忆，让 RAG 读懂文档结构 Knowhere，Ontos-AI出品，3.5k stars，2026-05-07开源。2026-09版本2.0上线双通道解析：Vision Page（视觉页面）+ Text Track（文本轨）融合为同一层级原生记忆模式，既保留文本结构精度，又让复杂PDF/PPT被视觉模型整页理解。支持超长PDF（数百页）和图纸集路由，输出结果绑定到文档、章节、源页、相关资产，天然适配Agentic RAG。 open-source rag document-parsing agen",
+          "score": 0.5799336
+        },
+        {
+          "article_id": "bento-office-suite-single-file-powerpoint-alternative-local-first",
+          "title": "Bento: A Whole Office Suite in One HTML File — a 560KB PowerPoint Alternative",
+          "url": "/blog/bento-office-suite-single-file-powerpoint-alternative-local-first/",
+          "language": "en",
+          "excerpt": "Bento: A Whole Office Suite in One HTML File — a 560KB PowerPoint Alternative Bento: A Full Office Suite in a Single HTML File — A 560KB PowerPoint Alternative Why This Design Is Radical Not a \"Stripped-Down PPT\" AI-Native Design Architecture Skeleton Roadmap A Design Question",
+          "score": 0.5372522
+        },
+        {
+          "article_id": "gsq-rco-non-uniform-gguf-quantization",
+          "title": "A 27B Model at 11.8GB, Task-Lossless: IST Austria Rebuilt GGUF Quantization With Two Papers' Worth of Method",
+          "url": "/blog/gsq-rco-non-uniform-gguf-quantization/",
+          "language": "en",
+          "excerpt": "A 27B Model at 11.8GB, Task-Lossless: IST Austria Rebuilt GGUF Quantization With Two Papers' Worth of Method Uniform quantization treats every tensor the same. GSQ-RCO doesn't — it uses gradient-based search to allocate precision by per-tensor sensitivity under a total size budge",
+          "score": 0.52577126
+        },
+        {
+          "article_id": "microsoft-trellis2-native-3d-generation-o-voxel-pbr",
+          "title": "TRELLIS.2：微软 4B 参数图像转 3D 生成模型，引入原生 O-Voxel 表示",
+          "url": "/blog/microsoft-trellis2-native-3d-generation-o-voxel-pbr/",
+          "language": "zh",
+          "excerpt": "TRELLIS.2：微软 4B 参数图像转 3D 生成模型，引入原生 O-Voxel 表示 微软开源的 4B 参数 3D 生成模型。引入 O-Voxel（无等值面约束的稀疏体素）解决复杂拓扑问题，支持开放曲面、非流形几何和内部封闭结构。H100 上 512³ 约 3 秒，1024³ 约 17 秒。支持完整 PBR 材质（颜色/粗糙度/金属度/透明度），MIT License，arXiv 2512.14692，当前 10.4k stars。 3D生成 微软 O-Voxel PBR材质 图像转3D 生成模型 Mycelium 核心创新：O-Voxel 表示 ",
+          "score": 0.50989294
+        },
+        {
+          "article_id": "ondine-rust-mermaid-compiler",
+          "title": "Ondine：Rust 重写 Mermaid，速度之外先看布局与体积口径",
+          "url": "/blog/ondine-rust-mermaid-compiler/",
+          "language": "zh",
+          "excerpt": "Ondine：Rust 重写 Mermaid，速度之外先看布局与体积口径 Ondine 用 Rust 把 Mermaid 文本编译为 SVG，可在构建时替文档网站完成解析与布局。本文定位仓库，拆解极小挂载代码与 WASM 编译器的区别，核对 33 类图、612 个向量的官方性能报告，解释热调用、冷启动和布局质量的不同问题，并给出 Markdown、Vite 与 Node 接入及迁移验收方法。 Ondine Mermaid Rust SVG Developer Tools Rust 重写，究竟换掉哪一段？ 210 字节，为什么不是完整 Mermaid 的替",
+          "score": 0.5077647
+        },
+        {
+          "article_id": "miles-v0-1-production-rl-post-training-sglang",
+          "title": "Miles v0.1：SGLang 团队填平学术 RL 和生产系统之间的鸿沟",
+          "url": "/blog/miles-v0-1-production-rl-post-training-sglang/",
+          "language": "zh",
+          "excerpt": "Miles v0.1：SGLang 团队填平学术 RL 和生产系统之间的鸿沟 SGLang 团队发布 Miles v0.1，生产级 LLM/VLM RL 后训练框架。全异步 RL、P2P RDMA 权重同步（万亿参数秒级更新）、TITO 消除 token 往返损耗、R3 修复 MoE 路由不一致、自动容错恢复——每块都是工业级设计。 RL post-training SGLang LLM open-source LMSYS 学术 RL 代码进生产，会在哪里翻车 架构：三层解耦 五个关键技术点 1. 全异步 RL 2. P2P RDMA 权重更新 3. T",
+          "score": 0.5062556
+        },
+        {
+          "article_id": "deepseek-v41-flash-1017-uncensored-fp8-teardown",
+          "title": "DeepSeek-V4.1-Flash 去审查版拆解：HarmBench 100% 顺从的代价是 MMLU 掉 3.86pp，510GB 的 Mac 门槛",
+          "url": "/blog/deepseek-v41-flash-1017-uncensored-fp8-teardown/",
+          "language": "zh",
+          "excerpt": "DeepSeek-V4.1-Flash 去审查版拆解：HarmBench 100% 顺从的代价是 MMLU 掉 3.86pp，510GB 的 Mac 门槛 dealignai 发布的 DeepSeek-V4.1-Flash-1017 去审查 FP8 版（MIT，3808 下载、265 likes，2026-10-18 创建）自报 HarmBench-320 全部顺从、MMLU 抽样 87.63% 降到 83.77%。但模型卡不披露消融方法，基线来自另一套服务栈，磁盘 510GB、仅在 4×H200 上验证，Mac 跑不了这个版本。 DeepSeek 消融",
+          "score": 0.50619805
+        },
+        {
+          "article_id": "leann-rag-97-percent-storage-savings-graph-recompute",
+          "title": "LEANN：省掉 97% 向量存储，让 RAG 跑在本地设备上",
+          "url": "/blog/leann-rag-97-percent-storage-savings-graph-recompute/",
+          "language": "zh",
+          "excerpt": "LEANN：省掉 97% 向量存储，让 RAG 跑在本地设备上 Berkeley 出品的 MLsys2026 最佳论文，用图结构+按需重计算替代全量向量存储，6GB 索引 6000 万文本块（传统方案需 201GB），支持 PDF/邮件/微信/浏览器历史/Claude 对话等全个人数据，零遥测本地运行，Stars 12913。 RAG 向量数据库 本地AI 隐私 开源 MLsys 核心技术：图结构 + 按需重计算 两种索引后端 数据源覆盖范围 Benchmark 数据 安装与使用 为什么这件事重要",
+          "score": 0.505339
+        },
+        {
+          "article_id": "needle2-cactus-compute-45m-tool-calling-tiny-device-foundation-model",
+          "title": "needle2-cactus-compute-45m-tool-calling-tiny-device-foundation-model",
+          "url": "/blog/needle2-cactus-compute-45m-tool-calling-tiny-device-foundation-model/",
+          "language": "en",
+          "excerpt": "needle2-cactus-compute-45m-tool-calling-tiny-device-foundation-model Needle 2 (GitHub: cactus-compute/needle, ⭐9,593, Apache-2.0) is a 45M-parameter on-device foundation model from Cactus Compute — 14MB single binary, 28MB RAM, purpose-built for tool calling, device control, and ",
+          "score": 0.50277996
+        }
+      ]
+    }
+  }
+]
