@@ -10,6 +10,7 @@ updatedDate: "2026-12-01"
 category: "Tech-News"
 tags: ["OCR", "文档解析", "本地AI", "RAG", "IBM Granite"]
 heroImage: "../../assets/images/granite-docling-v2-500m-doclang-local-guide-banner.jpg"
+lastPublishedAt: "2026-12-01T13:04:33Z"
 ---
 
 > **一句话结论**：Granite Docling V2 500M把页面图像变成保留阅读顺序、位置和表格结构的DocLang，适合给本地文档流水线增加一个结构化入口。它不是通用问答模型；选型时应同时检查结构保留、部署依赖和自己的文档样本。
