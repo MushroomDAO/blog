@@ -1,0 +1,21 @@
+{
+  "model": "ibm-granite/granite-docling-v2-500m",
+  "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "scope": "one generated English page, greedy inference and DocLang export; not a benchmark",
+  "torch": "2.14.0",
+  "transformers": "5.23.0",
+  "snapshot": "/Users/jason/.cache/huggingface/hub/models--ibm-granite--granite-docling-v2-500m/snapshots/54ee27705cf09546fe711a6641a30fc65db52bf9",
+  "device": "mps",
+  "fineRoute": false,
+  "outputTokens": 34,
+  "expectedTextFound": {
+    "Local document check": true,
+    "Invoice 42": true,
+    "123.45 USD": true
+  },
+  "terminatedWithinBudget": true,
+  "exportSucceeded": true,
+  "status": "passed",
+  "checkedAt": "2026-12-01T13:01:29.550071+00:00"
+}
