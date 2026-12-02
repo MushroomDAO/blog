@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-02T01:22:55.118217+00:00",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "gsm7 hello",
+      "passed": true
+    },
+    {
+      "name": "ucs2 Chinese",
+      "passed": true
+    },
+    {
+      "name": "8bit concat header",
+      "passed": true
+    },
+    {
+      "name": "16bit concat header",
+      "passed": true
+    },
+    {
+      "name": "empty",
+      "passed": true
+    },
+    {
+      "name": "invalid hex",
+      "passed": true
+    },
+    {
+      "name": "wrong TPDU type",
+      "passed": true
+    },
+    {
+      "name": "truncated UCS2",
+      "passed": true
+    },
+    {
+      "name": "8bit data not text",
+      "passed": true
+    }
+  ],
+  "method": "host shared library, original full pdu.c and headers, verbatim util_hex_val; independently constructed synthetic SMS-DELIVER fixtures",
+  "scope": "No ESP-IDF firmware build, radio/SIM/eSIM/assembler/HTTP delivery/reliability test",
+  "compileCommand": [
+    "cc",
+    "-shared",
+    "-fPIC",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-I/Users/jason/Dev/mycelium/blog/source/20261202-sms-forwarding/upstream/idf/components/modem/include",
+    "-I/Users/jason/Dev/mycelium/blog/source/20261202-sms-forwarding/upstream/idf/components/core/include",
+    "/Users/jason/Dev/mycelium/blog/source/20261202-sms-forwarding/upstream/idf/components/modem/src/pdu.c",
+    "/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/sms-pdu-host-hl29jmf5/hex.c",
+    "-o",
+    "/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/sms-pdu-host-hl29jmf5/pdu.dylib"
+  ]
+}
