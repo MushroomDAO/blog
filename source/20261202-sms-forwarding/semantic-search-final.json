@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "sms-forwarding-esp32-ml307-local-notification-guide",
+    "query": "短信转发 ESP32 ML307 eSIM",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "sms-forwarding-esp32-ml307-local-notification-guide",
+          "title": "sms_forwarding：用小硬件接短信，WiFi负责送达",
+          "url": "/blog/sms-forwarding-esp32-ml307-local-notification-guide/",
+          "language": "zh",
+          "excerpt": "sms_forwarding：用小硬件接短信，WiFi负责送达 sms_forwarding用ESP32-C3和ML307接收手机卡短信，再通过WiFi发送到邮件或推送平台。核对MIT许可、ESP-IDF主线、硬件与服务成本，以及设备端eSIM管理和电脑端lpac下载的分工；结合九个主机解码样本，说明实际验证范围和首次烧录、旧设备升级、管理入口与通知送达的边界。 开源硬件 ESP32 短信转发 eSIM 物联网 这套小硬件替代了什么？ “不需要服务器”，是不是完全不依赖云？ eSIM为什么还要一台电脑？ 上手时，哪些选择会影响现有数据？ 我们实际验证到了",
+          "score": 0.7328682
+        },
+        {
+          "article_id": "espica32-kiwisdr-wifi-radio-build-review",
+          "title": "ESPica32：把远方KiwiSDR装进ESP32旋钮收音机",
+          "url": "/blog/espica32-kiwisdr-wifi-radio-build-review/",
+          "language": "zh",
+          "excerpt": "ESPica32：把远方KiwiSDR装进ESP32旋钮收音机 ESPica32让ESP32通过Wi-Fi控制远方KiwiSDR并播放音频。本文核对作者源码包、OLED与功放接线、Arduino版本和ADPCM缓冲设计，解释四块模块之外的采购需求、嵌套旧代码和首次配网步骤，记录8192样本解码比较与缓冲断言结果，并区分作者跨国收听报告、本机辅助验证与仍待实板确认的能力。 ESPica32 ESP32 KiwiSDR DIY硬件 网络收音机 ESP32 究竟接收什么，为什么能听远方？ 四块模块够吗？完整材料与接线 下载包里为什么有两套项目？如何开始复现？ ",
+          "score": 0.558015
+        },
+        {
+          "article_id": "motonav-round-screen-navigation",
+          "title": "MotoNav：Android 手机配 ESP32-S3 圆屏，自己做一个导航副屏",
+          "url": "/blog/motonav-round-screen-navigation/",
+          "language": "zh",
+          "excerpt": "MotoNav：Android 手机配 ESP32-S3 圆屏，自己做一个导航副屏 MotoNav 将 Android 手机的定位、算路、地图与天气信息连接到 ESP32-S3 圆屏。本文核对支持板型、蓝牙分工、个人打包与签名、地图天气凭据、非商业许可及展示素材性质，并记录三组纯 Java 逻辑检查的实际结果，说明为什么源码可见不等于允许商用、桌面演示也不等于道路验证，帮助爱好者判断复现门槛。 MotoNav ESP32-S3 Android 嵌入式 导航 小圆屏自己导航，还是手机的副屏？ 支持什么硬件，有哪些可见功能？ 为什么打包之前，先理解包名和签名",
+          "score": 0.5429691
+        },
+        {
+          "article_id": "lr2021-esp32-adsb-receiver-analysis",
+          "title": "ESP32 LoRa板真能收飞机信号？拆解W12与LR2021的ADS-B实验",
+          "url": "/blog/lr2021-esp32-adsb-receiver-analysis/",
+          "language": "zh",
+          "excerpt": "ESP32 LoRa板真能收飞机信号？拆解W12与LR2021的ADS-B实验 thefatmoop用W12的ESP32-S3与LR2021实现本地1090MHz ADS-B接收，但它不是任意LoRa板刷固件就能复现。本文核对Hackaday、芯片资料和代码，解释带外接收、SAW滤波改造、Manchester解码、CRC与CPR、作者报告的150海里距离，并给出硬件选型、软件测试和对照验收方法。 ADS-B ESP32-S3 LR2021 LoRa 开源硬件 无线电 它是真接收，还是从航班网站拉数据？ 飞机并没有使用LoRa，为什么LoRa芯片能帮忙？ ",
+          "score": 0.53105605
+        },
+        {
+          "article_id": "opentoys-esp32-mac-local-ai-voice-toy-whisper-qwen3-tts-mlx",
+          "title": "opentoys-esp32-mac-local-ai-voice-toy-whisper-qwen3-tts-mlx",
+          "url": "/blog/opentoys-esp32-mac-local-ai-voice-toy-whisper-qwen3-tts-mlx/",
+          "language": "en",
+          "excerpt": "opentoys-esp32-mac-local-ai-voice-toy-whisper-qwen3-tts-mlx akdeb/OpenToys is the local-first version of ElatoAI: ESP32-S3 as the hardware terminal, Apple Silicon Mac handles all inference (Whisper Turbo ASR + Qwen3-TTS/Chatterbox + MLX LLMs) over WebSocket via the toy's own WiFi",
+          "score": 0.5253291
+        },
+        {
+          "article_id": "moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota",
+          "title": "MOSS-Transcribe-Diarize 0.9B：端到端多说话人转写+说话人分离，一个模型搞定，INTERSPEECH 2026 冠军",
+          "url": "/blog/moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota/",
+          "language": "zh",
+          "excerpt": "MOSS-Transcribe-Diarize 0.9B：端到端多说话人转写+说话人分离，一个模型搞定，INTERSPEECH 2026 冠军 OpenMOSS 开源的 MOSS-Transcribe-Diarize 0.9B（1.5K stars），SOTA 端到端音频理解模型，一个模型同时完成长音频多说话人转写、说话人分离（diarization）、精确时间戳和声学事件标注。架构：Qwen3-0.6B 解码器 + Whisper-Medium 编码器 + 4x 时序合并 MLP 桥接。支持 50+ 语言。输出格式 [时间戳][S01]文本[时间戳]。",
+          "score": 0.5091244
+        },
+        {
+          "article_id": "ruview-wifi-densepose-esp32-through-wall-sensing-pose-breathing-heart-rate",
+          "title": "RuView：9.4 万星的 WiFi DensePose，不开摄像头隔墙感知呼吸和心率，姿态追踪数字请打折",
+          "url": "/blog/ruview-wifi-densepose-esp32-through-wall-sensing-pose-breathing-heart-rate/",
+          "language": "zh",
+          "excerpt": "RuView：9.4 万星的 WiFi DensePose，不开摄像头隔墙感知呼吸和心率，姿态追踪数字请打折 ruvnet/RuView，MIT，Rust，94K stars。ESP32-S3 读取 CSI 信号，实现隔墙人体感知：存在检测 82.3%、呼吸 6-30 BPM、心跳 40-120 BPM 均经验证；但宣传中的 17 关键点姿态追踪 PCK@20 实测仅 3%（目标 35%），92.9% 准确率数字已撤回。完整拆解学术源头、技术管道、硬件需求和隐私风险。 WiFi-sensing CSI ESP32 pose-estimation priv",
+          "score": 0.4824172
+        },
+        {
+          "article_id": "tencent-hunyuanmt-hy-mt15-translation-model",
+          "title": "Bombshell: Tencent's 440MB HunyuanMT Beats Qwen3-32B in Translation Quality",
+          "url": "/blog/tencent-hunyuanmt-hy-mt15-translation-model/",
+          "language": "en",
+          "excerpt": "Bombshell: Tencent's 440MB HunyuanMT Beats Qwen3-32B in Translation Quality Tencent open-sources HunyuanMT (Hy-MT 1.5). Compressed via AngelSlim to just 440MB, it outperforms Qwen3-32B (65GB) on FLORES-200 XCOMET translation benchmarks across 33 languages. Runs fully offline on m",
+          "score": 0.48007315
+        },
+        {
+          "article_id": "decision30-multimodal-system-one",
+          "title": "Decision 3.0：让文字、图片和视频直接进入决策接口",
+          "url": "/blog/decision30-multimodal-system-one/",
+          "language": "zh",
+          "excerpt": "Decision 3.0：让文字、图片和视频直接进入决策接口 Decision 3.0 将文本、JSON、图片和视频接入 System One 决策接口，返回选项概率而不生成长回答。本文核对六个规格的官方模型卡与推理代码，区分请求与前向计算，更新 Jev 0.3.2 评测与 MI325X 延迟，并分析小模型的泛化边界、视频采样限制、服务吞吐和内存代价，给出业务验证的接入路径。 Decision 3.0 vLLM Semantic Router System One 多模态 决策模型 开源 不生成回答，具体怎样得到决策？ 六个规格怎样比较？ 文字、图片、视",
+          "score": 0.47599313
+        },
+        {
+          "article_id": "chat-on-steroids-chatgpt-local-mcp-multi-agent",
+          "title": "Chat on Steroids：给 ChatGPT 装上本地 MCP + 多 Worker，在浏览器里跑 Codex 风格工作流",
+          "url": "/blog/chat-on-steroids-chatgpt-local-mcp-multi-agent/",
+          "language": "zh",
+          "excerpt": "Chat on Steroids：给 ChatGPT 装上本地 MCP + 多 Worker，在浏览器里跑 Codex 风格工作流 Chat on Steroids（totec448-spec/chat-on-steroids），MIT，3900+ stars，TypeScript Electron 桌面应用。给 ChatGPT 接上本地 MCP 服务器，让它直接读写文件、跑终端命令、控制桌面，同时支持多 Worker 并行分任务、Goal/Loop 自动继续、Compact & Resume 跨对话续命。核心原理是 Chrome 扩展自动化 ChatG",
+          "score": 0.4750811
+        }
+      ]
+    }
+  }
+]

@@ -1648,3 +1648,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-01 — Granite Docling V2 500M
 - https://blog.mushroom.cv/blog/granite-docling-v2-500m-doclang-local-guide/；按固定原始模型卡94.0%/20502页，不混用网页缓存94.9%。真实MacMPS FP32单英文页推理及DocLang/Markdown/JSON导出通过，无中文/复杂表格/坐标精度/速度内存测试。H100吞吐官方条件单列。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。KB和Blog分别推进。
+
+## 2026-12-02 — Hardware SMS forwarding
+- https://blog.mushroom.cv/blog/sms-forwarding-esp32-ml307-local-notification-guide/；ESP32-C3/ML307、蜂窝接收和WiFi推送分工。9个合成PDU主机解码样本通过，无硬件/拼接器/送达/长期运行测试。MIT与eSIM电脑端下载、旧设备NVS升级边界写清。JinaReader抓取，agent-reach未安装如实记录。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。Blog、KB、索引独立推进。
