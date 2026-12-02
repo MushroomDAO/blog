@@ -10,6 +10,7 @@ updatedDate: "2026-12-02"
 category: "Tech-News"
 tags: ["开源硬件", "ESP32", "短信转发", "eSIM", "物联网"]
 heroImage: "../../assets/images/sms-forwarding-esp32-ml307-local-notification-guide-banner.jpg"
+lastPublishedAt: "2026-12-02T01:29:04Z"
 ---
 
 > **一句话结论**：sms_forwarding把一张手机卡留在ESP32-C3与ML307组成的小设备里，用WiFi把收到的短信送往邮件或推送平台。适合减少备用手机的挂机负担，但它仍需要供电、信号、网络与自己的接收通道，eSIM下载也有电脑端分工。
