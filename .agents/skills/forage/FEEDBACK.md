@@ -1660,3 +1660,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-03 — Forma agent 3D modeling
 - https://blog.mushroom.cv/blog/forma-agent-3d-modeling-wasm-mcp-cad-boundaries/；GPL-3.0-or-later，多面体建模/CLI/WASM/MCP，faceted STEP与完整CAD、Blender分清。原npm4组与4配方通过，Rust调试22pass1阈值fail保留，优化release24pass。五孔法兰WTok/NM0/B0/g5及截面6环，导出七格式与回滚通过；无作者速度/多模型对战复现。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。
+
+## 2026-12-03 — Microsoft FreeHand harness
+- https://blog.mushroom.cv/blog/freehand-model-managed-context-bash-agent-harness/；MIT，单bash/模型自管上下文/计量，默认无沙箱审批，可信项目加载和撤销边界分清，可选自动压缩默认关闭。4个原测试文件51pass1skip(Harbor)，假模型服务但真实shell/文件/上下文/MCP/undo；无真实付费模型或跑分复现，作者弱模型反向结果并列。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。
