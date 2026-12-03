@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=cinderwatch-offline-tower-defense-ai-balance-review
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Cinderwatch：自动塔防与AI调参」(21 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 7.585 seconds
+  ✓ route built: /blog/cinderwatch-offline-tower-defense-ai-balance-review/
+[3/5] committing article to git…
+[main 851d6582] feat(blog): publish cinderwatch-offline-tower-defense-ai-balance-review
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   193f3cb6..851d6582  main -> main
+  ✓ 已进 origin/main @ 851d6582
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1073 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 851d6582
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://cd2b1190.blog-mushroom.pages.dev
+✅ 部署完成 @ 851d6582
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/cinderwatch-offline-tower-defense-ai-balance-review/ → 200
+[4.7] updating semantic search index for cinderwatch-offline-tower-defense-ai-balance-review…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/cinderwatch-offline-tower-defense-ai-balance-review/

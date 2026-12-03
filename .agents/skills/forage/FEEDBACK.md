@@ -1654,3 +1654,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-03 — Casmo tree.js procedural forests
 - https://blog.mushroom.cv/blog/treejs-procedural-forest-webgpu-baked-export-guide/；MIT，种子/定义/版本一起保存；WebGPURenderer与经典WebGLRenderer分开，WebGL2回退不支持森林LOD优化，烘焙glTF为静态。5个原有测试文件101项通过，Chrome+SwiftShader软件WebGL2原始示例绘制/季节几何ID/GLB导出重载/旧渲染器报错检查通过；未测硬件WebGPU/LOD/手机/R3F/FPS。Jina抓取，agent-reach缺失如实说明。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。
+
+## 2026-12-03 — Cinderwatch offline tower defense
+- https://blog.mushroom.cv/blog/cinderwatch-offline-tower-defense-ai-balance-review/；MIT，单HTML内联three.js，规则指挥官与创作模型归因分开。原构建字节匹配；软件WebGL离线上下文十项断言通过，手机模拟横竖屏查看通过，无真实手机/性能/平衡性实验；固定种子比较是后续建议。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。

@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "cinderwatch-offline-tower-defense-ai-balance-review",
+    "query": "Kevin Ngo Cinderwatch 离线 塔防",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "cinderwatch-offline-tower-defense-ai-balance-review",
+          "title": "Cinderwatch：离线塔防能自玩，AI调参如何验？",
+          "url": "/blog/cinderwatch-offline-tower-defense-ai-balance-review/",
+          "language": "zh",
+          "excerpt": "Cinderwatch：离线塔防能自玩，AI调参如何验？ Cinderwatch 是 Kevin Ngo 开源的单文件三维塔防，支持离线游玩、规则指挥官自动建塔和玩家随时接管。我们核对 MIT 源码、五种地域及固定种子重放，检查本地构建、离线启动和键盘交互，区分 AI 辅助创作与游戏运行逻辑，说明为什么参数改动是否更平衡，需要同条件的多种子对照和真人试玩。 ai编程 开源游戏 Cinderwatch three.js 程序化生成 Cinderwatch 是什么，打开后怎么玩？ 游戏里的 AI，是在线大模型吗？ 我们实际检查了什么？ 为什么改几个参数，不能",
+          "score": 0.6067196
+        },
+        {
+          "article_id": "agent-egress-firewall-pipelock-rate-limit-kill-switch",
+          "title": "AI Agent 需要出站防火墙：RubyGems 被攻击、订位 Agent 被 Resy 封号之后，我们实测了 Pipelock",
+          "url": "/blog/agent-egress-firewall-pipelock-rate-limit-kill-switch/",
+          "language": "zh",
+          "excerpt": "AI Agent 需要出站防火墙：RubyGems 被攻击、订位 Agent 被 Resy 封号之后，我们实测了 Pipelock 研究者认为 OpenAI 测试中的 Agent 5 月往 RubyGems 上传了数百个恶意包（RubyGems 官方称无法确定是否出自 AI Agent），一个订位 Agent 按当事人贴出的日志每小时约 200 次请求，让用户被 Resy 封号。我们在 Mac mini 上实测开源出站防火墙 Pipelock v3.5.0：域名白名单、每域名每分钟限速（第 6 次请求起返回 429）和 kill switch 都有效；但",
+          "score": 0.48649547
+        },
+        {
+          "article_id": "neo-chat-local-first-encrypted-sync-mcp-rag-workspace",
+          "title": "Neo Chat：本地优先的 AI 聊天工作台，把「加密跨设备同步」这个硬骨头啃下来了",
+          "url": "/blog/neo-chat-local-first-encrypted-sync-mcp-rag-workspace/",
+          "language": "zh",
+          "excerpt": "Neo Chat：本地优先的 AI 聊天工作台，把「加密跨设备同步」这个硬骨头啃下来了 调研开源项目 Neo Chat：Next.js 16 + React 19 构建的本地优先 AI 聊天工作台，聊天记录/技能/插件配置/记忆/搜索索引/文件默认全部留在浏览器本地，服务端只做受控代理。v2.4.0 新增可选端到端加密的个人保险库，通过 WebDAV 或 S3/MinIO 做跨设备同步，恢复密钥、凭据、本地基线、搜索缓存、向量都不会进远程对象或 ZIP。同时支持多模型供应商、远程 MCP 服务器发现安装、本地 stdio 桥接、参数化 Skill、混合词",
+          "score": 0.4855214
+        },
+        {
+          "article_id": "hermes-agent-nous-research-self-improving-skill-loop",
+          "title": "Hermes Agent 调研：不是套壳，是一整套会自我进化的 Agent 运行时",
+          "url": "/blog/hermes-agent-nous-research-self-improving-skill-loop/",
+          "language": "zh",
+          "excerpt": "Hermes Agent 调研：不是套壳，是一整套会自我进化的 Agent 运行时 调研 Nous Research 开源的 Hermes Agent：MIT 协议、23 万+ star。核心卖点是「闭环学习」——从任务经验里自动生成技能、技能在使用中自我改进、周期性提醒自己沉淀记忆、跨会话检索过往对话。内置 cron 调度支持自然语言定时任务无人值守运行，7 种终端后端支持从 5 美元 VPS 到 Serverless 休眠唤醒，跨 Telegram/Discord/Slack/WhatsApp/Signal 单网关接入。本文从两条小红书线索一路查到这",
+          "score": 0.47570923
+        },
+        {
+          "article_id": "worldmonitor-elie-habib-palantir-gotham-open-source-alternative-3d-globe",
+          "title": "World Monitor：一个人几天做出 Palantir 战情室的开源平替，78K stars",
+          "url": "/blog/worldmonitor-elie-habib-palantir-gotham-open-source-alternative-3d-globe/",
+          "language": "zh",
+          "excerpt": "World Monitor：一个人几天做出 Palantir 战情室的开源平替，78K stars Elie Habib 独自开源了 World Monitor（koala73/worldmonitor），一个对标 Palantir Gotham 政府级战情室的实时全球情报仪表盘。3D 地球仪、500+ 新闻源、15 类 AI 摘要、本地 Ollama 无 API Key，AGPL-3.0。78K stars，Tauri 桌面应用，6 个主题变体。 情报仪表盘 开源 Palantir平替 3D地球 AI摘要 Ollama Tauri Mycelium 核",
+          "score": 0.47325632
+        },
+        {
+          "article_id": "kimi-agentenv-firecracker-sandbox-rl-training-infrastructure-kimi-k3",
+          "title": "Kimi AgentENV：驱动 Kimi K3 RL 训练的 Firecracker 沙箱基础设施深度拆解",
+          "url": "/blog/kimi-agentenv-firecracker-sandbox-rl-training-infrastructure-kimi-k3/",
+          "language": "zh",
+          "excerpt": "Kimi AgentENV：驱动 Kimi K3 RL 训练的 Firecracker 沙箱基础设施深度拆解 kvcache-ai 开源的 AgentENV（AENV）是 Kimi K3 Agentic RL 训练的底层沙箱平台，基于 Firecracker microVM + overlaybd + ublk，实现 50ms 启动/恢复、100ms 快照和运行时 Fork，并提供 E2B 兼容 API。MIT 开源，Rust 实现，可自托管替代 E2B。 一、AgentENV 解决的问题 二、技术架构：四层设计 1. Firecracker micro",
+          "score": 0.47143027
+        },
+        {
+          "article_id": "cli-zoo-otter-wren-tmux-ai-coding-workflow-shell-tools",
+          "title": "cli-zoo：otter 一条命令拉起 tmux 工位，wren 两行实时显示 token 消耗",
+          "url": "/blog/cli-zoo-otter-wren-tmux-ai-coding-workflow-shell-tools/",
+          "language": "zh",
+          "excerpt": "cli-zoo：otter 一条命令拉起 tmux 工位，wren 两行实时显示 token 消耗 模型大家都在用同一批，差距在工位上。Spoon94 的 cli-zoo 收了两只小动物：otter 用一条命令把 Claude Code / tmux / yazi / nvim / lazygit 拼成整洁的开发会话，wren 在状态栏实时显示 token 用量、缓存命中率、上下文占用。 shell tmux developer-tools claude-code open-source workflow otter：一条命令拉起整个 AI 开发会话 w",
+          "score": 0.47137994
+        },
+        {
+          "article_id": "tnk-zero-trust-sandbox-local-llm-agent",
+          "title": "tnk：给本地 LLM 和 AI Coding Agent 配一个零信任沙箱，而不是又一个推理引擎",
+          "url": "/blog/tnk-zero-trust-sandbox-local-llm-agent/",
+          "language": "zh",
+          "excerpt": "tnk：给本地 LLM 和 AI Coding Agent 配一个零信任沙箱，而不是又一个推理引擎 调研开源项目 tnk（tappunk/tnk）：Rust 写的每项目零信任沙箱 VM，用 Lima 给本地 LLM 和 AI coding agent 提供隔离，只挂载项目工作区、屏蔽宿主密钥。MIT 协议，目前 3 star，标注为 experimental。它自己不管推理引擎（不是 Ollama/llama.cpp 的替代品），只解决\"agent 跑 shell 命令、装包、连网络时，宿主机能不能不被牵连\"这一个问题——这正是本站之前写本地 agent",
+          "score": 0.4671197
+        },
+        {
+          "article_id": "openclaw-gateway-unattended-multi-agent-orchestration",
+          "title": "多 Agent 无人值守跑 4 天做了什么：OpenClaw 网关架构拆解",
+          "url": "/blog/openclaw-gateway-unattended-multi-agent-orchestration/",
+          "language": "zh",
+          "excerpt": "多 Agent 无人值守跑 4 天做了什么：OpenClaw 网关架构拆解 小红书上有人晒出用多 Agent 无人值守跑了 4 天、重构 14 万行代码的实录。真正的问题不是「能不能跑」，是「凭什么敢让它跑 4 天不看」——答案在 OpenClaw（38.8 万 star）的网关架构里：可信网关/不可信执行分离、失败即拒绝的确定性策略、10 分钟 TTL 的一次性凭证、崩溃循环断路器。 OpenClaw 多Agent编排 无人值守 Agent Gateway 开源 先说清楚问题是什么 什么让无人值守多天运行是安全的，而不是一场赌博？ 一个容易被忽略的关键",
+          "score": 0.4579889
+        },
+        {
+          "article_id": "munder-difflin-multi-agent-harness-claude-codex-local-first",
+          "title": "Munder Difflin：本地优先多 Agent Harness，把 Claude Code / Codex / Grok 包成一群克隆员工",
+          "url": "/blog/munder-difflin-multi-agent-harness-claude-codex-local-first/",
+          "language": "zh",
+          "excerpt": "Munder Difflin：本地优先多 Agent Harness，把 Claude Code / Codex / Grok 包成一群克隆员工 Munder Difflin（MIT，3888 stars，Electron+React+TypeScript）是一个本地多 Agent Harness 桌面应用，把 Claude Code、OpenAI Codex、xAI Grok、Kimi Code、Qwen、GitHub Copilot CLI 等 12 种 CLI 包成真实 PTY 进程，用像素风 The Office 场景可视化——每个 Agent ",
+          "score": 0.45741773
+        }
+      ]
+    }
+  }
+]
