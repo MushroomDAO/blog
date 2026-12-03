@@ -1,0 +1,97 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling smallvec v1.16.6
+   Compiling forma-core v0.4.2 (/private/tmp/forma-20261203/crates/forma-core)
+   Compiling forma-lang v0.4.2 (/private/tmp/forma-20261203/crates/forma-lang)
+   Compiling forma-mcp v0.4.2 (/private/tmp/forma-20261203/crates/forma-mcp)
+   Compiling forma-cli v0.4.2 (/private/tmp/forma-20261203/crates/forma-cli)
+    Finished `release` profile [optimized] target(s) in 11.40s
+     Running unittests src/main.rs (target/release/deps/forma-df124d453d32c3f5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/forma_core-c0eea0c5b9345e06)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/clearance_fit.rs (target/release/deps/clearance_fit-208356edae594921)
+
+running 5 tests
+test contact_coplanar_and_positive_gap ... ok
+test contained_islands_are_independent_of_order ... ok
+test transverse_face_piercing_has_a_shared_witness ... ok
+test empty_mesh_has_no_contact ... ok
+test translated_boxes_agree_with_analytical_distance ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fuzz_invariants.rs (target/release/deps/fuzz_invariants-b3b5180f5afcc0a9)
+
+running 3 tests
+test test_deterministic_byte_identical_glb_replay ... ok
+test test_strict_transactional_fuzz_100_percent_watertight ... ok
+test test_10000_fuzzed_modeling_operations_zero_crashes_zero_nans ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s
+
+     Running tests/kernel_tests.rs (target/release/deps/kernel_tests-079c4b41448d1d67)
+
+running 15 tests
+test test_coplanar_union_exact_watertight ... ok
+test test_glb_yup_roundtrip_legacy_compat_and_import_fixes ... ok
+test test_bevel_xy_clamping_solidify_guard_and_bvh_self_intersection ... ok
+test test_semantic_selectors_extrude_inset_subsurf ... ok
+test test_transactional_checkpoint_and_rollback ... ok
+test test_ergonomics_radial_axis_disjoint_array_caps_and_high_segs ... ok
+test test_v04_step_blueprint_svg_sweep_and_text3d ... ok
+test test_chained_top_and_bottom_rim_bevel_matches_outer_rim ... ok
+test test_v03_pipe_loft_thread_creased_subsurf_and_3mf_export ... ok
+test test_pbr_materials_spatial_queries_and_headless_png_renderer ... ok
+test test_issue_1_strict_patterns_zero_vol_and_scale_invariant_csg ... ok
+test test_issue_5_rim_breaking_scallop_cuts ... ok
+test test_all_12_benchmark_geometries_and_export ... ok
+test test_issues_10_11_twisted_loft_shell_cut_and_scale_invariant_vol ... ok
+test test_batch_hole_rows_8_to_20_holes_all_scales ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running unittests src/lib.rs (target/release/deps/forma_lang-e5751408255dd8cc)
+
+running 1 test
+test tests::test_issue_2_unknown_kwargs_and_clamp_warnings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/forma_mcp-f7e139ae929d8de7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests forma_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests forma_lang
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-12-03T08:21:59.392Z",
+  "sourcePin": "2d6fa78ad0f27eba6f03ef04ba0444c97ddd0a7c",
+  "runtime": "Node26.10.0 macOS arm64, bundled WASM; no GPU or native speed benchmark",
+  "observation": {
+    "ok": true,
+    "elapsed_ms": 0,
+    "parts": {
+      "flange": {
+        "verts": 330,
+        "edges": 1014,
+        "faces": 676,
+        "tris": 676,
+        "euler": -8,
+        "genus": 5,
+        "watertight": true,
+        "consistent_winding": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 2.575710969548386,
+        "volume": 2.575710969548386,
+        "surface_area": 21.442413036397205,
+        "bbox_min": [
+          -2,
+          -1,
+          -0.2
+        ],
+        "bbox_max": [
+          2,
+          1,
+          0.2
+        ],
+        "size": [
+          4,
+          2,
+          0.4
+        ],
+        "tags": {
+          "back": 2,
+          "bottom": 174,
+          "front": 2,
+          "left": 2,
+          "right": 2,
+          "side": 320,
+          "top": 174
+        }
+      }
+    },
+    "diff": "+flange (vol=2.576)",
+    "warnings": [],
+    "text": "OK [0.00ms] parts=1\n- flange: V=330 F=676 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(174) front(2) left(2) right(2) side(320) top(174)\ndiff: +flange (vol=2.576)\nquery: section(part, z=0.000): loops=6 area=6.4393 perim=21.4096 xy=[-2.000,-1.000]..[2.000,1.000] size=[4.000,2.000]"
+  },
+  "invariants": {
+    "verts": 330,
+    "edges": 1014,
+    "faces": 676,
+    "tris": 676,
+    "euler": -8,
+    "genus": 5,
+    "watertight": true,
+    "consistent_winding": true,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "degenerate_faces": 0,
+    "nan_verts": 0,
+    "components": 1,
+    "signed_volume": 2.575710969548386,
+    "volume": 2.575710969548386,
+    "surface_area": 21.442413036397205,
+    "bbox_min": [
+      -2,
+      -1,
+      -0.2
+    ],
+    "bbox_max": [
+      2,
+      1,
+      0.2
+    ],
+    "size": [
+      4,
+      2,
+      0.4
+    ],
+    "tags": {
+      "back": 2,
+      "bottom": 174,
+      "front": 2,
+      "left": 2,
+      "right": 2,
+      "side": 320,
+      "top": 174
+    }
+  },
+  "exports": [
+    {
+      "format": "glb",
+      "bytes": 73940
+    },
+    {
+      "format": "step",
+      "bytes": 478260
+    },
+    {
+      "format": "3mf",
+      "bytes": 42491
+    },
+    {
+      "format": "stl",
+      "bytes": 33884
+    },
+    {
+      "format": "obj",
+      "bytes": 18818
+    },
+    {
+      "format": "png",
+      "bytes": 20299
+    },
+    {
+      "format": "svg",
+      "bytes": 76933
+    }
+  ],
+  "checkpointRollback": true,
+  "invalidEvalRetainsScene": true,
+  "wasmBytes": 786102
+}
