@@ -1,15 +1,15 @@
 ---
-title: Cinderwatch：离线塔防能自玩，AI调参如何验？
-titleEn: 'Cinderwatch: Offline Tower Defense and AI Balance Claims'
-description: Cinderwatch 是 Kevin Ngo 开源的单文件三维塔防，支持离线游玩、规则指挥官自动建塔和玩家随时接管。我们核对 MIT 源码、五种地域及固定种子重放，检查本地构建、离线启动和键盘交互，区分 AI 辅助创作与游戏运行逻辑，说明为什么参数改动是否更平衡，需要同条件的多种子对照和真人试玩。
-descriptionEn: Cinderwatch runs offline with a rules-based commander. We check its build and controls, and explain why AI tuning needs seeded comparisons and human playtests.
-wechatTitle: Cinderwatch：自动塔防与AI调参
-wechatDigest: 离线塔防能自动游玩和随时接管，但平衡性需要对照实验。
-pubDate: '2026-12-03'
-updatedDate: '2026-12-03'
-category: Tech-News
+title: "Cinderwatch：离线塔防能自玩，AI调参如何验？"
+titleEn: "Cinderwatch: Offline Tower Defense and AI Balance Claims"
+description: "Cinderwatch 是 Kevin Ngo 开源的单文件三维塔防，支持离线游玩、规则指挥官自动建塔和玩家随时接管。我们核对 MIT 源码、五种地域及固定种子重放，检查本地构建、离线启动和键盘交互，区分 AI 辅助创作与游戏运行逻辑，说明为什么参数改动是否更平衡，需要同条件的多种子对照和真人试玩。"
+descriptionEn: "Cinderwatch runs offline with a rules-based commander. We check its build and controls, and explain why AI tuning needs seeded comparisons and human playtests."
+wechatTitle: "Cinderwatch：自动塔防与AI调参"
+wechatDigest: "离线塔防能自动游玩和随时接管，但平衡性需要对照实验。"
+pubDate: "2026-12-03"
+updatedDate: "2026-12-03"
+category: "Tech-News"
 tags: ["ai编程", "开源游戏", "Cinderwatch", "three.js", "程序化生成"]
-heroImage: ../../assets/images/cinderwatch-offline-tower-defense-ai-balance-review-banner.jpg
+heroImage: "../../assets/images/cinderwatch-offline-tower-defense-ai-balance-review-banner.jpg"
 lastPublishedAt: "2026-12-03T03:41:21Z"
 ---
 
