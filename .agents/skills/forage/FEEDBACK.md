@@ -1657,3 +1657,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-03 — Cinderwatch offline tower defense
 - https://blog.mushroom.cv/blog/cinderwatch-offline-tower-defense-ai-balance-review/；MIT，单HTML内联three.js，规则指挥官与创作模型归因分开。原构建字节匹配；软件WebGL离线上下文十项断言通过，手机模拟横竖屏查看通过，无真实手机/性能/平衡性实验；固定种子比较是后续建议。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。
+
+## 2026-12-03 — Forma agent 3D modeling
+- https://blog.mushroom.cv/blog/forma-agent-3d-modeling-wasm-mcp-cad-boundaries/；GPL-3.0-or-later，多面体建模/CLI/WASM/MCP，faceted STEP与完整CAD、Blender分清。原npm4组与4配方通过，Rust调试22pass1阈值fail保留，优化release24pass。五孔法兰WTok/NM0/B0/g5及截面6环，导出七格式与回滚通过；无作者速度/多模型对战复现。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。
