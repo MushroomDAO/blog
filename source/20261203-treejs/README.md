@@ -1,0 +1,7 @@
+# Casmo tree.js procedural forests
+
+Taskbf1256ef-61ca-460b-8500-00fa1524c205; canonicalURLhttps://github.com/casmo/tree.js (emptyfragmentremoved). Pinned1064ed0e8ab5dcfec7d809f99d56dff262528b6d; MITCopyright2026Mathieu. No upstreamAGENTSfound. JinaReaderfetchedbody; agent-reachskill/CLIabsent, no doctorclaimed. ExactURL+CasmodeduprawKBonly; localBlog/M2/public1064feednodedicatedarticle. RemoteWeChat40164IP223.204.85.45, userexplicitcontinueBlog+actualonceM2afterBlog.
+
+101originalchecks5files(create-tree,growth,season,forest,bake)passed, notfullsuite. OwnPlaywrightbrowser3scenariosverifyoriginalexampleusingChrome+SwiftShaderWebGL2software:render, seasongeometryIDstable+screenshotsgreen/bare, GLBbakeexport+GLTFLoaderreloadorangeautumnrender, classicrendererclearrejection. Allscreensmanuallyviewed;notrealhardwareWebGPU/forestLOD/R3F/mobile/FPScheck. OwnVite5397testserverstopped.
+
+Sourceforestpreviewadopted1200x630, machineandmanualpass, creditMITinarticle. SixselectedREADMEimagespreservedatrequestedmediafolder; originalPNG/GIFextensionsretained. ThreeLittleMbodyfiguresseparatelygenerated. Main-firstcanonicalpublishonly, preservedcurrentmainGEO/schema/topics and1064oldarticles.

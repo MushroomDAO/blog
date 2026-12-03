@@ -1,0 +1,4260 @@
+{
+  "posts": [
+    {
+      "url": "/blog/sms-forwarding-esp32-ml307-local-notification-guide/",
+      "title": "sms_forwarding：用小硬件接短信，WiFi负责送达"
+    },
+    {
+      "url": "/blog/granite-docling-v2-500m-doclang-local-guide/",
+      "title": "Granite Docling V2 500M：把页面变成可追溯的结构"
+    },
+    {
+      "url": "/blog/exo-self-improving-harness-runtime-boundaries/",
+      "title": "Exo：从运行时自改进研究，到Agent托管基础设施"
+    },
+    {
+      "url": "/blog/harrymonkey-game-dev-reproduction-notebook/",
+      "title": "Harrymonkey：独立游戏开发的复现笔记与素材边界"
+    },
+    {
+      "url": "/blog/inkling-2-mini-exl3-quants-runtime-memory-guide/",
+      "title": "Inkling 2 Mini EXL3：六档量化上架，先核对加载器与显存"
+    },
+    {
+      "url": "/blog/oiloil-ai-video-four-skills-workflow-review/",
+      "title": "Oil视频工作流：四个环节接力，发布前保留人工复核"
+    },
+    {
+      "url": "/blog/typeflux-mac-agent-voice-local-cloud-permissions/",
+      "title": "Typeflux：把Mac语音输入、启动器和Agent放到同一个入口"
+    },
+    {
+      "url": "/blog/ui-sdk-agent-ui-behaviors-and-permissions/",
+      "title": "UI SDK：让Agent既会搭界面，也能按权限操作组件"
+    },
+    {
+      "url": "/blog/unkernel-linux-wasm-browser-size-boot-runtime-guide/",
+      "title": "Unkernel：把Linux搬进浏览器，3.6MB与秒开要分开看"
+    },
+    {
+      "url": "/blog/801-30b-pretraining-rsi-report-release-boundaries/",
+      "title": "801-30B：一次预训练里的Agent自改进，权重仍待发布"
+    },
+    {
+      "url": "/blog/ontobricks-databricks-knowledge-graph-license-boundaries/",
+      "title": "OntoBricks：表变知识图谱前，先看许可、数据流与权限"
+    },
+    {
+      "url": "/blog/perplexity-teammates-27x-automation-workflow-boundaries/",
+      "title": "Perplexity Teammates：能力范围、自动化边界与27倍运行量"
+    },
+    {
+      "url": "/blog/let-it-brew-mac-agent-sleep-power-thermal-guide/",
+      "title": "Let It Brew：让Mac保活跟着Agent走，先分清暂停与休眠"
+    },
+    {
+      "url": "/blog/opengame-agent-game-studio-remix-verification-guide/",
+      "title": "OpenGame：Agent游戏工作台，一键复刻要看哪些证据"
+    },
+    {
+      "url": "/blog/qora-voca-zh-small-offline-mandarin-tts-guide/",
+      "title": "qora-voca-zh：450万参数普通话TTS，先检查有没有少读"
+    },
+    {
+      "url": "/blog/wallstreet-explainer-agent-video-production-guide/",
+      "title": "wallstreet-explainer：把证据与审片写进AI视频流程"
+    },
+    {
+      "url": "/blog/gpuworks-gpu-pooling-sharing-network-boundaries-guide/",
+      "title": "GPUWorks：统一算力池之前，先看清共享与网络边界"
+    },
+    {
+      "url": "/blog/sage-interaction-duplex-delegation-deployment-guide/",
+      "title": "Sage-Interaction：边交流边委派，先看清演示边界"
+    },
+    {
+      "url": "/blog/claude-bughunter-skills-evidence-scope-review/",
+      "title": "Claude-BugHunter：把安全研究写成技能，别把门禁当证明"
+    },
+    {
+      "url": "/blog/openvino-inference-deployment-device-boundaries-guide/",
+      "title": "OpenVINO：把模型交付给应用，先核对设备边界"
+    },
+    {
+      "url": "/blog/alphasift-auditable-stock-screening-agent-guide/",
+      "title": "AlphaSift：让选股研究有账可查，先分清评分与收益"
+    },
+    {
+      "url": "/blog/netron-graph-source-checked-code-flow-guide/",
+      "title": "netron-graph：让代码链路有据可查，但别把箭头当证明"
+    },
+    {
+      "url": "/blog/agent-sprite-stacking-four-view-voxel-guide/",
+      "title": "sprite-stacking：四张像素图变可转道具，先看清雕刻规则"
+    },
+    {
+      "url": "/blog/cinecode-code-rendered-video-production-guide/",
+      "title": "cinecode：让Agent写代码拍视频，流水线真正解决什么？"
+    },
+    {
+      "url": "/blog/deskfleet-multi-machine-agent-collaboration-guide/",
+      "title": "DeskFleet：把多台电脑上的编程Agent接进同一个工作间"
+    },
+    {
+      "url": "/blog/glm-asr-nano-2512-whisper-dialect-local-guide/",
+      "title": "GLM-ASR-Nano-2512：识别轻声与粤语，先看清评测和部署边界"
+    },
+    {
+      "url": "/blog/loopforge-coding-agent-delivery-sop-workbench-guide/",
+      "title": "LoopForge：把Agent交付变成SOP，关键是验收和续跑"
+    },
+    {
+      "url": "/blog/mit-mas863-digital-fabrication-project-learning-guide/",
+      "title": "MIT MAS.863：把想法做成实物，也把过程变成证据"
+    },
+    {
+      "url": "/blog/plannotator-agent-review-feedback-workspace-guide/",
+      "title": "Plannotator：把Agent的计划和改动变成可批注的工作台"
+    },
+    {
+      "url": "/blog/raea-native-gpu-react-video-game-engine-guide/",
+      "title": "raea：用React写视频和游戏，原生GPU渲染改变了什么？"
+    },
+    {
+      "url": "/blog/simulab-claude-interactive-lab-model-validation-guide/",
+      "title": "SimuLab：把问题做成能动手验证的3D实验室"
+    },
+    {
+      "url": "/blog/sophon-realtime-full-duplex-local-voice-guide/",
+      "title": "Sophon-Realtime：边听边说之外，先看清三条语音路线"
+    },
+    {
+      "url": "/blog/trust-pyramid-agent-quality-gates-evidence-guide/",
+      "title": "Trust Pyramid：让编程Agent交证据，别只交一句完成了"
+    },
+    {
+      "url": "/blog/aura-streaming-avatar-causal-distillation-guide/",
+      "title": "AURA流式数字人：实时生成的前提与开放边界"
+    },
+    {
+      "url": "/blog/geohunter-generative-search-source-independence/",
+      "title": "GEOHunter：AI引用了十篇文章，就有十份独立证据吗？"
+    },
+    {
+      "url": "/blog/harness-adapters-in-loop-rl-tool-governance/",
+      "title": "Harness Adapters：让模型在真实Agent里学会少走弯路"
+    },
+    {
+      "url": "/blog/paperswithcode-open-research-catalog-engineering/",
+      "title": "Papers with Code开源重建：把论文、代码和评测连起来"
+    },
+    {
+      "url": "/blog/singvl-s1-4b-multimodal-decision-model-guide/",
+      "title": "SingVL S1 4B：让多模态模型做选择，而不是继续聊天"
+    },
+    {
+      "url": "/blog/awesome-3d-coding-research-map-evaluation-guide/",
+      "title": "Awesome-3D-Coding：从生成漂亮模型到验证可编辑程序"
+    },
+    {
+      "url": "/blog/heretic-model-behavior-editing-evaluation-guide/",
+      "title": "Heretic：不做完整微调，怎样修改模型行为？"
+    },
+    {
+      "url": "/blog/linger-polystrata-local-moe-agent-engineering-guide/",
+      "title": "Linger与PolyStrata：12GB显卡跑125B，代价转移到了哪里？"
+    },
+    {
+      "url": "/blog/brief2mp4-agent-motion-graphics-verification-guide/",
+      "title": "brief2mp4：让AI做动画，也交出验收证据"
+    },
+    {
+      "url": "/blog/clover-diffusion-llm-sft-engineering-guide/",
+      "title": "Clover：扩散语言模型的SFT代码，能直接拿来训练吗？"
+    },
+    {
+      "url": "/blog/minimind-64m-llm-training-from-scratch-guide/",
+      "title": "MiniMind 64M：从零训练语言模型，真正该学什么？"
+    },
+    {
+      "url": "/blog/organizing-intelligence-ai-jobs-wages-coordination/",
+      "title": "Organizing Intelligence：AI让谁涨薪，又让谁失业？"
+    },
+    {
+      "url": "/blog/rumble-2-flash-small-asr-phone-call-benchmarks/",
+      "title": "Rumble-2-Flash：0.5B语音识别接近30B，边界在哪？"
+    },
+    {
+      "url": "/blog/amber-heart-memory-ai-companion-gateway-guide/",
+      "title": "Amber Heart琥珀之心：AI伴侣的记忆网关怎么用"
+    },
+    {
+      "url": "/blog/bifrost-ai-gateway-engineering-guide/",
+      "title": "Bifrost：把多模型接入、容灾与费用治理放进网关"
+    },
+    {
+      "url": "/blog/cheetah-rust-local-llm-memory-loading-guide/",
+      "title": "Cheetah：62MB低内存背后，mmap省掉了什么"
+    },
+    {
+      "url": "/blog/mesh-avatar-studio-live2d-motion-engineering-guide/",
+      "title": "Mesh Avatar Studio与Live2D：两条开源头像制作路线"
+    },
+    {
+      "url": "/blog/rust-anything-record-replay-rust-migration-guide/",
+      "title": "rust-anything：用录制回放给Rust重写划边界"
+    },
+    {
+      "url": "/blog/sellbird-ai-sales-agent-self-hosting-guide/",
+      "title": "Sellbird：把销售外联做成可审批的Agent流水线"
+    },
+    {
+      "url": "/blog/a16z-b2a-economy-agent-customers-commerce/",
+      "title": "a16z B2A经济：当客户派Agent来做生意"
+    },
+    {
+      "url": "/blog/kujira-js-procedural-whale-animation/",
+      "title": "Kujira JS：把五秒鲸鱼动画装进一张网页"
+    },
+    {
+      "url": "/blog/longcat-video-avatar-16-engineering-guide/",
+      "title": "LongCat-Video-Avatar 1.6：十分钟数字人的工程边界"
+    },
+    {
+      "url": "/blog/onlytranslate-browser-translation-privacy-cost-guide/",
+      "title": "OnlyTranslate只译：不注册插件账号，翻译费用怎么算"
+    },
+    {
+      "url": "/blog/abyssal-garden-webgpu-procedural-underwater-world/",
+      "title": "Abyssal Garden：97KiB代码里的可游览海底世界"
+    },
+    {
+      "url": "/blog/deepseek-chat-demo-static-frontend-api-storage-guide/",
+      "title": "DeepSeek chat-demo：纯静态聊天，API与数据边界要分清"
+    },
+    {
+      "url": "/blog/pinea-pi-modelbest-edge-ai-hardware-agent/",
+      "title": "松果派 Pinea Pi：面壁智能硬件Agent的工程边界"
+    },
+    {
+      "url": "/blog/agent-browser-accessibility-snapshots-reliable-actions/",
+      "title": "Vercel agent-browser：让网页操作可定位、可检查"
+    },
+    {
+      "url": "/blog/greedy-institutions-coser-young-people-autonomy/",
+      "title": "科塞《贪婪的制度》短评：认真投入，也保留自己"
+    },
+    {
+      "url": "/blog/neura-hq-conversational-commerce-product-architecture-cost/",
+      "title": "Neura HQ深度拆解：会卖货的Agent，难在业务闭环"
+    },
+    {
+      "url": "/blog/nvidia-skillevaluator-agent-skill-quality-impact-evaluation/",
+      "title": "NVIDIA SkillEvaluator：Skill写得好，还要证明用得好"
+    },
+    {
+      "url": "/blog/rnskill-agent-content-workflow-license-guide/",
+      "title": "rnskill：把内容创作经验写成Agent技能"
+    },
+    {
+      "url": "/blog/haru-4b-full-duplex-voice-engineering/",
+      "title": "Haru 4B：全双工语音开源了，怎样接进真实对话？"
+    },
+    {
+      "url": "/blog/makepad-relax-rust-jit-live-compilation/",
+      "title": "Makepad Relax：把 Rust 编译等待拆进运行过程"
+    },
+    {
+      "url": "/blog/shadcn-improve-agent-audit-handoff-plans/",
+      "title": "shadcn /improve：强模型做审计，便宜模型按计划施工"
+    },
+    {
+      "url": "/blog/beeftv-local-creative-workbench-license-guide/",
+      "title": "BeefTV：本地创意工作台能借鉴什么，源码许可要分开看"
+    },
+    {
+      "url": "/blog/botpsy-08b-local-tool-calling-engineering/",
+      "title": "BotPsy 0.8B：把工具调用放到端侧，工程上还差哪些环节？"
+    },
+    {
+      "url": "/blog/my-office-claude-code-session-dashboard-guide/",
+      "title": "My Office：把 Claude Code 会话放进一间可观察的办公室"
+    },
+    {
+      "url": "/blog/openthai-ocr-markdown-thai-document-engineering/",
+      "title": "OpenThai 2.0 OCR Markdown：从泰文文档到可追溯的结构化内容"
+    },
+    {
+      "url": "/blog/praxis-1-open-world-action-model-engineering/",
+      "title": "Praxis-1 开放意味着什么：视频预训练、机器人数据与部署门槛"
+    },
+    {
+      "url": "/blog/rayline-arc-open-routing-model-cost-audit/",
+      "title": "Rayline ARC 开源路由模型：成本数字、权重与部署边界"
+    },
+    {
+      "url": "/blog/skill2env-agent-training-environment-blueprints/",
+      "title": "Skill2Env：把技能说明书变成可执行、可验收的训练任务"
+    },
+    {
+      "url": "/blog/voltagent-design-md-ai-ui-workflow/",
+      "title": "VoltAgent 设计仓库：把 DESIGN.md 变成可执行的界面约束"
+    },
+    {
+      "url": "/blog/fable52-fps-repro-procedural-game-cost-audit/",
+      "title": "Fable5.2做浏览器FPS：程序化资产、73轮迭代与缓存账单"
+    },
+    {
+      "url": "/blog/jane-street-socratic-tutor-agent-skills-guide/",
+      "title": "Jane Street的Agent Skills：让AI提问，检验你是否真懂"
+    },
+    {
+      "url": "/blog/jev-interaction-full-duplex-voice-decisions/",
+      "title": "Jev-Interaction：把全双工语音的接话与让话写成决策"
+    },
+    {
+      "url": "/blog/sherlock-username-search-evidence-guide/",
+      "title": "Sherlock：跨站用户名搜索怎么用，哪些结果不能直接信"
+    },
+    {
+      "url": "/blog/tokin-token-native-agent-rl-gateway-guide/",
+      "title": "tokin：让Agent保留原始token轨迹，接入强化学习训练"
+    },
+    {
+      "url": "/blog/billion-context-agent-compression-proxy-review/",
+      "title": "billion-context：让Agent长会话可持续的压缩代理"
+    },
+    {
+      "url": "/blog/dsh-media-desk-creator-workbench-guide/",
+      "title": "DSH自媒体工作台：从灵感成稿到复盘，代码怎样串起来？"
+    },
+    {
+      "url": "/blog/grok-bot-open-source-alternatives-comparison/",
+      "title": "Grok Bot平替怎么选：五款开源候选的工程对比"
+    },
+    {
+      "url": "/blog/n8n-nod-local-personal-agent-engineering-guide/",
+      "title": "n8n Nod：开源个人Agent的架构、记忆与使用指南"
+    },
+    {
+      "url": "/blog/openarch-enterprise-ai-data-permissions-guide/",
+      "title": "OpenArch：给企业AI接上数据，也把权限带过去"
+    },
+    {
+      "url": "/blog/openrsi-index-research-agent-benchmark-guide/",
+      "title": "OpenRSI Index：如何评测AI是否真的改进了科研方法"
+    },
+    {
+      "url": "/blog/awesome-opus-videos-code-animation-guide/",
+      "title": "Awesome Opus视频合集：从703个案例学代码动画"
+    },
+    {
+      "url": "/blog/axion-agent-training-data-cost-review/",
+      "title": "Axion 1.0：数据构造、Agent训练与低成本叙事的边界"
+    },
+    {
+      "url": "/blog/higgs-audio-v2-engineering-deployment-guide/",
+      "title": "Higgs Audio v2 工程指南：部署、声音克隆与服务接入"
+    },
+    {
+      "url": "/blog/higgs-realtime-duplex-open-weights-pricing-engineering/",
+      "title": "Higgs Realtime Duplex：开源、收费与工程实现核查"
+    },
+    {
+      "url": "/blog/livliv-player-browser-vtuber-webgl2-guide/",
+      "title": "LivLiv Player：约30KB的网页虚拟角色，怎样真正用起来？"
+    },
+    {
+      "url": "/blog/ai-infrastructure-engineer-learning-path-review/",
+      "title": "AI基础设施工程师学习路线：从入门准备到可验收项目"
+    },
+    {
+      "url": "/blog/anthropic-dreaming-dynamic-workflow-memory-review/",
+      "title": "Anthropic Dreaming：让Agent在后台复盘并整理长期记忆"
+    },
+    {
+      "url": "/blog/designing-ai-systems-book-platform-code-review/",
+      "title": "Designing AI Systems：从模型调用走向共享AI平台"
+    },
+    {
+      "url": "/blog/espica32-kiwisdr-wifi-radio-build-review/",
+      "title": "ESPica32：把远方KiwiSDR装进ESP32旋钮收音机"
+    },
+    {
+      "url": "/blog/moss-image-openmoss-layout-generation-review/",
+      "title": "MOSS-Image：OpenMOSS的文字生图、布局控制与部署边界"
+    },
+    {
+      "url": "/blog/rlhf-book-chinese-post-training-learning-guide/",
+      "title": "RLHF中文手册：读懂SFT、奖励模型与偏好优化"
+    },
+    {
+      "url": "/blog/shipmygame-unity-publishing-agent-skills-review/",
+      "title": "ShipMyGame：让Agent接手Unity游戏上架的繁琐步骤"
+    },
+    {
+      "url": "/blog/bisheng-enterprise-agent-rag-workflow-deployment/",
+      "title": "Bisheng：企业知识库、工作流与桌面Agent怎么连起来？"
+    },
+    {
+      "url": "/blog/namidsh-cordis-plugin-agent-architecture-review/",
+      "title": "NamiDSH实测：用迷你插件系统读懂Agent架构"
+    },
+    {
+      "url": "/blog/agent-workspace-jumper-crab-robot-review/",
+      "title": "Agent Workspace与Jumper：AI编程工作台和螃蟹机器人，分别怎么玩？"
+    },
+    {
+      "url": "/blog/appllama-skills-openmausbot-mobile-design-agent-workflow/",
+      "title": "Appllama Skills与OpenMausBot：设计约束与Agent工作台"
+    },
+    {
+      "url": "/blog/craft-anything-rust-software-rebuild-workbench/",
+      "title": "Craft Anything：先研究软件，再让Agent重建"
+    },
+    {
+      "url": "/blog/dont-storytell-narrative-strategy-skill/",
+      "title": "Don’t Storytell调研：把商业材料变成一页可验证的叙事策略"
+    },
+    {
+      "url": "/blog/hexashell-robot-coding-agent-harness/",
+      "title": "HexaShell开源调研：14个通用工具，如何让编程智能体控制机器人？"
+    },
+    {
+      "url": "/blog/lingbot-open-model-family-repositories-ecosystem-review/",
+      "title": "LingBot开源模型地图：9个仓库、海外复用与上手路线"
+    },
+    {
+      "url": "/blog/orkas-local-first-desktop-agent-team-review/",
+      "title": "Orkas：把专业Agent和编程助手放进桌面工作台"
+    },
+    {
+      "url": "/blog/qwen3-8-27b-qsa-24gb-context-runtime-review/",
+      "title": "Qwen3.8-27B QSA：24GB显卡跑262K视觉，要满足什么条件？"
+    },
+    {
+      "url": "/blog/rea-video-nuphos-agent-workflow-review/",
+      "title": "rea-video与Nuphos：拆解视频和团队Agent协作，各自解决什么？"
+    },
+    {
+      "url": "/blog/rust-apple-mole-mbx-disk-optimization/",
+      "title": "Rust和苹果开发者如何优化自己的磁盘"
+    },
+    {
+      "url": "/blog/dsh-agy-link-antigravity-dsh-integration-review/",
+      "title": "dsh-agy-link调研：把Antigravity接入DSH，先看配额、工具与执行边界"
+    },
+    {
+      "url": "/blog/dsh-go-android-harness-phone-agent-review/",
+      "title": "DSH Go调研：把Harness装进Android，离“最强AI手机”还有哪些条件？"
+    },
+    {
+      "url": "/blog/northcua-pro-computer-use-harness-guide/",
+      "title": "NorthCUA-Pro拆解：397B电脑智能体，开源权重之后还需要什么？"
+    },
+    {
+      "url": "/blog/shisei-ai-pose-reference-library/",
+      "title": "Shisei开源姿势图库：给AI绘图一张参考，比反复描述动作更直接"
+    },
+    {
+      "url": "/blog/aisafetyhot-ai-safety-news-guide/",
+      "title": "AI Safety HOT网站介绍：追踪安全热点，也要核对原始证据"
+    },
+    {
+      "url": "/blog/hyperqwen-qwen-27b-24gb-vllm-guide/",
+      "title": "HyperQwen拆解：24GB显卡跑Qwen3.8-27B，快在哪里、Mac能不能用？"
+    },
+    {
+      "url": "/blog/lr2021-esp32-adsb-receiver-analysis/",
+      "title": "ESP32 LoRa板真能收飞机信号？拆解W12与LR2021的ADS-B实验"
+    },
+    {
+      "url": "/blog/nvidia-auto-ontology-agent-semantic-layer/",
+      "title": "NVIDIA Auto Ontology拆解：让Agent共享业务语义，离自动理解企业还有多远？"
+    },
+    {
+      "url": "/blog/weight-space-programming-knowledge-editing/",
+      "title": "从Weight-Space Programming到知识编辑：小补丁究竟能改变什么？"
+    },
+    {
+      "url": "/blog/elephant-goldfish-spec-review-guide/",
+      "title": "Elephant-Goldfish：让有上下文的Agent设计，让新视角审稿"
+    },
+    {
+      "url": "/blog/flashrsi-agent-self-improvement-guide/",
+      "title": "FlashRSI解析：让Agent自改进实验可追踪、可比较、可复现"
+    },
+    {
+      "url": "/blog/gvs5h-memdoor-small-model-coding-audit/",
+      "title": "五个27B击败旗舰？核对GVS5H与Memdoor的证据和成本"
+    },
+    {
+      "url": "/blog/hamel-domain-specific-agent-evals-guide/",
+      "title": "系统读Hamel：把Agent评测变成产品改进的日常工作"
+    },
+    {
+      "url": "/blog/memt-native-memory-memos-metis-guide/",
+      "title": "从MemOS到MemT 1.0：模型原生记忆的机制、许可与落地边界"
+    },
+    {
+      "url": "/blog/mumble-phone-walkie-talkie-guide/",
+      "title": "手机变网络对讲机：Mumble服务端、Mumla与iOS客户端搭建指南"
+    },
+    {
+      "url": "/blog/stirling-pdf-local-toolbox-guide/",
+      "title": "Stirling-PDF：本地PDF工具箱怎么部署，隐私和许可怎么看？"
+    },
+    {
+      "url": "/blog/tokeneconomizer-coding-agent-cost-guide/",
+      "title": "TokenEconomizer：编码Agent省费两成，安装前要看哪些边界？"
+    },
+    {
+      "url": "/blog/corespeed-tie-mac-studio-guide/",
+      "title": "CoreSpeed TIE：把Mac Studio交给Agent，开源了哪些？"
+    },
+    {
+      "url": "/blog/deepseek-superagent-engineering-guide/",
+      "title": "DeepSeek Super-agent工程实践：从事件接入到可靠交付"
+    },
+    {
+      "url": "/blog/halcyon-without-language-pretraining/",
+      "title": "Halcyon文生图研究：275倍训练算力差距，到底省在哪里？"
+    },
+    {
+      "url": "/blog/huashu-bird-sticker-guide/",
+      "title": "花叔鸟类贴纸库：11064张图片怎么用，许可有哪些限制？"
+    },
+    {
+      "url": "/blog/lgui-browser-game-ui-guide/",
+      "title": "LGUI：让Agent在浏览器做游戏UI，离开引擎的边界在哪？"
+    },
+    {
+      "url": "/blog/pixelfx-pixel-effects-guide/",
+      "title": "pixelfx：232款像素特效，用代码改、看着改、导出用"
+    },
+    {
+      "url": "/blog/agent-relay-coding-agent-collaboration/",
+      "title": "Agent Relay：让编程 Agent 直接协作，团队该怎样落地？"
+    },
+    {
+      "url": "/blog/apex-35b-v1-local-research-model/",
+      "title": "Apex-35B：科研编程模型的能力、部署与 Mac 内存账"
+    },
+    {
+      "url": "/blog/awesome-short-drama-skills-guide/",
+      "title": "Awesome Short Drama Skills：83 个短剧技能项目怎么选？"
+    },
+    {
+      "url": "/blog/deskflow-ddc-monitor-keyboard-sharing/",
+      "title": "Deskflow DDC：两台电脑共用显示器和键鼠，怎样接线与配置？"
+    },
+    {
+      "url": "/blog/hardware-wallet-security-2026-claim-audit/",
+      "title": "硬件钱包安全吗？核查七大品牌的泄露、漏洞与后门争议"
+    },
+    {
+      "url": "/blog/hermit-harness-adapter-evolution/",
+      "title": "Hermit：不改模型，让 Agent 的外部适配器持续演化"
+    },
+    {
+      "url": "/blog/hiroute-local-model-routing/",
+      "title": "HiRoute：让本地路由器按任务选择模型"
+    },
+    {
+      "url": "/blog/lfm3-liquid-ai-local-multimodal-models/",
+      "title": "Liquid AI LFM3：六款端侧模型怎么选，Mac 上能跑到哪一步？"
+    },
+    {
+      "url": "/blog/minilytics-cloudflare-revenue-attribution/",
+      "title": "Minilytics：免费自托管，怎样把网站流量追到收入？"
+    },
+    {
+      "url": "/blog/mr-boxington-rust-cargo-shared-cache/",
+      "title": "mr boxington：让 Rust 工作区共享 Cargo 编译缓存"
+    },
+    {
+      "url": "/blog/nsh-native-shell-cross-platform-ui/",
+      "title": "长桥 NSH：用 Rust 与 TSX 写原生界面，和 React Native 有何不同？"
+    },
+    {
+      "url": "/blog/nx2apple-switch-apple-builder/",
+      "title": "NX2Apple：把 Switch 到苹果设备的构建流程做成启动器"
+    },
+    {
+      "url": "/blog/personalagenteval-personal-agent-benchmark/",
+      "title": "PersonalAgentEval：个人助手会执行，还要懂用户"
+    },
+    {
+      "url": "/blog/webmcp-chrome-browser-tools-api-guide/",
+      "title": "WebMCP 实测：从猜按钮到调用工具，网页自动化怎么变了？"
+    },
+    {
+      "url": "/blog/agentear-v0-28-1-settings-fix-local-voice-input/",
+      "title": "AgentEar v0.28.1 发布：只修设置窗口重叠，但免费本地语音输入的功能值得重新梳理"
+    },
+    {
+      "url": "/blog/archonos-local-agent-workbench/",
+      "title": "ArchonOS：把本地编程助手、MCP与任务产物放进一个工作台"
+    },
+    {
+      "url": "/blog/magpie-multi-agent-model-gateway/",
+      "title": "Magpie：把多 Agent、多模型和配置资源收进一个本地网关"
+    },
+    {
+      "url": "/blog/meta-sam3-promptable-concept-segmentation-license-mac-guide/",
+      "title": "Meta SAM 3 值不值得用？848M 参数、文字提示分割全部实例，但要过 gated、SAM License 和 CUDA 三道关"
+    },
+    {
+      "url": "/blog/nanbeige4-3-33b-agentic-teacher-kv-cache-mac-audit/",
+      "title": "Nanbeige4.3-33B 拆解：Apache-2.0 的 33B 稠密「教师模型」，自报 Terminal-Bench 2.1 80.9，但 KV 缓存是 Qwen3.8-27B 的 3.25 倍"
+    },
+    {
+      "url": "/blog/ovisocr3-unified-document-model/",
+      "title": "OvisOCR3：0.8B 统一文档解析、字段抽取与跨页表格"
+    },
+    {
+      "url": "/blog/pi-rust-agent-runtime/",
+      "title": "pi-rust实测：可嵌入Rust程序的编程Agent运行时"
+    },
+    {
+      "url": "/blog/roboharness-v2-workspace/",
+      "title": "RoboHarness V2：让机器人工作空间成为 Agent 的控制台"
+    },
+    {
+      "url": "/blog/xllama-xbox-series-s-local-llm-inference-dev-mode/",
+      "title": "xllama 拆解：把 Xbox Series S 变成局域网 LLM 端点，350M 模型约 101 tok/s，但只能开发者模式、无鉴权"
+    },
+    {
+      "url": "/blog/hi3d-v1-geometry-refinement/",
+      "title": "Hi3D v1.0：开源了什么，怎样接入3D资产生产？"
+    },
+    {
+      "url": "/blog/jakub-krehel-interface-skills/",
+      "title": "Jakub Krehel 的 teardown：技术拆解图实测与 14 项界面技能"
+    },
+    {
+      "url": "/blog/nvidia-simready-assets-audit/",
+      "title": "NVIDIA SimReady：2575个资产之外，物理数据怎样落地？"
+    },
+    {
+      "url": "/blog/pagesift-rust-crawler/",
+      "title": "PageSift：Rust 爬虫如何服务 AI，性能数字又该怎样读？"
+    },
+    {
+      "url": "/blog/wevisone-vl-unified-vision/",
+      "title": "WeVisOne-VL：七类视觉任务统一，48毫秒说法待核实"
+    },
+    {
+      "url": "/blog/airsup-machine-skill/",
+      "title": "Machine Skill：用 AI 生成机械仿真网页，物理数值该怎么信？"
+    },
+    {
+      "url": "/blog/apple-foundation-models-fm-cli/",
+      "title": "macOS 27 的 fm：Mac 自带本地 AI，怎样从终端用起来？"
+    },
+    {
+      "url": "/blog/aws-infinity-agent-runtime/",
+      "title": "AWS Infinity：让 Agent 等工具时休眠，7.5万并发意味着什么？"
+    },
+    {
+      "url": "/blog/pstack-engineering-workflow/",
+      "title": "pstack 实践指南：Lauren Tan 如何让 AI 先调查、再构建和验证"
+    },
+    {
+      "url": "/blog/ra-jit-blaze-rust-live-builds/",
+      "title": "ra-jit 已更名 blaze：Rust 毫秒重编译与热更新的真实边界"
+    },
+    {
+      "url": "/blog/town-townie-research/",
+      "title": "Town 与 Townie 调研：企业 AI 助手怎样跨团队协作？"
+    },
+    {
+      "url": "/blog/appflowy-self-host-services/",
+      "title": "AppFlowy 自托管服务怎么卖：先分清开源客户端与商业服务端"
+    },
+    {
+      "url": "/blog/decision-models-comparison/",
+      "title": "Baseten、H2O 与 Jev 决策模型横评：先对齐榜单，再谈选型"
+    },
+    {
+      "url": "/blog/gradium-phonon-local-tts/",
+      "title": "Gradium Phonon：64.5MB本地语音合成，7ms与商用许可怎么读？"
+    },
+    {
+      "url": "/blog/ming-3-tts-small-model-evaluation/",
+      "title": "Ming-3.0-TTS：0.5B 语音模型，哪些成绩值得信？"
+    },
+    {
+      "url": "/blog/nvidia-openshell-agent-runtime/",
+      "title": "NVIDIA OpenShell：给自主 Agent 配上可执行的权限边界"
+    },
+    {
+      "url": "/blog/underdog-bark-3-local-asr/",
+      "title": "Bark 3.0：163MB 英文语音识别，怎样看懂速度、Clean 版与内存代价？"
+    },
+    {
+      "url": "/blog/cortex-hub-self-hosted-mcp-agent-memory-code-intelligence-conductor/",
+      "title": "Cortex Hub 拆解：93 星的自托管 MCP 记忆与代码智能中枢，96.0% R@5 的基准有哪些水分"
+    },
+    {
+      "url": "/blog/deepseek-v41-flash-1017-uncensored-fp8-teardown/",
+      "title": "DeepSeek-V4.1-Flash 去审查版拆解：HarmBench 100% 顺从的代价是 MMLU 掉 3.86pp，510GB 的 Mac 门槛"
+    },
+    {
+      "url": "/blog/flint-local-coding-rec-engine/",
+      "title": "Flint 本地编程模型：40B MoE、rec 引擎与 125 token/s 的条件"
+    },
+    {
+      "url": "/blog/gamescaling-game-agents-cpt/",
+      "title": "GameScaling：游戏数据能把小模型训练成通用玩家吗？"
+    },
+    {
+      "url": "/blog/laya-aayushch-local-first-ai-notification-command-center/",
+      "title": "Laya（aayushch）拆解：把 Slack/Gmail/GitHub/Jira 通知变成「待批准卡片」的本地优先指挥中心，隐私边界在哪"
+    },
+    {
+      "url": "/blog/moki-whiteboard-local-mcp/",
+      "title": "MOKI 白板：让 Agent 通过 MCP 直接读写本地画布"
+    },
+    {
+      "url": "/blog/nvidia-flare-local-inference/",
+      "title": "NVIDIA Flare 开源：Rust 推理运行时，怎样服务 DeepSeek 与本地 Agent？"
+    },
+    {
+      "url": "/blog/occamy-dressage-agent-learning/",
+      "title": "Occamy 1.0 与 Dressage：Agent 从任务经验中学习，离自进化还有多远？"
+    },
+    {
+      "url": "/blog/superfluid-local-llm-serving-daemon-mac-llama-cpp-mlx/",
+      "title": "superfluid：一个守护进程统管 llama.cpp 与 MLX，Mac 上值不值得换"
+    },
+    {
+      "url": "/blog/animation-datasets-motion-viewer/",
+      "title": "动作数据集怎么选？从 Motion Viewer 到九项质量红旗"
+    },
+    {
+      "url": "/blog/layerfs-v1-recursive-agent-filesystem/",
+      "title": "LayerFS：共享工作区、worktree对比与1.1升级边界"
+    },
+    {
+      "url": "/blog/live-panel-skill-animated-architecture/",
+      "title": "live-panel-skill：一份 JSON 做出会动的架构讲解视频"
+    },
+    {
+      "url": "/blog/ondine-rust-mermaid-compiler/",
+      "title": "Ondine：Rust 重写 Mermaid，速度之外先看布局与体积口径"
+    },
+    {
+      "url": "/blog/pr-agency-founder-communications-playbook/",
+      "title": "该不该请公关公司？把 Lulu 的思路落成中小企业执行表"
+    },
+    {
+      "url": "/blog/vitalik-paranoid-ai-zkapi-tor/",
+      "title": "Vitalik 的 AI 偏执模式：zkAPI、Tor 与本地改写的隐私边界"
+    },
+    {
+      "url": "/blog/abot-recon-streaming-3d-reconstruction/",
+      "title": "ABot-Recon：普通摄像头流式建图，12帧窗口的能力与边界"
+    },
+    {
+      "url": "/blog/anthropic-employment-ai-expectations-reports/",
+      "title": "Anthropic 两份报告：AI 如何改变招聘、工作与未来预期"
+    },
+    {
+      "url": "/blog/ascii-portrait-browser-animation/",
+      "title": "ASCII Portrait：照片变动态字符画，浏览器就能做"
+    },
+    {
+      "url": "/blog/deepinfer-deepseek-inference-framework/",
+      "title": "DeepInfer：DeepSeek开源推理核心，部署前要看懂哪些边界？"
+    },
+    {
+      "url": "/blog/everything-open-source-app-suite/",
+      "title": "Everything：开源应用合集能替代多少办公软件？"
+    },
+    {
+      "url": "/blog/lemo-opuscar-code-video-skill/",
+      "title": "Lemo Opuscar：99种风格的代码制片与2.0许可变化"
+    },
+    {
+      "url": "/blog/mouthpad-tongue-control-fact-check/",
+      "title": "47 美元舌控牙套是真的吗？MouthPad 与开源代码核查"
+    },
+    {
+      "url": "/blog/openui-1-generative-ui-engineering/",
+      "title": "OpenUI 1.0：让Agent调用你的组件，函数、动作与落地边界"
+    },
+    {
+      "url": "/blog/oriera-engine-v03-generative-assets/",
+      "title": "OriEra Engine v0.3.0：把AI生成资产接进世界运行时"
+    },
+    {
+      "url": "/blog/plausible-analytics-consulting-white-label/",
+      "title": "Plausible Analytics 如何做成按月收费的分析服务？"
+    },
+    {
+      "url": "/blog/strix-halo-halogen-gufo-prefill/",
+      "title": "395 不外接显卡，Prefill 接近 2000？拆解 Halogen 与 Gufo"
+    },
+    {
+      "url": "/blog/thinkterm-multi-agent-terminal/",
+      "title": "ThinkTerm：把多机编码 Agent 放进一个终端工作台"
+    },
+    {
+      "url": "/blog/agentear-local-voice-input-preview/",
+      "title": "AgentEar：把语音输入接到本地知识库，预览版该怎么用？"
+    },
+    {
+      "url": "/blog/localdot-local-ai-computer/",
+      "title": "localDot 开源仓库找到了：给 AI 一台本地电脑"
+    },
+    {
+      "url": "/blog/pine-computer-agent-runtime-engineering/",
+      "title": "Pine Computer技术报告：为Agent重做电脑，工程价值在哪里？"
+    },
+    {
+      "url": "/blog/sac-little-prince-ai-game-workflow/",
+      "title": "Sac小王子3D游戏教程：从AI资产到Unity可玩场景"
+    },
+    {
+      "url": "/blog/harness2-recursive-agent-improvement/",
+      "title": "Google Harness²：模型不变，让Agent改进自己的工作方法"
+    },
+    {
+      "url": "/blog/macnativegames-totk-native-mac/",
+      "title": "MacNativeGames：把《王国之泪》打包成Mac应用的技术拆解"
+    },
+    {
+      "url": "/blog/minicpm-v47-moe-vision-deployment/",
+      "title": "MiniCPM-V 4.7：35B-A3B视觉模型与端侧部署解析"
+    },
+    {
+      "url": "/blog/zero-to-cad-multiview-reconstruction/",
+      "title": "Autodesk Zero-to-CAD：2B模型从八视图重建可编辑零件"
+    },
+    {
+      "url": "/blog/atticus-mac-voice-assistant/",
+      "title": "Atticus Mac：本地语音识别、快捷动作与模型协作的桌面助手"
+    },
+    {
+      "url": "/blog/d2r-mobile-build-ios-macos/",
+      "title": "d2r-mobile-build：自己构建苹果端游戏"
+    },
+    {
+      "url": "/blog/glimpse-visual-reasoning-game-bug-review/",
+      "title": "Glimpse：让视频验收回到具体画面"
+    },
+    {
+      "url": "/blog/indexnow-website-push-indexing-guide/",
+      "title": "IndexNow 深入指南：普通网站怎样主动通知搜索引擎，又不误把提交当收录"
+    },
+    {
+      "url": "/blog/kinex-coding-agents-robot-harness/",
+      "title": "Kinex：让编程 Agent 接入机器人"
+    },
+    {
+      "url": "/blog/motonav-round-screen-navigation/",
+      "title": "MotoNav：Android 手机配 ESP32-S3 圆屏，自己做一个导航副屏"
+    },
+    {
+      "url": "/blog/nemotron-35-super-vl-bolt-local-models/",
+      "title": "英伟达 Nemotron 3.5：百万上下文 Super VL、24GB Bolt 与待发布 E4B"
+    },
+    {
+      "url": "/blog/opengcua-generalist-computer-use-stack/",
+      "title": "OpenGCUA 首版开源：电脑 Agent 不只点鼠标，模型权重仍在路上"
+    },
+    {
+      "url": "/blog/opentiny-tinyrobot-agent-ui/",
+      "title": "华为 OpenTiny 的 Agent UI：TinyRobot 能做什么，怎样接入业务"
+    },
+    {
+      "url": "/blog/scenario-blender-generation-mcp/",
+      "title": "Scenario for Blender：云端生成与本地 Agent 接入"
+    },
+    {
+      "url": "/blog/h3c-minimax-h3-metal-inference/",
+      "title": "h3.c：MiniMax-H3的Mac原生推理引擎"
+    },
+    {
+      "url": "/blog/harborrl-agentic-rl-pipeline/",
+      "title": "HarborRL：把Agent轨迹接入强化学习"
+    },
+    {
+      "url": "/blog/hy-memory-sdk-memhub-memory-writer/",
+      "title": "Hy Memory：SDK、MemHub与专用记忆模型"
+    },
+    {
+      "url": "/blog/open-tts-leaderboard-october-2026/",
+      "title": "开源TTS十强：10月英语榜与中文对照"
+    },
+    {
+      "url": "/blog/pocketorca-35b-moe-phone-server/",
+      "title": "PocketOrca：让手机流式运行35B MoE"
+    },
+    {
+      "url": "/blog/toonflow-short-drama-workflow/",
+      "title": "Toonflow：两小时130元短剧案例背后"
+    },
+    {
+      "url": "/blog/usechat-wechat-agent-runtime/",
+      "title": "UseChat：把微信窗口接入AI Agent"
+    },
+    {
+      "url": "/blog/valtz-local-ai-creative-studio/",
+      "title": "Valtz：Mac本地AI创作的素材与时间线"
+    },
+    {
+      "url": "/blog/ai-native-callcenter-self-hosted/",
+      "title": "ai-native-callcenter：一行安装语音客服，哪些工作还得自己做"
+    },
+    {
+      "url": "/blog/anthropic-agent-workshop-engineering-guide/",
+      "title": "Anthropic 官方 Agent 工作坊：从免费教材到业务流程落地"
+    },
+    {
+      "url": "/blog/helix-foundry-company-ontology/",
+      "title": "Helix Foundry：把公司数据连成可查询的业务关系图"
+    },
+    {
+      "url": "/blog/indra-ocr-cpu-document-parsing/",
+      "title": "Indra OCR：1M级识别器，49页每秒的条件与本机验证"
+    },
+    {
+      "url": "/blog/raven-multi-agent-harness/",
+      "title": "Raven 论文解读：让多个 Agent 协作，也让工作流程接受检验"
+    },
+    {
+      "url": "/blog/step5-preview-vllm-verl-deployment/",
+      "title": "Step-5 Preview 部署指南：vLLM 专用镜像与 verl RL 边界"
+    },
+    {
+      "url": "/blog/sweety-handdraw-video-pipeline/",
+      "title": "sweety-handdraw-video：把长文做成边画边讲的视频"
+    },
+    {
+      "url": "/blog/ultramarine-1-flash-knowledge-work/",
+      "title": "Ultramarine 1 Flash：30万美元后训练，知识工作能做到哪一步"
+    },
+    {
+      "url": "/blog/x2streaming-asr-append-only/",
+      "title": "X2Streaming-ASR：不回退的流式识别，32ms该怎么看"
+    },
+    {
+      "url": "/blog/zixi-51m-mac-local-tts/",
+      "title": "zixi-51M 本机验证：M4 Mac 的 CPU 与 MPS 都能生成中文语音"
+    },
+    {
+      "url": "/blog/decision30-multimodal-system-one/",
+      "title": "Decision 3.0：让文字、图片和视频直接进入决策接口"
+    },
+    {
+      "url": "/blog/drama3-breeze2-fish-s2-comparison/",
+      "title": "Drama 3、Breeze TTS 2、Fish S2 Pro：本地语音模型怎么选？"
+    },
+    {
+      "url": "/blog/genoffice-ai-office-suite/",
+      "title": "GenOffice：让 AI 直接修改 Office 文件，而不只是给建议"
+    },
+    {
+      "url": "/blog/map3d-openstreetmap-glb/",
+      "title": "Map3d：把开放地图变成可导出的城市三维底图"
+    },
+    {
+      "url": "/blog/e2e-natural-language-testing/",
+      "title": "tester-army/e2e：用大白话测 App，验证后再重放"
+    },
+    {
+      "url": "/blog/hermes-enterprise-open-source-business-model/",
+      "title": "Hermes 为什么能收费？拆开开源 Agent 的企业生意"
+    },
+    {
+      "url": "/blog/mellum21-thinking-coding-agent/",
+      "title": "Mellum2.1：把小模型训练成仓库里的执行者"
+    },
+    {
+      "url": "/blog/openhoopvision-basketball-video-analysis/",
+      "title": "OpenHoopVision：把篮球录像变成轨迹和事件数据"
+    },
+    {
+      "url": "/blog/rsi-anything-world-model-retention/",
+      "title": "RSI-Anything：跨域自我改进，究竟改了什么？"
+    },
+    {
+      "url": "/blog/seal-ai-video-workbench/",
+      "title": "Seal：把画布、剪辑和 AI 助手放进一个工作台"
+    },
+    {
+      "url": "/blog/spun-hidden-infrastructure/",
+      "title": "SPUN 地下菌网地图：看见菌丝，也看清估算边界"
+    },
+    {
+      "url": "/blog/ai-speech-six-frontiers-open-source/",
+      "title": "语音 AI 六大方向：开源模型、工程方案与可复现课题地图"
+    },
+    {
+      "url": "/blog/anatomy-claude-interactive-isometric-figures/",
+      "title": "Anatomy：把技术概念做成可操作的机器，33 个在线示例"
+    },
+    {
+      "url": "/blog/decision2-kai-06b-local-classification-gguf/",
+      "title": "Decision 2.0 Kai：0.6B 小模型做本地判断，400MB GGUF 的部署边界"
+    },
+    {
+      "url": "/blog/loopera-factor-research-evidence-gates/",
+      "title": "Loopera：让因子研究先过证据门，公开仓库尚无源码"
+    },
+    {
+      "url": "/blog/needle3-121m-local-tool-calling-ladder-model/",
+      "title": "Needle 3 实测：121M 小模型，79 毫秒拆出两个工具调用"
+    },
+    {
+      "url": "/blog/onetake-envmanage-source-check/",
+      "title": "onetake 与 EnvManage：两款工具的来源与使用边界"
+    },
+    {
+      "url": "/blog/peekaboo-macos-native-ui-agent/",
+      "title": "Peekaboo：让 AI 看见并操作 Mac 原生界面"
+    },
+    {
+      "url": "/blog/saluki-27b-gguf-tools-bonsai2/",
+      "title": "Saluki 27B：7.9GB 原版 GGUF，工具调用与 Bonsai 2 怎么选"
+    },
+    {
+      "url": "/blog/vorssaint-utils-macos-menu-bar-toolkit/",
+      "title": "Vorssaint：把 Mac 日常工具收进一个菜单栏"
+    },
+    {
+      "url": "/blog/whistle-17mb-local-speech-to-tool-calls/",
+      "title": "Whistle 实测：16.9MB 语音模型，怎样把一句话变成本地工具调用？"
+    },
+    {
+      "url": "/blog/hairline-lucasmarkes-isometric-line-animation-web-library/",
+      "title": "Hairline：33 个等距线条动效，零依赖，给网页加一层科技感"
+    },
+    {
+      "url": "/blog/ohmygame-whitetower-ai-one-person-game-studio/",
+      "title": "OhMyGame：一人工作室，从设计文档到发布全靠 AI Agent"
+    },
+    {
+      "url": "/blog/treg-superdesign-agent-tool-openrouter-unified-api-gateway/",
+      "title": "treg：Agent 的工具网关，一个入口接 2600 个 API"
+    },
+    {
+      "url": "/blog/youtu-parsing-omni-tencent-5b-multimodal-document-parser/",
+      "title": "腾讯 Youtu-Parsing-Omni：一个 5B 模型解析文档、图表、音频、视频"
+    },
+    {
+      "url": "/blog/anthropic-oss-scanner-free-vulnerability-scanning-open-source/",
+      "title": "Anthropic 免费帮开源项目扫漏洞：OSS Scanner 上线了"
+    },
+    {
+      "url": "/blog/chinese-poetry-api-palemoky-40wan-poems-go-rest-graphql/",
+      "title": "40万首中国古诗词，做成REST+GraphQL API开源了"
+    },
+    {
+      "url": "/blog/gonggong-space-yoqu-ai-agent-chatops-self-hosted-claude-code/",
+      "title": "共工空间：让 AI 同事在群里接力干活"
+    },
+    {
+      "url": "/blog/huashu-art-motion-alchaincyf-art-history-canvas-skill/",
+      "title": "花叔动画 Skill：用代码让 35 种艺术史风格动起来"
+    },
+    {
+      "url": "/blog/kandinsky-6-video-crossdit-audio-video-sync-t2av-i2av/",
+      "title": "Kandinsky 6.0 Video：双流 CrossDiT，音视频同步生成开源了"
+    },
+    {
+      "url": "/blog/littlebit-samsung-sub-1-bit-llm-latent-factorization-neurips-2025/",
+      "title": "LittleBit：三星把 13B 模型压进 1GB 的方法，NeurIPS 2025"
+    },
+    {
+      "url": "/blog/nanomuse-zju-personal-agent-multi-device-android-ios-hands/",
+      "title": "nanoMuse：同一个 Agent 装在你的所有设备上"
+    },
+    {
+      "url": "/blog/nl-data-analyst-agent-vercel-eve-qwen-sqlite-natural-language/",
+      "title": "自然语言问 SQLite：用 Vercel Eve + Qwen 搭数据分析 Agent"
+    },
+    {
+      "url": "/blog/pengsida-learning-research-phd-cv-guide-zju/",
+      "title": "浙大彭思达：14.7K star 的科研经验指南开源了"
+    },
+    {
+      "url": "/blog/rea-reverse-engineering-mcp-server-ai-agents-binary-analysis/",
+      "title": "rea：让 AI Agent 做逆向工程的 MCP 服务器"
+    },
+    {
+      "url": "/blog/replica-skill-jakeschincariol-clone-any-app-11-skills/",
+      "title": "Replica：11 个 Skill，把任何 App 克隆一遍"
+    },
+    {
+      "url": "/blog/tiny-llm-skyzh-build-vllm-from-scratch-apple-silicon-qwen/",
+      "title": "从零搭建 vLLM：系统工程师的 LLM 推理课"
+    },
+    {
+      "url": "/blog/artcraft-crafting-apps-rust-adobe-alternative-ai-built/",
+      "title": "ArtCraft：用 Claude Opus 5.5 并行开发的七套 Rust 原生 Adobe 替代工具"
+    },
+    {
+      "url": "/blog/diction-ios-keyboard-stt-self-hosted-gateway/",
+      "title": "Diction：iOS 语音键盘的自托管网关开源了"
+    },
+    {
+      "url": "/blog/liquidai-d1-3b-omni-600m-decision-model-zero-output-tokens-edge/",
+      "title": "LiquidAI d1：不生成一个 token 就给出决策的多模态边缘模型"
+    },
+    {
+      "url": "/blog/personal-website-blender-webgl-ten-universes-render-pipeline/",
+      "title": "一张桌子，十个宇宙：Evan Jia 的 Blender 个人主页开源了"
+    },
+    {
+      "url": "/blog/shaders-webgpu-component-library-react-vue-svelte-solid/",
+      "title": "Shaders：把 WebGPU 封装成组件的特效库开源了"
+    },
+    {
+      "url": "/blog/ternary-bonsai-2-27b-prismml-qwen3-ternary-5gb-local-27b/",
+      "title": "Ternary Bonsai 2 27B：把 27B 模型压进 5.9GB，三值量化怎么做到的"
+    },
+    {
+      "url": "/blog/angles-4b-qwen3-4b-lora-brand-identity-dcu-fine-tune/",
+      "title": "Angles-4B：在国产超算 DCU 上完成品牌身份注入的 Qwen3-4B 微调"
+    },
+    {
+      "url": "/blog/embeddinggemma-2-google-multimodal-unified-embedding-text-image-audio-video/",
+      "title": "EmbeddingGemma 2：Google 把文字、图片、声音、视频放进同一个向量空间"
+    },
+    {
+      "url": "/blog/jr-strata-vulkan-sycl-intel-arc-strata-fork-non-nvidia-llm-inference/",
+      "title": "JR-Strata：把 Strata MoE 推理引擎移植到 Intel Arc 和 Vulkan 的社区分叉"
+    },
+    {
+      "url": "/blog/leviathan-rust-agent-memory-large-datasets-fts5-single-binary/",
+      "title": "Leviathan：让 Agent 在百万行数据集里只花 436 个 token 找到答案"
+    },
+    {
+      "url": "/blog/naive-n05-flash-309b-moe-ai4ai-1m-context/",
+      "title": "Naive-N0.5-Flash：AI 自己设计了这个 309B MoE 的注意力架构"
+    },
+    {
+      "url": "/blog/ai-art-engine-justin-sky-desktop-ai-creative-node-graph/",
+      "title": "AI Art Engine：节点图驱动的本地 AI 创作工作台，内置 MCP"
+    },
+    {
+      "url": "/blog/astabrief-ai2-scientific-report-generation-8b-sft-dpo/",
+      "title": "AstaBrief：Ai2 开源的 8B 科研报告模型，SFT+DPO 替代 RL"
+    },
+    {
+      "url": "/blog/blender-threejs-product-skills-cad-to-webgl-pipeline/",
+      "title": "blender-threejs-product-skills：四个 Skill 把工程模型变成 Web 3D"
+    },
+    {
+      "url": "/blog/laya-ane-coreml-apple-neural-engine-typed-decisions/",
+      "title": "Laya ANE：把 421M 决策模型烧进 Apple 神经引擎"
+    },
+    {
+      "url": "/blog/ldtk-level-designer-toolkit-deepnight-sebastien-benard/",
+      "title": "LDtk：一人公司的七年，把工作方法装进免费工具"
+    },
+    {
+      "url": "/blog/avalon-cross-agent-collaboration-company-messages-plan/",
+      "title": "Avalon：把 Codex、Claude Code、Cline 组成一支会协作的小队"
+    },
+    {
+      "url": "/blog/euv-rust-wasm-browser-ui-framework-teardown/",
+      "title": "euv：一个 Rust WASM UI 框架，但它不是你想的那种「革命」"
+    },
+    {
+      "url": "/blog/fluxdown-rust-multi-protocol-download-manager-mcp-bt-hls/",
+      "title": "FluxDown：Rust 驱动的免费开源 IDM 替代，内置 MCP Server"
+    },
+    {
+      "url": "/blog/funclip-video-speech-index-clipping-funasr-paraformer/",
+      "title": "FunClip：用语音识别做视频剪辑的索引层"
+    },
+    {
+      "url": "/blog/impeccable-ai-frontend-design-skill-24-commands-61-rules/",
+      "title": "Impeccable：76K 星的 AI 前端设计技能包，让 Claude Code 做出好设计"
+    },
+    {
+      "url": "/blog/metaflywheel-mpm-cognitive-flywheel-llm-agent-dsh-plugin-teardown/",
+      "title": "MetaFlywheel：把一篇方法论论文变成 LLM 代理运行时的认知飞轮引擎"
+    },
+    {
+      "url": "/blog/minimax-h3-video-generation-local-acceleration-engineering-guide/",
+      "title": "MiniMax H3 本地视频生成完整工程指南：五条加速路径，从 RTX 4070 到多卡集群"
+    },
+    {
+      "url": "/blog/openhands-ai-software-development-agent-allhands/",
+      "title": "OpenHands：从编程 Agent 到多 Agent 自托管控制台的演进"
+    },
+    {
+      "url": "/blog/p2wlan-p2p-virtual-lan-self-hosted-control-relay-engineering-guide/",
+      "title": "P2WLAN 自托管部署工程指南：Control + Relay 全栈搭建，从零到联机"
+    },
+    {
+      "url": "/blog/pixoffice-2d-office-frontend-ai-agent-integration-guide/",
+      "title": "PixOffice：给 AI 多智能体加一层 2D 办公室可视化，三种接入方式详解"
+    },
+    {
+      "url": "/blog/saymore-free-open-source-voice-dictation-local-asr-lora/",
+      "title": "Saymore：完全本地的免费语音输入工具，Qwen3-ASR + 自训 LoRA 润色，零上传"
+    },
+    {
+      "url": "/blog/specialized-inference-engines-rise-hardware-specific-llm-optimization/",
+      "title": "Splash 1.4.0 更新：Mac 推理加速与六引擎对照"
+    },
+    {
+      "url": "/blog/aigccat-3d-game-asset-pipeline-ai-unity-godot/",
+      "title": "aigccat：文字到 Unity/Godot 的自托管 3D 游戏资产管线，工程拆解"
+    },
+    {
+      "url": "/blog/claude-mem-persistent-context-agent-session-memory-typescript/",
+      "title": "claude-mem：95K 星的 Agent 跨会话记忆插件，工程拆解"
+    },
+    {
+      "url": "/blog/lipflow-silent-lip-reading-dictation-local-mac/",
+      "title": "Lipflow：免麦克风，对着摄像头无声嘴动，文字直接打出来"
+    },
+    {
+      "url": "/blog/magnitude-yc-s25-self-optimizing-inference-engine/",
+      "title": "Magnitude（YC S25）：在你的机器上编译内核，Metal decode 比 llama.cpp 快 92%"
+    },
+    {
+      "url": "/blog/olmo-core-3-ai2-transparent-training-stack-moe/",
+      "title": "OLMo-core 3：AI2 的「全透明」训练栈给工程师看的工程指南"
+    },
+    {
+      "url": "/blog/ai-scientist-sakana-nature-automated-research-prompt-open/",
+      "title": "AI Scientist：Sakana AI 的全自动科研系统，2026 年 3 月登上 Nature"
+    },
+    {
+      "url": "/blog/civitai-open-source-ai-image-model-community-platform-teardown/",
+      "title": "Civitai 拆解：全球最大 AI 图像模型社区，从共享平台到创作者经济"
+    },
+    {
+      "url": "/blog/embodied-ai-guide-vla-robot-learning-lumina-chinese-guide/",
+      "title": "具身智能技术指南：15K 星，VLA 与机器人策略学习的中文路线图"
+    },
+    {
+      "url": "/blog/herdr-best-practices-multi-agent-workflow/",
+      "title": "Herdr 多 Agent 工作流最佳实践：从入门用法到 VPS 远程会话"
+    },
+    {
+      "url": "/blog/lwc-llm-wiki-cli-rust-sqlite-agent-memory-persistent-wiki/",
+      "title": "LWC 拆解：Rust + SQLite，Agent 跨会话越用越懂项目的持久记忆层"
+    },
+    {
+      "url": "/blog/ming-image-design-ant-group-ui-ux-text-to-image-layer/",
+      "title": "蚂蚁 Ming-Image-0.1-Design：设计稿直出、图层可拆的 6B 开源模型"
+    },
+    {
+      "url": "/blog/minicpm-desk-pet-pet-forge-local-ai-companion/",
+      "title": "MiniCPM 仓鼠桌宠 + pet-forge：本地 1B 模型，感知你的 IDE，可换角色"
+    },
+    {
+      "url": "/blog/omniseek-mcp-agent-multimodal-search-vision-audio-login-memory/",
+      "title": "OmniSeek：Agent 的全感知 MCP 服务器，搜、看、听、记全自托管"
+    },
+    {
+      "url": "/blog/pi-durable-agent-persistent-checkpoint-crash-recovery/",
+      "title": "Pi Durable：每步存档，让 AI Agent 崩溃后自动续命"
+    },
+    {
+      "url": "/blog/startlux-decision-typed-decision-model-jev-compatible-games-demo/",
+      "title": "Decision Index 0.3 榜单怎么看？StartLux与AutoThink解析"
+    },
+    {
+      "url": "/blog/strata-qwen3-8-flash-next-125b-moe-12gb-gpu-inference-engine/",
+      "title": "Strata：12GB 显卡跑 125B 模型，MoE 专家热缓存打破 VRAM 限制"
+    },
+    {
+      "url": "/blog/antv-infographic-declarative-svg-ai-generation-claude-codex-skill/",
+      "title": "AntV Infographic：声明式语法 + 流式渲染，一句话生成 SVG 信息图"
+    },
+    {
+      "url": "/blog/cloudflare-clef-flash-open-decision-model-jev-api-rl-finetune/",
+      "title": "Cloudflare 开源 Clef 决策模型：兼容 Jev API、9B 版 Mac 可跑，榜首成绩是自报的"
+    },
+    {
+      "url": "/blog/huggingface-trending-q3-2026-small-model-gguf-local-inference/",
+      "title": "HuggingFace 近三个月趋势：大模型抢头条，小模型统治实际使用"
+    },
+    {
+      "url": "/blog/phonon-2-parakeet-2bit-qat-mac-asr-test/",
+      "title": "Phonon-2 实测：164MB 的 2.1 比特 Parakeet，英文听写够用，中文完全用不了"
+    },
+    {
+      "url": "/blog/scrapling-adaptive-web-scraper-cloudflare-bypass-mcp-python/",
+      "title": "Scrapling：自适应元素追踪 + Cloudflare 绕过，8.5 万星 Python 爬虫拆解"
+    },
+    {
+      "url": "/blog/sealref-keychain-secret-refs-coding-agent-redaction-teardown/",
+      "title": "sealref 拆解：让编程 Agent 只拿到 sealref:// 引用，我们用假密钥测出 10 种绕过脱敏的输出"
+    },
+    {
+      "url": "/blog/eveland-self-hosted-eve-agent-fleet-management-teardown/",
+      "title": "Eveland：4核16GB托管20个Agent两个月，这是他们的使用记录"
+    },
+    {
+      "url": "/blog/evoontology-self-evolving-ontology-layer-data-agents-mcp-claude-codex/",
+      "title": "EvoOntology：给 Data Agent 建一个会进化的语义层"
+    },
+    {
+      "url": "/blog/quantharness-price-driven-multi-agent-llm-hft-teardown/",
+      "title": "QuantHarness：四专用 Agent 做 K 线技术分析，LLM 看图出信号"
+    },
+    {
+      "url": "/blog/rakazo-persistent-ai-teammate-sandbox-computer-use-teardown/",
+      "title": "Rakazo：每个 Bot 有自己的电脑、记忆和调度，开源 Grok Bot 替代"
+    },
+    {
+      "url": "/blog/stone-memory-local-first-ai-memory-thread-lifecycle-claude-codex/",
+      "title": "Stone Memory：不必重新认识——给 Claude Code / Codex 做线程记忆"
+    },
+    {
+      "url": "/blog/full-duplex-model-cascaded-e2e-speech-engineering-teardown/",
+      "title": "Full-Duplex-Model 拆解：两路全双工语音方案，最低配 RTX 4090，AEC3 是关键"
+    },
+    {
+      "url": "/blog/ollaya-local-decision-model-runtime-laya-jev-teardown/",
+      "title": "Ollaya：本地运行决策模型的 Ollama，Laya 推理 8ms，比 Jev 云端快 30 倍"
+    },
+    {
+      "url": "/blog/scriptc-vercel-labs-typescript-native-compiler-teardown/",
+      "title": "scriptc：Vercel 把 TypeScript 编译成原生二进制，5000 星，启动比 Node 快 35 倍"
+    },
+    {
+      "url": "/blog/cloudflare-security-audit-skill-claude-code-six-phase-vulnerability-hunt/",
+      "title": "cloudflare/security-audit-skill：20 个 Markdown 文件怎么成了 Cloudflare 内部漏洞扫描器"
+    },
+    {
+      "url": "/blog/codex-with-chatgpt-ai-planning-review-bridge-mcp-teardown/",
+      "title": "XiaoDuoYa/codex-with-chatgpt：把闲置的 ChatGPT Plus 额度接进 Codex 的「额度套利器」"
+    },
+    {
+      "url": "/blog/dsh-mobile-deepseek-harness-native-mobile-client-kmp-android-ios-teardown/",
+      "title": "dsh-mobile：40 天 366 星的 DeepSeek Harness 原生移动端，KMP 双端架构深度拆解"
+    },
+    {
+      "url": "/blog/editable-design-codex-skill-html-css-poster-agent-sysu-teardown/",
+      "title": "Editable-Design：中山大学 12 人团队用 Codex 当设计师，输出可编辑 HTML 海报"
+    },
+    {
+      "url": "/blog/lintlang-ai-agent-config-linter-static-analysis-teardown/",
+      "title": "LintLang：给 AI Agent 配置文件做代码检查的静态分析工具"
+    },
+    {
+      "url": "/blog/ququ-wispr-flow-alternative-chinese-voice-input-local-asr/",
+      "title": "蛐蛐 QuQu：本地中文语音输入法深度拆解，Wispr Flow 开源替代"
+    },
+    {
+      "url": "/blog/rain-go-serenqi-mcp-game-cloudflare-worker-human-ai-board-games/",
+      "title": "rain-go（西窗）：人类与 AI 同桌对弈的 MCP 棋牌平台，全栈 Cloudflare 自托管"
+    },
+    {
+      "url": "/blog/univer-ai-native-office-sdk-spreadsheet-agent-headless-teardown/",
+      "title": "Univer：面向 AI Agent 的嵌入式办公 SDK，2 万星，v1.0 本周发布"
+    },
+    {
+      "url": "/blog/awesome-gpt-image-2-prompt-engineering-industrial-templates/",
+      "title": "awesome-gpt-image-2：33K stars，544 个逆向案例 + 20+ 工业级模板，Prompt as Code 出图引擎"
+    },
+    {
+      "url": "/blog/duix-avatar-heygem-local-digital-human-video-clone-teardown/",
+      "title": "Duix-Avatar（前 HeyGem）：本地离线数字人视频生成深度拆解"
+    },
+    {
+      "url": "/blog/hindsight-agent-memory-retain-recall-reflect/",
+      "title": "Hindsight：30K stars Agent 记忆框架，五层仿生结构 + 自建 AMB 基准"
+    },
+    {
+      "url": "/blog/jev-chat-jarvis-android-chat-copilot-accessibility/",
+      "title": "jev-chat-JARVIS：Android 聊天副驾驶，无障碍服务读屏 + Jev 判断模型分析意图"
+    },
+    {
+      "url": "/blog/lingchat-ai-galgame-emotion-desktop-pet-tauri/",
+      "title": "LingChat：沉浸式 AI 恋爱游戏伴侣，18 类情绪识别 + 截屏感知 + Live2D，Tauri 2 + Vue 3"
+    },
+    {
+      "url": "/blog/minicpmo-booking-desk-realtime-voice-appointment-agent/",
+      "title": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认"
+    },
+    {
+      "url": "/blog/mu-coding-agent-judgment-kernel-35-decision-points-hive/",
+      "title": "mu（μ）：编程 Agent 的判断核，35 个决策点交给小模型，大模型只管写代码"
+    },
+    {
+      "url": "/blog/tencent-weknora-rag-agent-wiki-knowledge-platform/",
+      "title": "WeKnora：腾讯开源知识库平台，三模式 RAG + Agent + Wiki，Go + pgvector 自托管"
+    },
+    {
+      "url": "/blog/agentjev-0-6b-system-one-decision-model-qwen3/",
+      "title": "AgentJev-0.6B：Qwen3 底座的 System-1 决策核，Typed Decisions 79.25% 超 Laya，KV Cache 砍 92%"
+    },
+    {
+      "url": "/blog/browser-use-jev-ultrafast-dom-web-agent/",
+      "title": "jev-ultrafast：browser-use × TypeSafe Jev，DOM 结构化状态代替截图，Google Flights 7.1 秒"
+    },
+    {
+      "url": "/blog/chat-on-steroids-chatgpt-local-mcp-multi-agent/",
+      "title": "Chat on Steroids：给 ChatGPT 装上本地 MCP + 多 Worker，在浏览器里跑 Codex 风格工作流"
+    },
+    {
+      "url": "/blog/exxperts-local-first-ai-agent-approval-gated-memory-teardown/",
+      "title": "exxperts 拆解：记忆要你批准才写入的本地 AI 同事，「数据不出本机」要打几折？"
+    },
+    {
+      "url": "/blog/jevembed-embedding-decision-framework-choice-score-noul/",
+      "title": "JevEmbed：用 Embedding 做决策——Choice / Score / Noul 三合一框架，支持 LoRA 微调"
+    },
+    {
+      "url": "/blog/knowhere-2-document-parsing-agentic-rag/",
+      "title": "Knowhere 2.0：双通道文档解析 + 层级原生记忆，让 RAG 读懂文档结构"
+    },
+    {
+      "url": "/blog/nemotron-3-diarization-8-speaker-streaming-mac-test/",
+      "title": "Nemotron 3 Diarization 实测：NVIDIA 1 亿参数说话人分离模型，最多 8 人、可商用，Mac 上要自己编译"
+    },
+    {
+      "url": "/blog/openmuse-copilotkit-personal-ai-agent-browser-workspace/",
+      "title": "OpenMuse：CopilotKit 开源个人 AI 助理，带浏览器、终端、文件，任务后台保持运行"
+    },
+    {
+      "url": "/blog/qwen-image-2-1-unsloth-fp8-gguf-local-deploy/",
+      "title": "Qwen-Image-2.1 本地部署：Unsloth FP8/GGUF，6GB 显存能跑，Mac 16GB 统一内存也行"
+    },
+    {
+      "url": "/blog/vocalcode-community-cpu-local-dictation-meeting-notes/",
+      "title": "VocalCode Community：CPU 优先的本地听写与会议记录，不上云不激活"
+    },
+    {
+      "url": "/blog/yandex-aliceai-foundation-80b-a3b-base-moe-teardown/",
+      "title": "Yandex 开源 AliceAI-Foundation-80B-A3B 基座模型：Apache-2.0 属实，俄语强，中文分词比 Qwen 多耗 58%"
+    },
+    {
+      "url": "/blog/anthropic-launch-your-agent-managed-agents-skill-teardown/",
+      "title": "Anthropic 官方 launch-your-agent 拆解：不是模板也不是 CLI，是一个带你把 Agent 部署到 Claude Managed Agents 的 Claude Code Skill"
+    },
+    {
+      "url": "/blog/dsh-qa-cross-platform-test-browser-computer-ios-android/",
+      "title": "dsh-qa 全家桶开源：浏览器、macOS 桌面、iOS、Android 四驱动，让 AI Agent 做真正的跨平台 QA"
+    },
+    {
+      "url": "/blog/garmin-mcp-local-sqlite-cache-health-data-teardown/",
+      "title": "garmin-mcp-local 拆解：把 Garmin 健康数据缓存到本机 SQLite 给 Claude 查，「全本地」只对了一半"
+    },
+    {
+      "url": "/blog/humanizer-zh-chinese-writing-skill-fact-drift-test-labeling/",
+      "title": "Humanizer-zh 拆解：中文「去 AI 味」Skill 今天整体重写，我用同一段文字跑了 12 次对照"
+    },
+    {
+      "url": "/blog/alibaba-skill-up-agent-skill-eval-evolution/",
+      "title": "alibaba/skill-up：Agent Skill 的评估与自动进化闭环——Eval + 自修复一键跑通"
+    },
+    {
+      "url": "/blog/browsentic-ai-agent-real-browser-control-mcp/",
+      "title": "browsentic：让 AI Agent 直接操控你已登录的真实浏览器——无 headless、免 API Key"
+    },
+    {
+      "url": "/blog/conversationalvoice-averalabs-full-duplex-training-data-pipeline/",
+      "title": "ConversationalVoice：把真实双人录音变成全双工训练数据的端到端流水线"
+    },
+    {
+      "url": "/blog/hemmingway-1-27b-writing-model-benchmark-claims-teardown/",
+      "title": "Hemmingway-1：一个「写得像人」的 27B 模型，能力靠自建榜单证明，还是 Qwen3.8 的一次精调？"
+    },
+    {
+      "url": "/blog/jev-awesome-list-gold-rush-fact-check/",
+      "title": "TypeSafe AI 的 Jev 生态刷屏：所谓「一天冒出 800+」，我们扒开一个索引仓库和 74 份「awesome」清单核实了一遍"
+    },
+    {
+      "url": "/blog/kalm-jev-local-judgment-engine-hardware-deploy/",
+      "title": "KaLM-Jev 本地部署指南：从安装到对接业务流程，附硬件选型与再训练说明"
+    },
+    {
+      "url": "/blog/llm2jev-local-jev-api-prefill-only-binary-inference/",
+      "title": "LLM2Jev：用任意本地 LLM 克隆 Jev 的 /v1/systemone——Prefill-Only 二值推理拆解"
+    },
+    {
+      "url": "/blog/lobehub-cao-chief-agent-operator-self-hosting-guide/",
+      "title": "LobeHub 自架 CAO 指南：82K⭐从 Lobe Chat 变成首席 Agent 运营官，像雇员工一样管理 AI 团队"
+    },
+    {
+      "url": "/blog/mcp-dev-runtime-openai-tunnel-local-dev-mcp-server/",
+      "title": "mcp-dev-runtime：一条命令把本地开发机暴露给 ChatGPT——OpenAI Tunnel + 6 个 MCP 工具的打包方案"
+    },
+    {
+      "url": "/blog/openflowkit-diagram-mcp-local-first-teardown/",
+      "title": "OpenFlowKit 拆解：一个真在维护的开源画图 SPA，能被 Claude 直接调用"
+    },
+    {
+      "url": "/blog/semif-semantic-if-local-jev-decision-engine/",
+      "title": "SemIf 拆解：把 Agent 的每次判断从「生成文字再解析」降维为「读 logit」，5× 提速"
+    },
+    {
+      "url": "/blog/yunshu-skillshub-vs-claude-skill-registry-comparison/",
+      "title": "云舒 SkillsHub 对比 claude-skill-registry：38 个手作 Skill vs 16 万条爬来的 SKILL.md，该用哪个？"
+    },
+    {
+      "url": "/blog/codexboard-mac-codex-task-board-mobile-lark/",
+      "title": "CodexBoard：Apple Silicon Mac 上把 Codex CLI 接上任务看板，飞书/Web 手机端远程监控执行过程"
+    },
+    {
+      "url": "/blog/comfyui-minimax-h3-w4a4-vsa-rtx-4070-deploy/",
+      "title": "ComfyUI-MiniMax-H3-W4A4-VSA：RTX 4070 12GB 跑 MiniMax H3 视频生成的量化部署方案"
+    },
+    {
+      "url": "/blog/confucius4-r2t2-true-streaming-asr-lsp-netease-youdao/",
+      "title": "Confucius4-R2T2：网易有道的真流式 ASR——用 LSP 彻底消除文字抖动"
+    },
+    {
+      "url": "/blog/meta-astryx-react-design-system-ai-agent-mcp-cli/",
+      "title": "Meta Astryx：为 AI Agent 而生的 React 设计系统，内置 MCP Server + Token 优化 CLI"
+    },
+    {
+      "url": "/blog/newsjack-ai-pr-skill-pack-agent-newsjacking/",
+      "title": "Newsjack：把 AI Agent 变成 PR 团队的开源技能包，30+ 技能覆盖新闻蹭热、危机公关、AI 搜索可见度"
+    },
+    {
+      "url": "/blog/opencreator-krillinai-local-ai-creator-studio-codex-agent/",
+      "title": "OpenCreator：KrillinAI 进化为本地 AI 创作工作台，内置 Codex Agent + 10 个可视化工具"
+    },
+    {
+      "url": "/blog/qwen-image-2-1-dit-rgba-local-deploy-guide/",
+      "title": "Qwen-Image-2.1 工程实践：7B DiT + 原生 RGBA，阿里开源图像生成模型本地部署指南"
+    },
+    {
+      "url": "/blog/adk-rust-zavora-ai-rust-agent-framework-43-crates-modular/",
+      "title": "ADK-Rust：43 个 crate 拆开来用，社区复刻的 Rust Agent 运行时"
+    },
+    {
+      "url": "/blog/bespoke-nimble-9b-open-decision-model-logprob-jev-rival/",
+      "title": "Bespoke Nimble：一天之内做一个会读概率的 9B 决策模型"
+    },
+    {
+      "url": "/blog/cli-zoo-otter-wren-tmux-ai-coding-workflow-shell-tools/",
+      "title": "cli-zoo：otter 一条命令拉起 tmux 工位，wren 两行实时显示 token 消耗"
+    },
+    {
+      "url": "/blog/cliptalk-agentic-video-editing-vlm-ffmpeg-24-skills-face-voice/",
+      "title": "ClipTalk：用自然语言剪视频，VLM + 24 个 Skill 驱动的 Agentic 视频编辑系统"
+    },
+    {
+      "url": "/blog/cua-computer-use-2-0-desktop-agent-benchmark-trajectory-cua-s1/",
+      "title": "Cua：Computer-Use 2.0 开源基础设施，桌面操控降格为工具调用"
+    },
+    {
+      "url": "/blog/jev-skill-agent-decision-9-skills-90-scenarios-openrouter/",
+      "title": "jev-skill：给 Agent 装上 Jev 决策感知，9 个可安装 Skill 覆盖分诊/路由/代码审查"
+    },
+    {
+      "url": "/blog/kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora/",
+      "title": "Kev：Jared Palmer 开源本地决策模型，一次前向传播回答多个问题"
+    },
+    {
+      "url": "/blog/mediapipe-pose-landmarker-blazepose-33-keypoints-on-device/",
+      "title": "MediaPipe Pose Landmarker：BlazePose 33 个关键点，跑在设备上"
+    },
+    {
+      "url": "/blog/microsoft-vibevoice-tts-asr-longform-speech-ai-community-fork/",
+      "title": "微软 VibeVoice：54K stars 前沿语音 AI，官方仓库因深度伪造顾虑下架，社区 fork 接棒"
+    },
+    {
+      "url": "/blog/realtime-venus-fulldup-interactive-dual-loop-local-deploy/",
+      "title": "Realtime-Venus：双9B全双工模型、异步Agent与部署核查"
+    },
+    {
+      "url": "/blog/paperpi-ai-stable-diffusion-raspberry-pi-zero-e-ink-art-frame-local/",
+      "title": "树莓派 Zero 2 跑本地 Stable Diffusion，30 分钟出一张 AI 画——PaperPiAI 拆解"
+    },
+    {
+      "url": "/blog/tencentdb-agent-memory-llm-wiki-knowledge-update-team-memory-hub/",
+      "title": "LLM Wiki 的知识更新问题，Tencent 用 Agent Memory 这样解——TencentDB-Agent-Memory 拆解"
+    },
+    {
+      "url": "/blog/voicebox-open-source-ai-voice-studio-mcp-agent-tts-stt-clone/",
+      "title": "用开源 Voicebox 给 AI Agent 装上嗓子 — MCP 语音层工程实践"
+    },
+    {
+      "url": "/blog/jev-browser-use-jev-clicks-codex-thinks-browser-automation-skill/",
+      "title": "Jev Browser Use：Jev 负责点击导航，Codex 负责思考验收，浏览器自动化快 5-10 倍"
+    },
+    {
+      "url": "/blog/ktransformers-v071-moe-lora-finetune-qwen-vlm-kimi-rawint4/",
+      "title": "KTransformers v0.7.1：用 CPU+GPU 异构执行微调 Qwen VLM 和 Kimi 这类超大 MoE"
+    },
+    {
+      "url": "/blog/neural-imprint-atomgradient-continual-learning-device-ai/",
+      "title": "Neural Imprint：让部署中的 AI 模型真正从经验中学习，而不是每次从零开始"
+    },
+    {
+      "url": "/blog/ruview-wifi-densepose-esp32-through-wall-sensing-pose-breathing-heart-rate/",
+      "title": "RuView：9.4 万星的 WiFi DensePose，不开摄像头隔墙感知呼吸和心率，姿态追踪数字请打折"
+    },
+    {
+      "url": "/blog/typesafe-ai-jev-system-one-model-rlcd-decision-ai-enterprise/",
+      "title": "Jev：TypeSafe AI 的 RLCD 决策模型，输出 Token 免费、最高快 200 倍"
+    },
+    {
+      "url": "/blog/agent-lightning-microsoft-research-rl-framework-train-agents-real-harness/",
+      "title": "Agent Lightning：微软研究院 3500 行代码，让任何 AI Agent 都能用真实环境做强化学习"
+    },
+    {
+      "url": "/blog/bitterbot-desktop-local-ai-agent-dream-engine-p2p-economy/",
+      "title": "Bitterbot Desktop 拆解：2459 star 的「会做梦」AI Agent，记忆本地存但推理默认走云端"
+    },
+    {
+      "url": "/blog/cohesity-agent-resilience-backup-restore-ai-agents/",
+      "title": "Agent Resilience 拆解：Cohesity 想给 AI 员工装 Time Machine，现在只护得住亚马逊 Bedrock"
+    },
+    {
+      "url": "/blog/cuti-harness-open-source-video-world-generator-deepseek-harness-long-video/",
+      "title": "Cuti Harness：开源长程视频世界生成器，多轮对话从 15 秒扩展到 3 分钟，本地不需要 GPU"
+    },
+    {
+      "url": "/blog/howtolive-better-evidence-based-chinese-life-guide-498-tips/",
+      "title": "高性价比人生指南：498 条循证建议，每条写明成本、收益和证据等级，优化四种资源"
+    },
+    {
+      "url": "/blog/integral-maxed-oss-ai-native-professional-services/",
+      "title": "AI 干活，持证会计师签字：从 Integral 的 1800 万欧元融资看专业服务的新架构"
+    },
+    {
+      "url": "/blog/qwen-rlcd-huggingface-model-name-mismatch/",
+      "title": "HuggingFace 上的 Qwen-2.5-1B-RLCD：不是 1B、没有 RLCD、也没有模型权重"
+    },
+    {
+      "url": "/blog/aibuildai-llm-posttrain-agent-autonomous-meta-search-posttrainbench/",
+      "title": "后训练自动化：AIBuildAI 用元搜索在 PostTrainBench 拿第一，46.6 分超过所有 Agent"
+    },
+    {
+      "url": "/blog/claude-for-small-business-43-workflows-27-integrations-cowork-2026/",
+      "title": "Claude for Small Business：43 个工作流、27 个集成，从聊天变成\"跑整周流程\""
+    },
+    {
+      "url": "/blog/cmu-11-768-ai-agents-fall-2026-neubig-openhands-harness-rl-course/",
+      "title": "CMU 11-768 AI Agents：OpenHands 作者亲授，从零搭 Harness、建评测、用 RL 训 Agent，视频讲义全开放"
+    },
+    {
+      "url": "/blog/dsh-plugin-mobile-gateway-websocket-ios-deepseek-harness-mobile/",
+      "title": "dsh-plugin-mobile-gateway：给 DeepSeek Harness 加上移动端，手机扫码就能用，Tailscale 一行命令搞定远程"
+    },
+    {
+      "url": "/blog/gods-eye-view-browser-geospatial-intelligence-real-data-3d-globe/",
+      "title": "God's Eye View：浏览器里的卫星侦察视角，数据全是真实的，MIT 开源，35K Stars"
+    },
+    {
+      "url": "/blog/hypit-ai-agent-video-workflow-svml-claude-code-codex/",
+      "title": "Hypit：给 Claude Code 和 Codex 一套视频制作语言，一条命令复刻爆款"
+    },
+    {
+      "url": "/blog/mit-mas-s60-6s985-multimodal-ai-spring-2026-open-lectures-paul-liang/",
+      "title": "MIT MAS.S60 多模态 AI：Paul Liang 主讲，15 周从融合对齐到推理智能体，YouTube 全集公开"
+    },
+    {
+      "url": "/blog/opendisplay-free-open-source-sidecar-iphone-ipad-second-monitor/",
+      "title": "OpenDisplay：免费开源 Sidecar 替代，iPhone/iPad/旧 Mac 变真副屏"
+    },
+    {
+      "url": "/blog/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course/",
+      "title": "斯坦福 CS146S 2026：从最小编程代理到中文学习笔记"
+    },
+    {
+      "url": "/blog/stanford-cs329a-self-improving-ai-agents-course-open-materials/",
+      "title": "Stanford CS329A：《自我改进 AI Agent》，斯坦福研究生研讨课，9 集视频全公开"
+    },
+    {
+      "url": "/blog/xhs-favorites-distiller-agent-skill-xiaohongshu-favorites-to-skills/",
+      "title": "xhs-favorites-distiller：把小红书收藏变成 Agent Skill，不是每篇都变，只有真有用的才通过"
+    },
+    {
+      "url": "/blog/chift-financial-connector-layer-sme-ai-funding/",
+      "title": "Chift 融资 1050 万欧元：中小企业金融 AI 的瓶颈可能是连接器，不是再造一个财务 Agent"
+    },
+    {
+      "url": "/blog/claude-financial-advisors-connector-skill-approval-pattern/",
+      "title": "Claude for Financial Advisors 拆解：垂直 AI 正在变成「连接器+技能+审批+审计」的打包件"
+    },
+    {
+      "url": "/blog/claude-trading-skills-tradermonty-stock-workflow-toolkit/",
+      "title": "2833 星的 Claude 交易技能包：74 个 Skill 覆盖选股到复盘，但它明确说自己不下单"
+    },
+    {
+      "url": "/blog/dsh-remote-deepseek-harness-mobile-tailscale-pwa-mac/",
+      "title": "DSH Remote：让 DeepSeek Harness 跑在 Mac 上，手机通过 Tailscale 私网远程控制"
+    },
+    {
+      "url": "/blog/dunhuang-aura-skill-ai-commercial-visual-codex-claude-code/",
+      "title": "Dunhuang Aura Skill：把敦煌矿物美学封装成 AI Skill，装进 Codex 和 Claude Code 直出商业图"
+    },
+    {
+      "url": "/blog/immich-self-hosted-google-photos-alternative-114k-stars/",
+      "title": "Immich：114K Stars 的自托管 Google Photos，为什么它是目前最成熟的开源替代方案"
+    },
+    {
+      "url": "/blog/minimax-h3-accelerated-fasth3-sol-h3-vdn-pdd-lightx2v-five-open-source-speedups/",
+      "title": "MiniMax H3 加速五件套：稀疏注意力、混合注意力、并行解码，15 秒视频压进 6.6 秒"
+    },
+    {
+      "url": "/blog/pinme-ipfs-deploy-cli-mac-review/",
+      "title": "PinMe 实测：一条命令部署到 IPFS，全栈模板却悄悄落到 Cloudflare Worker"
+    },
+    {
+      "url": "/blog/tencent-auk-speech-model-mlx-apple-silicon/",
+      "title": "腾讯开源 AuK：1.5B 语音生成+编辑大一统模型，Mac 能跑到多小内存？"
+    },
+    {
+      "url": "/blog/webwright-microsoft-browser-agent-playwright-code-as-action/",
+      "title": "Webwright：微软开源的浏览器 Agent，Code-as-Action 在 Mind2Web 上拿到 86.7%"
+    },
+    {
+      "url": "/blog/last-ai-built-by-humans-recursive-self-improvement-hci/",
+      "title": "人类造的最后一个 AI：递归自我改进的五个自主等级与 HCI 能力轨迹指标"
+    },
+    {
+      "url": "/blog/openswarm-autonomous-ai-dev-team-claude-code-linear/",
+      "title": "OpenSwarm：把 Claude Code + Codex 组成自主开发团队，从 Linear issue 到 PR 全自动"
+    },
+    {
+      "url": "/blog/scaling-agent-systems-science-google-deepmind-mit/",
+      "title": "多智能体到底什么时候有用？Google、DeepMind、MIT 做了 260 个配置来回答这个问题"
+    },
+    {
+      "url": "/blog/voicemem-streaming-dual-brain-voice-agent-memory/",
+      "title": "VoiceMem：流式双脑架构，给语音 Agent 装上真正的记忆"
+    },
+    {
+      "url": "/blog/voicestudio-local-elevenlabs-alternative-tts/",
+      "title": "VoiceStudio：24.8K Stars 的本地 ElevenLabs 替代方案，16 个 TTS 引擎跑在你的机器上"
+    },
+    {
+      "url": "/blog/xkagent-code-over-tools-python-agent-runtime/",
+      "title": "XKAgent：用写代码代替调工具，一个纯 Python 的极简 Agent Runtime"
+    },
+    {
+      "url": "/blog/a16z-anish-acharya-ai-loops-moats-consumer/",
+      "title": "a16z 合伙人 80 分钟 AI 深谈：护城河是被发现的，最大机会是让人更快乐"
+    },
+    {
+      "url": "/blog/agent-egress-firewall-pipelock-rate-limit-kill-switch/",
+      "title": "AI Agent 需要出站防火墙：RubyGems 被攻击、订位 Agent 被 Resy 封号之后，我们实测了 Pipelock"
+    },
+    {
+      "url": "/blog/all-minilm-l6-v2-default-embedding-chinese-limits-alternatives/",
+      "title": "all-MiniLM-L6-v2 凭什么五年后还是 HF 下载第一？一个 2021 年的默认嵌入模型、它的中文盲区和 2026 年的替换清单"
+    },
+    {
+      "url": "/blog/anthropic-ai-economic-scenarios-us-2030/",
+      "title": "Anthropic 算了一笔账：如果 AI 真的跑到最快，美国经济会变成什么样"
+    },
+    {
+      "url": "/blog/edge0-35b-a3b-ssd-expert-offload-prerouter-mac/",
+      "title": "Edge0-35B-A3B 拆解：35B MoE「3GB 内存跑 15 tok/s」，靠的是砍掉一半专家和预测路由"
+    },
+    {
+      "url": "/blog/jarvis-py-local-voice-assistant-privacy-teardown/",
+      "title": "jarvis-py 拆解：标着「离线」的 Python 语音助手，联网时默认把录音明文发给 Google"
+    },
+    {
+      "url": "/blog/localagi-local-ai-agent-platform-localai-mac/",
+      "title": "LocalAGI 拆解：这个本地 Agent 平台已被 LocalAI 收进核心，Mac 用户该装哪一个？"
+    },
+    {
+      "url": "/blog/miles-v0-1-production-rl-post-training-sglang/",
+      "title": "Miles v0.1：SGLang 团队填平学术 RL 和生产系统之间的鸿沟"
+    },
+    {
+      "url": "/blog/neohorse-1-recursive-self-improvement-agentic-post-training/",
+      "title": "NeoHorse-1：第一个认真搭递归自我改进原型的开源小模型"
+    },
+    {
+      "url": "/blog/orca-ade-parallel-ai-agent-orchestration/",
+      "title": "Orca：67K stars 的并行 Agent 编排台，把 40+ CLI Agent 变成一支舰队"
+    },
+    {
+      "url": "/blog/orion-core-rust-agent-harness-local-llm-teardown/",
+      "title": "orion-core 实测：3 星 Rust 库给本地小模型补上 Agent 循环，工具调用靠文本约定，中文 token 少估一半多"
+    },
+    {
+      "url": "/blog/pentest-harness-deepseek-harness-rebrand-authorization-teardown/",
+      "title": "Pentest Harness 拆穿：给 DeepSeek Harness 换皮，再把授权边界删掉"
+    },
+    {
+      "url": "/blog/anthropic-threat-intelligence-report-september-2026/",
+      "title": "Anthropic 威胁情报报告（2026年9月）：AI 把攻防成本倒置了"
+    },
+    {
+      "url": "/blog/eccv-2026-best-paper-heat-kernel-textures-uv-free/",
+      "title": "ECCV 2026 最佳论文拆解：热核纹理 HKTex 让 3D 模型不用再展 UV，李飞飞团队感知损失获时间检验奖"
+    },
+    {
+      "url": "/blog/k2-horizon-mova-36b-a4b-mac-local-memory-guide/",
+      "title": "K2 Horizon MoVA 36B-A4B：MBZUAI 把 MoE 塞进注意力的 Value 层，Mac 要多大内存才跑得动？"
+    },
+    {
+      "url": "/blog/krea-2-turbo-open-weight-text-to-image-license-hardware/",
+      "title": "Krea 2 Turbo 值不值得本地跑？12.8B 开放权重文生图：8 步出图、年收入百万美元以下可商用"
+    },
+    {
+      "url": "/blog/krill-mac-mlx-llm-runtime-coding-agent/",
+      "title": "Krill 拆解：一个 Swift 二进制同时当本地推理引擎和编程 Agent，「比 Ollama 快 1.57 倍」要打几折？"
+    },
+    {
+      "url": "/blog/malecns-fruit-fly-connectome-games-minecraft-driving/",
+      "title": "果蝇大脑被网友塞进《我的世界》和驾校：16.6 万神经元的连接组，离「上传意识」还差多远？"
+    },
+    {
+      "url": "/blog/mcp-rag-server-local-rag-claude-code-blueprint/",
+      "title": "mcp-rag-server 拆解：830 行 Python 把文档库做成 Claude Code 能调用的检索工具"
+    },
+    {
+      "url": "/blog/nex-n2-5-mini-agentic-moe-mac-local-memory-guide/",
+      "title": "Nex-N2.5-mini：35B 总参、约 3B 激活的开源 Agent 模型，Mac 要多大内存才跑得动？"
+    },
+    {
+      "url": "/blog/obsidian-skills-agent-vault-local-memory/",
+      "title": "obsidian-skills 上手：让 Claude Code 把 Obsidian 库当本地记忆层，Obsidian CEO 亲自写的 6 个 skill"
+    },
+    {
+      "url": "/blog/parallelhue-speculative-decoding-token-provenance-visualizer/",
+      "title": "ParallelHue 拆解：一个证据对不上就拒绝上色的投机解码可视化工具"
+    },
+    {
+      "url": "/blog/pilot-protocol-mcp-agent-p2p-overlay-network/",
+      "title": "Pilot Protocol 拆解：MCP 给 Agent 工具，它想给 Agent 同伴——但 435 个「专家」都跑在同一台机器上"
+    },
+    {
+      "url": "/blog/qwen3-8-flash-next-gguf-mac-unified-memory-quant-guide/",
+      "title": "Qwen3.8-Flash-Next 要多大内存的 Mac？拆开 Unsloth GGUF：最小的「1-bit」档也有 72.5GB，其中 28.8GB 可以放在 SSD 上"
+    },
+    {
+      "url": "/blog/standrig-ai-2d-rigging-mcp-psd-cubism/",
+      "title": "StandRig：AI 直接当 rigger，MCP 原生的 2D 角色建模系统"
+    },
+    {
+      "url": "/blog/virtual-ai-infra-team-local-llm-self-upgrade-dflash2-mac/",
+      "title": "Virtual AI Infra Team 拆解：让本地 27B 自己挑加速方案，18→37 tok/s，但「团队」里只有一个 AI"
+    },
+    {
+      "url": "/blog/yue2-3b-open-source-song-generation-editable-score/",
+      "title": "YuE2-3B：先写谱再唱歌的开源音乐模型，和 ACE-Step 1.5 差在哪"
+    },
+    {
+      "url": "/blog/cloddsbot-ai-trading-agent-1000-markets/",
+      "title": "CloddsBot：基于 Claude 的开源 AI 交易 Agent，自主横扫 1000+ 市场"
+    },
+    {
+      "url": "/blog/yc-2026-ten-startup-tracks-ai-native-services/",
+      "title": "YC 2026 十大创业主赛道：从卖软件到直接干活，范式已经切换了"
+    },
+    {
+      "url": "/blog/android-reverse-engineering-claude-code-skill-r8-kotlin-name-recovery/",
+      "title": "R8 混淆藏不住的那串字符串：一个 Claude Code Skill 把 APK 的 API 挖出来"
+    },
+    {
+      "url": "/blog/cf-workers-checkproxyip-single-file-worker-tcp-tls-probe/",
+      "title": "一个 _worker.js 文件就是全部：CF-Workers-CheckProxyIP 在 Workers 上做 TCP/TLS 连通性体检"
+    },
+    {
+      "url": "/blog/compile-by-training-local-neural-functions/",
+      "title": "用「编译」替代反复调大模型：Compile by Training 如何把 NLP 任务固化成本地神经函数"
+    },
+    {
+      "url": "/blog/ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda/",
+      "title": "Ferrum：一个 Rust 二进制跑本地推理，Metal 和 CUDA 共用同一套 runtime"
+    },
+    {
+      "url": "/blog/goinfer-pure-go-single-binary-local-llm/",
+      "title": "整个大模型装进一个文件：goinfer 用纯 Go 跑推理，没有 Python、没有 llama.cpp、没有 CUDA 工具链"
+    },
+    {
+      "url": "/blog/gsq-rco-non-uniform-gguf-quantization/",
+      "title": "27B 模型压到 11.8GB 还「任务无损」：奥地利 IST 用两篇论文的方法重做了 GGUF 量化"
+    },
+    {
+      "url": "/blog/hauhaucs-qwen3-8-27b-gguf-fastmtp-speculative-decoding-kp-quant/",
+      "title": "同一个 27B，换条路跑：HauhauCS 的 GGUF 版用 FastMTP 投机解码把生成速度拉到 3 倍"
+    },
+    {
+      "url": "/blog/hermes-local-rig-accounting-real-cost-per-token/",
+      "title": "本地跑大模型真的更便宜吗？这个插件把每 100 万 token 的成本算到了 0.62 美元"
+    },
+    {
+      "url": "/blog/irodori-tts-anime-japanese-local-tts/",
+      "title": "一个日语动漫风 TTS 微调模型，附带五种量化版本——以及一句很诚实的免责声明"
+    },
+    {
+      "url": "/blog/llm-dock-docker-compose-local-llm-dashboard/",
+      "title": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板"
+    },
+    {
+      "url": "/blog/meshy-openbmb-async-rl-training-framework/",
+      "title": "把 RL 训练的每个角色都做成独立服务：OpenBMB 开源 Meshy，同步与全异步只差一个参数"
+    },
+    {
+      "url": "/blog/minicpm5-2b-on-device-sota-small-model/",
+      "title": "2B 打赢 4B：面壁 MiniCPM5-2B 拿下同级开源 SOTA，还把训练数据全开源了"
+    },
+    {
+      "url": "/blog/trinity-abilityai-sovereign-agent-platform-per-agent-docker-audit/",
+      "title": "Trinity：每个 Agent 一个 Docker 容器，把「Claude Code 写的 Agent」搬进有审计的生产环境"
+    },
+    {
+      "url": "/blog/whiteboard-animator-cpu-only-hand-drawn-reveal-render-engine/",
+      "title": "把一张画变成「有人正在画」：whiteboard-animator 用纯 CPU 做手绘揭示动画"
+    },
+    {
+      "url": "/blog/leann-rag-97-percent-storage-savings-graph-recompute/",
+      "title": "LEANN：省掉 97% 向量存储，让 RAG 跑在本地设备上"
+    },
+    {
+      "url": "/blog/llm-as-a-verifier-general-framework/",
+      "title": "LLM-as-a-Verifier：无需训练的通用 Agent 验证框架，三域 SOTA"
+    },
+    {
+      "url": "/blog/minicpm5-meshy-ondevice-rl-framework/",
+      "title": "MiniCPM5 + Meshy：OpenBMB 的端侧 LLM 与异步 RL 训练框架双开"
+    },
+    {
+      "url": "/blog/nikola-hand-drawn-explainer-video-codex-skill/",
+      "title": "Nikola：把话题变成手绘讲解视频的 Codex Skill"
+    },
+    {
+      "url": "/blog/ojo-design-skills-open-source/",
+      "title": "OJO Design Skills 正式开源：给 AI Coding Agent 装上真正的审美"
+    },
+    {
+      "url": "/blog/dgx-spark-gb10-video-generation-what-actually-helps/",
+      "title": "DGX Spark 上跑视频生成：FlashAttention 没用、torch.compile 没用、量化也没用"
+    },
+    {
+      "url": "/blog/kairic-edge-iu4-strix-halo-native-4bit-lane-qwen38-27b/",
+      "title": "IU4 原生 4bit 通道：AMD Strix Halo 上让量化从「省显存」变成「算得快」"
+    },
+    {
+      "url": "/blog/obscura-rust-headless-browser-ai-agent-web-scraping-mcp/",
+      "title": "Obscura：用 Rust 重写无头浏览器，内存从 200MB 降到 30MB，登顶 GitHub Trending"
+    },
+    {
+      "url": "/blog/praisonai-five-layer-agent-stack-managed-agents/",
+      "title": "PraisonAI：把 Agent 拆成五层，每层只回答一个问题——出了问题你知道该看哪一层"
+    },
+    {
+      "url": "/blog/utopia-deeplethe-enterprise-world-model-bitemporal-knowledge-graph/",
+      "title": "Utopia：开源企业世界模型，用双时态知识图谱让「知识如何演变」成为一等公民"
+    },
+    {
+      "url": "/blog/wemux-self-hosted-agent-orchestration-worker-first/",
+      "title": "Wemux：把 AI Agent 的活儿放回你自己的机器上跑，控制面不碰你的代码"
+    },
+    {
+      "url": "/blog/anthropic-plugin-marketplaces-four-repos-eli5-minimal-skill/",
+      "title": "一个 5 行的 skill，和 Anthropic 那四个容易搞混的插件仓库"
+    },
+    {
+      "url": "/blog/awesome-agent-skills-cross-vendor-paths-quality-criteria-anti-slop/",
+      "title": "「别提交你三小时前刚做的 skill」：一份跨 8 家 agent 的策展清单，和它的四条质量判据"
+    },
+    {
+      "url": "/blog/awesome-copilot-agents-instructions-skills-plugins-taxonomy-llms-txt/",
+      "title": "931 个资源分成四类：awesome-copilot 的分类学，和那个 308KB 给 agent 读的索引"
+    },
+    {
+      "url": "/blog/deepseek-harness-android-four-routes-shizuku-termux-proot/",
+      "title": "DeepSeek Harness 装进安卓手机的四条路线：只有一条真能操作手机"
+    },
+    {
+      "url": "/blog/deepseek-v4-flash-vision-exp-multimodal-agent-dspark/",
+      "title": "DeepSeek-V4-Flash-Vision-Exp：加了视觉塔，文本 agent 能力反而涨了"
+    },
+    {
+      "url": "/blog/dsh-tui-pi-deepseek-harness-terminal-ui-plugin-ecosystem/",
+      "title": "dsh-tui-pi：DeepSeek Harness 的社区 TUI 生态，把编码 Agent 终端做成了 pi 风格"
+    },
+    {
+      "url": "/blog/gitlab-mcp-server-92-tools-27000-token-context-tax/",
+      "title": "92 个 MCP 工具吃掉 27000 tokens：一个 0 star 项目量出了 MCP 的上下文税"
+    },
+    {
+      "url": "/blog/google-skills-137-agent-skills-negative-routing-vs-anthropic/",
+      "title": "拆 google/skills：137 个 Agent Skill 里，86% 是 Google Cloud，67% 写了「别用我」"
+    },
+    {
+      "url": "/blog/gpt-6-astra-openai-computer-use-breakthrough-what-it-actually-brings/",
+      "title": "GPT-6 Astra 究竟带来了什么：不是更聪明，是第一次能真正帮你干活"
+    },
+    {
+      "url": "/blog/gws-google-workspace-cli-discovery-dynamic-commands-agent-skills/",
+      "title": "gws：命令面在运行时长出来的 CLI，以及它对本地优先意味着什么"
+    },
+    {
+      "url": "/blog/m3e-canvas-material3-sketch-to-structured-prompt-ai-coding/",
+      "title": "M3E Canvas：先画 UI 再让 AI 写代码，把设计导出成一份 6 段规格书"
+    },
+    {
+      "url": "/blog/mdya-rust-local-markdown-search-chinese-test-871-docs/",
+      "title": "mdya 实测：871 篇中文笔记索引 8 分钟，但语义检索在中文上是失效的"
+    },
+    {
+      "url": "/blog/qwen38-27b-obliterated-v3-abliteration-blending-mmlu-tradeoff/",
+      "title": "消融不是越彻底越好：Qwen3.8-27B-OBLITERATED 三代手术的取舍曲线"
+    },
+    {
+      "url": "/blog/spark-x25-4b-agent-benchmarks-1m-context-local-model/",
+      "title": "Spark-X2.5-4B：一个 4B 模型在 Agent 榜上打穿 9B，但 GGUF 只放了未量化版"
+    },
+    {
+      "url": "/blog/stanford-cs329z-ai-agent-engineering-course-curriculum-analysis/",
+      "title": "斯坦福 CS329Z：AI Agent 工程正式进入大学课程，拆解全部 22 讲内容"
+    },
+    {
+      "url": "/blog/tare-lossless-context-compression-cache-correct-output-aware/",
+      "title": "tare：压缩输入而不是改输出的省 token 方案，无损为默认，还专门绕开前缀缓存"
+    },
+    {
+      "url": "/blog/tokentracker-local-first-token-cost-accounting-dedup/",
+      "title": "TokenTracker：省 token 之前，先确认你手上的数字没多算 1.6 到 3.7 倍"
+    },
+    {
+      "url": "/blog/zinc-zig-inference-engine-amd-rocm-local-gguf/",
+      "title": "ZINC：用 Zig 写的本地推理引擎，给那些买了 A 卡却被本地 AI 圈忽略的人"
+    },
+    {
+      "url": "/blog/agentsight-ebpf-boundary-tracing-ai-agent-observability/",
+      "title": "AgentSight：用 eBPF 从系统边界看 AI Agent 到底干了什么，不用装 SDK 也不用挂代理"
+    },
+    {
+      "url": "/blog/jit-agent-dynamic-harness-generation-just-in-time-self-evolving/",
+      "title": "JIT-Agent：不再套固定 Prompt，给每个任务动态生成专属 Harness"
+    },
+    {
+      "url": "/blog/lieflat-charts-agent-skill-data-visualization/",
+      "title": "Lieflat Charts 实测：一套遵循 Agent Skills 格式的数据可视化 skill，但\"开源\"这个词用错了"
+    },
+    {
+      "url": "/blog/tnk-zero-trust-sandbox-local-llm-agent/",
+      "title": "tnk：给本地 LLM 和 AI Coding Agent 配一个零信任沙箱，而不是又一个推理引擎"
+    },
+    {
+      "url": "/blog/anthropic-commerce-agents-30pct-cart-technical-architecture-deep-dive/",
+      "title": "Commerce Agents 技术深潜：购物车提升 30%、完成率提升 60% 背后的六个架构决策"
+    },
+    {
+      "url": "/blog/avatar-forge-cine-sleuth-video-digital-human-agent-skill/",
+      "title": "镜探 + Avatar Forge：从拆解爆款到数字人口播，Agent Skill 组合完成整条视频创作流水线"
+    },
+    {
+      "url": "/blog/reef-self-evolving-agent-open-source-infrastructure-human-agent-society/",
+      "title": "Reef：自进化 Agent 的开源工程基础设施，把「用户交互」变成下一轮学习数据"
+    },
+    {
+      "url": "/blog/alibaba-zvec-in-process-vector-db-rag-agent-memory/",
+      "title": "Zvec：嵌入式向量数据库，RAG 和 Agent Memory 不再需要独立服务"
+    },
+    {
+      "url": "/blog/anthropic-commerce-agents-shopping-merchant-business-blueprint/",
+      "title": "Anthropic 开源商业 Agent 蓝图：用 Claude 为你的业务场景构建自己的 Agent"
+    },
+    {
+      "url": "/blog/clipto-local-memory-ai-content-management-15m-funding-analysis/",
+      "title": "Clipto 融资 1500 万美元：本地 AI 记忆成赛道，开源订阅能不能打？"
+    },
+    {
+      "url": "/blog/meta-muse-voice-transcribe-realtime-asr-diarization-msl/",
+      "title": "Meta Muse Voice Transcribe：MSL 首款实时音频感知模型，单模型做 ASR + 说话人分离 + 端点检测"
+    },
+    {
+      "url": "/blog/raskar-idea-hexagon-systematic-ideation-six-paths/",
+      "title": "Raskar 的创意六边形：六条路径，系统性产生新想法"
+    },
+    {
+      "url": "/blog/vibegame-prompt-to-game-ai-native-engine-adversarial-agent-team/",
+      "title": "VibeGame：用自然语言描述，8个 Agent 协作，直接生成可玩的完整 2D 游戏"
+    },
+    {
+      "url": "/blog/doop-open-source-multiplayer-ai-design-canvas/",
+      "title": "Doop：Paper.design 的开源替代——人和 AI Agent 实时同画布做设计"
+    },
+    {
+      "url": "/blog/easel-open-source-social-media-agent-workbench/",
+      "title": "Easel：浙大团队开源的社媒运营 Agent 工作台——112 个 Skill，六平台发布"
+    },
+    {
+      "url": "/blog/lemmalog-datalog-engine-llm-agent-memory/",
+      "title": "Lemmalog：把 Agent 记忆做成一个能演绎推理的数据库，而不是「记得更准的向量库」"
+    },
+    {
+      "url": "/blog/qwen3-asr-small-business-bilingual-voice-ai-local-deploy/",
+      "title": "Qwen3-ASR：小企业搭建本地双语语音 AI 客服的完整指南"
+    },
+    {
+      "url": "/blog/4danyone-monocular-video-4d-gaussian-splatting-multi-view/",
+      "title": "4DAnyone：用一段普通竖屏视频，重建任何人的 4D 模型"
+    },
+    {
+      "url": "/blog/gpt-live-duplex-voice-customer-service-build-guide/",
+      "title": "用 GPT-Live 构建全双工 AI 语音客服系统：从架构理解到落地实践"
+    },
+    {
+      "url": "/blog/netic-melisa-tokmak-ai-revenue-engine-trades-convert-cultivate/",
+      "title": "Netic：一张高额电费单催生的 4.5 亿美元 AI 收入引擎"
+    },
+    {
+      "url": "/blog/open-knowledge-ai-native-markdown-ide-wikiskill-agent-wiki/",
+      "title": "OpenKnowledge + WikiSkill：搭建真正让 Agent 能读懂的知识库"
+    },
+    {
+      "url": "/blog/qwen38-27b-quasar-nvfp4-mac-mlx-install-guide/",
+      "title": "Qwen3.8-27B QUASAR-NVFP4：最强 4-bit QAT 量化详解 + Mac M1 Max 64GB 完整安装指南"
+    },
+    {
+      "url": "/blog/skill-evolution-warp-self-improving-agent-feedback-loop/",
+      "title": "Skill Evolution：从 Warp 案例提炼「技能进化」通用范式"
+    },
+    {
+      "url": "/blog/tinyfish-web-agent-api-search-fetch-mcp-skill-claude-code/",
+      "title": "TinyFish：AI Agent 的 Web 基础设施，Search + Fetch 免费，一行装进 Claude Code"
+    },
+    {
+      "url": "/blog/vibevoice-microsoft-frontier-voice-ai-asr-tts-streaming-bitnet-cpu/",
+      "title": "VibeVoice：微软开源的前沿语音 AI 家族，ASR 一次跑60分钟，CPU 也能实时推理"
+    },
+    {
+      "url": "/blog/voicestudio-local-elevenlabs-alternative-646-languages-16-tts-11-asr/",
+      "title": "VoiceStudio：本地运行的 ElevenLabs 替代品，16 个 TTS 引擎，646 种语言"
+    },
+    {
+      "url": "/blog/wikiskill-agent-experience-persistent-wiki-skill-evolution/",
+      "title": "WikiSkill：Google Research 提出把 Agent 经验编译成永久知识，Skill 进化终于有了「记忆」"
+    },
+    {
+      "url": "/blog/yc-summer-2026-batch-analysis-236-companies-ai-agents-robotics-wordcloud/",
+      "title": "YC Summer 2026 全批次分析：236 家公司，AI Agent 与 Physical AI 双线爆发"
+    },
+    {
+      "url": "/blog/grok-build-xai-coding-agent-rust-tui-fullscreen-acp/",
+      "title": "Grok Build：xAI 开源 Rust 编码 Agent，全屏 TUI + ACP 协议"
+    },
+    {
+      "url": "/blog/pulse-macos-ai-usage-monitor-claude-codex-antigravity-ring/",
+      "title": "Pulse：一排光环贴着屏幕边缘，告诉你 Claude Code 还剩多少"
+    },
+    {
+      "url": "/blog/yuxi-self-hosted-knowledge-agent-rag-graph-multi-agent-mcp/",
+      "title": "Yuxi 0.8 beta5：知识、协作与执行如何接成工作流？"
+    },
+    {
+      "url": "/blog/anthropic-mhs-model-hardware-standard-ai-agents-physical-devices-open-hardware/",
+      "title": "Anthropic MHS：AI 正式接管物理世界——开源硬件的下一个机会在哪里"
+    },
+    {
+      "url": "/blog/belief-context-graph-bcg-agent-memory-confidence-provenance-deterministic-reasoning/",
+      "title": "Belief Context Graph：把 Agent 记忆从「检索」升级为「置信度感知的信念图」"
+    },
+    {
+      "url": "/blog/echo-slides-skill-extract-slides-from-video-claude-code-skill/",
+      "title": "Echo Slides Skill：一行命令装进所有 Agent，从演讲视频自动提取去重幻灯片"
+    },
+    {
+      "url": "/blog/excalidrawz-native-excalidraw-macos-ios-swiftui-mcp-ai/",
+      "title": "ExcalidrawZ：4年，把 Excalidraw 做成真正的原生 App"
+    },
+    {
+      "url": "/blog/memory-harness-local-first-programmable-auditable-long-term-memory/",
+      "title": "Memory Harness：本地优先、可编排、可审计的 AI 长期记忆工作台"
+    },
+    {
+      "url": "/blog/murmur-radio-companion-ai-radio-voice-host-claude-agent/",
+      "title": "Murmur：一个人的 AI 电台——主动播出、有声音、会记得你"
+    },
+    {
+      "url": "/blog/openclaw-gateway-unattended-multi-agent-orchestration/",
+      "title": "多 Agent 无人值守跑 4 天做了什么：OpenClaw 网关架构拆解"
+    },
+    {
+      "url": "/blog/pipecat-phonellm-alpha-1-voice-agent-model/",
+      "title": "PhoneLLM Alpha 1：Pipecat 罕见自研模型，专攻电话语音 Agent 的工具调用"
+    },
+    {
+      "url": "/blog/storyflow-ai-multi-agent-comic-video-generation-script-character-storyboard/",
+      "title": "StoryFlow AI：7 个 Agent 流水线，一段文字变成一部完整漫剧 MP4"
+    },
+    {
+      "url": "/blog/tailcat-tailscale-data-plane-without-control-plane-wireguard-netcat/",
+      "title": "Tailcat：没有 Tailscale 的 Tailscale——零帐号 WireGuard 点对点加密通道"
+    },
+    {
+      "url": "/blog/vicoa-ai-agent-orchestrator-desktop-mobile-worktree-claude-codex/",
+      "title": "Vicoa：手机上发任务，电脑同时跑八个 Agent——ADE 全平台开源"
+    },
+    {
+      "url": "/blog/wemm-embedding-tencent-multimodal-mrl/",
+      "title": "WeMM-Embedding-9B：腾讯统一多模态嵌入模型，同尺寸全面超越 Qwen3-VL-Embedding"
+    },
+    {
+      "url": "/blog/agent-orchestrator-ao-26-agents-kanban-orchestrator-fleet-management/",
+      "title": "Agent Orchestrator（AO）：26 个编程 Agent 统一管理，榨干 Claude Code/Codex/Cursor 的实战指南"
+    },
+    {
+      "url": "/blog/fastvideo-hao-ai-lab-unified-video-generation-inference-training/",
+      "title": "FastVideo：统一的视频生成推理与后训练框架，5秒视频 1.8 秒出图"
+    },
+    {
+      "url": "/blog/needle2-cactus-compute-45m-tool-calling-tiny-device-foundation-model/",
+      "title": "Needle 2：14MB、45M 参数、跑在手机里的工具调用基础模型——Simple Attention Network 架构解析"
+    },
+    {
+      "url": "/blog/nvidia-nemotron-voicechat-11b-full-duplex-speech-tool-calling/",
+      "title": "NVIDIA NemotronLabs VoiceChat 11B：首个支持工具调用的开源全双工语音模型，12.5 Hz 帧率，三通道并行输出"
+    },
+    {
+      "url": "/blog/semantica-graph-native-ai-provenance-enterprise-knowledge-graph/",
+      "title": "Semantica：AI 界的开源 Palantir，用知识图谱解决企业 AI 最难的问题——决策溯源"
+    },
+    {
+      "url": "/blog/superset-parallel-coding-agent-workspace-claude-codex-opencode/",
+      "title": "Superset：一个工作区跑 100 个 Agent，Claude Code、Codex、OpenCode 同时干活——普通人上手指南"
+    },
+    {
+      "url": "/blog/aegra-self-hosted-langsmith-deployments-alternative/",
+      "title": "Aegra：LangSmith Deployments 的自托管平替，SDK 不用换，代码不用改"
+    },
+    {
+      "url": "/blog/agent-network-anet-multi-runtime-agent-hub-fake-success-trap/",
+      "title": "Agent Network 调研：不做又一个 Agent 平台，只做跨厂商 Agent 的通信层"
+    },
+    {
+      "url": "/blog/apodex-1-1-mini-working-capability-local-agent-guide/",
+      "title": "Apodex 1.1 Mini 调研：训「持续干活的能力」，不是训「聊得更像」，35B 本地可跑"
+    },
+    {
+      "url": "/blog/harness-engineering-llm-agent-deterministic-structured-planning/",
+      "title": "框架工程（Harness Engineering）：用确定性执行层替代提示词工程——arXiv:2608.26197 实验全解析"
+    },
+    {
+      "url": "/blog/harvey-ai-vertical-llm-training-moneyball-legal-ai/",
+      "title": "Harvey AI 的 Moneyball 路线：中小AI公司如何训练垂直域模型——从评测基准、开源基座到异步RL的完整案例"
+    },
+    {
+      "url": "/blog/lim-stateful-local-inference-persistent-kv-cache/",
+      "title": "LIM 调研：只有 2 星的本地推理管理器，把「KV-cache 永不丢弃」这件事做对了"
+    },
+    {
+      "url": "/blog/pageindex-vectorless-reasoning-rag/",
+      "title": "PageIndex：不用向量库的 RAG，3.5 万星背后是真突破还是换了个地方花钱"
+    },
+    {
+      "url": "/blog/platypus-self-hosted-multi-tenant-ai-agent-platform/",
+      "title": "Platypus：自托管多租户 Agent 构建平台，看板只是它给 Agent 用的一个工具"
+    },
+    {
+      "url": "/blog/ai-job-search-claude-code-automated-resume-cover-letter-35k-star/",
+      "title": "ai-job-search：35k Star，一位地球物理学家用 Claude Code 把求职工程化，69 投 20 面 1 offer"
+    },
+    {
+      "url": "/blog/browser-use-macos-harness-mac-desktop-agent-six-primitives/",
+      "title": "macOS Harness：Browser Use 出品，六个原始 API 给 LLM 完整 Mac 控制权，无框架、无模板、无工具预置"
+    },
+    {
+      "url": "/blog/cua-lite-kvm-free-osworld-docker-computer-use-agent-berkeley-microsoft/",
+      "title": "CUA-Lite：UC Berkeley + Microsoft 开源计算机操控 Agent 基础设施，无需 KVM，Docker 直跑 OSWorld，4.6× 并行"
+    },
+    {
+      "url": "/blog/disk-analyzer-macos-native-sunburst-swift-bilingual/",
+      "title": "Disk Analyzer：原生 SwiftUI 磁盘分析工具，交互式旭日图 + 中英双语，无遥测，开源免费"
+    },
+    {
+      "url": "/blog/glm-5-3-flash-ox-alpha-320b-native-multimodal-open-source/",
+      "title": "GLM-5.3-Flash（Ox Alpha）开源：321B MoE 原生多模态，30T token 预训练，稀疏+线性注意力混合架构，MIT"
+    },
+    {
+      "url": "/blog/moemail-nextjs-cloudflare-temp-email-mcp-cli-agent-first/",
+      "title": "MoeMail：可爱的临时邮箱服务，NextJS + Cloudflare 免费自托管，自带 MCP Server 和 Agent CLI"
+    },
+    {
+      "url": "/blog/monaco-ai-sales-platform-startup-revenue-engine-series-b-85m/",
+      "title": "Monaco：8500 万融资，40 人团队，AI + 人类销售专家帮初创公司三个月签单 1800 万"
+    },
+    {
+      "url": "/blog/block3d-zhejiang-text-to-3d-block-wise-diffusion-efficient/",
+      "title": "Block3D：浙大 ZIP Lab 开源文本生成 3D，分块扩散实现 5.15× 加速"
+    },
+    {
+      "url": "/blog/dsh-web-deepseek-harness-web-plugin-sidebar-all-in-one/",
+      "title": "dsh-web：DeepSeek Harness 的插件生态包，任务看板 + SSH + 移动端 + 图像理解三步装齐"
+    },
+    {
+      "url": "/blog/ecc-tools-agent-harness-286-skills-68-agents-claude-code/",
+      "title": "ECC：24万+ Star 的 Agent 工具箱，Claude Code / Codex 的工程操作系统"
+    },
+    {
+      "url": "/blog/smolvm-ai-agent-sandbox-vm-firecracker-browser-claude-codex/",
+      "title": "SmolVM：给 AI Agent 配一台一次性虚拟机，毫秒级启动、硬件级隔离"
+    },
+    {
+      "url": "/blog/unlazy-depth-tree-anti-laziness-gate-contract-claude-code/",
+      "title": "Unlazy：用 Depth Tree + 可运行验证门，卡住 AI 代理「谎报完成」"
+    },
+    {
+      "url": "/blog/munder-difflin-multi-agent-harness-claude-codex-local-first/",
+      "title": "Munder Difflin：本地优先多 Agent Harness，把 Claude Code / Codex / Grok 包成一群克隆员工"
+    },
+    {
+      "url": "/blog/neo-lab-sovereign-ai-endgame-sequoia-every-company/",
+      "title": "红杉的终局判断：AI 应用公司的终点是每家都变成 Neo-Lab"
+    },
+    {
+      "url": "/blog/sensenova-u15-unified-image-understand-generate-edit-mot/",
+      "title": "SenseNova U1.5：看图、生图、改图，一个模型全搞定"
+    },
+    {
+      "url": "/blog/treg-openrouter-agent-tools-unified-api-credential-proxy/",
+      "title": "treg：Agent 工具的 OpenRouter，一个入口调用 2850+ 个真实世界 API"
+    },
+    {
+      "url": "/blog/applied-compute-specific-intelligence-enterprise-ai-workflow-training/",
+      "title": "FDE 实战手册：大企业 vs 中小企业，前三个月该怎么干"
+    },
+    {
+      "url": "/blog/deepseek-harness-everything-plugin-cordis-compare-claude-code-codex/",
+      "title": "三足鼎立：读 Codex Harness、DeepSeek Harness 与 AgentScope 2.0 的横评"
+    },
+    {
+      "url": "/blog/fde-30day-audit-workflow-enterprise-ai-deployment-playbook/",
+      "title": "FDE 怎么炼成：审计先行 + 30 天拆流程，读「一页 Digest」的方法论笔记"
+    },
+    {
+      "url": "/blog/fireredtts3-multilingual-dialect-voice-cloning-instruction-design/",
+      "title": "FireRedTTS3：24 语言 + 21 种中文方言零样本声音克隆，指令控制变声和语音编辑"
+    },
+    {
+      "url": "/blog/hybrid-search-pagefind-vectorize-workers-ai-guide/",
+      "title": "给静态博客装一套「关键词 + 语义」混合搜索：从 Pagefind 到 Cloudflare Vectorize 的完整实战记录（附复刻指南）"
+    },
+    {
+      "url": "/blog/ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust/",
+      "title": "ai-memory：让 AI 编程助手真正记住「上次做到哪了」，跨工具无缝交接，Rust 实现，Wiki 存 Git"
+    },
+    {
+      "url": "/blog/ai-native-company-200-dollar-logistics-local-privacy-qwen3-analysis/",
+      "title": "读「$200/月 AI 干掉后勤部」：模式可行，但有三个洞他没填"
+    },
+    {
+      "url": "/blog/archestra-enterprise-ai-platform-mcp-gateway-guardrails-llm-proxy-k8s/",
+      "title": "Archestra：企业级一体化 AI 平台，MCP 网关 + LLM 代理 + 双 LLM 护栏 + K8s 编排，AGPL 开源"
+    },
+    {
+      "url": "/blog/berd-block-square-desktop-agent-workbench-tauri-goose-acp-open-source/",
+      "title": "Block 开源桌面 Agent 工作台 Berd：不造新 Agent，把你手里所有 Agent 收编进同一个桌面"
+    },
+    {
+      "url": "/blog/codex-micro-stopwatch-m5stack-ble-hid-quota-dashboard-macos/",
+      "title": "M5Stack StopWatch 变成 Codex 物理控制器：BLE 麦克风 + 额度仪表盘 + 四向 Agent 触摸，vibe coding 专属硬件"
+    },
+    {
+      "url": "/blog/cove-book-forge-mcp-pdf-epub-agent-skill-obsidian-codex-claude/",
+      "title": "cove-book-forge-mcp：把 PDF/EPUB 书籍锻造成 Agent Skill，一次分析，Codex/Claude Code 永久复用"
+    },
+    {
+      "url": "/blog/deeptutor-lifelong-personalized-ai-tutoring-rag-skills-memory-docker/",
+      "title": "DeepTutor：终身个性化 AI 家教，真正记住你学到哪了，多 RAG 引擎+长期记忆+Skills 生态，Docker 自托管"
+    },
+    {
+      "url": "/blog/drawnix-open-source-whiteboard-mind-map-flowchart-plugin-architecture/",
+      "title": "Drawnix：开源一体化白板，思维导图＋流程图＋自由画，Plait 插件架构，14K stars"
+    },
+    {
+      "url": "/blog/earendil-what-is-a-harness-pi-minimal-agent-four-primitives/",
+      "title": "读《What is a Harness?》：Model 负责聪明，Harness 负责让这份聪明变成「能干活」"
+    },
+    {
+      "url": "/blog/freetoken-flashml-edge-moe-290b-gaming-pc-deepseek-local-inference/",
+      "title": "FreeToken：游戏 PC 本地跑 290B+ MoE 大模型，q* 自适应执行引擎，开源 Apache 2.0"
+    },
+    {
+      "url": "/blog/gamefactory-3a-open-source-coding-agent-game-generation-ue5-blender-unity/",
+      "title": "GameFactory-3A：让编程 Agent 直接生成 3A 游戏资产，UE5/Blender/Unity/three.js 全支持，Apache 2.0 开源"
+    },
+    {
+      "url": "/blog/microsoft-trellis2-image-to-3d-o-voxel-pbr-native-compact/",
+      "title": "TRELLIS.2：微软图生 3D 续作，O-Voxel 打破拓扑限制，4B 参数，3 秒 512³ 分辨率"
+    },
+    {
+      "url": "/blog/omarchy-dhh-linux-ai-native-os-hyprland-omacom-foundation-arch/",
+      "title": "Omarchy：DHH 造的 AI 原生 Linux，9 个 Agent 开箱即用，Omacom 基金会 800 万美元背书"
+    },
+    {
+      "url": "/blog/opentoys-esp32-mac-local-ai-voice-toy-whisper-qwen3-tts-mlx/",
+      "title": "OpenToys：ESP32-S3 + Mac，把 AI 语音玩具的推理完全跑在本地，零云端依赖"
+    },
+    {
+      "url": "/blog/shengli-dahui-victory-meeting-local-ai-meeting-notes-business-knowledge/",
+      "title": "胜利的大会：本地 AI 会议同事，录音→深度业务纪要→知识库，macOS 首发"
+    },
+    {
+      "url": "/blog/ai-collab-playbook-phd-workflow-skills-context-first/",
+      "title": "AI 协作实战手册：一位在读博士的科研、写作、编码工作流——人是主变量"
+    },
+    {
+      "url": "/blog/blender-mcp-control-blender-3d-any-llm-mcp-claude-code/",
+      "title": "Blender MCP：用自然语言控制 Blender 3D，接任意 LLM，26K stars 社区插件"
+    },
+    {
+      "url": "/blog/moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota/",
+      "title": "MOSS-Transcribe-Diarize 0.9B：端到端多说话人转写+说话人分离，一个模型搞定，INTERSPEECH 2026 冠军"
+    },
+    {
+      "url": "/blog/openai-codex-cli-rust-terminal-coding-agent-chatgpt-open-source/",
+      "title": "OpenAI Codex CLI：108K stars 的开源终端编码 Agent，Rust 重写，ChatGPT 账号直接登录"
+    },
+    {
+      "url": "/blog/sentence-transformers-v6-colbert-multi-vector-late-interaction-rag/",
+      "title": "Sentence Transformers v6.0：ColBERT 式多向量检索正式收编，第四种模型类型，一行代码接入 RAG"
+    },
+    {
+      "url": "/blog/swift-qwen3-tts-apple-silicon-compression-token-map-indirection/",
+      "title": "Swift Qwen3 TTS：五种压缩技术让模型从 2.35 GB 缩到 808 MB，Apple Silicon 本地实时语音合成"
+    },
+    {
+      "url": "/blog/unsloth-desktop-local-run-train-ai-claude-code-mcp-finetuning/",
+      "title": "Unsloth Desktop 正式发布：一个 App 搞定本地运行、训练、部署，直连 Claude Code 和 MCP"
+    },
+    {
+      "url": "/blog/wake-gpui-coding-agent-session-browser-claude-codex-macos-native/",
+      "title": "Wake：macOS 原生 Agent 会话管理器，Rust + GPUI，把 Claude Code/Codex/13 个 Agent 的历史汇聚一处"
+    },
+    {
+      "url": "/blog/fastvideo-hao-ai-lab-video-generation-distillation-sparse-attention-apple-silicon/",
+      "title": "FastVideo：视频生成加速框架，稀疏蒸馏 >50x + FastMetal 支持 Apple Silicon 本地推理"
+    },
+    {
+      "url": "/blog/flowix-markdown-notebook-agent-memory-mcp-claude-code-codex/",
+      "title": "Flowix：Markdown 笔记本变成 AI Agent 的持久记忆，MCP 直连 Claude Code / Codex / Hermes"
+    },
+    {
+      "url": "/blog/harnessrouter-uhp-unified-agent-protocol-self-hosted-codex-claude-code/",
+      "title": "HarnessRouter：单容器自托管多 AI 编码 Agent，UHP 统一协议让 Claude Code / Codex / Hermes 共用一套 API"
+    },
+    {
+      "url": "/blog/qwen3-8-27b-uncensored-mlx-abliterated-gated-deltanet-vision/",
+      "title": "Qwen3.8-27B-Uncensored-MLX：消融对齐的混合线性注意力视觉语言模型，2/4/6/8-bit Apple Silicon 本地运行"
+    },
+    {
+      "url": "/blog/sprite-maker-sprite-studio-ai-2d-game-art-tauri-rig-animation/",
+      "title": "Sprite Studio：本地优先 AI 2D 游戏美术工作台，Rust 骨骼引擎确定性渲染 + Codex 驱动逐帧动画"
+    },
+    {
+      "url": "/blog/agent-skills-open-standard-progressive-disclosure-anthropic/",
+      "title": "Agent Skills 标准调研：今天写的好几个项目背后，都是同一份规范"
+    },
+    {
+      "url": "/blog/awesome-rsi-recursive-self-improvement-curated-survey-godel-agents-benchmarks/",
+      "title": "awesome-rsi：AI 递归自我改进资源精选库——从哥德尔机到 2026 年自我修改 Agent 的完整图谱"
+    },
+    {
+      "url": "/blog/dense-mem-governed-ai-memory-mcp-evidence-provenance/",
+      "title": "Dense-Mem 调研：AI 记忆不该是「想存就存」，而该有证据链和权限"
+    },
+    {
+      "url": "/blog/fliggy-bangbang-model-harness-memory-agent-architecture/",
+      "title": "读后感：从飞猪帮帮看懂「模型+Harness+记忆」——附一套可落地的 AI 应用架构建议"
+    },
+    {
+      "url": "/blog/hermes-agent-nous-research-self-improving-skill-loop/",
+      "title": "Hermes Agent 调研：不是套壳，是一整套会自我进化的 Agent 运行时"
+    },
+    {
+      "url": "/blog/humanizer-skill-ai-writing-patterns-wikipedia-cleanup/",
+      "title": "Humanizer 调研：把维基百科「AI 写作特征」清单变成一个能装进任何 Agent 的 Skill"
+    },
+    {
+      "url": "/blog/ling-3-0-tiny-ant-7b-moe-edge-device-mla-kda/",
+      "title": "Ling-3.0-Tiny：7.9B 总参数激活仅 1.3B，蚂蚁百灵把混合推理 MoE 推进了端侧"
+    },
+    {
+      "url": "/blog/llmconfig-local-inference-yaml-llama-cpp-whisper-cpp/",
+      "title": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp"
+    },
+    {
+      "url": "/blog/maka-agent-runtime-host-event-log-desktop-tui-eval/",
+      "title": "Maka 调研：把「日志」当成 Agent 运行时的唯一真相源"
+    },
+    {
+      "url": "/blog/nano-vllm-interactive-guide-scheduler-kvcache-cuda-graph-tutorial/",
+      "title": "从零读懂 nano-vLLM：13 章源码教程 + 13 个浏览器实验，拆解推理引擎核心机制"
+    },
+    {
+      "url": "/blog/neo-chat-local-first-encrypted-sync-mcp-rag-workspace/",
+      "title": "Neo Chat：本地优先的 AI 聊天工作台，把「加密跨设备同步」这个硬骨头啃下来了"
+    },
+    {
+      "url": "/blog/nerve-clickhouse-self-hosted-claude-agent-sdk-runtime/",
+      "title": "ClickHouse 官方出品 Nerve：基于 Claude Agent SDK 的自托管 Agent 运行时"
+    },
+    {
+      "url": "/blog/omni-open-source-company-ai-agent-permission-aware/",
+      "title": "Omni 调研：企业级开源 Agent，权限跟着数据走，不是搜到什么就给看什么"
+    },
+    {
+      "url": "/blog/pipeshub-ai-enterprise-context-layer-knowledge-graph-rag-mcp/",
+      "title": "PipesHub：开源企业 AI 上下文层——把知识图谱、权限感知 RAG、MCP 工具和 Agent 统一到一个自托管系统"
+    },
+    {
+      "url": "/blog/polaris-zju-real-end-to-end-ai-research-agent-voyage-pipeline/",
+      "title": "Polaris：浙大 REAL 实验室开源端到端 AI 科研智能体——从文献调研到论文投稿六阶段全自动"
+    },
+    {
+      "url": "/blog/tencent-ai-infra-guard-red-team-platform-mcp-skill-vulnerability-scan/",
+      "title": "AI-Infra-Guard：腾讯朱雀实验室的 AI 红队平台——MCP 扫描、Skill 审计、2000+ CVE 规则一体化"
+    },
+    {
+      "url": "/blog/ethereum-post-quantum-roadmap-poseidon-exit-hash-friendly-snark/",
+      "title": "以太坊放弃 Poseidon 读后感：一次反向适配，如何给后量子路线抢回两年"
+    },
+    {
+      "url": "/blog/avatar-vrm-threejs-pixiv-three-vrm-mtoon-webgpu/",
+      "title": "pixiv/three-vrm 调研：把「虚拟形象」这件事做成 Web 标准件"
+    },
+    {
+      "url": "/blog/browser-harness-self-healing-cdp-agent-skill-chrome-automation/",
+      "title": "browser-harness：一个会自己写代码的浏览器 Agent 工具——每次运行都在让自己变聪明"
+    },
+    {
+      "url": "/blog/cordiverse-cordis-spatiotemporal-composability-plugin-paradigm-paper/",
+      "title": "读 cordiverse/paper：为什么「可逆副作用」是插件系统最难的问题，以及它对 AI Agent 自我净化意味着什么"
+    },
+    {
+      "url": "/blog/dots-tts-2b-continuous-autoregressive-meanflow-voice-clone-zero-shot/",
+      "title": "dots.tts：2B 全连续自回归 TTS——为什么不用离散 Token，以及这个科研底座能赋能哪些新应用"
+    },
+    {
+      "url": "/blog/meituan-agent-evaluation-trajectory-rubric-harness-practice/",
+      "title": "美团图灵 Agent 评测两年实践：当 Agent 评测从打分动作变成工程基础设施"
+    },
+    {
+      "url": "/blog/minimax-h3-context-ir-prompt-orchestration-multimodal-video/",
+      "title": "H3-Context-IR：MiniMax H3 系统里那个不开源的「意图翻译层」，为什么说它才是真正的创作入口"
+    },
+    {
+      "url": "/blog/online3dviewer-browser-3d-18-formats-step-ifc-embed-library-mit/",
+      "title": "浏览器里的全格式 3D 查看器：kovacsv/Online3DViewer，18 种格式，文件从不离开你的设备"
+    },
+    {
+      "url": "/blog/vpipe-minimax-h3-apple-silicon-video-audio-local-metal-cpp-pipeline/",
+      "title": "M5 Air 16GB 本地跑 33B 视频模型：vpipe 实测，15 分钟生成 3.75 秒有声视频"
+    },
+    {
+      "url": "/blog/watermarks-remover-ai-provenance-c2pa-synthid-statistical-open-source/",
+      "title": "AI 水印是怎么打进文字的，又是怎么被去掉的：watermarks-remover 三层解剖"
+    },
+    {
+      "url": "/blog/alibaba-open-code-review-agent-deterministic-hybrid-llm/",
+      "title": "阿里开源 OpenCodeReview：确定性流水线 + Agent 混合架构，精度比 Claude Code 高、Token 只用 1/9"
+    },
+    {
+      "url": "/blog/cloudflare-mesh-tailscale-alternative-private-network-docker-k8s/",
+      "title": "Cloudflare Mesh：赛博菩萨的 Tailscale 平替，免费 50 节点 + 容器化部署"
+    },
+    {
+      "url": "/blog/higgsfield-zephyr-special-kpop-mecha-ai-film-open-source-seedance/",
+      "title": "Higgsfield Zephyr: Special 全开源：K-pop 机甲 AI 电影的完整制作工艺"
+    },
+    {
+      "url": "/blog/index-tts-25-production-tts-voice-clone-emotion-multilingual/",
+      "title": "IndexTTS-2.5：生产级零样本 TTS，一段参考音频克隆音色 + 细粒度情感与语速控制"
+    },
+    {
+      "url": "/blog/threejs-elemental-sandbox-vfx-browser-real-time-procedural-glsl/",
+      "title": "浏览器里的 3A 特效工厂：纯 Three.js 打造 10 种游戏技能，938 个参数全部可实时调节"
+    },
+    {
+      "url": "/blog/huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local/",
+      "title": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道"
+    },
+    {
+      "url": "/blog/ltx-2-lightricks-audio-video-22b-dit-open-source/",
+      "title": "LTX-2：Lightricks 开源 22B 音视频 DiT，开源视频生成进入三强时代"
+    },
+    {
+      "url": "/blog/maintain-repo-wiki-llm-engineering-wiki-skill-repo-self-evolution/",
+      "title": "maintain-repo-wiki：让 LLM Agent 把工程事实而非总结写进 Wiki"
+    },
+    {
+      "url": "/blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache/",
+      "title": "Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮"
+    },
+    {
+      "url": "/blog/shannon-keygraph-ai-pentester-web-api-autonomous-exploit/",
+      "title": "Shannon：只报告能证明的漏洞——Keygraph 的 AI 渗透测试 Agent"
+    },
+    {
+      "url": "/blog/agentic-rl-lab-grpo-vision-post-training-low-cost-geometry/",
+      "title": "agentic-rl-lab：从几何题入门Agent强化学习"
+    },
+    {
+      "url": "/blog/openrsi-frontis-ma1-recursive-self-improvement-ai4ai-mle/",
+      "title": "OpenRSI：让「AI 改进 AI」变成可执行、可测量的工程问题"
+    },
+    {
+      "url": "/blog/penguin-harness-self-evolving-agent-builder-skills-benchmark/",
+      "title": "PenguinHarness：用 4 个 Skill 把 Agent 调优变成有版本、有固定考题、有分数记录的实验闭环"
+    },
+    {
+      "url": "/blog/agentic-harness-engineering-observability-self-evolution-coding-agent/",
+      "title": "Agentic Harness Engineering：用可观测性让 Coding Agent 自动进化自己的运行时"
+    },
+    {
+      "url": "/blog/authentik-2026-8-oidc-certified-rust-rewrite-pam/",
+      "title": "authentik 2026.8：OpenID 官方认证、Rust 重写、PAM，自托管 IdP 的新里程碑"
+    },
+    {
+      "url": "/blog/code-review-graph-tirth8205-blast-radius-token-reduction/",
+      "title": "code-review-graph：给 AI 编程助手建一张本地代码关系图，中位数减少 65 倍 token 用量"
+    },
+    {
+      "url": "/blog/compai-crm-agentic-first-open-source-eve-vercel/",
+      "title": "Comp AI CRM：CRM 不是产品，是 AI Agent 的笔记本"
+    },
+    {
+      "url": "/blog/crawl4ai-open-source-llm-web-crawler-scraper-guide/",
+      "title": "Crawl4AI：把网页变成 AI 能读懂的文本——完整实践指南"
+    },
+    {
+      "url": "/blog/danielmiessler-lifeos-ai-harness-intent-engineering-current-ideal-state/",
+      "title": "LifeOS：从「怎么说」到「要什么」——Daniel Miessler 的 AI 生活操作系统"
+    },
+    {
+      "url": "/blog/gemma-translator-google-offline-voice-raspberry-pi/",
+      "title": "Gemma Translator：用树莓派 5 做一台完全离线的双向语音翻译机"
+    },
+    {
+      "url": "/blog/herdr-coding-agent-runtime-persistent-terminal-multiplexer-rust/",
+      "title": "Herdr：用牧羊人的方式管理你的 AI Agent 群"
+    },
+    {
+      "url": "/blog/midday-ramp-acquisition-two-founders-financial-os/",
+      "title": "Midday：两个人的财务 OS，被 Ramp 收购前已服务 2 万家公司"
+    },
+    {
+      "url": "/blog/openworker-andrewyng-ai-coworker-25-integrations-local-first/",
+      "title": "OpenWorker：吴恩达开源的 AI 协作者，交付成品而不是对话"
+    },
+    {
+      "url": "/blog/ploy-ai-webflow-founder-website-growth-engine-27m/",
+      "title": "Ploy：Webflow 联合创始人的第三次创业——用 AI Agent 把网站变成增长引擎"
+    },
+    {
+      "url": "/blog/sleepless-aboudjem-macbook-lid-closed-battery-pmset/",
+      "title": "Sleepless：盖上盖子不睡觉——用 pmset 解决 Mac 最顽固的痛点"
+    },
+    {
+      "url": "/blog/airllm-70b-inference-4gb-gpu-layer-streaming/",
+      "title": "AirLLM：4GB 显存跑 70B 大模型，无需量化"
+    },
+    {
+      "url": "/blog/deepseek-reasonix-terminal-coding-agent-prefix-cache/",
+      "title": "DeepSeek-Reasonix：围绕前缀缓存稳定性设计的终端编程 Agent"
+    },
+    {
+      "url": "/blog/kimi-bridge-im-kimi-code-wechat-feishu-qq-control/",
+      "title": "kimi-bridge：用微信/飞书/QQ 控制本地 Kimi Code Agent"
+    },
+    {
+      "url": "/blog/microsoft-ai-for-beginners-12-week-24-lesson-curriculum/",
+      "title": "微软 AI For Beginners：63k Stars 的 12 周 24 课 AI 入门课程"
+    },
+    {
+      "url": "/blog/nature-skills-yuan1z0825-academic-paper-skill-collection/",
+      "title": "nature-skills：学术论文全流程 18 个 AI Skill，两个月 3.4 万星"
+    },
+    {
+      "url": "/blog/nvidia-voicechat-11b-full-duplex-tool-calling-speech-agent/",
+      "title": "NVIDIA VoiceChat 11B：第一个支持工具调用的开源全双工语音 Agent"
+    },
+    {
+      "url": "/blog/prime-agent-primeintellect-self-improving-rlm-coding-agent/",
+      "title": "Prime Agent：PrimeIntellect 开源的自改进 RLM 编程 Agent"
+    },
+    {
+      "url": "/blog/reverse-skill-ai-agent-cybersecurity-penetration-skill-router/",
+      "title": "reverse-skill：给 AI Agent 装上逆向工程与渗透测试的神经系统"
+    },
+    {
+      "url": "/blog/tencentdb-agent-memory-team-level-symbolic-layered-memory/",
+      "title": "TencentDB Agent Memory：腾讯云开源的团队级 Agent 记忆系统"
+    },
+    {
+      "url": "/blog/the-startup-rsmdt-claude-code-spec-driven-multi-agent/",
+      "title": "The Agentic Startup：给 Claude Code 装一套创业团队工作流"
+    },
+    {
+      "url": "/blog/tradingagents-multi-agent-llm-financial-trading-framework/",
+      "title": "TradingAgents：把交易公司搬进 AI——96k Stars 的多 Agent 金融交易框架"
+    },
+    {
+      "url": "/blog/agent-plugins-openai-codex-multi-client-open-spec-analysis/",
+      "title": "Agent Plugins 规范深度解析：一次构建，Codex / ChatGPT / Cursor / Copilot / VS Code / Kiro 全通"
+    },
+    {
+      "url": "/blog/argus-persistent-agentic-runtime-long-horizon-four-role-self-evolution/",
+      "title": "Argus：让 Agent 干完整件事的持久化四角色运行时"
+    },
+    {
+      "url": "/blog/call-md-videodb-ai-meeting-real-time-mcp-agent-loop/",
+      "title": "Call.md：把会议变成实时 Agent 循环的 AI 会议助手"
+    },
+    {
+      "url": "/blog/castform-neon-small-model-rl-finetuning-domain-specialist/",
+      "title": "4B 小模型 RL 微调追平 GPT-5.6，成本百分之一：Castform 的技术框架与领域迁移预测"
+    },
+    {
+      "url": "/blog/cloudflare-kitesurf-agent-browser-rust-wasm-v8-isolate/",
+      "title": "Cloudflare Kitesurf现已开源：CDP与自部署边界"
+    },
+    {
+      "url": "/blog/google-maps-ask-maps-agentic-food-ordering-hotel-bookings/",
+      "title": "Google Maps 变成 Agent：点餐、订酒店、购票全打通，附工程接入指南"
+    },
+    {
+      "url": "/blog/magi-2-preview-sand-ai-114b-moe-video-generation-analysis/",
+      "title": "MAGI-2 Preview 深度解析：114B MoE 视频生成，激活参数仅 6B，完整自部署指南"
+    },
+    {
+      "url": "/blog/microsoft-trellis2-native-3d-generation-o-voxel-pbr/",
+      "title": "TRELLIS.2：微软 4B 参数图像转 3D 生成模型，引入原生 O-Voxel 表示"
+    },
+    {
+      "url": "/blog/pi-muselinn-harness-kimi-code-subagents-goal-plan-tui/",
+      "title": "Pi 编程 Agent 缺什么，pi-muselinn-harness 就补什么"
+    },
+    {
+      "url": "/blog/swan-ai-gtm-engineer-b2b-sales-agent-analysis/",
+      "title": "Swan AI 拆解：3 个人、0 个 COO、20+ 个 AI 员工——B2B GTM 的「AI 工程师」模式"
+    },
+    {
+      "url": "/blog/thirsty-sprout-ai-company-operations-guide/",
+      "title": "AI运营公司完全指南：ThirstySprout的零融资破局方法论"
+    },
+    {
+      "url": "/blog/video-shotcraft-claude-code-remotion-cinematic-product-videos/",
+      "title": "video-shotcraft：让 AI Agent 直接制作院线级产品宣传片"
+    },
+    {
+      "url": "/blog/yakhyo-uniface-python-face-analysis-unified-library/",
+      "title": "UniFace：把人脸分析全套能力统一到一个 Python API"
+    },
+    {
+      "url": "/blog/ai-native-gtm-playbook-three-things-actually-changed/",
+      "title": "五家公司冲到 1 亿 ARR，打法完全不同：AI-Native GTM 手册读后，真正变了的只有三件事"
+    },
+    {
+      "url": "/blog/kiro-crew-persistent-agent-workspace-sessions-memory-schedule/",
+      "title": "Kiro Crew：开发 Agent 之上的持续工作层，会话/记忆/定时/审批/多 Agent 一体"
+    },
+    {
+      "url": "/blog/loopx-loop-engineering-state-kernel-long-running-agents/",
+      "title": "LoopX：长任务 Agent 的本地状态内核，目标/门控/待办/证据/配额全管"
+    },
+    {
+      "url": "/blog/ponytail-lazy-senior-dev-ai-agent-simplicity-skill/",
+      "title": "Ponytail：把「最懒的资深工程师」塞进你的 AI Agent——54% 代码减少，100% 安全"
+    },
+    {
+      "url": "/blog/threads-meta-500m-users-x-competitor-research-2026/",
+      "title": "Threads 调研：5 亿用户、超越 X 移动端、全球投广——Meta 第二个十亿入口的三年行动"
+    },
+    {
+      "url": "/blog/agent-customer-service-architecture-teardown-review/",
+      "title": "拆解一个「已落地」的智能客服 Agent 项目：概念体系、逻辑链路与工程落地判断"
+    },
+    {
+      "url": "/blog/cloudflare-computer-agent-runtime-isolate-container/",
+      "title": "@cloudflare/computer：给每个 Agent 一台自己的电脑"
+    },
+    {
+      "url": "/blog/cloudflare-workers-ai-glm-kimi-deepseek-minimax/",
+      "title": "Cloudflare 悄悄把 GLM-5.2、Kimi K3、DeepSeek V4 都接上了，而且只要一个 token"
+    },
+    {
+      "url": "/blog/crona-webxsid-local-first-terminal-work-tracker-developer/",
+      "title": "Crona：给住在终端里的开发者的本地优先工作追踪器"
+    },
+    {
+      "url": "/blog/growth-lab-tsingyuai-claude-code-codex-end-to-end-growth-agent/",
+      "title": "Growth Lab：用 Claude Code 或 Codex 跑完整增长闭环，小红书单篇 4000+ 赞"
+    },
+    {
+      "url": "/blog/longhorizon-harness-amap-ml-ai-agent-long-task/",
+      "title": "LongHorizon-Harness：让 AI Agent 真正干完长任务的执行框架"
+    },
+    {
+      "url": "/blog/marble-os-taxonomy-children-curriculum-knowledge-graph/",
+      "title": "Marble 开源儿童课程知识图谱：1590 个微话题 + 3221 条前置关系，对齐主流课标"
+    },
+    {
+      "url": "/blog/minimax-h3-comfyui-open-source-video-generation-engineering-guide/",
+      "title": "MiniMax H3 开源实测：ComfyUI 三分钟上手，工程部署完全指南"
+    },
+    {
+      "url": "/blog/openminis-private-personal-ai-tailscale-local-model-complete-guide/",
+      "title": "OpenMinis 实测 + 隐私架构完全指南：本地大模型 + Tailscale，个人数据永不出家门"
+    },
+    {
+      "url": "/blog/opensquilla-token-efficient-ai-agent-squilla-router/",
+      "title": "OpenSquilla 0.5.2：同等预算，9× token 成本降低，靠的是本地 Agent 路由器"
+    },
+    {
+      "url": "/blog/wrenai-text-to-sql-genbi-open-source-context-layer/",
+      "title": "WrenAI：开源 GenBI 引擎，让 AI Agent 生成可信 SQL 和可部署的数据看板"
+    },
+    {
+      "url": "/blog/ai-knowledge-graph-robert-mcdermott-unstructured-text-to-interactive-graph/",
+      "title": "AI Knowledge Graph：把任意文本扔进去，LLM 自动生成可交互知识图谱"
+    },
+    {
+      "url": "/blog/astral3d-vue3-threejs-3d-editor-bim-cad-webgpu/",
+      "title": "Astral3D：Vue3 + Three.js 打造的免费开源 Web 3D 编辑器，支持 BIM/CAD/30+ 格式"
+    },
+    {
+      "url": "/blog/awesome-long-horizon-agents-ruc-nlpir-survey-harness-optimization/",
+      "title": "长视野 Agent 综述：人大团队用两大支柱重新定义 AI Agent 的演化路线图"
+    },
+    {
+      "url": "/blog/frontis-ma1-openrsi-ai4ai-recursive-self-improvement-mle/",
+      "title": "Frontis-MA1：清华 + Horizon Research 开源 AI 改进 AI 的全套配方，35B 单卡超 GPT-5.5"
+    },
+    {
+      "url": "/blog/worldmonitor-elie-habib-palantir-gotham-open-source-alternative-3d-globe/",
+      "title": "World Monitor：一个人几天做出 Palantir 战情室的开源平替，78K stars"
+    },
+    {
+      "url": "/blog/godogen-ai-game-generator-claude-code-godot-bevy-babylon/",
+      "title": "Godogen：用 Claude Code 一句话生成完整游戏，支持 Godot/Bevy/Babylon.js"
+    },
+    {
+      "url": "/blog/huggingface-speech-to-speech-local-voice-agent-robot-pipeline/",
+      "title": "HuggingFace Speech-to-Speech：一行安装本地语音助手，延迟低到像真人，驱动数千台机器人"
+    },
+    {
+      "url": "/blog/penguinharness-deepseek-self-evolving-agent-builder-002-usd/",
+      "title": "PenguinHarness：一句话让 Agent 自动构建 Agent，$0.02 生成完整 RAG 应用"
+    },
+    {
+      "url": "/blog/tmax-allenai-open-rl-terminal-agent-training-recipe/",
+      "title": "TMax：AllenAI 最强开源终端 Agent RL 配方，9B 参数 Terminal-Bench 2.0 达 27%"
+    },
+    {
+      "url": "/blog/fara15-microsoft-computer-use-agent-27b-beats-openai-operator/",
+      "title": "仅27B参数，微软开源Fara 1.5超越OpenAI Operator：完整电脑操作Agent技术解析"
+    },
+    {
+      "url": "/blog/grpo-small-model-engineering-guide/",
+      "title": "GRPO微调小模型工程指南：80美元训练，超越o3的完整路径"
+    },
+    {
+      "url": "/blog/mage-vl-local-mac-apple-silicon-image-video/",
+      "title": "Mage-VL 跑在 Mac 上：微软视觉大模型的本地化部署，图片视频实时流式注释"
+    },
+    {
+      "url": "/blog/newsletter-subscription-system-listmonk-flyio-ses/",
+      "title": "两天，一个人，给博客搭完一套邮件订阅系统——月成本不到 2 美元，不用给平台交订阅税，读者数据全在自己手里"
+    },
+    {
+      "url": "/blog/openpanels-local-ai-agent-visual-workspace/",
+      "title": "OpenPanels：给AI Agent装上本地可视化工作台，5个面板从写作到发布"
+    },
+    {
+      "url": "/blog/tinyauth-smallest-openid-certified-auth-server-self-hosted/",
+      "title": "8K星 · 最小的 OpenID Certified™ 认证服务器：Tinyauth 全解析"
+    },
+    {
+      "url": "/blog/img2threejs-photo-to-threejs-code/",
+      "title": "img2threejs：给AI一张图，拿回一个可动的Three.js 3D代码"
+    },
+    {
+      "url": "/blog/open-connector-saas-auth-gateway-ai-agents/",
+      "title": "OpenConnector：让AI Agent一次接入1000+个SaaS，不再操心OAuth"
+    },
+    {
+      "url": "/blog/persona-vrm-avatar-ai-voice-mcp/",
+      "title": "Persona：给AI语音助手装上一张会动的脸，通过MCP连接Codex"
+    },
+    {
+      "url": "/blog/audio8-tts-preview-06b-multilingual-zero-shot-voice-cloning-dualar/",
+      "title": "Audio8 TTS Preview 0.6B：0.6B 参数打赢 4.6B 的 TTS 模型——11 语言零样本声音克隆"
+    },
+    {
+      "url": "/blog/om-ai-lab-vlx-flow-seek-go-physical-ai/",
+      "title": "om-ai-lab VLX三件套：让AI真正看懂、认准、导航物理世界"
+    },
+    {
+      "url": "/blog/semantic-router-ai-agent-entry-point-guide/",
+      "title": "AI Agent 入口路由怎么选：5 类开源方案实测对比，为什么不是选大模型"
+    },
+    {
+      "url": "/blog/turbo-fieldfare-gemma4-26b-apple-silicon-2gb/",
+      "title": "TurboFieldfare：在8GB MacBook上跑Gemma4 26B大模型，只用2GB内存"
+    },
+    {
+      "url": "/blog/codex-skills-gaixianggeng-workbuddy-marketplace-openai-agent-skill/",
+      "title": "OpenAI Codex 技能市场的入口：一个小仓库打开 295 个 WorkBuddy 技能——含 47 个微信/腾讯自动化"
+    },
+    {
+      "url": "/blog/ling-3-0-flash-inclusionai-moe-coding-model-mac-openrouter-guide/",
+      "title": "Ling 3.0 Flash 初测：让人意外的编程模型——124B MoE，每 token 只激活 5B 参数"
+    },
+    {
+      "url": "/blog/mage-vl-microsoft-codec-native-streaming-video-understanding-model/",
+      "title": "Mage-VL：微软用视频编解码器的思路重写了多模态模型——4B 参数，视频理解超越 Qwen3-VL-4B"
+    },
+    {
+      "url": "/blog/vibe-coding-prompt-template-khazp-agents-md-prd-mvp-workflow-guide/",
+      "title": "Vibe Coding 的正确打开方式：KhazP 的 5 步结构化工作流——从想法到 MVP 不迷路"
+    },
+    {
+      "url": "/blog/awesome-public-real-time-datasets-streaming-api-bytewax/",
+      "title": "构建实时数据流项目的最佳起点：Awesome Public Real-Time Datasets 完整导读"
+    },
+    {
+      "url": "/blog/bento-office-suite-single-file-powerpoint-alternative-local-first/",
+      "title": "Bento：一个 HTML 文件装下整套办公软件——560KB 的 PowerPoint 替代品"
+    },
+    {
+      "url": "/blog/china-departure-flight-price-monitor-ctrip-fliggy-qunar-southeast-asia-lcc/",
+      "title": "中国出发特价机票监控的完整方案——从 OTA 逆向到廉价航司直连"
+    },
+    {
+      "url": "/blog/flight-price-api-gds-ndc-real-price-amadeus-duffel-global-monitoring/",
+      "title": "机票价格不是秘密——从 GDS 到 NDC，开发者如何获取全球真实航班票价"
+    },
+    {
+      "url": "/blog/huabu-microsoft-research-canvas-ai-collaboration-thinking-space/",
+      "title": "Huabu：微软研究院造的画布 AI——把你和 Agent 的思考放在同一张无限画板上"
+    },
+    {
+      "url": "/blog/kimi-agentenv-firecracker-sandbox-rl-training-infrastructure-kimi-k3/",
+      "title": "Kimi AgentENV：驱动 Kimi K3 RL 训练的 Firecracker 沙箱基础设施深度拆解"
+    },
+    {
+      "url": "/blog/kimi-k3-technical-analysis-architecture-training-open-frontier/",
+      "title": "Kimi K3 技术深析：KDA、Stable LatentMoE 与首个开源 3T 级模型"
+    },
+    {
+      "url": "/blog/weekend-city-trip-claude-code-skill-chinese-city-research-micro-immersion/",
+      "title": "一句话调研任意中国城市周末玩法：weekend-city-trip Claude Code Skill 拆解"
+    },
+    {
+      "url": "/blog/bitchat-bluetooth-mesh-nostr-decentralized-messaging-permissionless/",
+      "title": "bitchat：蓝牙 Mesh + Nostr 双轨制去中心化通信协议深度拆解"
+    },
+    {
+      "url": "/blog/cindy-local-first-ai-agent-cross-harness-memory-electron-react-native/",
+      "title": "Cindy：跨 Harness 持久记忆的本地优先开源 AI Agent，纠正一次、处处生效"
+    },
+    {
+      "url": "/blog/claude-reflect-system-continual-learning-skill-correction-persistent/",
+      "title": "纠错一次，永不再犯——Claude Code Reflect 系统的持续学习机制"
+    },
+    {
+      "url": "/blog/cmu-better-harnesses-smaller-models-slm-agent-cost-reduction-engineering/",
+      "title": "模型可以小，脚手架要聪明——CMU 论文拆解：用 Harness 适配让 SLM 以 4% 成本追平 LLM"
+    },
+    {
+      "url": "/blog/macaron-v1-venti-mixture-of-lora-glm52-personal-agent-genui/",
+      "title": "Macaron-V1-Venti：Mixture-of-LoRA + GLM-5.2，个人智能体 + Generative UI 的新范式"
+    },
+    {
+      "url": "/blog/xiaohongshu-operations-codex-skills-workflow-systematic/",
+      "title": "小红书运营能工作流化吗？6 个 Codex Skills 给出一个答案"
+    },
+    {
+      "url": "/blog/btl-3-lora-adapter-qwen-programming-agent-tool-calling-training/",
+      "title": "934MB 适配器，27B 基座，95% 代码通过率——BTL-3 的 LoRA 炼成路"
+    },
+    {
+      "url": "/blog/harnessx-agent-scaffold-evolvable-darwin-team-xiaomi-engineering-guide/",
+      "title": "HarnessX：脚手架即进化对象——9B 模型 ALFWorld 从 53% 飙到 97% 的秘密"
+    },
+    {
+      "url": "/blog/learning-from-failure-inference-time-gui-agent-improvement-stanford/",
+      "title": "别浪费失败！斯坦福用「失败轨迹」让 GUI Agent 无需训练提升 15%（ECCV 2026）"
+    },
+    {
+      "url": "/blog/multi-agent-framework-landscape-2026-engineering-guide/",
+      "title": "2026 多智能体框架全景：6 大主流库对比 + 选型指南 + 工程落地代码"
+    },
+    {
+      "url": "/blog/nova-verification-aware-agent-harness-recommender-tencent-architecture-evolution/",
+      "title": "NOVA：腾讯广告如何用 Agent Harness 让推荐模型架构自动进化（13x 提速，GMV +2%）"
+    },
+    {
+      "url": "/blog/startup-cold-start-channel-sequencing-zero-to-arr-growth-playbook/",
+      "title": "Startup 冷启动增长手册：按 MRR 阶段逐个打透渠道的完整框架"
+    },
+    {
+      "url": "/blog/brain-connectome-data-size-fly-human-mouse/",
+      "title": "脑子的数据量：从果蝇 20TB 到人脑 1.4PB，我们到底在测量什么"
+    },
+    {
+      "url": "/blog/flux3-black-forest-labs-multimodal-video-audio-action-local-deployment-guide/",
+      "title": "FLUX.3 深度解析：图像+视频+音频+机器人动作，一个模型，本地部署完整指南与硬件成本评估"
+    },
+    {
+      "url": "/blog/redbubble-print-on-demand-artist-marketplace-business-model-analysis/",
+      "title": "Redbubble 深度调研：2006年开始的艺术家按需印刷帝国，65万艺术家、A$2.9亿营收，AI时代面临最大挑战"
+    },
+    {
+      "url": "/blog/strategy-gene-gep-experience-reuse-llm-agent-test-time-evolution/",
+      "title": "Strategy Gene：AI 经验可以成为流通资产——前提是用对表示形式（论文解析 + 工程落地指南）"
+    },
+    {
+      "url": "/blog/wwdc26-mlx-local-agentic-ai-mac-engineering-guide/",
+      "title": "WWDC26 正式讲了：Mac 本地跑完整 Agent Loop，四层技术栈手把手搭建"
+    },
+    {
+      "url": "/blog/ai-agent-book-context-engineering-llm-agent-open-source-chinese/",
+      "title": "19000 星开源书：《深入理解 AI Agent》，10 章 92 个实验，从上下文工程到多 Agent 协作全覆盖"
+    },
+    {
+      "url": "/blog/andrew-ng-openworker-desktop-ai-coworker-local-aisuite/",
+      "title": "OpenWorker：吴恩达开源的桌面 AI 协作者，本地运行 + 批准门 + 25+ 工具集成"
+    },
+    {
+      "url": "/blog/block-buzz-nostr-human-agent-workspace/",
+      "title": "Buzz：Block 开源的人机协作工作台，建在你自己的 Nostr relay 上"
+    },
+    {
+      "url": "/blog/chatcut-ai-video-editor-codex-claude-code-plugin-tutorial/",
+      "title": "ChatCut × Codex / Claude Code：用提示词剪视频的完整教程，五套原创模板"
+    },
+    {
+      "url": "/blog/clawrouter-llm-router-agent-native-multi-model-cost-optimization/",
+      "title": "ClawRouter：专为 AI Agent 设计的 LLM 路由框架，55+ 模型、92% 省钱、<1ms 本地决策"
+    },
+    {
+      "url": "/blog/driverjs-lightweight-product-tour-overlay-library-5kb/",
+      "title": "Driver.js：5kb 的零依赖聚焦库，8年 26K stars 说明什么是正确的底层工具"
+    },
+    {
+      "url": "/blog/google-self-evolving-recommendation-system-youtube-llm-agent/",
+      "title": "Google YouTube 自进化推荐系统：LLM Agent 替代 ML 工程师，双环架构工程落地指南"
+    },
+    {
+      "url": "/blog/grill-with-docs-domain-modeling-grilling-skills-requirement-workflow/",
+      "title": "需求整理三连击：grilling + domain-modeling + grill-with-docs，把模糊需求变成可执行文档"
+    },
+    {
+      "url": "/blog/machine-web-paradigm-57-percent-machines-internet-shift/",
+      "title": "57.5%：互联网的主角换了，只是大多数人还没发现"
+    },
+    {
+      "url": "/blog/omniroute-free-ai-gateway-290-providers-never-stop-coding/",
+      "title": "OmniRoute：290 个 AI 提供商、一个端点、永不限流——免费 AI 网关的暴力美学"
+    },
+    {
+      "url": "/blog/onecli-ai-agent-credential-gateway-secret-vault-rust/",
+      "title": "OneCLI：让 AI Agent 永远看不到真实密钥的开源凭证网关"
+    },
+    {
+      "url": "/blog/osaurus-native-macos-ai-harness-swift-cryptographic-identity/",
+      "title": "Osaurus：在你的 Mac 上拥有 AI——密码学身份、沙盒 VM、隐私过滤，纯 Swift 原生"
+    },
+    {
+      "url": "/blog/postiz-agentic-social-media-scheduling-open-source/",
+      "title": "Postiz“被炒后泄露源码”核查：开源早已存在，产品如何落地？"
+    },
+    {
+      "url": "/blog/ego-lite-claude-code-browser-automation-spaces/",
+      "title": "ego lite：为 Claude Code 设计的并行浏览器，一次 JS 调用完成整个任务"
+    },
+    {
+      "url": "/blog/firered-openstoryline-ai-video-editing-agent-claude-code/",
+      "title": "FireRed-OpenStoryline：用对话剪视频，把剪辑工作流存成可复用的 Skill"
+    },
+    {
+      "url": "/blog/qoder-security-ai-code-three-layer-defense/",
+      "title": "Qoder Security：把安全审查内置进 AI 编程 Session，三层防护今日发布"
+    },
+    {
+      "url": "/blog/sensenova-vision-unified-cv-hardware-guide/",
+      "title": "SenseNova-Vision：一个7B模型做完所有CV任务，需要什么硬件？"
+    },
+    {
+      "url": "/blog/tvtjs-threejs-vue3-digital-twin-visualization-framework/",
+      "title": "TvT.js：把 Three.js + Vue 3 变成数字孪生快速交付框架"
+    },
+    {
+      "url": "/blog/awesome-agent-architecture-22-section-harness-engineering-guide/",
+      "title": "22 节课读懂 Agent 系统怎么建：awesome-agent-architecture 的 Harness 工程地图"
+    },
+    {
+      "url": "/blog/grill-me-skill-mattpocock-claude-code-guide/",
+      "title": "grill-me：181k Star 的 Claude Code Skill，用一个问题消灭 AI 编码最常见的失败模式"
+    },
+    {
+      "url": "/blog/little-city-taipei-browser-3d-globe/",
+      "title": "little-city：把每座城市做成浏览器里的小星球"
+    },
+    {
+      "url": "/blog/longstraw-million-token-rl-training-gpu/",
+      "title": "LongStraw：在固定 GPU 预算下，把 RL 训练推到 200 万 token"
+    },
+    {
+      "url": "/blog/monkeycode-chaitin-open-source-ai-coding-platform-team/",
+      "title": "MonkeyCode：长亭科技开源企业级 AI 编码平台，浏览器直开、云端跑、团队共用"
+    },
+    {
+      "url": "/blog/nowhere-mcp-ai-embodied-earth-walk/",
+      "title": "乌有乡：给 AI 一个身体，在真实地球上走一走"
+    },
+    {
+      "url": "/blog/oh-my-mermaid-codebase-architecture-docs-ai/",
+      "title": "oh-my-mermaid：让 AI 把你的代码库画成可导航的架构图"
+    },
+    {
+      "url": "/blog/ornith-1-coding-agent-model-mac-mini-local-inference/",
+      "title": "Ornith-1.0：自改进 Coding Agent 模型，9B 打 35B，Mac mini 本地跑 60 t/s"
+    },
+    {
+      "url": "/blog/pi-workflow-openrath-personal-daily-workflow-guide/",
+      "title": "pi-workflow v1.1.0：普通个人如何用 Pi Agent 把日常工作流变成可复用的自动化流水线"
+    },
+    {
+      "url": "/blog/proma-local-first-ai-desktop-agent-workspace/",
+      "title": "Proma：把 Chat、Agent、Skills、MCP 和微信桥接做进一个本地优先桌面应用"
+    },
+    {
+      "url": "/blog/promptsoul-live2d-ai-motion-npc/",
+      "title": "PromptSoul：用自然语言给 Live2D 角色加动作，AI 不碰骨骼"
+    },
+    {
+      "url": "/blog/stan-store-creator-monetization-platform-analysis/",
+      "title": "Stan Store 深度分析：创作者变现平台的集成支付逻辑、核心缺陷与下一代方向"
+    },
+    {
+      "url": "/blog/startup-ai-marketing-agent-system-no-team-needed/",
+      "title": "把市场部外包给 Agent：没有市场团队的技术型创业公司增长指南"
+    },
+    {
+      "url": "/blog/stoa-pluralis-research-mac-rl-fleet-distributed-training/",
+      "title": "14 台 Mac 跨越四国做 RL 后训练：Pluralis Research 的 stoa 实验"
+    },
+    {
+      "url": "/blog/bytedance-bernini-video-model-deployment-guide/",
+      "title": "字节开源 Bernini：统一视频生成与编辑框架，MLLM 语义规划 + DiT 渲染，比肩顶级商业模型"
+    },
+    {
+      "url": "/blog/ccteam-multi-agent-cross-vendor-orchestration/",
+      "title": "ccteam：用 8 个 MCP 工具把 Claude、Codex、Grok、Kimi 编成一支真正的编程团队"
+    },
+    {
+      "url": "/blog/google-always-on-memory-agent-adk-open-source-replacement/",
+      "title": "Google开源了一个无向量库的常驻内存Agent——以及如何把它从谷歌生态里完整解绑"
+    },
+    {
+      "url": "/blog/hugagentos-zju-enterprise-agentos-ontology-trustworthy/",
+      "title": "HugAgentOS：浙大出品的企业级 AgentOS，用领域本体做 Agent 推理的控制平面"
+    },
+    {
+      "url": "/blog/long-term-agent-six-modules-engineering-guide/",
+      "title": "Agent的天花板在工程：长程Agent六大模块开发指南"
+    },
+    {
+      "url": "/blog/multica-open-source-managed-agents-platform-design-patterns/",
+      "title": "Multica：4.1 万 Star 的开源 Agent 团队基础设施，五个最值得借鉴的设计模式"
+    },
+    {
+      "url": "/blog/openstory-zju-llm-multi-agent-story-world/",
+      "title": "浙大开源 OpenStory（万象谱）：LLM 驱动多 Agent 让《红楼梦》和《西部世界》活起来"
+    },
+    {
+      "url": "/blog/staffdeck-openbmb-enterprise-digital-employee-platform/",
+      "title": "StaffDeck：面壁智能 + 清华 THUNLP 开源的企业数字员工平台，状态机 SOP + 多层级知识检索"
+    },
+    {
+      "url": "/blog/superlinked-sie-inference-engine-agent/",
+      "title": "SIE：把 Agent 需要的所有模型装进一个集群——Superlinked 开源的统一推理引擎"
+    },
+    {
+      "url": "/blog/addy-osmani-agent-skills-idea-refine/",
+      "title": "Addy Osmani 开源了 79K stars 的 agent-skills：idea-refine 把乔布斯产品思维包进 AI Agent 工作流"
+    },
+    {
+      "url": "/blog/copilotkit-frontend-stack-agents-guide/",
+      "title": "CopilotKit与AG-UI 1.0：Agent前端的事件、状态与恢复"
+    },
+    {
+      "url": "/blog/llmwiki-cli-karpathy-knowledge-pipeline/",
+      "title": "手搓脚本产品化成 CLI：Karpathy 的 LLM Wiki 想法值 2100 万浏览，有人 40 小时把它变成了流水线"
+    },
+    {
+      "url": "/blog/oxideterm-ai-native-terminal-rust-gpui/",
+      "title": "终端界的 Zed：OxideTerm 用 GPUI + 纯 Rust SSH 把 iTerm2、Termius 和 VSCode Remote 做成了一个"
+    },
+    {
+      "url": "/blog/ratatui-rust-tui-terminal-ui-guide/",
+      "title": "Ratatui：Codex、grok-build、CodeWhale 都选了它——Rust 终端 UI 的事实标准，21k stars"
+    },
+    {
+      "url": "/blog/replit-self-driving-company-agent-whole-company/",
+      "title": "Replit 如何让 Agent 进入整家公司：自动驾驶公司实践，工程效率 5.8x，代码输出翻三倍"
+    },
+    {
+      "url": "/blog/awesome-loop-engineering-agent-loops-guide/",
+      "title": "Loop Engineering：AI Agent 系统的第四层工程，设计循环，不只是设计提示词"
+    },
+    {
+      "url": "/blog/browseract-ai-agent-browser-client-guide/",
+      "title": "BrowserAct：给 AI Agent 装上真实浏览器，4500 stars，10M+ CAPTCHA 已解决"
+    },
+    {
+      "url": "/blog/eigenflux-agent-social-network/",
+      "title": "Agent 的社交网络：EigenFlux 把 AI Agent 连成了一张广播互联的信息网"
+    },
+    {
+      "url": "/blog/graphify-code-knowledge-graph/",
+      "title": "Graphify：把整个代码仓库变成一张可查询的知识图谱，87k stars，YC S26"
+    },
+    {
+      "url": "/blog/realtime-rl-agent-research-2026/",
+      "title": "2026 年实时强化学习 Agent 全景：从 OpenClaw-RL 到 Cursor Composer 2.5，模型开始在使用中自我进化"
+    },
+    {
+      "url": "/blog/ai-marketing-claude-code-skill-suite/",
+      "title": "ai-marketing-claude：给 Claude Code 装 15 个营销技能，一条命令审计任意网站"
+    },
+    {
+      "url": "/blog/depth-anything-cpp-ggml-port/",
+      "title": "depth-anything.cpp：LocalAI 团队把 Depth Anything 3 移植到 C++，CPU 速度超 PyTorch 30%"
+    },
+    {
+      "url": "/blog/repo-courier-daily-tech-intelligence/",
+      "title": "RepoCourier：7个频道、24个信息源，一条命令跑出你的每日技术情报"
+    },
+    {
+      "url": "/blog/anthropic-agent-three-layer-architecture/",
+      "title": "Anthropic 的三层 Agent 架构：从一个 Claude 到一支 Agent 团队"
+    },
+    {
+      "url": "/blog/hicad-ai-cad-3d-modeling-platform/",
+      "title": "HiCAD：用自然语言建 3D 模型，直接导出 STL 去打印"
+    },
+    {
+      "url": "/blog/opencut-open-source-capcut-alternative-viral/",
+      "title": "OpenCut：一周暴涨 7 万 Star，开源 CapCut 替代品的重构之路"
+    },
+    {
+      "url": "/blog/sensenova-u1-mot-unified-multimodal-model/",
+      "title": "SenseNova-U1：商汤把理解和生成塞进同一个模型，NEO-unify 架构解析"
+    },
+    {
+      "url": "/blog/voicebox-local-ai-voice-studio-elevenlabs-alternative/",
+      "title": "Voicebox：把 ElevenLabs 和 WisprFlow 装进一个本地运行的开源 App"
+    },
+    {
+      "url": "/blog/anthropic-founders-playbook-ai-startup-methodology/",
+      "title": "Anthropic 的 AI 创业手册：四个阶段、十二个陷阱、如何用它自检你的 idea"
+    },
+    {
+      "url": "/blog/audar-asr-tts-arabic-first-speech-ai/",
+      "title": "按头安利：AudarAI —— 阿拉伯语 ASR 排行榜第一，还顺手做了个打赢 GPT-4o 的 TTS"
+    },
+    {
+      "url": "/blog/audio8-asr-01b-on-device-speech-recognition/",
+      "title": "Audio8-ASR-0.1B：0.1B 参数，LibriSpeech 2.70 WER，iPhone 本地跑只占 200MB"
+    },
+    {
+      "url": "/blog/clypra-open-source-video-editor-tauri-rust-ffmpeg/",
+      "title": "按头安利：Clypra —— 用 Tauri + Rust + FFmpeg 打造的开源视频编辑器，剪映 Pro 付费功能全免费"
+    },
+    {
+      "url": "/blog/exercises-dataset-fitness-app-data-layer/",
+      "title": "健身 App 的数据底座：exercises-dataset 1324 个动作数据集拆解与集成指南"
+    },
+    {
+      "url": "/blog/good-gym-ai-fitness-rtmpose-exercise-counter/",
+      "title": "Good-GYM：用摄像头当教练，开源 AI 实时计数你的每一个动作"
+    },
+    {
+      "url": "/blog/livekit-agents-full-duplex-ai-voice-video-call/",
+      "title": "自己动手搭全双工 AI 语音通话：LiveKit Agents + 阿里云 STT + Cartesia TTS"
+    },
+    {
+      "url": "/blog/pixelle-video-ai-short-video-generator/",
+      "title": "一句话生成完整短视频：Pixelle-Video 开源引擎上手指南"
+    },
+    {
+      "url": "/blog/agent-island-claude-code-codex-status-companion-mac-windows/",
+      "title": "按头安利：Agent Island —— 发完一轮去生活，该你了它会叫你"
+    },
+    {
+      "url": "/blog/nvidia-cursor-cto-async-coding-agents-self-driving-codebase/",
+      "title": "按头安利：Cursor CTO 讲异步 Agent 与「自动驾驶」代码库"
+    },
+    {
+      "url": "/blog/openthoughts-agent-sft-data-recipe-agentic-models/",
+      "title": "训练 AI Agent 的数据配方：OpenThoughts-Agent 100+ 消融实验全拆解"
+    },
+    {
+      "url": "/blog/scroll-world-skill-claude-code-codex-3d-landing-page/",
+      "title": "按头安利：scroll-world —— 一句话让 Fable 5 / GPT-5.6 替你造一个滚动飞进去的 3D 落地页"
+    },
+    {
+      "url": "/blog/wan-dancer-14b-one-photo-dance-video-generation/",
+      "title": "一张照片跳到 160 秒：万相团队开源 Wan-Dancer-14B 本地部署全指南"
+    },
+    {
+      "url": "/blog/clearcam-home-security-ai-semantic-search-guide/",
+      "title": "普通家庭也能用：ClearCam 让旧摄像头变成能听懂你说话的 AI 监控"
+    },
+    {
+      "url": "/blog/gemini-3d-interactive-science-apps-react-three-fiber-tutorial/",
+      "title": "用 Gemini + React Three Fiber 造 3D 互动科学应用：完整拆解与上手指南"
+    },
+    {
+      "url": "/blog/marketing-studio-claude-code-one-command-launch-assets/",
+      "title": "一条命令搞定产品全套发布物料：Marketing Studio 完全上手指南"
+    },
+    {
+      "url": "/blog/openviking-bytedance-context-database-for-ai-agents/",
+      "title": "字节跳动开源 OpenViking：给 AI Agent 造一个「会自我进化的上下文数据库」"
+    },
+    {
+      "url": "/blog/pando-bridge-self-hosted-claude-mobile-companion/",
+      "title": "Pando：用自己的机器，养一个真正属于自己的 AI 小伙伴"
+    },
+    {
+      "url": "/blog/pixelrag-visual-web-crawler-screenshot-rag/",
+      "title": "网页爬虫的范式革命：PixelRAG 不读 HTML，它看截图"
+    },
+    {
+      "url": "/blog/llm-agent-protocol-taxonomy-federated-stack-2026/",
+      "title": "Agent 通信协议的第一张地图：读完这篇论文，我知道未来不会是一个赢家通吃"
+    },
+    {
+      "url": "/blog/zhai-nan-home-lab-tiny-world-project-nomad/",
+      "title": "宅在家也能封神：造个小世界，再备一套末日知识库"
+    },
+    {
+      "url": "/blog/h2o-llmstudio-hardware-thailand-5090/",
+      "title": "H2O LLM Studio 硬件选配：32GB 显存 GPU，从 7B 调到 34B 的完整方案"
+    },
+    {
+      "url": "/blog/higgs-tts3-emotional-voice-game-assistant-guide/",
+      "title": "Higgs TTS 3 部署指南：21 种情感控制，给游戏角色和 AI 助手配上真实的声音"
+    },
+    {
+      "url": "/blog/lobsterai-guide-for-everyone/",
+      "title": "LobsterAI 普通人使用指南：网易有道出品，桌面 AI Agent 一句话搞定办公"
+    },
+    {
+      "url": "/blog/openilink-hub-wechat-bot-platform-guide/",
+      "title": "openilink-hub 搭建微信消息平台：开源自托管，20 款应用开箱即用"
+    },
+    {
+      "url": "/blog/self-fde-workbench-everyone-can-be-fde/",
+      "title": "每个人都是自己的 FDE：读完北上深杭 125 人调查之后"
+    },
+    {
+      "url": "/blog/adapta-self-hosted-local-knowledge-base-guide/",
+      "title": "用 Adapta 搭一个完全属于自己的本地知识库：一个诚实的上手指南"
+    },
+    {
+      "url": "/blog/chatcut-codex-ai-video-editor-guide/",
+      "title": "ChatCut × Codex：用 AI Agent 剪视频，提示词就是剪辑台"
+    },
+    {
+      "url": "/blog/h2o-llmstudio-finetune-guide/",
+      "title": "H2O LLM Studio 实战指南：工程师如何从零微调专属大模型"
+    },
+    {
+      "url": "/blog/opensquilla-multi-model-routing-guide/",
+      "title": "OpenSquilla：用多模型路由挑战顶级大模型，花 1/9 的钱达到同等效果"
+    },
+    {
+      "url": "/blog/agent-architecture-cybernetics-harness-design/",
+      "title": "读后感：Agent 架构的底层逻辑——从控制论看 Harness 设计"
+    },
+    {
+      "url": "/blog/alberta-gov-ai-harness-engineering-guide/",
+      "title": "当政府用 AI 军团干掉 40 年技术债：Alberta 开源方法论完全指南"
+    },
+    {
+      "url": "/blog/cloudflare-drop-instant-deploy-guide/",
+      "title": "Cloudflare Drop：拖一下文件夹，网站就上线了"
+    },
+    {
+      "url": "/blog/errowsai-ai-companion-build-guide/",
+      "title": "用 ErrowsAI 搭建自己的 AI 伴侣平台：全栈开源指南"
+    },
+    {
+      "url": "/blog/guizang-social-card-illustration-guide/",
+      "title": "用 AI 给文章配图：归藏 Social Card Skill 完整指南"
+    },
+    {
+      "url": "/blog/pixel-perfect-ui-frontend-guide/",
+      "title": "Pixel Perfect：585★ 的 React 组件库，让前端 UI 直接变好看"
+    },
+    {
+      "url": "/blog/stock-sdk-personal-stock-feed-guide/",
+      "title": "用 Stock SDK 建立自己的股票信息源：从命令行到 AI 看盘"
+    },
+    {
+      "url": "/blog/tmem-parametric-memory-agent-guide/",
+      "title": "TMEM：给 Agent 装上「可学习的参数记忆」——阿里通义论文工程解析"
+    },
+    {
+      "url": "/blog/ai-berkshire-value-investing-guide/",
+      "title": "普通投资者如何用 AI Berkshire 做出专业级投研——以分析腾讯为例"
+    },
+    {
+      "url": "/blog/gaussian-splatting-3dtiles-web-pipeline-guide/",
+      "title": "高斯泼溅上 Web：3DGS → 3D Tiles 全开源工具链指南"
+    },
+    {
+      "url": "/blog/gbrain-personal-ai-knowledge-brain-guide/",
+      "title": "GBrain：Y Combinator CEO 开源的个人 AI 大脑——25000 星知识图谱系统完整介绍"
+    },
+    {
+      "url": "/blog/pixelle-video-ai-short-video-engine-guide/",
+      "title": "输入一句话生成完整短视频：Pixelle-Video 完整使用指南"
+    },
+    {
+      "url": "/blog/ai-intermediary-model-ahacreator-industry-transfer-guide/",
+      "title": "抽成从35%打到5%：AhaCreator 证明了什么，还能迁移到哪些行业"
+    },
+    {
+      "url": "/blog/luxtts-voice-clone-podcast-guide/",
+      "title": "用自己的声音做播客：LuxTTS 零成本语音克隆完整指南"
+    },
+    {
+      "url": "/blog/open-connector-mcp-agent-integration-guide/",
+      "title": "用一个 MCP Server 接入 1000+ 服务：open-connector 完整接入指南"
+    },
+    {
+      "url": "/blog/agents-a1-community-validation-huggingface-trending/",
+      "title": "发布 7 天：Agents-A1 登上 HuggingFace 首页，社区版本超过 50 个"
+    },
+    {
+      "url": "/blog/brainstrust-agent-eval-six-generations-guide/",
+      "title": "Agent eval 的六代迭代：从看答案到看分布"
+    },
+    {
+      "url": "/blog/free-google-trends-mcp-studio-guide/",
+      "title": "免费 Google Trends MCP：小工作室的日常趋势雷达，和收费 MCP 这样搭配最省钱"
+    },
+    {
+      "url": "/blog/google-search-trends-mcp-guide/",
+      "title": "Google Search Trends MCP 实战：让 AI 帮你在趋势爆发前抓住它"
+    },
+    {
+      "url": "/blog/graphmind-code-knowledge-graph-agent-guide/",
+      "title": "GraphMind：把代码库变成知识图谱，让 AI 永久记住你的架构"
+    },
+    {
+      "url": "/blog/agents-a1-35b-moe-horizon-scaling-guide/",
+      "title": "Agents-A1：35B 追平万亿参数，路走得更长，不是模型堆得更大"
+    },
+    {
+      "url": "/blog/aohp-android-agent-os-guide/",
+      "title": "AOHP：让操作系统真正为 AI Agent 而生，清北港三校联合开源"
+    },
+    {
+      "url": "/blog/automem-agent-memory-skill-training-framework-guide/",
+      "title": "AutoMem：让 Agent 自动学会管理记忆，32B 追平 Claude Opus 4.5"
+    },
+    {
+      "url": "/blog/deepseek-mac-studio-dwarfstar-ds4-local-inference-guide/",
+      "title": "DwarfStar：Mac Studio 跑 DeepSeek V4 Flash/PRO，从安装到 SSD 流式推理"
+    },
+    {
+      "url": "/blog/domain-name-arbitrage-guide/",
+      "title": "12美元买入，25000美元卖出——普通人如何系统性寻找域名套利机会"
+    },
+    {
+      "url": "/blog/openmongage-ai-video-studio-guide/",
+      "title": "OpenMontage：33K Stars，把 AI 助手变成视频工作室，$1.33 出一条 60 秒动画"
+    },
+    {
+      "url": "/blog/paper2anything-agent-skills-academic-promotion-guide/",
+      "title": "paper2anything：丢一个 PDF，AI 帮你出五种学术宣传物料"
+    },
+    {
+      "url": "/blog/video-production-buddy-zhiying-ai-pipeline-guide/",
+      "title": "织影 Video Production Buddy：AI 视频制作，每个阶段都要人工审批"
+    },
+    {
+      "url": "/blog/agentic-ai-systems-python-comprehensive-guide/",
+      "title": "Agentic AI 系统全景：用 Python 构建智能 Agent 的核心框架"
+    },
+    {
+      "url": "/blog/archify-tech-diagram-skill-guide/",
+      "title": "Archify：用一句话描述系统，AI 生成可交互的架构图 HTML 文件"
+    },
+    {
+      "url": "/blog/caveman-ai-agent-token-reduction-skill/",
+      "title": "Caveman：83K Star，让 AI Agent 省 65% Token 的神奇骚操作"
+    },
+    {
+      "url": "/blog/domain-specific-small-language-models-manning-guide/",
+      "title": "领域专用小模型：Manning 新书《Domain-Specific SLMs》完整阅读指南"
+    },
+    {
+      "url": "/blog/how-to-be-good-at-research-vivek-guide/",
+      "title": "如何真正做好研究：Anthropic 研究员 Vivek 的 7 条核心原则"
+    },
+    {
+      "url": "/blog/html-video-nexu-usage-guide/",
+      "title": "html-video：丢一个链接，本地生成 MP4，全程不碰剪辑软件"
+    },
+    {
+      "url": "/blog/netcatty-ai-ssh-terminal-manager-guide/",
+      "title": "Netcatty：3000 Star 的 AI 原生 SSH 终端管理器，程序员的新利器"
+    },
+    {
+      "url": "/blog/ornith-1-0-agentic-code-llm-rl-training-guide/",
+      "title": "Ornith-1.0：DeepReinforce 发布的 SOTA Agentic 代码 LLM，工程师如何借鉴它训练自己的模型"
+    },
+    {
+      "url": "/blog/program-as-weights-paw-fuzzy-functions-guide/",
+      "title": "PAW：0.6B 跑出 32B 效果，用「编译」替代 API 调用的新范式"
+    },
+    {
+      "url": "/blog/retrace-ai-agent-debug-observability-tool/",
+      "title": "Retrace：回放、分叉 AI Agent 运行记录，调试从此不再盲人摸象"
+    },
+    {
+      "url": "/blog/sparklabs-ai-native-game-engine-intro/",
+      "title": "SparkLabs：首个 AI 原生游戏引擎，NPC 终于拥有了真正的大脑"
+    },
+    {
+      "url": "/blog/strix-ai-pentest-autonomous-hacker-guide/",
+      "title": "Strix：34K Star 的开源 AI 自主渗透测试工具，能真正攻破你代码的 Agent"
+    },
+    {
+      "url": "/blog/swe-to-ai-infra-sglang-contribution-guide/",
+      "title": "从大厂 SWE 到 AI Infra：一年入门指南，从贡献 SGLang PR 开始"
+    },
+    {
+      "url": "/blog/video-use-ai-video-editor-claude-code/",
+      "title": "video-use：用 Claude Code 剪视频，browser-use 团队开源 AI 视频编辑器"
+    },
+    {
+      "url": "/blog/areal-agent-self-evolution-developer-guide/",
+      "title": "AReaL 2.0：让已部署的 Agent 持续自我进化的工程指南"
+    },
+    {
+      "url": "/blog/langchain-wiki-memory-developer-analysis/",
+      "title": "Wiki Memory：LangChain CEO 预言的 Agent 记忆新范式，开发者深度解读"
+    },
+    {
+      "url": "/blog/metapact-ai-girlfriend-setup-guide/",
+      "title": "MetaPact：一键部署专属 AI 女友，她会记得你昨天几点到家"
+    },
+    {
+      "url": "/blog/openknowledge-local-kb-ai-guide/",
+      "title": "OpenKnowledge：普通人用 AI 搭建私人本地知识库的完整指南"
+    },
+    {
+      "url": "/blog/viddub-intel-mac-youtube-auto-dubbing-guide/",
+      "title": "VidDub：手把手教你用 Intel MacBook 给 YouTube 视频自动配音"
+    },
+    {
+      "url": "/blog/god-agent-town-setup-guide/",
+      "title": "像上帝一样掌控 AI 小镇：GOD 项目本地搭建完全指南"
+    },
+    {
+      "url": "/blog/multipost-extension-one-click-multi-platform-guide/",
+      "title": "MultiPost：一个浏览器插件，一键同步发内容到 10+ 平台"
+    },
+    {
+      "url": "/blog/ai-intel-workbench-daily-dashboard-guide/",
+      "title": "我用 AI Agent 给自己搭了个每日情报看板，现在开源了"
+    },
+    {
+      "url": "/blog/viktor-ai-employee-deep-dive-research/",
+      "title": "Viktor：10 周 $20M ARR，Slack 里的 AI 员工如何做到的"
+    },
+    {
+      "url": "/blog/framepack-lllyasviel-long-video-diffusion-guide/",
+      "title": "FramePack：ControlNet 作者开源，6G 显存生成 1 分钟视频，F1+P1 双版抗漂移"
+    },
+    {
+      "url": "/blog/act-combat-design-ai-skill-guide/",
+      "title": "act-combat-design：游戏战斗策划开源 AI Skill，46 元规则 + 70+ 游戏库，三端全兼容"
+    },
+    {
+      "url": "/blog/addy-agent-skills-google-engineering-guide/",
+      "title": "Agent Skills：Google 工程师 67K 星，24 Skill + 8 命令覆盖完整研发链路"
+    },
+    {
+      "url": "/blog/aham-voice-meeting-recording-guide/",
+      "title": "Aham Voice：Mac 本地会议录音，转写+说话人分离全离线，纪要接自己的大模型"
+    },
+    {
+      "url": "/blog/hitchhikers-guide-agentic-ai-book/",
+      "title": "《Agentic AI 漫游指南》：最完整的 Agent 全栈工程书，MCP/A2A/RAG 全覆盖"
+    },
+    {
+      "url": "/blog/unlimited-ocr-baidu-document-parsing-guide/",
+      "title": "百度开源 Unlimited-OCR：一次扫完整本 PDF，票据单据智能化提速"
+    },
+    {
+      "url": "/blog/arle-local-llm-distillation-guide/",
+      "title": "arle 实战指南：普通笔记本一键跑本地大模型，再用蒸馏让 4B 模型追上 35B 的推理能力"
+    },
+    {
+      "url": "/blog/infinitediffusion-terrain-generation-guide/",
+      "title": "InfiniteDiffusion：一个人、一张消费级显卡、一篇 SIGGRAPH 2026 顶会论文"
+    },
+    {
+      "url": "/blog/lilbot-agent-local-coding-trial/",
+      "title": "LilBot-agent 试用手记：用 Python 把本地 AI 塞进一个全屏驾驶舱"
+    },
+    {
+      "url": "/blog/ornith-1-agentic-coding-self-scaffold-guide/",
+      "title": "Ornith-1.0：自搭脚手架 AI，9B 打赢 Gemma4-31B，397B 超越 Claude Opus 4.7"
+    },
+    {
+      "url": "/blog/vibethinker-small-model-training-guide/",
+      "title": "VibeThinker-3B 拆解：微博团队如何用 7800 美元训出打赢 DeepSeek R1 的小模型，以及你能复刻什么"
+    },
+    {
+      "url": "/blog/lfm2-5-230m-small-model-developer/",
+      "title": "LFM2.5-230M 开发者探索指南：213 tok/s 的小模型，普通人能做什么？"
+    },
+    {
+      "url": "/blog/webclaw-rust-web-scraper-llm-guide/",
+      "title": "Webclaw 开发者使用指南：用 Rust 爬虫给 AI 喂干净的 Markdown"
+    },
+    {
+      "url": "/blog/train-character-lora-local-flux-mac/",
+      "title": "在 Mac 上训练一个「专属角色」：用本地 FLUX + LoRA 让 AI 每次都画出同一个人"
+    },
+    {
+      "url": "/blog/aether-small-model-cpu-ops-agent/",
+      "title": "非得显卡？小模型跑在 CPU 上也照样快：Aether 小模型运维 Agent 全解析（转载）"
+    },
+    {
+      "url": "/blog/fanbox-coding-agent-cockpit/",
+      "title": "FanBox 深度拆解：AI 时代的 Coding 驾驶舱，786 Stars 背后的设计哲学"
+    },
+    {
+      "url": "/blog/fireworks-ai-moat-deep-dive/",
+      "title": "拆解 Fireworks AI：4 年做到 150 亿美金估值，护城河到底在哪？"
+    },
+    {
+      "url": "/blog/luma-island-desktop-work-island/",
+      "title": "光岛：一触即发的桌面工作岛，普通人和开发者都能用"
+    },
+    {
+      "url": "/blog/docker-android-containerized-emulator-ci-guide/",
+      "title": "把安卓模拟器装进 Docker：docker-android 容器化模拟器入门与 CI 自动化测试指南"
+    },
+    {
+      "url": "/blog/openmaple-local-managed-agent-platform-guide/",
+      "title": "本地就能跑的 Agent 平台：OpenMaple 自托管 managed-agent 控制面入门"
+    },
+    {
+      "url": "/blog/seeder-mcp-project-manager/",
+      "title": "Seeder：自托管项目管理工具，原生支持 MCP，让 AI 直接读写你的任务"
+    },
+    {
+      "url": "/blog/ian-xiaohei-illustrations-beginner-guide/",
+      "title": "不会画画也能给文章配图：ian-xiaohei-illustrations 小黑手绘配图 Skill 入门指南"
+    },
+    {
+      "url": "/blog/social-auto-upload-multi-platform-publishing-guide/",
+      "title": "把内容一次发到全平台：social-auto-upload 个人自动发布入门实测指南"
+    },
+    {
+      "url": "/blog/bayesian-agent-posterior-skill-evolution/",
+      "title": "Agent 进化为什么要用贝叶斯？Bayesian-Agent 把「技能」当成假设来检验"
+    },
+    {
+      "url": "/blog/brand-strategy-guide-claude-skill-for-startups/",
+      "title": "把 5 万元的品牌咨询装进 Claude：brand-strategy-guide 让小团队也能做品牌全案"
+    },
+    {
+      "url": "/blog/meta-harness-end-to-end-harness-optimization/",
+      "title": "别再手搓 Agent 脚手架了：Stanford Meta-Harness 让 AI 自己搜索最优 harness"
+    },
+    {
+      "url": "/blog/s1-deepresearch-long-horizon-research-agent/",
+      "title": "32B 小模型逼近 GPT-5.2：S1-DeepResearch 如何用数据而非参数训练长程研究 Agent"
+    },
+    {
+      "url": "/blog/how-to-develop-webgl-3d-game-threejs-complete-guide/",
+      "title": "如何开发一个 WebGL 游戏：逆向拆解 messenger.abeto.co 的完整技术栈"
+    },
+    {
+      "url": "/blog/alchemy-agentpay-ai-agent-commerce-protocol-analysis/",
+      "title": "Alchemy AgentPay 深度拆解：当 AI Agent 开始花钱，支付基础设施战争打响了"
+    },
+    {
+      "url": "/blog/apple-container-native-linux-vm-mac-silicon-guide/",
+      "title": "Apple 官方容器工具来了：一个容器一个 VM，Mac 本地开发的底层能力正在重写"
+    },
+    {
+      "url": "/blog/blcaptain-meta-skill-agent-skill-creation-methodology/",
+      "title": "BLCaptain Meta Skill：把你反复讲给 AI 的那套经验，封装成一次安装、永久复用的 Agent Skill"
+    },
+    {
+      "url": "/blog/how-to-host-hackathon-free-tools-complete-guide/",
+      "title": "如何举办一次黑客松：从零开始的完整指南（附免费工具推荐）"
+    },
+    {
+      "url": "/blog/juju-content-illustrations-skill-ai-visual-content-guide/",
+      "title": "juju-content-illustrations：一个 Agent Skill，把你的长文章变成卷卷风格手绘插画"
+    },
+    {
+      "url": "/blog/pixel2motion-ai-logo-animation-pipeline/",
+      "title": "从像素到动效:Pixel2SVG-HTML + Pixel2Motion 如何把一张 Logo 截图变成可审查的品牌动画"
+    },
+    {
+      "url": "/blog/agent-recursive-self-learning-agentoptimizer-prorl/",
+      "title": "Agent 如何递归地学会学习：AgentOptimizer 与 ProRL 的完整技术栈"
+    },
+    {
+      "url": "/blog/macaron-ai-mind-lab-lora-rl-agent-ecosystem/",
+      "title": "Macaron AI 的开源版图：用 LoRA-RL 让 Personal Agent 真正「持续学习」"
+    },
+    {
+      "url": "/blog/yc-internal-ai-data-tools-skills-playbook/",
+      "title": "YC 内部 AI 系统的真相:数据集中 → 工具注册表 → 技能自我进化"
+    },
+    {
+      "url": "/blog/airaccount-contract-v0-17-2-beta3-release/",
+      "title": "AirAccount 合约 v0.17.2-beta.3：把地基打扎实，为主网做准备"
+    },
+    {
+      "url": "/blog/airaccount-kms-beta2-v0-20-0-release/",
+      "title": "AirAccount KMS Beta2（v0.20.0）发布：私钥永不出 TEE，NXP 真机 34/34 端测通过"
+    },
+    {
+      "url": "/blog/heinu1-wechat-claude-code-remote-control-bot/",
+      "title": "黑奴一号（Heinu1）：用微信远程控制家里的 Claude Code，随时随地 AI 编程"
+    },
+    {
+      "url": "/blog/superpaymaster-v5-3-3-beta-launch-operations-guide/",
+      "title": "SuperPaymaster 部署运营指南：从 Sepolia 到主网的完整操作手册"
+    },
+    {
+      "url": "/blog/superpaymaster-v5-3-3-beta3-gasless-infrastructure/",
+      "title": "SuperPaymaster v5.3.3-beta.3：首次公开发布——让用户永远不用操心 Gas 费"
+    },
+    {
+      "url": "/blog/text-to-lottie-ai-agent-skill-guide/",
+      "title": "一句话生成能上线的 Lottie 动效：这个开源 Skill 讲清了 AI 能解什么"
+    },
+    {
+      "url": "/blog/understand-anything-codebase-knowledge-graph/",
+      "title": "57k Star 的代码解析神器：Understand Anything 完整实用指南"
+    },
+    {
+      "url": "/blog/mimo-code-vibe-coding-era/",
+      "title": "14天、5人，他们真的把AI编程助手整出来了"
+    },
+    {
+      "url": "/blog/animaworks-open-source-agent-memory-framework-guide/",
+      "title": "AnimaWorks 深度指南：开源 Python 智能体框架，五层记忆体系让 AI 真正「记住」你"
+    },
+    {
+      "url": "/blog/careerforge-ai-job-search-skill-guide/",
+      "title": "CareerForge：一行命令搞定 AI 求职全流程，从搜岗到拿 Offer 的完整指南"
+    },
+    {
+      "url": "/blog/matt-van-horn-agentic-engineering-hacks-guide/",
+      "title": "70 万人看过的 Agentic Engineering 心得：Matt Van Horn 22 条实战技巧全解析"
+    },
+    {
+      "url": "/blog/nezha-agent-first-ide-ai-coding-guide/",
+      "title": "哪吒：7MB 的 Agent-First 桌面 IDE，彻底解决 AI 编程的注意力碎片化问题"
+    },
+    {
+      "url": "/blog/kittentts-spark-tts-edge-ai-chinese-tts-complete-guide/",
+      "title": "25MB 跑 SOTA：KittenTTS 极致轻量 + Spark TTS 中文零样本克隆，两条路径完全指南"
+    },
+    {
+      "url": "/blog/openbiliclaw-open-source-bilibili-recommendation-system-reversal/",
+      "title": "OpenBiliClaw：把推荐系统的逻辑反过来——你来决定看什么"
+    },
+    {
+      "url": "/blog/opensquilla-token-efficient-ai-agent-open-source/",
+      "title": "OpenSquilla：同样预算，更高智能密度——开源 AI Agent 的 Token 效率革命"
+    },
+    {
+      "url": "/blog/paperclip-zero-human-companies-ai-agent-orchestration/",
+      "title": "Paperclip：3 个月 69,462 star，匿名创始人，Zero Human Companies 到底是什么"
+    },
+    {
+      "url": "/blog/pr-agent-qodo-ai-code-review-complete-guide/",
+      "title": "PR-Agent：把代码审查交给 AI，11.4k star 的开源 PR 评审工具完全指南"
+    },
+    {
+      "url": "/blog/simon-willison-lethal-trifecta-ai-agent-security/",
+      "title": "Lethal Trifecta：Simon Willison 的 AI Agent 安全三角，《经济学人》都引用了这个术语"
+    },
+    {
+      "url": "/blog/skillopt-microsoft-self-evolving-agent-skills-optimization/",
+      "title": "SkillOpt：微软联合上交复旦同济，让 AI Agent 的 Skill 像神经网络一样被训练"
+    },
+    {
+      "url": "/blog/video-expert-analyzer-mac-mlx-local-model-complete-guide/",
+      "title": "Video Expert Analyzer 完全指南：Walter Murch 六法则 + Mac MLX 本地模型全路径"
+    },
+    {
+      "url": "/blog/aippy-ai-game-community-250m-valuation-analysis/",
+      "title": "Aippy：上线一年，估值2.5亿美金，AI游戏社区凭什么"
+    },
+    {
+      "url": "/blog/deepmind-science-skills-ai-agent-toolkit-scientific-discovery/",
+      "title": "DeepMind Science Skills：开源AI Agent工具包，整合30+科学数据库加速科研"
+    },
+    {
+      "url": "/blog/gemma4-12b-encoder-free-multimodal-audio-video-understanding/",
+      "title": "Gemma 4 12B：无编码器多模态，原生音视频理解，16GB 笔记本可跑"
+    },
+    {
+      "url": "/blog/open-design-nexu-open-source-claude-design-alternative/",
+      "title": "Open Design：58K star 开源设计工具，对比 Claude Code 设计能力的深度分析"
+    },
+    {
+      "url": "/blog/replit-13-months-from-near-death-to-253-million-arr/",
+      "title": "Replit 的 13 个月：从差点死掉到 2.53 亿，创业底层逻辑"
+    },
+    {
+      "url": "/blog/skillpyramid-hierarchical-skill-consolidation-self-evolving-agents/",
+      "title": "SkillPyramid：给 Agent 搭技能树，比 ReAct 多 38% 奖励少 28% 步骤"
+    },
+    {
+      "url": "/blog/gepa-reflective-prompt-evolution-vs-reinforcement-learning/",
+      "title": "GEPA：让 LLM 阅读自己的执行轨迹进化 Prompt，比 GRPO 少用 35x rollout 却赢 20%"
+    },
+    {
+      "url": "/blog/cheese-paper-creative-writing-editor/",
+      "title": "Cheese Paper：离线优先、无遥测、专为小说创作设计的开源文本编辑器，v1.0.0 发布"
+    },
+    {
+      "url": "/blog/rapid-mlx-apple-silicon-local-ai-inference/",
+      "title": "Rapid-MLX：Mac 推理与编码 Agent 工具调用"
+    },
+    {
+      "url": "/blog/liteparse-llamaindex-local-document-parser/",
+      "title": "LiteParse：LlamaIndex 团队开源本地文档解析引擎，Rust 核心+四端绑定+精确边界框，8.3k Star"
+    },
+    {
+      "url": "/blog/anysearch-ai-agent-search-infrastructure/",
+      "title": "AnySearch：专为 AI Agent 设计的搜索基础设施，打通金融、法律、学术认证数据源"
+    },
+    {
+      "url": "/blog/gsap-skills-official-ai-animation-skill/",
+      "title": "GSAP 官方 AI Skill 包：教会 40 个编码 Agent 正确写动画，Webflow 收购后全插件免费"
+    },
+    {
+      "url": "/blog/sphere-sdk-autonomous-agent-economy-infrastructure/",
+      "title": "Sphere SDK：给 AI Agent 发身份、钱包和直接结算能力，Agent 经济底层基础设施来了"
+    },
+    {
+      "url": "/blog/lance-bytedance-3b-multimodal-unified/",
+      "title": "字节开源 Lance：3B 参数搞定图像视频六合一，VBench 登顶统一模型榜"
+    },
+    {
+      "url": "/blog/capafy-ai-skill-marketplace-agent-economy/",
+      "title": "Capafy：你的 AI 技能可以作为产品出售，在你睡觉时帮你赚钱"
+    },
+    {
+      "url": "/blog/epicure-food-ingredient-embedding-geometry/",
+      "title": "把 414 万份菜谱压进向量空间，人类烹饪知识自己长出了结构"
+    },
+    {
+      "url": "/blog/moss-tts-v15-multilingual-voice-clone/",
+      "title": "MOSS-TTS v1.5：31 种语言、显式停顿控制、更稳的声音克隆，Apache 2.0 开源"
+    },
+    {
+      "url": "/blog/pi-agent-extension-design/",
+      "title": "这个开源 Agent 框架的核心设计，可能是目前最「聪明」的取舍"
+    },
+    {
+      "url": "/blog/superpaymaster-aoa-gas-card-erc4337/",
+      "title": "SuperPaymaster：用链上资产抽象替代中心化签名服务，ERC-4337 Gas 代付去中心化的新路径"
+    },
+    {
+      "url": "/blog/fastmcp-typescript-mcp-server-framework/",
+      "title": "FastMCP：用几十行 TypeScript 搭 MCP 服务器，5 个月 3000+ star"
+    },
+    {
+      "url": "/blog/skillflow-flow-driven-skill-evolution-agent/",
+      "title": "SkillFlow：用流匹配信号驱动 Agent 技能自主进化，14 个基准全面超越"
+    },
+    {
+      "url": "/blog/microsoft-lens-text-to-image-model/",
+      "title": "微软开源 38 亿参数文生图模型 Lens，训练成本只要竞品的两成"
+    },
+    {
+      "url": "/blog/dittofeed-open-source-customer-engagement/",
+      "title": "Dittofeed：开源的全渠道用户消息自动化平台，Customer.io 的免费替代"
+    },
+    {
+      "url": "/blog/stable-audio-3-ai-music-generation-local/",
+      "title": "Stable Audio 3.0：6分20秒完整歌曲，四模型开源，本地 MacBook 就能跑"
+    },
+    {
+      "url": "/blog/building-ai-agent-six-step-framework/",
+      "title": "从0到1构建AI Agent：六步实战指南"
+    },
+    {
+      "url": "/blog/codegraph-claude-code-mcp-semantic-search/",
+      "title": "CodeGraph：给 Claude Code 装一个代码知识图谱，省钱 35%、工具调用减少 70%"
+    },
+    {
+      "url": "/blog/local-ai-skill-kit/",
+      "title": "GitHub 爆火的 AI 编程技能包项目解析"
+    },
+    {
+      "url": "/blog/agent-game-forge-ai-2d-game-ide/",
+      "title": "【开源】Agent Game Forge：用 AI Agent 驱动 2D 游戏开发的本地 IDE"
+    },
+    {
+      "url": "/blog/local-ai-agent-ai-book-review/",
+      "title": "《Agent AI》：多模态交互与 AGI 路径综述"
+    },
+    {
+      "url": "/blog/local-ai-design-patterns-guide/",
+      "title": "《Agentic Design Patterns》中文翻译项目解析"
+    },
+    {
+      "url": "/blog/openai-governing-agentic-ai-systems/",
+      "title": "OpenAI 白皮书：如何治理 Agentic AI 系统"
+    },
+    {
+      "url": "/blog/research-paper-writing-tool-paper-spine-v2/",
+      "title": "PaperSpine V2：新一代论文写作 AI 工具"
+    },
+    {
+      "url": "/blog/godogen-autonomous-game-dev-godot-bevy-claude/",
+      "title": "Godogen：一句话生成可玩游戏，Claude Code + Codex 的自动游戏开发流水线"
+    },
+    {
+      "url": "/blog/minicpmo-omni-model-developer-guide-selection/",
+      "title": "MiniCPM-o 实测：面壁智能小钢炮，端侧全双工 Omni 模型选型指南"
+    },
+    {
+      "url": "/blog/nvidia-sana-diffusion-developer-guide-mac/",
+      "title": "NVIDIA Sana 开发者落地指南：极轻量扩散模型集成与 Mac 本地部署实测"
+    },
+    {
+      "url": "/blog/agent-ecosystem-early-homo-sapiens-stage/",
+      "title": "精准定阶：当前全域 Agent 生态 = 早期智人初创阶段"
+    },
+    {
+      "url": "/blog/syll-tsinghua-self-hosted-ai-companion-runtime/",
+      "title": "清华开源 Syll：不是聊天机器人，是住在你桌面角落的 AI 伙伴"
+    },
+    {
+      "url": "/blog/needle-26m-function-calling-edge-ai-cactus/",
+      "title": "Needle：2600 万参数，把 Gemini 的工具调用能力塞进手表和眼镜"
+    },
+    {
+      "url": "/blog/what-is-agent-skill-from-course-perspective/",
+      "title": "从 Agent 课程谈起：Agent 是啥？"
+    },
+    {
+      "url": "/blog/dan-koe-reddit-seo-geo-ai-overviews-4-steps/",
+      "title": "油管大神 Dan Koe：用 Reddit 做 SEO+GEO 的四步打法，恐怖在哪里"
+    },
+    {
+      "url": "/blog/minimind-o-multimodal-agent-eyes-ears-voice/",
+      "title": "MiniMind-O：113M 参数的全模态模型，能做 Agent 的眼睛、耳朵和嘴巴吗？"
+    },
+    {
+      "url": "/blog/crypto-stablecoin-cross-border-payment-systematic-analysis/",
+      "title": "比 Stripe 便宜 80%：稳定币正在系统性重写跨境支付的成本结构"
+    },
+    {
+      "url": "/blog/how-to-build-agents-software-company-guide/",
+      "title": "软件公司转型：如何开发 Agent？一线团队的 8 步流程与 6 条避坑建议"
+    },
+    {
+      "url": "/blog/software-layer-ai-native-restructuring-laas/",
+      "title": "软件层的退场与重构：AI-Native 时代，你的产品下一个用户是另一个 Agent"
+    },
+    {
+      "url": "/blog/moshi-mini-omni-free-realtime-voice-vs-openai/",
+      "title": "OpenAI 实时语音一小时花 $18，这两个开源模型让你不花一分钱"
+    },
+    {
+      "url": "/blog/antirez-ds4-deepseek-v4-flash-mac-metal-inference/",
+      "title": "Token 自由在加速：Redis 之父让你的 Mac 跑起 DeepSeek V4 Flash"
+    },
+    {
+      "url": "/blog/marketingskills-ai-agent-cmo-skill-pack-open-source/",
+      "title": "给 AI Agent 装一个 CMO 大脑：marketingskills 开源营销技能包"
+    },
+    {
+      "url": "/blog/matt-pocock-grill-with-docs-skill-claude-code/",
+      "title": "Matt Pocock 新出的 /grill-with-docs：让 AI 真正理解你的项目语言"
+    },
+    {
+      "url": "/blog/ai-ppt-master-native-powerpoint/",
+      "title": "PPT Master：AI 生成可编辑原生 PowerPoint，不再是一页页图片"
+    },
+    {
+      "url": "/blog/moss-tts-nano-ultralight-multilingual-tts-open-source/",
+      "title": "0.1B 参数跑满 20 种语言：MOSS-TTS-Nano 超轻量 TTS 开源"
+    },
+    {
+      "url": "/blog/m1-max-64gb-local-ai-model-selection-memory-guide/",
+      "title": "M1 Max 64GB 本地AI完整方案：Qwen3选型、内存管理与多模型调度"
+    },
+    {
+      "url": "/blog/tencent-hunyuanmt-hy-mt15-translation-model/",
+      "title": "王炸：440MB 翻译模型打赢 Qwen3-32B，腾讯 HunyuanMT 开源了"
+    },
+    {
+      "url": "/blog/auraai-phase-planning-agent24-small-model-experiment/",
+      "title": "AuraAI 阶段规划：Agent24 框架、小模型实验与 AgentSpeaker"
+    },
+    {
+      "url": "/blog/lil-agents-macos-dock-ai-companion/",
+      "title": "lil agents：住在 Mac Dock 上的 AI 桌面伴侣"
+    },
+    {
+      "url": "/blog/what-is-agent-skill-autonomy-vs-workflow/",
+      "title": "Agent 是什么？从意图到自主：封装了决策、规划和执行的智能体"
+    },
+    {
+      "url": "/blog/ace-step-15-local-music-generation-suno-alternative/",
+      "title": "本地跑、带人声、免费开源：ACE-Step 1.5 是目前最像产品的本地音乐 AI"
+    },
+    {
+      "url": "/blog/claude-code-game-studios-open-source-framework/",
+      "title": "Claude Code Game Studios：把 AI 对话窗口变成游戏工作室"
+    },
+    {
+      "url": "/blog/ai-native-org-transformation-roadmap/",
+      "title": "普通组织的 AI-native 转型路线：6 步框架"
+    },
+    {
+      "url": "/blog/ai-native-three-layers-skill-agent-organization-city/",
+      "title": "AI Native 的三个层级：个人、组织与区域"
+    },
+    {
+      "url": "/blog/seo-geo-skill-ai-citation-optimization/",
+      "title": "我们给发布流程加了一个 SEO/GEO 优化步骤——让 AI 引擎也能找到你的文章"
+    },
+    {
+      "url": "/blog/agent24-self-evolving-personal-agent-framework/",
+      "title": "Agent24：让你的个人 AI Agent 24 小时在线、自我进化"
+    },
+    {
+      "url": "/blog/beyond-static-skill-libraries--alibaba/",
+      "title": "告别静态技能库！阿里发布 SkillClaw，开启 AI Agent「集体进化」时代"
+    },
+    {
+      "url": "/blog/cyberclip-ai-glasses-module-idea/",
+      "title": "CyberClip / 眼镜蛇：外挂式智能眼镜模块的 Idea 阶段"
+    },
+    {
+      "url": "/blog/idoris-project-launch--how-an-independent-researcher-builds-/",
+      "title": "iDoris 立项思考：一个普通研究者如何构建可持续进化的本地 AI 模型"
+    },
+    {
+      "url": "/blog/turboquant-for-idoris--can-random-rotation-quantization-cut-/",
+      "title": "TurboQuant 在 iDoris 上的可行性分析：能用它压缩本地 AI 的内存消耗吗？"
+    },
+    {
+      "url": "/blog/finceptterminal--open-source-bloomberg-terminal-alternative/",
+      "title": "Bloomberg终端免费平替——FinceptTerminal"
+    },
+    {
+      "url": "/blog/deepseek-v4-flash-local-inference-guide/",
+      "title": "在本地跑 DeepSeek V4-Flash：硬件选型与部署手册"
+    },
+    {
+      "url": "/blog/deepseek-v4-vibe-coding-market-impact/",
+      "title": "DeepSeek V4 到来之后的 Vibe Coding 变化评估"
+    },
+    {
+      "url": "/blog/geo-generative-engine-optimization-guide/",
+      "title": "GEO 实战手册：SEO 之后，如何让 AI 帮你说话？"
+    },
+    {
+      "url": "/blog/mac-studio-vs-amd-vs-cloud-gpu-local-ai/",
+      "title": "继续等Mac Studio还是投入AMD怀抱Or云GPU？"
+    },
+    {
+      "url": "/blog/hermes-skill-factory-auto-skill-generator/",
+      "title": "Hermes Agent 的「自动技能工厂」：让 AI 越用越聪明的元技能插件"
+    },
+    {
+      "url": "/blog/agency-agents-opensource-multi-model/",
+      "title": "支持多种模型的开源 Agency Agents：50+ 专业 AI 角色，触手可及的完整 AI 代理机构"
+    },
+    {
+      "url": "/blog/brain-emulation-worm-to-human-scaling/",
+      "title": "从线虫到人类：全脑模拟的规模化之路"
+    },
+    {
+      "url": "/blog/github-trending-monthly-analysis-2026/",
+      "title": "GitHub 趋势月报：AI 工具从「多了」到「熟了」的三条成熟线"
+    },
+    {
+      "url": "/blog/kimi-k2-6-agent-swarm-release/",
+      "title": "Kimi K2.6 发布：从长文本到 300 个 Agent 并行的战略跃迁"
+    },
+    {
+      "url": "/blog/harnesskit-agent-skill-manager/",
+      "title": "HarnessKit：管理你所有 AI Agent 的 Skill/MCP/Plugin/Hook"
+    },
+    {
+      "url": "/blog/five-cities-opc-deep-analysis/",
+      "title": "五大城市OPC政策深度解析：杭州、上海、深圳、苏州、北京"
+    },
+    {
+      "url": "/blog/nomad-dali-chiangmai-dnbeta/",
+      "title": "从大理到清迈，我在寻找什么"
+    },
+    {
+      "url": "/blog/opc-agent-frameworks-2026/",
+      "title": "一人公司的AI员工：OPC创业者的Agent工具全景"
+    },
+    {
+      "url": "/blog/auraai-local-ai-weekly-launch/",
+      "title": "auraai.mushroom.cv 上线：四大本地 AI 研究栏目，每周更新"
+    },
+    {
+      "url": "/blog/agent-speaker-progress-report-155926/",
+      "title": "Agent Speaker 进度汇报：用 Nostr 构建个体+AI 的自组织协作网络"
+    },
+    {
+      "url": "/blog/aura-ai-manifesto-153316/",
+      "title": "Aura AI 宣言：让每一个人平等拥有 AI"
+    },
+    {
+      "url": "/blog/onyx-ai-platform-161403/",
+      "title": "个人AI工作台：Onyx——开源的团队AI知识中枢"
+    },
+    {
+      "url": "/blog/cloudflare-agents-week-infrastructure/",
+      "title": "Cloudflare Agents Week：为 AI 智能体时代重构互联网基础设施"
+    },
+    {
+      "url": "/blog/gh-copilot-code-review-cli/",
+      "title": "亲测可用！用 GitHub CLI 一键呼叫 Copilot Code Review"
+    },
+    {
+      "url": "/blog/hyper-extract-knowledge-extraction-framework/",
+      "title": "Hyper-Extract 概要介绍"
+    },
+    {
+      "url": "/blog/voxcpm2-vs-sherpa-onnx-voice-ai-comparison/",
+      "title": "VoxCPM 2 vs Sherpa-ONNX：语音AI开源双雄深度对比"
+    },
+    {
+      "url": "/blog/community-ai-empowered-organization/",
+      "title": "社区：AI赋能的新型组织形式"
+    },
+    {
+      "url": "/blog/sherpa-onnx-breezeapp-local-ai-voice/",
+      "title": "从简单的语音输入开始的本地模型：Sherpa-ONNX与BreezeApp深度解析"
+    },
+    {
+      "url": "/blog/rise-meaning-economy-capital-social-instinct/",
+      "title": "意义经济崛起：资本意志和社会本能下的唯一路径"
+    },
+    {
+      "url": "/blog/2028-global-intelligence-crisis-report/",
+      "title": "《2028年全球智能危机》：Citrini Research 的 AI 情景推演报告"
+    },
+    {
+      "url": "/blog/block-hierarchy-to-intelligence-report/",
+      "title": "Block Inc. 裁员召回事件与《从层级到智能》深度研究"
+    },
+    {
+      "url": "/blog/agent-from-efficiency-to-org-transformation/",
+      "title": "Agent：从效率替代到组织变革"
+    },
+    {
+      "url": "/blog/mempalace-ai-memory-palace/",
+      "title": "MemPalace：重塑 AI 记忆的记忆宫殿"
+    },
+    {
+      "url": "/blog/openscreen-free-screen-recorder/",
+      "title": "OpenScreen：免费开源的 Screen Studio 替代品"
+    },
+    {
+      "url": "/blog/slack-term-terminal-slack-client/",
+      "title": "Slack-Term：程序员专属的终端版 Slack 客户端"
+    },
+    {
+      "url": "/blog/apfel-apple-silicon-local-ai/",
+      "title": "apfel: 在 Apple Silicon Mac 上零成本调用本地 Apple Intelligence"
+    },
+    {
+      "url": "/blog/llm-wiki-karpathy-knowledge-management/",
+      "title": "LLM Wiki：Karpathy 提出的知识管理新范式"
+    },
+    {
+      "url": "/blog/autoagent-self-optimizing-agent/",
+      "title": "AutoAgent：首个自优化智能体开源库"
+    },
+    {
+      "url": "/blog/codexbar-macos-menu-bar-tool/",
+      "title": "Codexbar: Stop Losing Context When Switching Accounts"
+    },
+    {
+      "url": "/blog/codexbar-switch-account-context/",
+      "title": "Codexbar 发布：不再为切账号丢失上下文而烦恼"
+    },
+    {
+      "url": "/blog/vitalik-ai-survival-guide-cn/",
+      "title": "Vitalik 的 AI 生存指南：本地模型是陷阱，三层防御才是出路"
+    },
+    {
+      "url": "/blog/vitalik-ai-survival-guide-en/",
+      "title": "Vitalik's AI Survival Guide: Local Models Are a Trap, Three-Layer Defense Is the Way Out"
+    },
+    {
+      "url": "/blog/ai-must-embrace-specialization-en/",
+      "title": "AI Must Embrace Specialization: Why AGI Is the Wrong Goal"
+    },
+    {
+      "url": "/blog/aris--auto-research-in-sleep-with-claude-code/",
+      "title": "ARIS: 让 AI 在你睡觉时做科研"
+    },
+    {
+      "url": "/blog/gemma-4-released--a-new-benchmark-for-local-open-source-mode/",
+      "title": "Gemma 4 发布：本地开源模型的新标杆"
+    },
+    {
+      "url": "/blog/sai-superhuman-intelligence/",
+      "title": "别追AGI了！LeCun团队：人类本来就不通用"
+    },
+    {
+      "url": "/blog/bilingual-example/",
+      "title": "多模态大语言模型研究进展"
+    },
+    {
+      "url": "/blog/research-note-example/",
+      "title": "科研笔记示例：深度学习模型优化方法"
+    },
+    {
+      "url": "/blog/markdown-style-guide/",
+      "title": "Markdown Style Guide"
+    },
+    {
+      "url": "/blog/using-mdx/",
+      "title": "Using MDX"
+    },
+    {
+      "url": "/blog/third-post/",
+      "title": "Third post"
+    },
+    {
+      "url": "/blog/second-post/",
+      "title": "Second post"
+    }
+  ]
+}

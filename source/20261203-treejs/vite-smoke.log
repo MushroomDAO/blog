@@ -1,0 +1,14 @@
+
+  VITE v8.3.8  ready in 90 ms
+
+  ➜  Local:   http://127.0.0.1:5397/
+7:35:03 AM [vite] (client) [console.warn] THREE.Renderer: "renderAsync()" has been deprecated. Use "render()" and "await renderer.init();" when creating the renderer.
+7:35:04 AM [vite] (client) [console.warn] THREE.Renderer: "renderAsync()" has been deprecated. Use "render()" and "await renderer.init();" when creating the renderer.
+7:35:05 AM [vite] (client) [console.error] UnsupportedRendererError: tree.js requires WebGPURenderer (import { WebGPURenderer } from 'three/webgpu'), but the tree is being drawn by the classic WebGLRenderer. The classic WebGLRenderer is not supported because tree materials are TSL node materials. WebGPURenderer runs on WebGPU and falls back to WebGL2 by itself, so switching renderers keeps WebGL2 support.
+    at assertWebGPURenderer (http://127.0.0.1:5397/src/renderer/index.ts:12:8)
+    at mesh.onBeforeRender (http://127.0.0.1:5397/src/tree/Tree.ts:58:38)
+    at renderObject (http://127.0.0.1:5397/node_modules/.vite/deps/three.module-DgOcKMjg.js?v=56588f45:10499:11)
+    at renderObjects (http://127.0.0.1:5397/node_modules/.vite/deps/three.module-DgOcKMjg.js?v=56588f45:10494:44)
+    at renderScene (http://127.0.0.1:5397/node_modules/.vite/deps/three.module-DgOcKMjg.js?v=56588f45:10417:34)
+    at WebGLRenderer.render (http://127.0.0.1:5397/node_modules/.vite/deps/three.module-DgOcKMjg.js?v=56588f45:10343:6)
+    at main (http://127.0.0.1:5397/examples/vanilla/main.ts:358:12)

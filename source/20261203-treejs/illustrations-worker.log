@@ -1,0 +1,1282 @@
+Reading additional input from stdin...
+2026-12-03T00:37:36.274955Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-03T00:37:36.274981Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-03T00:37:36.274985Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-03T00:37:36.274988Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+OpenAI Codex v0.165.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23955-d420-7f22-99ff-fb074bab3c21
+--------
+user
+Use $mycelium-mushroom-illustrations 读取 src/content/blog/treejs-procedural-forest-webgpu-baked-export-guide.md，生成恰好3张独立16:9白底手绘正文图。01小M拿同一张树形配方与不同种子种出同类但不同形状的树，少量中文。02小M协调树的季节外观参数更新，同时把需要特定后端的森林细节层级放在另一层，避免文字多；重点表现改变外观不用重新搭树。03小M把一棵会随季节变的真树与固定时刻的树模型分别装箱，中文只用实时、静态导出。红色白点菌盖米白菌柄黑色线条，大量留白，不要banner。生成完必须同回合cp到src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png等三个目标，并保留原图到assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/。不要改文章，不执行git或发布。
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按小M配图 skill 读取正文和风格参考，分别生成这 3 张图，再检查并复制到指定目录；不改文章、不执行 git 或发布。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md && cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md && cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md && cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md && cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/treejs-procedural-forest-webgpu-baked-export-guide.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "tree.js：种子生成一片森林，导出后还会动吗？"
+titleEn: "tree.js: Procedural Forests and the Limits of glTF Export"
+description: "tree.js用树木定义与种子生成three.js植被，支持生长、季节、风和实例化森林。本文核对MIT许可、WebGPURenderer与WebGL2回退的区别，以及烘焙glTF导出的静态边界；结合101项原有测试和浏览器软件渲染检查，说明接入、复现和跨引擎交付时需要确认的内容，不把实例化或演示效果写成性能保证。"
+descriptionEn: "Review tree.js procedural vegetation: seeded shapes, renderer requirements, forest instancing, static glTF export and scoped local tests with software rendering."
+wechatTitle: "tree.js：森林会动，导出的模型呢？"
+wechatDigest: "从种子生成到静态GLB，分清渲染器、森林优化和跨引擎交付的边界。"
+pubDate: "2026-12-03"
+updatedDate: "2026-12-03"
+category: "Tech-News"
+tags: ["three.js", "WebGPU", "程序化生成", "3D", "开源工具"]
+heroImage: "../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-banner.jpg"
+---
+
+> **一句话结论**：tree.js用树木定义和随机种子为three.js生成树木，再用材质参数驱动生长、季节和风。它适合需要可重复、可调节植被的网页场景；接入时先确认渲染器路径，导出glTF时则要接受烘焙结果是静态模型。
+
+## 一颗种子怎样变成不同的树？
+
+Casmo维护的tree.js采用MIT许可，npm包名是@casmo/tree.js。它以Tree Definition描述树的结构，以Seed产生同类树之间的差异，Style决定低多边形、风格化、写实或绘画等外观。项目还提供物种预设、编辑器及React Three Fiber绑定。
+
+本篇固定核对2026年12月3日提交1064ed0e8ab5dcfec7d809f99d56dff262528b6d。仓库要求three至少r187；React绑定还有独立的React和Fiber版本要求，普通three.js场景不必为了用树而安装整套React依赖。
+
+仓库：https://github.com/casmo/tree.js
+固定源码：https://github.com/casmo/tree.js/tree/1064ed0e8ab5dcfec7d809f99d56dff262528b6d
+
+对关卡、互动展页或小型经营游戏，价值在于把一棵树变成可保存的参数资产。Mycelium Protocol建议同时保存定义、种子和库版本：种子只能在对应规则里复现结果，不能单独充当跨版本不变的模型文件。
+
+![小M用同一份树木定义和不同种子培育同类树形](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png)
+
+## 为什么用了WebGL2，仍要WebGPURenderer？
+
+这里需要区分渲染器接口和实际后端。树木材质采用TSL节点，要求从three/webgpu导入WebGPURenderer，并在绘制前完成初始化。它可以选择WebGPU，也能回退到WebGL2；经典WebGLRenderer并不是同一个接口，直接沿用会报错。
+
+| 接入路径 | 项目文档给出的行为 | 应先确认什么 |
+|---|---|---|
+| WebGPURenderer配WebGPU | 节点材质及对应WebGPU功能 | 浏览器、适配器和项目依赖 |
+| WebGPURenderer配WebGL2回退 | 可绘制树木 | 目标设备实际效果和负载 |
+| 经典WebGLRenderer | 明确拒绝绘制 | 先迁移渲染器，再接树木 |
+| React Three Fiber | 需要为Canvas配置对应渲染器 | 不只安装React组件就结束 |
+
+所以“支持WebGL2”与“可直接塞进所有旧WebGL项目”是两件事。已有场景还要检查阴影、后处理及其他材质的组合，而不是仅确认浏览器能创建canvas。
+
+## 生长、季节和森林实例化分别省了什么？
+
+Growth控制生长阶段，Season控制叶片颜色、覆盖和开花等状态。运行时更新这类参数走uniform路径，文档明确说明不为每一帧重建几何体。风也通过对应材质变形进入绘制流程，适合让已生成的树保持动态。
+
+Forest则复用少量树形变体做实例化。它减少逐棵独立提交的开销，但树叶覆盖、阴影、屏幕分辨率和后处理仍会消耗预算，不能把实例化直接换算成某个设备上的帧率保证。
+
+还有一个容易忽略的限制：森林Detail Levels依赖WebGPU的计算与间接绘制。WebGL2回退会用完整树形绘制并给出提示；WebGPU路径的首帧也先绘制完整树形，再准备细节级别与远景替身图集。远景优化有准备成本和显存成本，应按自己的镜头和树量验收。
+
+![小M区分树木外观参数更新与森林细节级别所需的后端能力](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png)
+
+## 导出到glTF之后，哪些能力会留下？
+
+Baked Tree把某一时刻的Growth和Season固化成静态资产，可导出GLB或glTF。它有利于把造型带进其他引擎，但不再携带原来那套生长、季节切换和风动画。
+
+几何体、颜色、贴图和部分材质信息可以通过glTF表达，节点材质的完整视觉行为却不等于通用glTF材质。仓库文档单列了其他引擎的顶点色、材质扩展和自定义元数据处理方式；绘画风格、树冠法线或特殊发光效果在目标引擎中仍可能需要重建材质。
+
+我们的选型建议是分两条路：网页内持续运行，就保存定义和种子并使用实时参数；交给其他引擎或离线制作，就选定季节与生长状态，导出后重新检查材质和比例。不要把“能打开GLB”当成“完整保留原来的交互表现”。
+
+![小M把能随季节变化的树与固定时刻的导出模型分开交付](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png)
+
+## 本地实际验证了什么？
+
+本次安装固定仓库的锁定依赖，执行create-tree、growth、season、forest和bake五个原有测试文件，101项通过。这是选定范围内的测试结果，不是全仓测试、全功能认证或性能评测。
+
+另用本地Chrome和SwiftShader软件渲染运行原始示例：WebGPURenderer的WebGL2回退成功画出树；切到冬季后画面变成落叶状态，叶片几何体ID保持不变；烘焙GLB经GLTFLoader重新载入后成功显示；经典WebGLRenderer得到预期的明确错误。脚本、截图和结果已保存。
+
+这证明这些示例路径能在本次环境中运行，并不覆盖真实WebGPU硬件、移动浏览器、React绑定、森林LOD或大场景帧率。实际项目还应在目标设备上用自己的镜头、树量和材质组合测试。
+
+封面采用仓库森林示例图，Copyright (c) 2026 Mathieu，按MIT许可使用；第三方素材许可不因本文文末声明而改变。
+
+## 常见问题
+
+### 可以直接使用旧的WebGLRenderer吗？
+
+不能。树木需要WebGPURenderer的节点材质路径；它自身可以回退WebGL2，不代表旧渲染器也能接入。
+
+### 导出GLB以后，树还能自动生长和随风摆动吗？
+
+Baked Tree是固定状态的静态模型。需要这些动态效果时，应保留实时库，或在目标引擎另做动画与材质。
+
+### 实例化森林就能保证手机上流畅吗？
+
+不能。实例化减少部分提交开销，移动端性能仍取决于几何体、叶片覆盖、阴影、分辨率和后处理。本次没有测试手机帧率。
+
+在线示例：https://mathieuderuiter.nl/tree.js/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: tree.js generates procedural trees for three.js from a Definition and Seed, then drives growth, seasons and wind through material parameters. Check the renderer path before integration: a baked glTF export is a static asset, not a portable copy of the live animation system.
+
+## What does a Seed control?
+
+Casmo’s MIT project is published as @casmo/tree.js. A Tree Definition describes structure, a Seed introduces variation, and a Style controls appearance. Species presets, an editor and React Three Fiber bindings are also available.
+
+This review pins revision 1064ed0e8ab5dcfec7d809f99d56dff262528b6d, checked on December 3, 2026. The documented peer dependency is three r187 or newer. React and Fiber requirements apply to their bindings rather than to every vanilla three.js application.
+
+Repository: https://github.com/casmo/tree.js
+Pinned source: https://github.com/casmo/tree.js/tree/1064ed0e8ab5dcfec7d809f99d56dff262528b6d
+
+For level design or interactive scenes, Mycelium Protocol would store the Definition, Seed and library version together. A Seed is reproducible within its rules; it is not an immutable model file across future versions.
+
+![Little M grows related tree shapes from one definition and different seeds](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png)
+
+## Why is WebGPURenderer needed even with WebGL2?
+
+The trees use TSL node materials. The required renderer interface is WebGPURenderer from three/webgpu, initialized before the first render. That renderer can use WebGPU or its WebGL2 fallback. The classic WebGLRenderer is a different interface and is explicitly rejected.
+
+| Path | Documented behavior | Integration question |
+|---|---|---|
+| WebGPURenderer with WebGPU | Node materials and relevant WebGPU features | Is the browser/adapter available? |
+| WebGPURenderer with WebGL2 fallback | Trees can render | What is the target device’s actual cost? |
+| Classic WebGLRenderer | Unsupported | Can the existing renderer be migrated? |
+| React Three Fiber | Configure the matching Canvas renderer | Are the renderer and binding versions aligned? |
+
+WebGL2 support therefore does not mean drop-in compatibility with every old WebGL application. Existing shadows, effects and material combinations still need checks.
+
+## What do animation and instancing save?
+
+Growth and Season change runtime material uniforms instead of rebuilding geometry every frame; wind uses the corresponding material deformation path. Forest instancing reuses a limited collection of variants rather than submitting each tree independently.
+
+Neither removes the cost of leaf coverage, shadows, resolution or post-processing. Draw-call reduction alone cannot establish a device’s frame rate.
+
+Forest Detail Levels require WebGPU compute and indirect draws. On the WebGL2 fallback, the forest renders full-detail trees with a warning. The WebGPU path also starts with a full-detail first frame before the detail levels and distant impostor atlases become ready. Budget for preparation and atlas memory as well as steady-state rendering.
+
+![Little M distinguishes live parameter updates from backend-dependent forest detail levels](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png)
+
+## What survives a glTF export?
+
+A Baked Tree freezes Growth and Season into a static asset. GLB/glTF export can carry geometry, colours, textures and some material information, but it does not retain the original live growth, seasonal changes and wind.
+
+The repository explains how other engines consume vertex colours, custom attributes and material metadata. These are transfer mechanisms, not a promise that every node-material effect becomes a standard glTF material. Painterly shading, crown normals and special glow may require target-engine material work.
+
+Keep Definitions and Seeds for live web scenes. For another engine or an offline pipeline, choose the intended state, export, then inspect materials and scale in the destination. Successfully opening a GLB does not establish interactive equivalence.
+
+![Little M delivers a live seasonal tree separately from its fixed-state exported model](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png)
+
+## What did we verify locally?
+
+With the pinned lockfile dependencies, five original test files—create-tree, growth, season, forest and bake—passed 101 checks. This is a selected test scope, not the entire repository suite or a performance certification.
+
+A local Chrome/SwiftShader software-rendered run of the original example verified rendering through the WebGL2 fallback, a winter update without changing the leaf geometry ID, baked GLB export and GLTFLoader reload, and the expected classic-renderer error. We saved the script, screenshots and results and inspected the rendered images.
+
+We did not validate hardware WebGPU, mobile browsers, React bindings, forest LOD or large-scene frame rates. Test those on the intended devices with the actual camera, tree count, materials and effects.
+
+The cover is the repository’s forest example, Copyright (c) 2026 Mathieu, used under MIT. Third-party asset terms are unchanged by the article’s own licence notice.
+
+## FAQ
+
+### Can I keep the classic WebGLRenderer?
+
+Not for these tree materials. Use WebGPURenderer; its WebGL2 fallback is distinct from the classic renderer.
+
+### Will an exported GLB still grow and sway?
+
+The Baked Tree is static. Keep the live runtime or rebuild the desired animation/material behavior in the destination engine.
+
+### Does an instanced forest guarantee smooth mobile rendering?
+
+No. Geometry, overdraw, shadows, resolution and effects still matter. This review did not measure mobile frame rates.
+
+Examples: https://mathieuderuiter.nl/tree.js/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '65,230p' src/content/blog/treejs-procedural-forest-webgpu-baked-export-guide.md" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+本次安装固定仓库的锁定依赖，执行create-tree、growth、season、forest和bake五个原有测试文件，101项通过。这是选定范围内的测试结果，不是全仓测试、全功能认证或性能评测。
+
+另用本地Chrome和SwiftShader软件渲染运行原始示例：WebGPURenderer的WebGL2回退成功画出树；切到冬季后画面变成落叶状态，叶片几何体ID保持不变；烘焙GLB经GLTFLoader重新载入后成功显示；经典WebGLRenderer得到预期的明确错误。脚本、截图和结果已保存。
+
+这证明这些示例路径能在本次环境中运行，并不覆盖真实WebGPU硬件、移动浏览器、React绑定、森林LOD或大场景帧率。实际项目还应在目标设备上用自己的镜头、树量和材质组合测试。
+
+封面采用仓库森林示例图，Copyright (c) 2026 Mathieu，按MIT许可使用；第三方素材许可不因本文文末声明而改变。
+
+## 常见问题
+
+### 可以直接使用旧的WebGLRenderer吗？
+
+不能。树木需要WebGPURenderer的节点材质路径；它自身可以回退WebGL2，不代表旧渲染器也能接入。
+
+### 导出GLB以后，树还能自动生长和随风摆动吗？
+
+Baked Tree是固定状态的静态模型。需要这些动态效果时，应保留实时库，或在目标引擎另做动画与材质。
+
+### 实例化森林就能保证手机上流畅吗？
+
+不能。实例化减少部分提交开销，移动端性能仍取决于几何体、叶片覆盖、阴影、分辨率和后处理。本次没有测试手机帧率。
+
+在线示例：https://mathieuderuiter.nl/tree.js/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: tree.js generates procedural trees for three.js from a Definition and Seed, then drives growth, seasons and wind through material parameters. Check the renderer path before integration: a baked glTF export is a static asset, not a portable copy of the live animation system.
+
+## What does a Seed control?
+
+Casmo’s MIT project is published as @casmo/tree.js. A Tree Definition describes structure, a Seed introduces variation, and a Style controls appearance. Species presets, an editor and React Three Fiber bindings are also available.
+
+This review pins revision 1064ed0e8ab5dcfec7d809f99d56dff262528b6d, checked on December 3, 2026. The documented peer dependency is three r187 or newer. React and Fiber requirements apply to their bindings rather than to every vanilla three.js application.
+
+Repository: https://github.com/casmo/tree.js
+Pinned source: https://github.com/casmo/tree.js/tree/1064ed0e8ab5dcfec7d809f99d56dff262528b6d
+
+For level design or interactive scenes, Mycelium Protocol would store the Definition, Seed and library version together. A Seed is reproducible within its rules; it is not an immutable model file across future versions.
+
+![Little M grows related tree shapes from one definition and different seeds](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png)
+
+## Why is WebGPURenderer needed even with WebGL2?
+
+The trees use TSL node materials. The required renderer interface is WebGPURenderer from three/webgpu, initialized before the first render. That renderer can use WebGPU or its WebGL2 fallback. The classic WebGLRenderer is a different interface and is explicitly rejected.
+
+| Path | Documented behavior | Integration question |
+|---|---|---|
+| WebGPURenderer with WebGPU | Node materials and relevant WebGPU features | Is the browser/adapter available? |
+| WebGPURenderer with WebGL2 fallback | Trees can render | What is the target device’s actual cost? |
+| Classic WebGLRenderer | Unsupported | Can the existing renderer be migrated? |
+| React Three Fiber | Configure the matching Canvas renderer | Are the renderer and binding versions aligned? |
+
+WebGL2 support therefore does not mean drop-in compatibility with every old WebGL application. Existing shadows, effects and material combinations still need checks.
+
+## What do animation and instancing save?
+
+Growth and Season change runtime material uniforms instead of rebuilding geometry every frame; wind uses the corresponding material deformation path. Forest instancing reuses a limited collection of variants rather than submitting each tree independently.
+
+Neither removes the cost of leaf coverage, shadows, resolution or post-processing. Draw-call reduction alone cannot establish a device’s frame rate.
+
+Forest Detail Levels require WebGPU compute and indirect draws. On the WebGL2 fallback, the forest renders full-detail trees with a warning. The WebGPU path also starts with a full-detail first frame before the detail levels and distant impostor atlases become ready. Budget for preparation and atlas memory as well as steady-state rendering.
+
+![Little M distinguishes live parameter updates from backend-dependent forest detail levels](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png)
+
+## What survives a glTF export?
+
+A Baked Tree freezes Growth and Season into a static asset. GLB/glTF export can carry geometry, colours, textures and some material information, but it does not retain the original live growth, seasonal changes and wind.
+
+The repository explains how other engines consume vertex colours, custom attributes and material metadata. These are transfer mechanisms, not a promise that every node-material effect becomes a standard glTF material. Painterly shading, crown normals and special glow may require target-engine material work.
+
+Keep Definitions and Seeds for live web scenes. For another engine or an offline pipeline, choose the intended state, export, then inspect materials and scale in the destination. Successfully opening a GLB does not establish interactive equivalence.
+
+![Little M delivers a live seasonal tree separately from its fixed-state exported model](../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png)
+
+## What did we verify locally?
+
+With the pinned lockfile dependencies, five original test files—create-tree, growth, season, forest and bake—passed 101 checks. This is a selected test scope, not the entire repository suite or a performance certification.
+
+A local Chrome/SwiftShader software-rendered run of the original example verified rendering through the WebGL2 fallback, a winter update without changing the leaf geometry ID, baked GLB export and GLTFLoader reload, and the expected classic-renderer error. We saved the script, screenshots and results and inspected the rendered images.
+
+We did not validate hardware WebGPU, mobile browsers, React bindings, forest LOD or large-scene frame rates. Test those on the intended devices with the actual camera, tree count, materials and effects.
+
+The cover is the repository’s forest example, Copyright (c) 2026 Mathieu, used under MIT. Third-party asset terms are unchanged by the article’s own licence notice.
+
+## FAQ
+
+### Can I keep the classic WebGLRenderer?
+
+Not for these tree materials. Use WebGPURenderer; its WebGL2 fallback is distinct from the classic renderer.
+
+### Will an exported GLB still grow and sway?
+
+The Baked Tree is static. Keep the live runtime or rebuild the desired animation/material behavior in the destination engine.
+
+### Does an instanced forest guarantee smooth mobile rendering?
+
+No. Geometry, overdraw, shadows, resolution and effects still matter. This review did not measure mobile frame rates.
+
+Examples: https://mathieuderuiter.nl/tree.js/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'ls -ld assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ls: assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations: No such file or directory
+ls: src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png: No such file or directory
+ls: src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png: No such file or directory
+ls: src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png: No such file or directory
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+正文的三个边界已确认：同一配方加不同种子得到同类树形；季节外观更新无需重搭树，森林细节层级则依赖特定后端；静态导出只保留选定时刻。三张图会分别表现这三点，第三张只写「实时」「静态导出」。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'shasum -a 256 src/content/blog/treejs-procedural-forest-webgpu-baked-export-guide.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 25ms:
+042dfe29c7fd21503442b3ef5536231f31dc71ea7015b0586a4405f675ab546f  src/content/blog/treejs-procedural-forest-webgpu-baked-export-guide.md
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mkdir -p assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations && cp /Users/jason/.codex/generated_images/01a23955-d420-7f22-99ff-fb074bab3c21/exec-907831db-ccbf-4fbd-81e2-00358f8a8f7d.png assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/01-seeded-tree-variations.png && cp assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/01-seeded-tree-variations.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+前两张已生成并检查：第一张呈现同配方下的树形差异；第二张用完整树体和换季旋钮表现外观更新，并将森林细节层级放在独立托盘。接着生成「实时 / 静态导出」装箱对照图，并核验三组文件。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a23955-d420-7f22-99ff-fb074bab3c21/exec-a58dff91-0040-410c-93cc-c117912f854c.png assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/02-season-updates-separate-detail-layer.png && cp assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/02-season-updates-separate-detail-layer.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a23955-d420-7f22-99ff-fb074bab3c21/exec-4c8ecc4b-595d-4742-8702-7b6cda7d42ac.png assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/03-live-tree-static-export.png && cp assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/03-live-tree-static-export.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+apply patch
+codex
+三张图均已生成并复制到指定位置。第三张只包含「实时」「静态导出」两处文字；正在最后核对原图与目标文件是否一致，以及文章是否保持未改。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import hashlib, struct, json
+base = Path('/Users/jason/Dev/mycelium/blog')
+slug = 'treejs-procedural-forest-webgpu-baked-export-guide'
+folder = base / 'assets' / (slug + '-illustrations')
+(folder / 'prompts.json').write_text(\"{\\n  \\\"tool\\\": \\\"image_gen.imagegen (built-in)\\\",\\n  \\\"prompts\\\": [\\n    {\\n      \\\"figure\\\": 1,\\n      \\\"prompt\\\": \\\"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 01: Same tree recipe plus different random seeds grows trees belonging to the SAME species but with visibly different silhouettes. One Xiao-M at lower center-left is holding ONE single recipe sheet with a simple branching tree drawing and only the handwritten Chinese phrase “同一配方” on that sheet. Its other hand actively sows three visibly distinct little seeds into three modest spaced soil pockets along a shallow irregular arc. Short thin orange branching strokes carry the idea from that one shared sheet toward the seeds. Three medium-size grown deciduous trees rise from those pockets on the right, all the same leaf shape and branching grammar, but one tall narrow crown, one broad asymmetric crown, one bent trunk and airy crown. They must look clearly related, not three species or three growth stages. Tiny black seeds at each tree base have different dot patterns, with a single blue handwritten annotation “不同种子” beside the group. The only other annotation is “同类，不同形” in small orange handwriting near the trees. Exactly these three short Chinese annotations, no English, no numbers, no extra words. Generous white upper third, no landscape, no garden scene, no decorative floating icons. Little M is planting while consulting the same single recipe.\\\"\\n    },\\n    {\\n      \\\"figure\\\": 2,\\n      \\\"prompt\\\": \\\"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 02: Explain that runtime seasonal appearance updates do NOT rebuild a tree; backend-dependent forest detail levels are a SEPARATE layer. Draw one single continuous tree, rooted on a small flat base at center-left. Its trunk and branching skeleton remain solid black uninterrupted lines. Its canopy shows a few orange autumn leaves, a few blue outline buds, and a few bare twigs as visual seasonal states, never disassembled wood parts. Xiao-M at the base is physically turning a modest mechanical season dial attached with one thin orange thread to the canopy, as a serious tree wardrobe operator. A subtle curved orange motion stroke around the dial suggests changing a parameter. The tree stays attached to its base and intact; a small handdrawn blue bracket under the fixed trunk says “不重搭树”. Near the dial a small red handwritten label says “换季”. In a clearly spatially SEPARATE raised shallow tray on the upper right, put a tiny forest of three progressively simpler distant tree silhouettes representing forest detail levels, with a small distinct backend plug plugged into the tray and the sole small blue technical label “WebGPU”. A tiny handwritten black label “森林细节” near that tray. Do not connect this upper tray to the seasonal dial, do not imply seasons require WebGPU, do not draw a giant architecture, no arrows between layers. Keep the main intact tree and Xiao-M action visually dominant. The other layer is a small secondary physical shelf/tray floating with plentiful white space between. Only four text labels verbatim: “换季”, “不重搭树”, “森林细节”, “WebGPU”. No more text, no boxes filled with text. Empty white margins and upper-left quiet space.\\\"\\n    },\\n    {\\n      \\\"figure\\\": 3,\\n      \\\"prompt\\\": \\\"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 03: One Xiao-M is carefully packing a live season-changing tree and a frozen exported tree MODEL into TWO separate open cardboard boxes. A single serious mushroom worker stands centrally between the boxes, arms stretched, left arm lowering the root ball of the real living tree into the left open box, right arm lowering the little rigid tree model on a round miniature pedestal into the right open box. Left tree has organic black branching, visible roots/root ball, leaves, and just three tiny floating seasonal symbols around its canopy: a spring bud, an orange autumn leaf, and a blue snowflake joined by a light partial orange circular change stroke. This is one living tree that can keep changing seasons, NOT multiple separate trees. Right tree miniature is a distinct rigid model of a similar tree shape at one fixed leafy moment, sparse faceted black outline leaves and tiny wireframe facets, firmly attached to a miniature pedestal. A small clock icon WITHOUT numerals beside the right model has a tiny pause symbol to indicate frozen time. No motion arrows or seasonal ring around the static model. The left box front has only the exact small handwritten blue Chinese text “实时”; the right box front has only the exact small handwritten black Chinese text “静态导出”. These are the ONLY two text strings anywhere in the entire image. No English, no numbers, no other writing, no headings. The boxes are simple black thin pen outlines with white interiors, not brown filled blocks. Give the whole composition large clean white margins and a quiet empty upper quarter. The humorous central mushroom is actively packing both, not observing. Trees and boxes balanced in size, live tree not photorealistic, static tree not a picture in a frame.\\\"\\n    }\\n  ]\\n}\", encoding='utf-8')
+originals = sorted(folder.glob('*.png'))
+assert len(originals) == 3
+for i, source in enumerate(originals, 1):
+    target = base / 'src/assets/images' / f'{slug}-fig-{i:02d}.png'
+    data = source.read_bytes()
+    assert data == target.read_bytes(), target
+    assert data[:8] == b'\\x89PNG\\r\\n\\x1a\\n'
+    w,h = struct.unpack('>II', data[16:24])
+    assert abs(w/h - 16/9) < .002
+    print(json.dumps({'figure':i,'pixels':[w,h],'copies_identical':True,'bytes':len(data)}))
+article = base / 'src/content/blog' / (slug + '.md')
+assert hashlib.sha256(article.read_bytes()).hexdigest() == '042dfe29c7fd21503442b3ef5536231f31dc71ea7015b0586a4405f675ab546f'
+print('Article unchanged; exactly 3 originals and 3 identical project copies verified.')
+PY" in /Users/jason/Dev/mycelium/blog
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v python3
+ls -l assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations
+shasum -a 256 src/content/blog/treejs-procedural-forest-webgpu-baked-export-guide.md src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-0[123].png assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/*.png
+sips -g pixelWidth -g pixelHeight src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-0[123].png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 1005ms:
+/Users/jason/.pyenv/shims/python3
+total 7424
+-rw-r--r--@ 1 jason  staff  1287752 Dec  3 07:39 01-seeded-tree-variations.png
+-rw-r--r--@ 1 jason  staff  1254947 Dec  3 07:40 02-season-updates-separate-detail-layer.png
+-rw-r--r--@ 1 jason  staff  1249658 Dec  3 07:40 03-live-tree-static-export.png
+b6603beb52e4cee31da9ca4eba098bc3f6bb7dc5cdf909453063077829248884  src/content/blog/treejs-procedural-forest-webgpu-baked-export-guide.md
+1e34ada8f38d571096bbbdaf4d45edbb980e01785fe3365fd696c08cf6df13ee  src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png
+9e1894b125ab846f79ee677ac5031e0c4ea0179e0eb2c3b5083862427f325fe6  src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png
+b2f13d451fe70b1684bef0bfe4810a769b28168b757f3111e0ed785ea9ab0366  src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png
+1e34ada8f38d571096bbbdaf4d45edbb980e01785fe3365fd696c08cf6df13ee  assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/01-seeded-tree-variations.png
+9e1894b125ab846f79ee677ac5031e0c4ea0179e0eb2c3b5083862427f325fe6  assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/02-season-updates-separate-detail-layer.png
+b2f13d451fe70b1684bef0bfe4810a769b28168b757f3111e0ed785ea9ab0366  assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/03-live-tree-static-export.png
+/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png
+  pixelWidth: 1672
+  pixelHeight: 941
+/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png
+  pixelWidth: 1672
+  pixelHeight: 941
+/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png
+  pixelWidth: 1672
+  pixelHeight: 941
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三组图片的哈希一致，均为 1672×941 的横版图。另发现文章在生成期间被其他进程更新；我没有编辑文章，会保留其当前内容。
+ exited 130 in 35319ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "/usr/bin/python3 - <<'PY'
+from pathlib import Path
+import hashlib, struct, json
+base = Path('/Users/jason/Dev/mycelium/blog')
+slug = 'treejs-procedural-forest-webgpu-baked-export-guide'
+folder = base / 'assets' / (slug + '-illustrations')
+(folder / 'prompts.json').write_text(\"{\\n  \\\"tool\\\": \\\"image_gen.imagegen (built-in)\\\",\\n  \\\"prompts\\\": [\\n    {\\n      \\\"figure\\\": 1,\\n      \\\"prompt\\\": \\\"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 01: Same tree recipe plus different random seeds grows trees belonging to the SAME species but with visibly different silhouettes. One Xiao-M at lower center-left is holding ONE single recipe sheet with a simple branching tree drawing and only the handwritten Chinese phrase “同一配方” on that sheet. Its other hand actively sows three visibly distinct little seeds into three modest spaced soil pockets along a shallow irregular arc. Short thin orange branching strokes carry the idea from that one shared sheet toward the seeds. Three medium-size grown deciduous trees rise from those pockets on the right, all the same leaf shape and branching grammar, but one tall narrow crown, one broad asymmetric crown, one bent trunk and airy crown. They must look clearly related, not three species or three growth stages. Tiny black seeds at each tree base have different dot patterns, with a single blue handwritten annotation “不同种子” beside the group. The only other annotation is “同类，不同形” in small orange handwriting near the trees. Exactly these three short Chinese annotations, no English, no numbers, no extra words. Generous white upper third, no landscape, no garden scene, no decorative floating icons. Little M is planting while consulting the same single recipe.\\\"\\n    },\\n    {\\n      \\\"figure\\\": 2,\\n      \\\"prompt\\\": \\\"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 02: Explain that runtime seasonal appearance updates do NOT rebuild a tree; backend-dependent forest detail levels are a SEPARATE layer. Draw one single continuous tree, rooted on a small flat base at center-left. Its trunk and branching skeleton remain solid black uninterrupted lines. Its canopy shows a few orange autumn leaves, a few blue outline buds, and a few bare twigs as visual seasonal states, never disassembled wood parts. Xiao-M at the base is physically turning a modest mechanical season dial attached with one thin orange thread to the canopy, as a serious tree wardrobe operator. A subtle curved orange motion stroke around the dial suggests changing a parameter. The tree stays attached to its base and intact; a small handdrawn blue bracket under the fixed trunk says “不重搭树”. Near the dial a small red handwritten label says “换季”. In a clearly spatially SEPARATE raised shallow tray on the upper right, put a tiny forest of three progressively simpler distant tree silhouettes representing forest detail levels, with a small distinct backend plug plugged into the tray and the sole small blue technical label “WebGPU”. A tiny handwritten black label “森林细节” near that tray. Do not connect this upper tray to the seasonal dial, do not imply seasons require WebGPU, do not draw a giant architecture, no arrows between layers. Keep the main intact tree and Xiao-M action visually dominant. The other layer is a small secondary physical shelf/tray floating with plentiful white space between. Only four text labels verbatim: “换季”, “不重搭树”, “森林细节”, “WebGPU”. No more text, no boxes filled with text. Empty white margins and upper-left quiet space.\\\"\\n    },\\n    {\\n      \\\"figure\\\": 3,\\n      \\\"prompt\\\": \\\"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 03: One Xiao-M is carefully packing a live season-changing tree and a frozen exported tree MODEL into TWO separate open cardboard boxes. A single serious mushroom worker stands centrally between the boxes, arms stretched, left arm lowering the root ball of the real living tree into the left open box, right arm lowering the little rigid tree model on a round miniature pedestal into the right open box. Left tree has organic black branching, visible roots/root ball, leaves, and just three tiny floating seasonal symbols around its canopy: a spring bud, an orange autumn leaf, and a blue snowflake joined by a light partial orange circular change stroke. This is one living tree that can keep changing seasons, NOT multiple separate trees. Right tree miniature is a distinct rigid model of a similar tree shape at one fixed leafy moment, sparse faceted black outline leaves and tiny wireframe facets, firmly attached to a miniature pedestal. A small clock icon WITHOUT numerals beside the right model has a tiny pause symbol to indicate frozen time. No motion arrows or seasonal ring around the static model. The left box front has only the exact small handwritten blue Chinese text “实时”; the right box front has only the exact small handwritten black Chinese text “静态导出”. These are the ONLY two text strings anywhere in the entire image. No English, no numbers, no other writing, no headings. The boxes are simple black thin pen outlines with white interiors, not brown filled blocks. Give the whole composition large clean white margins and a quiet empty upper quarter. The humorous central mushroom is actively packing both, not observing. Trees and boxes balanced in size, live tree not photorealistic, static tree not a picture in a frame.\\\"\\n    }\\n  ]\\n}\", encoding='utf-8')
+originals = sorted(folder.glob('*.png'))
+assert len(originals) == 3
+for i, source in enumerate(originals, 1):
+    target = base / 'src/assets/images' / f'{slug}-fig-{i:02d}.png'
+    data = source.read_bytes()
+    assert data == target.read_bytes(), target
+    w,h = struct.unpack('>II', data[16:24])
+    print(f'Figure {i:02d}: {w} x {h}, copies identical, {len(data)} bytes')
+print('Exactly 3 original PNGs and 3 identical project PNG copies verified. Prompt set saved.')
+PY" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+SyntaxError: Non-UTF-8 code starting with '\xe5' in file <stdin> on line 7, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cat > assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/prompts.json <<'TREEJS_PROMPTS_EOF'
+{
+  \"tool\": \"image_gen.imagegen (built-in)\",
+  \"prompts\": [
+    {
+      \"figure\": 1,
+      \"prompt\": \"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 01: Same tree recipe plus different random seeds grows trees belonging to the SAME species but with visibly different silhouettes. One Xiao-M at lower center-left is holding ONE single recipe sheet with a simple branching tree drawing and only the handwritten Chinese phrase “同一配方” on that sheet. Its other hand actively sows three visibly distinct little seeds into three modest spaced soil pockets along a shallow irregular arc. Short thin orange branching strokes carry the idea from that one shared sheet toward the seeds. Three medium-size grown deciduous trees rise from those pockets on the right, all the same leaf shape and branching grammar, but one tall narrow crown, one broad asymmetric crown, one bent trunk and airy crown. They must look clearly related, not three species or three growth stages. Tiny black seeds at each tree base have different dot patterns, with a single blue handwritten annotation “不同种子” beside the group. The only other annotation is “同类，不同形” in small orange handwriting near the trees. Exactly these three short Chinese annotations, no English, no numbers, no extra words. Generous white upper third, no landscape, no garden scene, no decorative floating icons. Little M is planting while consulting the same single recipe.\"
+    },
+    {
+      \"figure\": 2,
+      \"prompt\": \"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 02: Explain that runtime seasonal appearance updates do NOT rebuild a tree; backend-dependent forest detail levels are a SEPARATE layer. Draw one single continuous tree, rooted on a small flat base at center-left. Its trunk and branching skeleton remain solid black uninterrupted lines. Its canopy shows a few orange autumn leaves, a few blue outline buds, and a few bare twigs as visual seasonal states, never disassembled wood parts. Xiao-M at the base is physically turning a modest mechanical season dial attached with one thin orange thread to the canopy, as a serious tree wardrobe operator. A subtle curved orange motion stroke around the dial suggests changing a parameter. The tree stays attached to its base and intact; a small handdrawn blue bracket under the fixed trunk says “不重搭树”. Near the dial a small red handwritten label says “换季”. In a clearly spatially SEPARATE raised shallow tray on the upper right, put a tiny forest of three progressively simpler distant tree silhouettes representing forest detail levels, with a small distinct backend plug plugged into the tray and the sole small blue technical label “WebGPU”. A tiny handwritten black label “森林细节” near that tray. Do not connect this upper tray to the seasonal dial, do not imply seasons require WebGPU, do not draw a giant architecture, no arrows between layers. Keep the main intact tree and Xiao-M action visually dominant. The other layer is a small secondary physical shelf/tray floating with plentiful white space between. Only four text labels verbatim: “换季”, “不重搭树”, “森林细节”, “WebGPU”. No more text, no boxes filled with text. Empty white margins and upper-left quiet space.\"
+    },
+    {
+      \"figure\": 3,
+      \"prompt\": \"Use case: illustration-story. Generate exactly ONE standalone 16:9 horizontal Chinese body illustration, 1536x864 or 2048x1152, not a banner, not a collage or contact sheet. Pure white #FFFFFF background, black hand-drawn thin slightly wobbly pen lines. Minimal editorial sketch, deadpan absurdity, lots of empty white space, subjects occupying about 45%-55% of canvas with generous margins. No shadows, no gradients, no texture, no beige background. Sparse restrained red/orange/blue accents. No title, no top-left heading, no watermark, no slide/PPT style, no polished vector art, no children's cartoon, no decorative clutter. Required action protagonist Xiao-M 小M: classic mushroom creature, rounded RED cap with 3-5 WHITE polka dots, CREAM stem body with black thin outline, BLACK dot eyes, very thin arms and legs, blank serious face with no smile. Flat pen-and-ink drawing, not realistic, not 3D, not solid-black mushroom. Xiao-M must visibly perform the core action. Trees also use sparse black pen outlines, with only tiny restrained orange/blue seasonal accents. Image 03: One Xiao-M is carefully packing a live season-changing tree and a frozen exported tree MODEL into TWO separate open cardboard boxes. A single serious mushroom worker stands centrally between the boxes, arms stretched, left arm lowering the root ball of the real living tree into the left open box, right arm lowering the little rigid tree model on a round miniature pedestal into the right open box. Left tree has organic black branching, visible roots/root ball, leaves, and just three tiny floating seasonal symbols around its canopy: a spring bud, an orange autumn leaf, and a blue snowflake joined by a light partial orange circular change stroke. This is one living tree that can keep changing seasons, NOT multiple separate trees. Right tree miniature is a distinct rigid model of a similar tree shape at one fixed leafy moment, sparse faceted black outline leaves and tiny wireframe facets, firmly attached to a miniature pedestal. A small clock icon WITHOUT numerals beside the right model has a tiny pause symbol to indicate frozen time. No motion arrows or seasonal ring around the static model. The left box front has only the exact small handwritten blue Chinese text “实时”; the right box front has only the exact small handwritten black Chinese text “静态导出”. These are the ONLY two text strings anywhere in the entire image. No English, no numbers, no other writing, no headings. The boxes are simple black thin pen outlines with white interiors, not brown filled blocks. Give the whole composition large clean white margins and a quiet empty upper quarter. The humorous central mushroom is actively packing both, not observing. Trees and boxes balanced in size, live tree not photorealistic, static tree not a picture in a frame.\"
+    }
+  ]
+}
+TREEJS_PROMPTS_EOF
+cmp assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/01-seeded-tree-variations.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png
+cmp assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/02-season-updates-separate-detail-layer.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png
+cmp assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/03-live-tree-static-export.png src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png
+ls -l assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations" in /Users/jason/Dev/mycelium/blog
+ succeeded in 86ms:
+total 7448
+-rw-r--r--@ 1 jason  staff  1287752 Dec  3 07:39 01-seeded-tree-variations.png
+-rw-r--r--@ 1 jason  staff  1254947 Dec  3 07:40 02-season-updates-separate-detail-layer.png
+-rw-r--r--@ 1 jason  staff  1249658 Dec  3 07:40 03-live-tree-static-export.png
+-rw-r--r--@ 1 jason  staff     8257 Dec  3 07:43 prompts.json
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已用内置 image_gen 生成恰好 3 张独立正文图，并复制到指定文件：
+
+- [01 同配方、不同种子](/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png)
+- [02 换季无需重搭树](/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png)
+- [03 实时与静态导出](/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png)
+
+[原图及提示词目录](/Users/jason/Dev/mycelium/blog/assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/)已保留，三组副本逐一核验一致。
+
+我未修改文章、未执行 git 或发布；生成期间检测到文章被其他进程更新。
+hook: Stop
+hook: Stop Completed
+tokens used
+46,794
+已用内置 image_gen 生成恰好 3 张独立正文图，并复制到指定文件：
+
+- [01 同配方、不同种子](/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-01.png)
+- [02 换季无需重搭树](/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-02.png)
+- [03 实时与静态导出](/Users/jason/Dev/mycelium/blog/src/assets/images/treejs-procedural-forest-webgpu-baked-export-guide-fig-03.png)
+
+[原图及提示词目录](/Users/jason/Dev/mycelium/blog/assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/)已保留，三组副本逐一核验一致。
+
+我未修改文章、未执行 git 或发布；生成期间检测到文章被其他进程更新。
