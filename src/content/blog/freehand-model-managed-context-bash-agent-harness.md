@@ -10,6 +10,7 @@ updatedDate: "2026-12-03"
 category: "Tech-News"
 tags: ["coding agent", "mcp", "上下文工程", "FreeHand", "Microsoft"]
 heroImage: "../../assets/images/freehand-model-managed-context-bash-agent-harness-banner.jpg"
+lastPublishedAt: "2026-12-03T15:57:00Z"
 ---
 
 > **一句话结论**：FreeHand 将模型端接口收缩到单个 bash 工具、可自行编辑的会话历史和用量计量，让模型决定怎么执行和记忆；它适合研究强模型的自主决策，但默认没有命令审批或沙箱，作者的跑分也不等于任意模型都能获益。
