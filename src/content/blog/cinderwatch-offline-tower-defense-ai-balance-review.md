@@ -10,7 +10,7 @@ updatedDate: "2026-12-03"
 category: "Tech-News"
 tags: ["ai编程", "开源游戏", "Cinderwatch", "three.js", "程序化生成"]
 heroImage: "../../assets/images/cinderwatch-offline-tower-defense-ai-balance-review-banner.jpg"
-lastPublishedAt: "2026-12-03T03:41:21Z"
+lastPublishedAt: "2026-12-03T03:43:13Z"
 ---
 
 > **一句话结论**：Cinderwatch 是能离线打开、由规则指挥官自动游玩的 3D 塔防，适合观察程序化美术和接管式交互；它也提供种子重放入口，但“AI 改得更平衡”仍需要修改前后的同条件对照。
