@@ -10,6 +10,7 @@ updatedDate: "2026-12-03"
 category: "Tech-News"
 tags: ["three.js", "WebGPU", "程序化生成", "3D", "开源工具"]
 heroImage: "../../assets/images/treejs-procedural-forest-webgpu-baked-export-guide-banner.jpg"
+lastPublishedAt: "2026-12-03T00:44:12Z"
 ---
 
 > **一句话结论**：tree.js用树木定义和随机种子为three.js生成树木，再用材质参数驱动生长、季节和风。它适合需要可重复、可调节植被的网页场景；接入时先确认渲染器路径，导出glTF时则要接受烘焙结果是静态模型。
