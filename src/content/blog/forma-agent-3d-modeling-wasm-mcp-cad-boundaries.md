@@ -10,6 +10,7 @@ updatedDate: "2026-12-03"
 category: "Tech-News"
 tags: ["mcp", "ai编程", "Forma", "3D建模", "WASM"]
 heroImage: "../../assets/images/forma-agent-3d-modeling-wasm-mcp-cad-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-03T08:29:02Z"
 ---
 
 > **一句话结论**：Forma 把 Agent 的三维建模压成短脚本、几何检查、预览和导出的循环，适合程序化零件与可复查的网格任务；它使用多面体内核，STEP 导出是平面片面模型，不能直接等同完整 Blender 或解析曲面 CAD。
