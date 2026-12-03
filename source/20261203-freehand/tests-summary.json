@@ -1,0 +1,21 @@
+{
+  "python": "3.14.7",
+  "package": "0.1.1 editable in isolated checkout",
+  "testFiles": [
+    "test_runtime.py",
+    "test_context_window.py",
+    "test_mcp.py",
+    "test_snapshots.py"
+  ],
+  "passed": 51,
+  "skipped": 1,
+  "skipReason": "test_harbor_adapter_points_at_the_packaged_runtime uses pytest.importorskip(\"harbor\"); optional Harbor not installed",
+  "modelService": "local fakes, no real model API calls",
+  "shellAndFileOperations": "real in temporary directories",
+  "scopeExclusions": [
+    "full suite",
+    "live paid model",
+    "benchmark rerun",
+    "desktop/web UI acceptance"
+  ]
+}
