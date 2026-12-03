@@ -1651,3 +1651,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-02 — Hardware SMS forwarding
 - https://blog.mushroom.cv/blog/sms-forwarding-esp32-ml307-local-notification-guide/；ESP32-C3/ML307、蜂窝接收和WiFi推送分工。9个合成PDU主机解码样本通过，无硬件/拼接器/送达/长期运行测试。MIT与eSIM电脑端下载、旧设备NVS升级边界写清。JinaReader抓取，agent-reach未安装如实记录。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。Blog、KB、索引独立推进。
+
+## 2026-12-03 — Casmo tree.js procedural forests
+- https://blog.mushroom.cv/blog/treejs-procedural-forest-webgpu-baked-export-guide/；MIT，种子/定义/版本一起保存；WebGPURenderer与经典WebGLRenderer分开，WebGL2回退不支持森林LOD优化，烘焙glTF为静态。5个原有测试文件101项通过，Chrome+SwiftShader软件WebGL2原始示例绘制/季节几何ID/GLB导出重载/旧渲染器报错检查通过；未测硬件WebGPU/LOD/手机/R3F/FPS。Jina抓取，agent-reach缺失如实说明。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。
