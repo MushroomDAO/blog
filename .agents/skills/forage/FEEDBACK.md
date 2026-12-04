@@ -1663,3 +1663,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-03 — Microsoft FreeHand harness
 - https://blog.mushroom.cv/blog/freehand-model-managed-context-bash-agent-harness/；MIT，单bash/模型自管上下文/计量，默认无沙箱审批，可信项目加载和撤销边界分清，可选自动压缩默认关闭。4个原测试文件51pass1skip(Harbor)，假模型服务但真实shell/文件/上下文/MCP/undo；无真实付费模型或跑分复现，作者弱模型反向结果并列。公众号：failed；40164：出口IP 223.204.85.45不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。
+
+## 2026-12-04 — 公众号白名单补偿批次
+- 白名单恢复后核对 SQLite 任务、原任务目录、本地 M2 凭证和远程草稿箱；全部7项原40164缺稿已各创建一次并回读核验。FreeHand、Granite Docling、Cinderwatch、sms_forwarding、Oil视频工作流、tree.js、Forma。复用原Blog/封面/语义索引，无文章重写或部署。已发布列表48001仍无权限；本批原任务均无旧media_id且明确未创建。

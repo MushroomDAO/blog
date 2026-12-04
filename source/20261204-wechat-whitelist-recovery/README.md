@@ -1,0 +1,3 @@
+# WeChat whitelist recovery
+
+User requested retry of all failed WeChat drafts after adding the IP whitelist. Seven incomplete workflow jobs matched seven original failures without any media ID. Remote draft box initially empty; published-list API still returned 48001. Each missing draft was created once through pipeline/m2/index.js, then all seven were read back from draft/batchget. Full normalized content, images, title, author, digest, source URL, cover and comment flags matched. Normalization only accounts for WeChat sanitization. Existing Blog URLs and images verified; no articles/banners/indexes rewritten or Blog redeploy. Seven existing MemPalace memories updated and read back. Historical failures retained as evidence; current result records supersede them.
