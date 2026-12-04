@@ -7,6 +7,8 @@ export interface AgentFeedPost {
 	description: string;
 	descriptionEn?: string;
 	pubDate: string;
+	/** 真实上线时间：frontmatter 的 lastPublishedAt（发布脚本打的 UTC 时间戳），没有时退回 pubDate。重新发布会让它后移。 */
+	publishedAt: string;
 	updatedDate?: string;
 	tags: string[];
 	category: string;
@@ -29,6 +31,7 @@ export async function buildAgentFeedIndex(): Promise<AgentFeedPost[]> {
 			description: post.data.description,
 			descriptionEn: post.data.descriptionEn,
 			pubDate: post.data.pubDate.toISOString(),
+			publishedAt: (post.data.lastPublishedAt ?? post.data.pubDate).toISOString(),
 			updatedDate: post.data.updatedDate?.toISOString(),
 			tags: post.data.tags,
 			category: post.data.category,

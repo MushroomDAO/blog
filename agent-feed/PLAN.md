@@ -112,7 +112,9 @@ A2A 保留路径上（放在那儿会被真正的 A2A 爬虫当成权威声明�
   titleEn?: string
   description: string
   descriptionEn?: string
-  pubDate: string         // ISO 8601
+  pubDate: string         // ISO 8601，只有日期（T00:00:00.000Z），是文章的「日历日期」
+  publishedAt: string     // ISO 8601，真实上线时间（发布脚本写入的 lastPublishedAt，精确到秒，UTC）；
+                          // 老文章没有这个时间戳时等于 pubDate。重新发布同一篇会让它后移——按 id 去重。
   updatedDate?: string    // ISO 8601
   tags: string[]
   category: string
@@ -124,6 +126,34 @@ A2A 保留路径上（放在那儿会被真正的 A2A 爬虫当成权威声明�
 
 新增/改名字段时，`functions/_lib/mcp.js` 的 `search_posts`/`get_post`/`list_recent`
 和三个 Astro 端点都要跟着改——目前没有做 schema 校验，字段形状由这份契约手动维护。
+
+## `list_recent` 的 `since` 参数与每日窗口（#318，2026-12-04）
+
+给 iDoris-ai/Sin90「耳机里的日报」用：客户端每天从 Agent Feed 拉当天的文章，在用户本机筛选、
+提炼。**博客侧不做任何按用户定制的输出**（jason 2026-12-04 拍板），只提供下面这两样。
+
+**`since`**（可选，ISO 8601 日期时间，**必须带时区** `Z` 或 `±HH:MM`；`2026-12-04`、`2026-12-04T08:00` 这类不带时区的写法一律报错，避免按服务器本地时区解析导致窗口错位）：只返回 `publishedAt >= since` 的文章，按
+`publishedAt` 倒序；`limit` 照常生效（默认 10，上限 50），先过滤再截断。格式不合法时返回
+`isError`，不会静默返回全部文章。**不传 `since` 时行为和以前完全一样**（按 `pubDate` 倒序）。
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"list_recent","arguments":{"since":"2026-12-03T08:00:00+08:00","limit":50}}}
+```
+
+**每日窗口：北京时间 08:00 切日。** 「12 月 4 日的日报」是指在
+`[12-03 08:00, 12-04 08:00)`（Asia/Shanghai）这段时间上线的文章。每天 08:00 时，前一窗口的文章
+已经全部上线。客户端的定时生成应该排在 08:00 之后。
+
+- 为什么选 08:00：按 `lastPublishedAt` 统计，发布集中在北京时间 08:00 到次日 01:00，
+  **02:00–07:59 历史上一篇都没有**。在这段空档的末尾切日，不会把同一批发布切成两半。
+- 这是约定，不是技术上的硬截止：发布由作者在微信里转发触发，偶尔也会在凌晨上线。
+  **客户端不要自己拼固定窗口，用「上次成功拉取的时间」作为 `since`**，这样晚到的文章会进入下一期，
+  不会漏掉；同一篇按 `id` 去重（重新发布会让 `publishedAt` 后移）。
+- `category` 是固定的 5 个值（schema 里写死的枚举：`Tech-Experiment`、`Progress-Report`、
+  `Research`、`Tech-News`、`DN`）。`tags` **目前是自由填写的，没有固定词表**，大小写和中英文
+  写法都不统一（例如 `claude code` / `Claude Code` / `claude-code`）。按领域匹配时建议小写归一化；
+  更稳的领域信号是专题页的标签映射（`src/data/topics.ts` 的 `matchTags`）。
 
 ## `agent-feed-meta.json`：SSE 轮询专用的轻量端点
 
