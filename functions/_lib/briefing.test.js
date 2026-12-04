@@ -349,7 +349,7 @@ test('codex2#6: 文档自带 error 字段不会被当成取数失败，按文档
 	assert.equal(res.items.length, 1);
 	assert.ok(!res.missing.some((m) => m.domain === 'world'));
 	const long = await buildBriefing(DATE, {}, { world: 'x'.repeat(5000) });
-	assert.ok(long.missing[0].reason.length <= 201);
+	assert.equal(long.missing[0].reason.length, 200);
 });
 
 test('codex2#8: 年份限制在 2000–2999', () => {

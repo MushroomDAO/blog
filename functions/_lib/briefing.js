@@ -237,7 +237,7 @@ export async function buildBriefing(date, docsByDomain, failuresByDomain = {}) {
 	for (const domain of DOMAINS) {
 		const failure = failuresByDomain?.[domain];
 		if (typeof failure === 'string') {
-			missing.push({ domain, reason: failure.length > 200 ? `${failure.slice(0, 200)}…` : failure });
+			missing.push({ domain, reason: failure.length > 200 ? `${failure.slice(0, 199)}…` : failure });
 			continue;
 		}
 		const doc = docsByDomain?.[domain];

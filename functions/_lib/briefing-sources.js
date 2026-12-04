@@ -43,6 +43,13 @@ export function shiftDate(date, days) {
 	return d.toISOString().slice(0, 10);
 }
 
+/** 距离下一次切日（北京时间 08:00 = UTC 00:00）还有多少秒；与时间有关的响应缓存不能跨过它 */
+export function secondsUntilCutoff(now = Date.now()) {
+	const next = new Date(now);
+	next.setUTCHours(24, 0, 0, 0);
+	return Math.max(1, Math.ceil((next.valueOf() - now) / 1000));
+}
+
 /** 这一期的窗口是否已经结束（date 的窗口终点 = 当天 08:00 北京时间 = 当天 00:00 UTC） */
 export function windowClosed(date, now = Date.now()) {
 	return Date.parse(`${date}T00:00:00Z`) <= now;
@@ -242,14 +249,16 @@ export async function loadBriefingWithMeta(env, date, { fetchImpl = fetch, now =
 			const briefing = await buildBriefing(todayInBeijing(now), {}, failures);
 			return {
 				briefing: { ...briefing, date: null, window: null, general: [], items: [], degraded },
-				ttl: degraded ? 0 : CACHE_TTL.notFound,
+				ttl: degraded ? 0 : Math.min(CACHE_TTL.notFound, secondsUntilCutoff(now)),
 			};
 		}
 		const lagging = [];
 		configured.forEach((d, i) => {
 			if (latest[i].doc?.date === target) docs[d] = latest[i].doc;
 			else {
-				if (latest[i].transient) degraded = true; // 发现阶段的不确定性不因补取结果而消失
+				// 发现阶段的不确定性不因补取结果而消失：临时故障保持降级，404 保持短缓存（Codex review 3）
+				if (latest[i].transient) degraded = true;
+				if (latest[i].notFound) sawNotFound = true;
 				lagging.push(d);
 			}
 		});
@@ -266,8 +275,13 @@ export async function loadBriefingWithMeta(env, date, { fetchImpl = fetch, now =
 		? { ...built, degraded }
 		: { ...built, date: null, window: null, general: [], items: [], degraded };
 	let ttl = date && date < todayInBeijing(now) ? RESULT_TTL.past : RESULT_TTL.recent;
-	if (sawNotFound || !anyDoc) ttl = Math.min(ttl, CACHE_TTL.notFound);
+	// 任何**已配置**的源站没交出可用文档（404、HTML 回退、错期、坏结构……）都只短缓存，源站修正后很快可见；
+	// 有意不配置的领域不参与这个判断（Codex review 3）
+	const configuredFailed = configured.some((d) => !docs[d]);
+	if (sawNotFound || !anyDoc || configuredFailed) ttl = Math.min(ttl, CACHE_TTL.notFound);
 	if (degraded) ttl = Math.min(ttl, 60);
+	// 不跨过下一次 08:00 切日（翻页链接、最新一期都会在那一刻变化）
+	ttl = Math.min(ttl, secondsUntilCutoff(now));
 	return { briefing, ttl };
 }
 

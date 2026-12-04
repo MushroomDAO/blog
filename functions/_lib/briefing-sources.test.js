@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CACHE_TTL, loadBriefing, loadBriefingWithMeta, resolveSources, shiftDate, todayInBeijing, windowClosed } from './briefing-sources.js';
+import { CACHE_TTL, loadBriefing, loadBriefingWithMeta, resolveSources, secondsUntilCutoff, shiftDate, todayInBeijing, windowClosed } from './briefing-sources.js';
 
 // 2026-12-04 10:00 北京时间
 const NOW = Date.parse('2026-12-04T02:00:00Z');
@@ -304,4 +304,40 @@ test('codex2#7: 指定日期但窗口未结束 → RangeError；windowClosed 以
 	await assert.rejects(loadBriefing(ENV, '2026-12-05', { fetchImpl: async () => new Response('x'), now: NOW, cache: null }), /not closed/);
 	assert.equal(windowClosed('2026-12-04', Date.parse('2026-12-03T23:59:59Z')), false);
 	assert.equal(windowClosed('2026-12-04', Date.parse('2026-12-04T00:00:00Z')), true);
+});
+
+// ---- Codex review 第三轮 ----
+test('codex3: 发现阶段 404、补取成功 → 仍短缓存', async () => {
+	const { impl } = fakeFetch({
+		'https://world.test/briefing/latest.json': 404,
+		'https://world.test/briefing/2026-12-04.json': doc('world', '2026-12-04', [item(1)]),
+		'https://agent.test/briefing/latest.json': doc('agent', '2026-12-04', [item(2)]),
+		'https://eth.test/briefing/latest.json': doc('ethereum', '2026-12-04', [item(3)]),
+	});
+	const r = await loadBriefingWithMeta(ENV, undefined, { fetchImpl: impl, now: NOW, cache: null });
+	assert.equal(r.briefing.items.length, 3);
+	assert.equal(r.ttl, 60);
+});
+
+test('codex3: 已配置源站返回 HTML 回退页 → 过去日期也只短缓存；未配置的领域不影响', async () => {
+	const { impl } = fakeFetch({
+		'https://world.test/briefing/2026-12-01.json': doc('world', '2026-12-01', [item(1)]),
+		'https://agent.test/briefing/2026-12-01.json': doc('agent', '2026-12-01', [item(2)]),
+		// eth 未登记 → 200 + HTML
+	});
+	assert.equal((await loadBriefingWithMeta(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache: null })).ttl, 60);
+	const onlyTwo = { WORLD_NEWS_BOT_URL: ENV.WORLD_NEWS_BOT_URL, AGENT_RESEARCH_BOT_URL: ENV.AGENT_RESEARCH_BOT_URL, ETHEREUM_RESEARCH_BOT_URL: 'off' };
+	assert.equal((await loadBriefingWithMeta(onlyTwo, '2026-12-01', { fetchImpl: impl, now: NOW, cache: null })).ttl, 3600);
+});
+
+test('codex3: 缓存不跨过北京时间 08:00 切日', async () => {
+	const justBefore = Date.parse('2026-12-04T23:59:30Z'); // 北京时间 12-05 07:59:30
+	assert.equal(secondsUntilCutoff(justBefore), 30);
+	assert.equal(secondsUntilCutoff(Date.parse('2026-12-04T00:00:00Z')), 86400);
+	const { impl } = fakeFetch({
+		'https://world.test/briefing/2026-12-03.json': doc('world', '2026-12-03', [item(1)]),
+		'https://agent.test/briefing/2026-12-03.json': doc('agent', '2026-12-03', [item(2)]),
+		'https://eth.test/briefing/2026-12-03.json': doc('ethereum', '2026-12-03', [item(3)]),
+	});
+	assert.equal((await loadBriefingWithMeta(ENV, '2026-12-03', { fetchImpl: impl, now: justBefore, cache: null })).ttl, 30);
 });

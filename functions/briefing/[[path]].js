@@ -9,7 +9,7 @@
  * 外壳页取不到、或者取到的不是外壳（例如 Pages 的回退把首页当 200 返回）时，改用一个自带
  * 内容的极简页面，不把错误页或首页当成功的播报发出去（Codex review #9）。
  */
-import { loadBriefingWithMeta, shiftDate, windowClosed } from '../_lib/briefing-sources.js';
+import { loadBriefingWithMeta, secondsUntilCutoff, shiftDate, windowClosed } from '../_lib/briefing-sources.js';
 import { briefingHttpPolicy } from '../_lib/briefing-http.js';
 import { escapeHtml, renderBriefingHtml, renderBriefingTitle } from '../_lib/briefing-render.js';
 
@@ -48,7 +48,10 @@ export async function onRequestGet({ request, env, params }) {
 		({ briefing, ttl } = await loadBriefingWithMeta(env, date));
 	} catch (err) {
 		// 日期非法或这一期窗口还没结束（北京时间当天 08:00 前）
-		if (err instanceof RangeError) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'public, max-age=60' } });
+		if (err instanceof RangeError) {
+			const maxAge = Math.min(60, secondsUntilCutoff());
+			return new Response('Not found', { status: 404, headers: { 'Cache-Control': `public, max-age=${maxAge}` } });
+		}
 		throw err;
 	}
 
