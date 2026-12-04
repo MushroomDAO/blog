@@ -53,10 +53,16 @@ const TOOL_DEFS = [
 	},
 	{
 		name: 'list_recent',
-		description: '按发布时间倒序列出最近的文章',
+		description: '按发布时间倒序列出最近的文章；传 since 时只返回该时刻及之后上线的文章（按 publishedAt）',
 		inputSchema: {
 			type: 'object',
-			properties: { limit: { type: 'number', description: `默认 ${DEFAULT_LIST_LIMIT}，上限 ${MAX_LIST_LIMIT}` } },
+			properties: {
+				limit: { type: 'number', description: `默认 ${DEFAULT_LIST_LIMIT}，上限 ${MAX_LIST_LIMIT}` },
+				since: {
+					type: 'string',
+					description: 'ISO 8601 日期时间（如 2026-12-04T00:00:00Z 或 2026-12-04T08:00:00+08:00），可选。按 publishedAt >= since 过滤，结果按 publishedAt 倒序',
+				},
+			},
 		},
 	},
 ];
@@ -118,11 +124,26 @@ function getPost(posts, { id } = {}) {
 	return posts.find((post) => post.id === id) ?? null;
 }
 
-function listRecent(posts, { limit } = {}) {
+// since（#318，Sin90「耳机里的日报」）：只返回 since 及之后上线的文章。按 publishedAt
+// （真实上线时间，缺省退回 pubDate）比较，而不是 pubDate——pubDate 只有日期（T00:00Z），
+// 当天上午和晚上发的文章分不开。不传 since 时行为与之前完全一致（按 pubDate 倒序）。
+const publishedMs = (post) => new Date(post.publishedAt ?? post.pubDate).valueOf();
+
+function parseSince(since) {
+	if (since === undefined) return { ok: true, ms: null };
+	if (typeof since !== 'string' || !since.trim()) return { ok: false };
+	const ms = Date.parse(since);
+	return Number.isNaN(ms) ? { ok: false } : { ok: true, ms };
+}
+
+function listRecent(posts, { limit, since } = {}) {
 	const max = clampLimit(limit, DEFAULT_LIST_LIMIT, MAX_LIST_LIMIT);
-	return sortByPubDateDesc(posts)
-		.slice(0, max)
-		.map(({ bodyMarkdown, ...summary }) => summary);
+	const { ms } = parseSince(since);
+	const list =
+		ms === null
+			? sortByPubDateDesc(posts)
+			: posts.filter((p) => publishedMs(p) >= ms).sort((a, b) => publishedMs(b) - publishedMs(a));
+	return list.slice(0, max).map(({ bodyMarkdown, ...summary }) => summary);
 }
 
 // 参数名写错时不能装作没事。搜索的 query 缺失会让 searchPosts 放行全部文章、
@@ -132,7 +153,7 @@ function listRecent(posts, { limit } = {}) {
 const TOOL_ARG_NAMES = {
 	search_posts: ['query', 'tag', 'category', 'limit'],
 	get_post: ['id'],
-	list_recent: ['limit'],
+	list_recent: ['limit', 'since'],
 };
 
 function unknownArgError(name, args) {
@@ -162,8 +183,15 @@ function callTool(posts, name, args) {
 			if (!post) return { ...toolResultText({ error: 'not found' }), isError: true };
 			return toolResultText(post);
 		}
-		case 'list_recent':
+		case 'list_recent': {
+			if (!parseSince(args?.since).ok) {
+				return {
+					...toolResultText({ error: `invalid since: ${JSON.stringify(args.since)}. expected ISO 8601 date-time, e.g. 2026-12-04T00:00:00Z` }),
+					isError: true,
+				};
+			}
 			return toolResultText({ results: listRecent(posts, args) });
+		}
 		default:
 			return null;
 	}

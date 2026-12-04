@@ -255,3 +255,55 @@ test('buildResourceUpdatedNotification 是没有 id 的 JSON-RPC 通知', () => 
 	assert.equal(notification.params.uri, RESOURCE_URI);
 	assert.equal('id' in notification, false);
 });
+
+// #318：list_recent 的 since 参数。publishedAt 是真实上线时间（lastPublishedAt），
+// 同一天的两篇文章 pubDate 相同，只能靠 publishedAt 区分。
+const SINCE_POSTS = [
+	{ id: 'old', title: '旧', description: '', pubDate: '2026-12-02T00:00:00.000Z', publishedAt: '2026-12-02T03:00:00.000Z', tags: [], category: 'Tech-News', url: '/blog/old/', bodyMarkdown: '' },
+	{ id: 'morning', title: '早', description: '', pubDate: '2026-12-04T00:00:00.000Z', publishedAt: '2026-12-04T01:30:00.000Z', tags: [], category: 'Tech-News', url: '/blog/morning/', bodyMarkdown: '' },
+	{ id: 'evening', title: '晚', description: '', pubDate: '2026-12-04T00:00:00.000Z', publishedAt: '2026-12-04T13:00:00.000Z', tags: [], category: 'Tech-News', url: '/blog/evening/', bodyMarkdown: '' },
+	// 没有 publishedAt 的老索引条目：退回 pubDate
+	{ id: 'legacy', title: '老', description: '', pubDate: '2026-12-03T00:00:00.000Z', tags: [], category: 'Tech-News', url: '/blog/legacy/', bodyMarkdown: '' },
+];
+const callList = async (args) => {
+	const res = await handleJsonRpc(
+		{ jsonrpc: '2.0', id: 30, method: 'tools/call', params: { name: 'list_recent', arguments: args } },
+		async () => SINCE_POSTS,
+	);
+	return { res, payload: JSON.parse(res.result.content[0].text) };
+};
+
+test('list_recent since：按 publishedAt 过滤并倒序，同一天按真实时间区分', async () => {
+	const { payload } = await callList({ since: '2026-12-04T08:00:00+08:00' }); // = 2026-12-04T00:00Z
+	assert.deepEqual(payload.results.map((p) => p.id), ['evening', 'morning']);
+	const { payload: p2 } = await callList({ since: '2026-12-04T10:00:00Z' });
+	assert.deepEqual(p2.results.map((p) => p.id), ['evening']);
+});
+
+test('list_recent since：边界相等时包含；无 publishedAt 退回 pubDate', async () => {
+	const { payload } = await callList({ since: '2026-12-04T13:00:00Z' });
+	assert.deepEqual(payload.results.map((p) => p.id), ['evening']);
+	const { payload: p2 } = await callList({ since: '2026-12-03T00:00:00Z' });
+	assert.deepEqual(p2.results.map((p) => p.id), ['evening', 'morning', 'legacy']);
+});
+
+test('list_recent since 与 limit 组合：先过滤再截断', async () => {
+	const { payload } = await callList({ since: '2026-12-01T00:00:00Z', limit: 2 });
+	assert.deepEqual(payload.results.map((p) => p.id), ['evening', 'morning']);
+});
+
+test('list_recent since 非法时报错，不静默返回全部', async () => {
+	for (const bad of ['yesterday', '', 12345]) {
+		const { res, payload } = await callList({ since: bad });
+		assert.equal(res.result.isError, true, String(bad));
+		assert.match(payload.error, /invalid since/);
+	}
+});
+
+test('list_recent 不传 since：行为不变（按 pubDate 倒序，不看 publishedAt）', async () => {
+	const { payload } = await callList({});
+	const dates = payload.results.map((p) => p.pubDate);
+	assert.equal(dates.length, 4);
+	assert.deepEqual(dates, [...dates].sort().reverse());
+	assert.equal(payload.results.at(-1).id, 'old');
+});
