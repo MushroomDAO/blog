@@ -26,6 +26,7 @@
 
 import { checkAndIncrement } from '../_lib/rate-limit.js';
 import { buildResourceUpdatedNotification, handleJsonRpc, RESOURCE_URI } from '../_lib/mcp.js';
+import { loadBriefing } from '../_lib/briefing-sources.js';
 
 const MAX_BODY_BYTES = 8192; // 正常 JSON-RPC 请求（含 tools/call 参数）几百字节顶天
 // 这个端点不调用任何计费的 AI/Vectorize，内容本身跟 /blog 页面一样公开，限速
@@ -173,7 +174,11 @@ export async function onRequestPost(context) {
 	// 这里只需要判断 id 字段在不在。
 	const isNotification = !('id' in rpcRequest);
 
-	const response = await handleJsonRpc(rpcRequest, () => fetchFullIndex(request));
+	const response = await handleJsonRpc(
+		rpcRequest,
+		() => fetchFullIndex(request),
+		(date) => loadBriefing(env, date),
+	);
 
 	if (isNotification) return new Response(null, { status: 202 });
 

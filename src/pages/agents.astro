@@ -117,6 +117,11 @@ import Header from '../components/Header.astro';
 					会自己去调用，不需要你再手动 curl。协议版本是 <code>2025-11-25</code>（不是最新的
 					<code>2026-07-28</code>，具体原因见 <a href="https://github.com/MushroomDAO/blog/blob/main/agent-feed/PLAN.md">agent-feed/PLAN.md</a>）。
 				</p>
+				<p>
+					还有一个 <code>get_daily_briefing</code>：每日通用播报。返回当天的通用播报顺序（世界要闻在前）和当天全部条目，
+					每条一句话加原文链接，可以拿来做「耳机里的日报」。北京时间 08:00 切日，缺省取最新一期。
+					给人看的版本在 <a href="/briefing/">/briefing/</a>，JSON 在 <a href="/api/briefing.json">/api/briefing.json</a>。
+				</p>
 
 				<h2>方式二：安装 mushroom skill（更自然的触发方式）</h2>
 				<p>
@@ -170,6 +175,12 @@ curl -s https://blog.mushroom.cv/agents/mushroom-skill.md -o ~/.claude/skills/mu
 					blog for xxx" and Claude will call them itself, no manual curl needed. Protocol version is
 					<code>2025-11-25</code> (not the newest <code>2026-07-28</code> — see
 					<a href="https://github.com/MushroomDAO/blog/blob/main/agent-feed/PLAN.md">agent-feed/PLAN.md</a> for why).
+				</p>
+				<p>
+					There is also <code>get_daily_briefing</code>: a daily general briefing. It returns the day's broadcast
+					order (world headlines first) and every item of the day, one sentence plus the source link each — handy
+					for an audio briefing. Days cut over at 08:00 Beijing time; defaults to the latest issue. Human-readable
+					at <a href="/briefing/">/briefing/</a>, JSON at <a href="/api/briefing.json">/api/briefing.json</a>.
 				</p>
 
 				<h2>Option 2: Install the mushroom skill (a friendlier trigger word)</h2>

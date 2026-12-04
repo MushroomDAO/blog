@@ -150,6 +150,13 @@ const ld = [
 				</section>
 			)}
 
+			<section class="today-briefing" id="today-briefing" data-domain={hub.slug} data-tags={hub.matchTags.join('|')} hidden>
+				<h2>🎧 每日播报相关 · Daily Briefing <span class="briefing-date"></span></h2>
+				<ul class="posts"></ul>
+				<p class="d"><a href="/briefing/">查看完整的每日播报 →</a></p>
+				<style>.briefing-date { font-size: 0.7em; font-weight: 400; color: rgb(var(--gray)); }</style>
+			</section>
+
 			<section>
 				<h2>📚 全部文章 · All Articles</h2>
 				{[...groups].map(([month, items]) => (
@@ -187,5 +194,42 @@ const ld = [
 			</section>
 		</main>
 		<Footer />
+		<script>
+			// 每日播报（#320）是运行时数据，专题页是静态页面，所以在客户端取当天条目：
+			// 领域与本专题同名，或标签落在本专题的 matchTags 里。取不到就保持隐藏。
+			const box = document.getElementById('today-briefing');
+			if (box) {
+				const domain = box.dataset.domain;
+				const tags = new Set((box.dataset.tags || '').split('|'));
+				fetch('/api/briefing.json')
+					.then((r) => (r.ok ? r.json() : null))
+					.then((b) => {
+						// 只显示最近一期（北京时间昨天或今天的期号）；机器人停更时不把旧闻当「今日」展示
+						const day = (offset) => new Date(Date.now() + 8 * 3600e3 - offset * 86400e3).toISOString().slice(0, 10);
+						if (!b?.date || b.date < day(1)) return;
+						box.querySelector('.briefing-date').textContent = b.date;
+						const items = (b?.items || []).filter((it) => it.domain === domain || (it.tags || []).some((t) => tags.has(t)));
+						if (!items.length) return;
+						const ul = box.querySelector('ul');
+						for (const it of items) {
+							const li = document.createElement('li');
+							const a = document.createElement('a');
+							a.textContent = it.title;
+							if (/^https:\/\//.test(it.source_url)) {
+								a.href = it.source_url;
+								a.target = '_blank';
+								a.rel = 'noopener nofollow';
+							}
+							const d = document.createElement('div');
+							d.className = 'd';
+							d.textContent = it.one_liner;
+							li.append(a, d);
+							ul.append(li);
+						}
+						box.hidden = false;
+					})
+					.catch(() => {});
+			}
+		</script>
 	</body>
 </html>

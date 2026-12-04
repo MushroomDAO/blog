@@ -32,6 +32,11 @@ export async function GET() {
 Machine-readable full text: ${site}/llms-full.txt
 Agent-to-agent interface: MCP server at ${site}/api/mcp (protocol 2025-11-25; tools: search_posts, get_post, list_recent; resource: posts://latest).
 
+## Daily briefing
+
+- [Daily Briefing](${site}/briefing/): one-line news per item with source links — world headlines, AI coding agents, local LLMs, agents, Ethereum. Day cut-over 08:00 Asia/Shanghai.
+- JSON: ${site}/api/briefing.json (?date=YYYY-MM-DD). MCP tool: get_daily_briefing {date?} → { date, window, general: [ids in broadcast order], items, missing }.
+
 ## Topic hubs (start here)
 
 ${HUBS.map((h) => `- [${h.titleEn}](${site}/topics/${h.slug}/): ${h.descriptionEn}`).join('\n')}

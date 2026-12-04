@@ -33,7 +33,7 @@ export type TopicHub = {
 	/** 页首「一句话结论」：AI 引擎大多引用页面前 30% 的内容 */
 	summary: string;
 	summaryEn: string;
-	/** 小写比较；文章任一标签命中即归入 */
+	/** 小写比较；文章任一标签命中即归入。已包含每日播报（#320）固定词表里对应领域的标签 */
 	matchTags: string[];
 	/** slug 片段命中也归入（补漏没打标签的文章） */
 	matchSlug: string[];
@@ -104,7 +104,7 @@ export const HUBS: TopicHub[] = [
 			'This hub collects every hands-on review and analysis of AI coding agents on this site: how to choose and combine Claude Code, Codex and Cursor, how MCP servers and Agent Skills extend them, and real multi-agent development workflows. Each article is grounded in the original repo or official docs and states its limits.',
 		matchTags: [
 			'claude code', 'claude-code', 'claudecode', 'codex', 'codex skill', 'cursor', 'ai编程', 'ai coding',
-			'coding agent', 'coding-agent', '编程agent', 'mcp', 'agent skills', 'agent技能', 'harness',
+			'coding agent', 'coding-agent', '编程agent', 'mcp', 'agent skills', 'agent-skills', 'agent技能', 'harness',
 		],
 		matchSlug: ['claude-code', 'codex', 'coding-agent', 'mcp-'],
 		featured: [
@@ -148,8 +148,8 @@ export const HUBS: TopicHub[] = [
 		summaryEn:
 			'This hub gathers every hands-on test of running LLMs on personal computers, with a focus on Mac and Apple Silicon: how much memory runs which model size, MLX versus llama.cpp, how much quality GGUF quantization costs, and whether each new open model actually runs on consumer hardware. Data never leaves your machine.',
 		matchTags: [
-			'apple silicon', 'mlx', '本地推理', '本地大模型', '本地llm', '本地模型', 'local-ai', 'local ai', 'gguf',
-			'llama.cpp', 'ollama', '量化', 'quantization', 'local llm', 'lm studio',
+			'apple silicon', 'apple-silicon', 'mlx', '本地推理', '本地大模型', '本地llm', '本地模型', 'local-ai', 'local ai', 'gguf',
+			'llama.cpp', 'llama-cpp', 'ollama', '量化', 'quantization', 'local llm', 'lm studio', 'lm-studio',
 		],
 		matchSlug: ['mlx', 'apple-silicon', 'local-llm', 'gguf', 'llama-cpp', 'ollama', 'm1-max', 'm4-max'],
 		featured: [

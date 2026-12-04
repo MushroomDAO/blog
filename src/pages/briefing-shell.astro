@@ -1,0 +1,35 @@
+---
+// 每日播报页面的外壳（#320）。真正的 /briefing/ 和 /briefing/YYYY-MM-DD/ 由
+// functions/briefing/[[path]].js 取这个页面，用 HTMLRewriter 注入服务端渲染的内容，
+// 并改写 title/description/canonical、去掉下面这个 noindex。直接访问本页只会看到占位文字。
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title="每日播报 · Daily Briefing"
+			description="每日播报：世界要闻与 AI、以太坊领域的一句话新闻。"
+			titleEn="Daily Briefing"
+			descriptionEn="Daily one-line news briefing: world headlines, AI coding agents, local LLMs, agents and Ethereum."
+		/>
+		<meta name="robots" content="noindex" />
+		<style>
+			main { width: 860px; max-width: calc(100% - 2em); margin: 0 auto; padding: 2em 1em 3em; }
+			@media (max-width: 720px) { main { padding: 1em 0.5em 2em; } }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div id="briefing-root">
+				<h1>每日播报</h1>
+				<p>请访问 <a href="/briefing/">/briefing/</a> 查看最新一期。</p>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
