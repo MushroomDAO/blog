@@ -1666,3 +1666,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-04 — 公众号白名单补偿批次
 - 白名单恢复后核对 SQLite 任务、原任务目录、本地 M2 凭证和远程草稿箱；全部7项原40164缺稿已各创建一次并回读核验。FreeHand、Granite Docling、Cinderwatch、sms_forwarding、Oil视频工作流、tree.js、Forma。复用原Blog/封面/语义索引，无文章重写或部署。已发布列表48001仍无权限；本批原任务均无旧media_id且明确未创建。
+
+## 2026-12-04 — Codex Game Studio production quality gates
+- https://blog.mushroom.cv/blog/codex-gamestudio-skill-game-production-quality-gates/；MIT，独立Skill非后台多Agent运行时；阶段证据、HUD收敛、两次失败停止调试路线与交接。19doc/config固定哈希核对、12本地引用存在；静态审查非游戏/付费模型/真机/商店实测。三件套完成，公众号远程核验media_id：prCUE631thH1cmNLi42prEKGcdmy4lG_SB4p2jN0GsCMvWSaFnb-cOQ64IUVSOZG。
