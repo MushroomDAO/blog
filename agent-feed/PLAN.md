@@ -171,6 +171,10 @@ iDoris-ai/Sin90「耳机里的日报」：用户没设偏好时直接播 `genera
 | agent | `AGENT_RESEARCH_BOT_URL`（与 /agent/ 代理共用） | `https://agent-research-bot.pages.dev` |
 | ethereum | `ETHEREUM_RESEARCH_BOT_URL`（与 /ethereum/ 代理共用） | `https://ethereum-research-bot.pages.dev` |
 
+**怎么设置源站**：写进 `wrangler.toml` 的 `[vars]`（源站地址不是密钥），然后用 `scripts/deploy-site.sh` 部署。
+不要只在 Cloudflare dashboard 里改：这个项目用 `wrangler.toml` 管配置，dashboard 上改的会在下一次部署时被覆盖；
+而且 Pages 的变量改动本来就要重新部署才生效。
+
 每个源站发布 `/briefing/YYYY-MM-DD.json` 和 `/briefing/latest.json`（内容同最新一期），格式见 #320 正文：
 `{"date","domain","items":[{"title","one_liner","detail","source_url","published_at","tags","confidence"}]}`。
 **只读 JSON，不解析 HTML。** 源站只接受 https（本地联调可设 `BRIEFING_DEV_ALLOW_HTTP=1` 放行 localhost）。
