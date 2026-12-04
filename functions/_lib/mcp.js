@@ -60,7 +60,7 @@ const TOOL_DEFS = [
 				limit: { type: 'number', description: `默认 ${DEFAULT_LIST_LIMIT}，上限 ${MAX_LIST_LIMIT}` },
 				since: {
 					type: 'string',
-					description: 'ISO 8601 日期时间（如 2026-12-04T00:00:00Z 或 2026-12-04T08:00:00+08:00），可选。按 publishedAt >= since 过滤，结果按 publishedAt 倒序',
+					description: 'ISO 8601 日期时间，必须带时区 Z 或 ±HH:MM（如 2026-12-04T00:00:00Z 或 2026-12-04T08:00:00+08:00），可选。按 publishedAt >= since 过滤，结果按 publishedAt 倒序',
 				},
 			},
 		},
@@ -129,9 +129,14 @@ function getPost(posts, { id } = {}) {
 // 当天上午和晚上发的文章分不开。不传 since 时行为与之前完全一致（按 pubDate 倒序）。
 const publishedMs = (post) => new Date(post.publishedAt ?? post.pubDate).valueOf();
 
+// 只接受带时区的 ISO 8601 日期时间（Z 或 ±HH:MM）。Date.parse 本身太宽松：
+// "Thu Dec 04 2026"、"2026-12-04"（按 UTC 算）、"2026-12-04T08:00"（按运行环境的本地时区算）
+// 都能解析，客户端写错时会被静默放过、窗口错位（#319 验收指出）。
+const SINCE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+
 function parseSince(since) {
 	if (since === undefined) return { ok: true, ms: null };
-	if (typeof since !== 'string' || !since.trim()) return { ok: false };
+	if (typeof since !== 'string' || !SINCE_RE.test(since)) return { ok: false };
 	const ms = Date.parse(since);
 	return Number.isNaN(ms) ? { ok: false } : { ok: true, ms };
 }
@@ -186,7 +191,7 @@ function callTool(posts, name, args) {
 		case 'list_recent': {
 			if (!parseSince(args?.since).ok) {
 				return {
-					...toolResultText({ error: `invalid since: ${JSON.stringify(args.since)}. expected ISO 8601 date-time, e.g. 2026-12-04T00:00:00Z` }),
+					...toolResultText({ error: `invalid since: ${JSON.stringify(args.since)}. expected ISO 8601 date-time with timezone (Z or ±HH:MM), e.g. 2026-12-04T00:00:00Z or 2026-12-04T08:00:00+08:00` }),
 					isError: true,
 				};
 			}

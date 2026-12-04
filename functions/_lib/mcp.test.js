@@ -293,7 +293,7 @@ test('list_recent since 与 limit 组合：先过滤再截断', async () => {
 });
 
 test('list_recent since 非法时报错，不静默返回全部', async () => {
-	for (const bad of ['yesterday', '', 12345]) {
+	for (const bad of ['yesterday', '', 12345, null]) {
 		const { res, payload } = await callList({ since: bad });
 		assert.equal(res.result.isError, true, String(bad));
 		assert.match(payload.error, /invalid since/);
@@ -306,4 +306,21 @@ test('list_recent 不传 since：行为不变（按 pubDate 倒序，不看 publ
 	assert.equal(dates.length, 4);
 	assert.deepEqual(dates, [...dates].sort().reverse());
 	assert.equal(payload.results.at(-1).id, 'old');
+});
+
+test('list_recent since 必须带时区：Date.parse 能吃但不合规的写法一律报错', async () => {
+	// 这三种 Date.parse 都能解析，但分别是非 ISO、无时间（按 UTC）、无时区（按运行环境本地时间）
+	for (const bad of ['Thu Dec 04 2026', '2026-12-04', '2026-12-04T08:00', '2026-12-04T08:00:00']) {
+		const { res, payload } = await callList({ since: bad });
+		assert.equal(res.result.isError, true, bad);
+		assert.match(payload.error, /with timezone/);
+	}
+	// 格式对但日期不存在
+	const { res } = await callList({ since: '2026-13-40T00:00:00Z' });
+	assert.equal(res.result.isError, true);
+	// 合规写法：Z、±HH:MM、带毫秒、不带秒
+	for (const good of ['2026-12-04T00:00:00Z', '2026-12-04T08:00:00+08:00', '2026-12-04T00:00:00.000Z', '2026-12-04T08:00+08:00', '2026-12-03T19:00:00-05:00']) {
+		const { res: r } = await callList({ since: good });
+		assert.notEqual(r.result.isError, true, good);
+	}
 });
