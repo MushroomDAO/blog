@@ -10,6 +10,7 @@ updatedDate: "2026-12-04"
 category: "Tech-News"
 tags: ["codex", "agent skills", "ai编程", "game development", "gamestudio"]
 heroImage: "../../assets/images/codex-gamestudio-skill-game-production-quality-gates-banner.jpg"
+lastPublishedAt: "2026-12-04T07:20:10Z"
 ---
 
 > **一句话结论**：Codex Game Studio 把游戏制作中的专业视角、阶段验收和交接规则整理成一套 Skill，适合让已有项目小步推进；真正的引擎运行、玩家测试、设备验证和商店交付，仍需要对应工具与证据。
