@@ -155,6 +155,59 @@ A2A 保留路径上（放在那儿会被真正的 A2A 爬虫当成权威声明�
   写法都不统一（例如 `claude code` / `Claude Code` / `claude-code`）。按领域匹配时建议小写归一化；
   更稳的领域信号是专题页的标签映射（`src/data/topics.ts` 的 `matchTags`）。
 
+## 每日通用播报：`get_daily_briefing`（#320，2026-12-04）
+
+**谁生产，谁消费**：各领域的 Grok bot（jason 在 Grok 里设的每日任务）每天抓取、写稿，并把结果发布到
+自己的 Cloudflare Pages 源站。博客只读这些 JSON，做确定性的校验和组装，**不调用任何模型、不按用户定制**。
+iDoris-ai/Sin90「耳机里的日报」：用户没设偏好时直接播 `general`；设了偏好就从 `items` 里按自己的规则挑。
+
+**源站与路径**（`functions/_lib/briefing-sources.js` 的 `BRIEFING_SOURCES`，环境变量可覆盖，做法同 subsite-proxy）：
+
+| 领域 | 环境变量 | 默认源站 |
+|---|---|---|
+| world | `WORLD_NEWS_BOT_URL` | 无。**站建好后必须显式设置**：不给默认值，防止有人抢注 `world-news-bot.pages.dev` 后内容被当成头条播出 |
+| ai-coding-agents | `BRIEFING_AI_CODING_AGENTS_URL` | 无（暂无 bot） |
+| local-llm | `BRIEFING_LOCAL_LLM_URL` | 无（暂无 bot） |
+| agent | `AGENT_RESEARCH_BOT_URL`（与 /agent/ 代理共用） | `https://agent-research-bot.pages.dev` |
+| ethereum | `ETHEREUM_RESEARCH_BOT_URL`（与 /ethereum/ 代理共用） | `https://ethereum-research-bot.pages.dev` |
+
+每个源站发布 `/briefing/YYYY-MM-DD.json` 和 `/briefing/latest.json`（内容同最新一期），格式见 #320 正文：
+`{"date","domain","items":[{"title","one_liner","detail","source_url","published_at","tags","confidence"}]}`。
+**只读 JSON，不解析 HTML。** 源站只接受 https（本地联调可设 `BRIEFING_DEV_ALLOW_HTTP=1` 放行 localhost）。
+
+**校验**（`functions/_lib/briefing.js`，逐条，坏条目进 `dropped` 并写明原因，不整份拒收）：
+title、one_liner 非空；one_liner ≤50 字（world ≤30 字，按 Unicode 码点计）；detail 为字符串；
+source_url 为 https；published_at 为带时区的 ISO 8601、日历日期真实存在，且落在这一期的窗口 `[from, to)` 内；tags 只能取该领域的固定词表（`TAG_VOCAB`，
+同时补进了 `src/data/topics.ts` 的专题标签）；confidence ∈ verified / reported；每领域最多处理前 50 条（超出的只记一条汇总）；源站响应超过 512 KiB 直接拒收。
+整份不合格（不是对象、domain 或 date 对不上、items 不是数组）、取不到、不是 JSON 时，该领域进 `missing`。
+同一 source_url（去掉 #hash 后）当天只留第一条（按 world → ai-coding-agents → local-llm → agent → ethereum 的顺序）。
+条目 id = SHA-256(规范化 source_url) 的 hex 前 16 位，客户端可以自己算出同样的 id。
+
+**组装 `general`**（确定性）：世界要闻在最前，只取 verified，最多 10 条（world 的 reported 只留在 items 池）；
+科技四个领域内部先 verified 后 reported，按领域轮流取，最多 10 条；所有 one_liner 总字数 ≤900（约 3 分钟），
+超出时先从科技部分末尾去掉。
+
+**最新一期**：在各源站 `latest.json` 里，只看外层结构合格、且窗口已经结束（当天 08:00 已过）的文档，取其中最新的 date；latest 落后的源站再按这个日期取一次 dated JSON。一份坏文档或未来日期不会把所有领域带到不存在的期号。
+
+**缓存**：源站在别的 Cloudflare zone，fetch 的 `cf` 缓存参数对它们不保证生效，所以用博客自己的专用缓存
+（`caches.open('briefing-sources')`）按源站 URL 缓存，**只缓存外层结构合格、日期与请求一致的文档**；
+命中时同样检查状态、512 KiB 上限和结构。已过去日期的 dated JSON 1 天；今天和 latest 5 分钟；404 只缓存
+60 秒（不把「还没发布」长期缓存住）；超时、408、429、5xx、读取中断等临时故障不缓存。
+对外结果的缓存不长于任何组成部分：过去日期 1 小时、最新一期 5 分钟，有领域 404 或降级时 60 秒。
+
+**降级**：有源站临时故障时返回里带 `degraded: true`。一条数据都没有且有临时故障 → HTTP 503、不缓存
+（不是「这一期不存在」）；有数据但降级 → 只缓存 60 秒，源站恢复后很快补齐。
+
+**输出**：
+- MCP `get_daily_briefing {date?}` 和 `GET /api/briefing.json[?date=]`，返回
+  `{ date, window:{from,to}, general:[id…], items:[…], missing:[{domain,reason}], dropped:[…], stats:{general_chars}, degraded }`。
+  所有源站都没数据时 `date` 为 null。date 格式不对时返回 isError / HTTP 400。
+- 页面 `/briefing/`（最新）和 `/briefing/YYYY-MM-DD/`：Pages Function 取 Astro 构建的外壳页 `/briefing-shell/`，
+  用 HTMLRewriter 注入服务端渲染的内容（`functions/_lib/briefing-render.js`），爬虫不依赖 JS 也能看到内容。
+  指定日期但一条都没有时返回 404；窗口还没结束的日期（北京时间当天 08:00 前）也是 404（接口返回 400），
+  「下一期」链接同样只在窗口结束后出现。源站配置逐项按 URL 解析，只接受纯 origin 的 https 地址，写错的视为未配置。
+- 专题页 `/topics/ai-coding-agents/`、`/topics/local-llm/` 在客户端取当天同领域或同标签的条目，显示在「今日播报相关」。
+
 ## `agent-feed-meta.json`：SSE 轮询专用的轻量端点
 
 `src/pages/agent-feed-meta.json.ts` 跟 `agent-feed-index.json` 同一份数据源，
@@ -184,6 +237,15 @@ bodyMarkdown` 拼接后的 sha256——不只看最大 `pubDate`（漏"同一天
 - **A2A Agent Card 已撤下**，不是没做 JWS 签名这么简单——见上面"A2A Agent
   Card：为什么整个撤下"，两轮 review 都判定结构性有问题，需要先有真正的 A2A
   端点才值得重做。
+- **每日播报的几处已知边界**（2026-12-04 Codex 第三轮复核提出，作者决定先不修）：
+  - 缓存命中不扣除已缓存的时长：一个快过期的源站缓存条目命中后，对外结果仍按完整的 TTL 计
+    （最新一期最多 5 分钟、过去日期最多 1 小时，有失败领域时最多 60 秒，且都不跨过 08:00 切日）。
+    要精确的话需要在每个缓存条目里存过期时间戳。
+  - 外壳页检测是正则：`/briefing-shell/` 是本仓库自己的静态页，出现「标记只在脚本文本里」或
+    「无引号 id 属性」的情况需要先改坏外壳页本身。更严格的做法是改用 HTMLRewriter 的命中标记。
+  - 支持的期号从 `2000-01-01` 开始，这一期窗口里 1999 年的条目会被丢弃，「上一期」链接指向一个
+    会被拒绝的日期。
+  - 意外的缓存命中（非 200 / 404）不会主动取消读取它的 body，由运行时回收。
 - **`search_posts` 用关键词匹配，不是语义检索**。`/api/search` 已经有基于 bge-m3 +
   Vectorize 的语义搜索能力，但那条链路调用计费的 Workers AI/Vectorize——先用零依赖
   的关键词匹配跑起来，真的不够用再考虑复用 `/api/search` 的向量检索。

@@ -51,7 +51,7 @@ test('tools/list 包含三个工具，不需要加载文章', async () => {
 	const recorder = { called: false };
 	const res = await handleJsonRpc({ jsonrpc: '2.0', id: 3, method: 'tools/list' }, callsLoadPosts(recorder));
 	const names = res.result.tools.map((t) => t.name);
-	assert.deepEqual(names, ['search_posts', 'get_post', 'list_recent']);
+	assert.deepEqual(names, ['search_posts', 'get_post', 'list_recent', 'get_daily_briefing']);
 	assert.equal(recorder.called, false);
 });
 
@@ -323,4 +323,32 @@ test('list_recent since 必须带时区：Date.parse 能吃但不合规的写法
 		const { res: r } = await callList({ since: good });
 		assert.notEqual(r.result.isError, true, good);
 	}
+});
+
+// #320：get_daily_briefing。取数和组装由 briefing-sources.js / briefing.js 负责，这里只测分发。
+const callBriefing = async (args, loadBriefing, loadPosts = async () => { throw new Error('should not load posts'); }) =>
+	handleJsonRpc({ jsonrpc: '2.0', id: 40, method: 'tools/call', params: { name: 'get_daily_briefing', arguments: args } }, loadPosts, loadBriefing);
+
+test('get_daily_briefing：缺省 date 取最新一期，不读文章索引', async () => {
+	const seen = [];
+	const res = await callBriefing({}, async (date) => (seen.push(date), { date: '2026-12-04', general: ['a'], items: [], missing: [] }));
+	assert.deepEqual(seen, [undefined]);
+	assert.equal(JSON.parse(res.result.content[0].text).date, '2026-12-04');
+});
+
+test('get_daily_briefing：指定 date 透传；格式错误、未知参数报错且不取数', async () => {
+	const seen = [];
+	const loader = async (date) => (seen.push(date), { date });
+	await callBriefing({ date: '2026-12-03' }, loader);
+	assert.deepEqual(seen, ['2026-12-03']);
+	for (const args of [{ date: '2026/12/03' }, { date: 20261203 }, { day: '2026-12-03' }]) {
+		const res = await callBriefing(args, loader);
+		assert.equal(res.result.isError, true, JSON.stringify(args));
+	}
+	assert.equal(seen.length, 1);
+});
+
+test('get_daily_briefing：loader 抛 RangeError（如不存在的日期）返回 isError', async () => {
+	const res = await callBriefing({ date: '2026-02-30' }, async () => { throw new RangeError('invalid date'); });
+	assert.equal(res.result.isError, true);
 });

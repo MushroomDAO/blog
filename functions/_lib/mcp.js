@@ -65,9 +65,22 @@ const TOOL_DEFS = [
 			},
 		},
 	},
+	{
+		name: 'get_daily_briefing',
+		description:
+			'每日通用播报（#320）：返回某一期的通用播报顺序 general（条目 id，世界要闻在前）和当天全部条目 items（偏好筛选用的池子）。' +
+			'条目来自各领域 Grok bot，经确定性校验和组装，博客侧不调用模型。某领域缺席时写在 missing 里。',
+		inputSchema: {
+			type: 'object',
+			properties: {
+				date: { type: 'string', description: 'YYYY-MM-DD（北京时间切日：前一天 08:00 到当天 08:00），可选，缺省为最新一期' },
+			},
+		},
+	},
 ];
 
 const TOOL_NAMES = new Set(TOOL_DEFS.map((t) => t.name));
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function jsonRpcError(id, code, message) {
 	return { jsonrpc: '2.0', id: id ?? null, error: { code, message } };
@@ -159,6 +172,7 @@ const TOOL_ARG_NAMES = {
 	search_posts: ['query', 'tag', 'category', 'limit'],
 	get_post: ['id'],
 	list_recent: ['limit', 'since'],
+	get_daily_briefing: ['date'],
 };
 
 function unknownArgError(name, args) {
@@ -210,7 +224,7 @@ function callTool(posts, name, args) {
  * `tools/list`/`resources/list`/`resources/subscribe`/`resources/unsubscribe`
  * 都不碰内容，不该白白拉一次几 MB 的索引（round 1 review Medium #6）。
  */
-async function handleJsonRpc(request, loadPosts) {
+async function handleJsonRpc(request, loadPosts, loadBriefing) {
 	const { id = null, method, params } = request ?? {};
 	const safeParams = params && typeof params === 'object' ? params : {};
 
@@ -240,6 +254,26 @@ async function handleJsonRpc(request, loadPosts) {
 				// 攻击面。get_post 的 id 是唯一一个必填静态参数，这里先查完。
 				if (safeParams.name === 'get_post' && (typeof args.id !== 'string' || !args.id)) {
 					return jsonRpcResult(id, { ...toolResultText({ error: 'not found' }), isError: true });
+				}
+				// 播报不读文章索引，单独分支，避免白拉一次几 MB 的 agent-feed-index.json
+				if (safeParams.name === 'get_daily_briefing') {
+					const argError = unknownArgError('get_daily_briefing', args);
+					if (argError) return jsonRpcResult(id, { ...toolResultText({ error: argError }), isError: true });
+					if (args.date !== undefined && (typeof args.date !== 'string' || !DATE_RE.test(args.date))) {
+						return jsonRpcResult(id, {
+							...toolResultText({ error: `invalid date: ${JSON.stringify(args.date)}, expected YYYY-MM-DD` }),
+							isError: true,
+						});
+					}
+					if (typeof loadBriefing !== 'function') return jsonRpcError(id, -32603, 'briefing not available');
+					try {
+						return jsonRpcResult(id, toolResultText(await loadBriefing(args.date)));
+					} catch (err) {
+						if (err instanceof RangeError) {
+							return jsonRpcResult(id, { ...toolResultText({ error: err.message }), isError: true });
+						}
+						throw err;
+					}
 				}
 				const posts = await loadPosts();
 				const result = callTool(posts, safeParams.name, args);
