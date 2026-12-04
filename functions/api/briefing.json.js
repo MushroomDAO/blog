@@ -3,7 +3,7 @@
  * 内容与 MCP 工具 get_daily_briefing 相同。缺省为最新一期。
  * 专题页的「今日播报相关」也从这里取。
  */
-import { loadBriefing } from '../_lib/briefing-sources.js';
+import { loadBriefingWithMeta } from '../_lib/briefing-sources.js';
 import { briefingHttpPolicy } from '../_lib/briefing-http.js';
 
 const json = (body, status, cacheControl) =>
@@ -21,8 +21,8 @@ export async function onRequestGet({ request, env }) {
 	const params = new URL(request.url).searchParams;
 	const date = params.has('date') ? params.get('date') : undefined;
 	try {
-		const briefing = await loadBriefing(env, date);
-		const { status, cacheControl } = briefingHttpPolicy(briefing, date);
+		const { briefing, ttl } = await loadBriefingWithMeta(env, date);
+		const { status, cacheControl } = briefingHttpPolicy(briefing, ttl);
 		return json(briefing, status, cacheControl);
 	} catch (err) {
 		if (err instanceof RangeError) return json({ error: err.message }, 400, 'public, max-age=60');

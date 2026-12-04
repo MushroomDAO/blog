@@ -31,6 +31,8 @@ const CONFIDENCES = new Set(['verified', 'reported']);
 export function isValidDate(s) {
 	if (typeof s !== 'string' || !ISO_DATE_RE.test(s)) return false;
 	const [y, m, d] = s.split('-').map(Number);
+	// 只接受合理年份：0999 这类年份的窗口会被格式化成 3 位年份、解析成 NaN，绕过窗口校验（Codex review 2 #8）
+	if (y < 2000 || y > 2999) return false;
 	const utc = Date.UTC(y, m - 1, d);
 	const dt = new Date(utc);
 	return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
@@ -223,18 +225,24 @@ function pickGeneral(worldRecords, techRecordsByDomain) {
 	return general;
 }
 
-export async function buildBriefing(date, docsByDomain) {
+/**
+ * failuresByDomain：取数层的失败原因（与文档内容分开传入）。以前用文档上的 `error` 字段表示失败，
+ * 源站 JSON 自带一个 error 字段就会被误判成取数失败，而选最新日期时又把它当正常文档——两个阶段
+ * 规则不一致（Codex review 2 #6）。现在文档里的任何字段都只按文档校验。
+ */
+export async function buildBriefing(date, docsByDomain, failuresByDomain = {}) {
 	const recordsByDomain = {};
 	const missing = [];
 	const dropped = [];
 	for (const domain of DOMAINS) {
+		const failure = failuresByDomain?.[domain];
+		if (typeof failure === 'string') {
+			missing.push({ domain, reason: failure.length > 200 ? `${failure.slice(0, 200)}…` : failure });
+			continue;
+		}
 		const doc = docsByDomain?.[domain];
 		if (doc === undefined || doc === null) {
 			missing.push({ domain, reason: 'no data' });
-			continue;
-		}
-		if (typeof doc === 'object' && typeof doc.error === 'string') {
-			missing.push({ domain, reason: doc.error });
 			continue;
 		}
 		const result = await validateDomainDoc(doc, { domain, date });

@@ -9,12 +9,14 @@
  * 外壳页取不到、或者取到的不是外壳（例如 Pages 的回退把首页当 200 返回）时，改用一个自带
  * 内容的极简页面，不把错误页或首页当成功的播报发出去（Codex review #9）。
  */
-import { loadBriefing, shiftDate, todayInBeijing } from '../_lib/briefing-sources.js';
+import { loadBriefingWithMeta, shiftDate, windowClosed } from '../_lib/briefing-sources.js';
 import { briefingHttpPolicy } from '../_lib/briefing-http.js';
 import { escapeHtml, renderBriefingHtml, renderBriefingTitle } from '../_lib/briefing-render.js';
 
 const DATE_PATH = /^(\d{4}-\d{2}-\d{2})\/?$/;
-const SHELL_MARKER = 'id="briefing-root"';
+// 外壳页里必须真的有 id="briefing-root" 的元素（去掉注释后匹配开始标签）。只在注释里出现这个字符串的
+// 页面会让 HTMLRewriter 什么都不替换，返回一个不含播报的无关页面（Codex review 2 #9）。
+const hasShellRoot = (html) => /<[a-z][a-z0-9]*\b[^>]*\sid=["']briefing-root["'][^>]*>/i.test(html.replace(/<!--[\s\S]*?-->/g, ''));
 
 function emptyHtml(message) {
 	return `<h1>每日播报</h1><p>${escapeHtml(message)}</p><p><a href="/briefing/">最新一期</a> · <a href="/topics/">专题汇总</a></p>`;
@@ -41,14 +43,16 @@ export async function onRequestGet({ request, env, params }) {
 	if (url.pathname !== wantPath) return Response.redirect(`${url.origin}${wantPath}`, 301);
 
 	let briefing;
+	let ttl;
 	try {
-		briefing = await loadBriefing(env, date);
+		({ briefing, ttl } = await loadBriefingWithMeta(env, date));
 	} catch (err) {
-		if (err instanceof RangeError) return new Response('Not found', { status: 404 });
+		// 日期非法或这一期窗口还没结束（北京时间当天 08:00 前）
+		if (err instanceof RangeError) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'public, max-age=60' } });
 		throw err;
 	}
 
-	let { status, cacheControl } = briefingHttpPolicy(briefing, date);
+	let { status, cacheControl } = briefingHttpPolicy(briefing, ttl);
 	let title = '每日播报 · Daily Briefing';
 	let body;
 	if (!briefing.date) {
@@ -58,7 +62,9 @@ export async function onRequestGet({ request, env, params }) {
 		if (status === 200) status = 404;
 	} else {
 		const prevDate = shiftDate(briefing.date, -1);
-		const nextDate = briefing.date < todayInBeijing() ? shiftDate(briefing.date, 1) : undefined;
+		// 「下一期」只在那一期窗口已经结束时给出，和最新一期的发现规则一致（Codex review 2 #7）
+		const next = shiftDate(briefing.date, 1);
+		const nextDate = windowClosed(next) ? next : undefined;
 		body = renderBriefingHtml(briefing, { prevDate, nextDate });
 		title = renderBriefingTitle(briefing);
 		// 指定日期、确认没有任何条目（不是临时故障）：404，爬虫不收录空页，页面仍给人看缺席原因
@@ -78,7 +84,7 @@ export async function onRequestGet({ request, env, params }) {
 		const ct = shell.headers.get('Content-Type') || '';
 		if (shell.ok && ct.includes('text/html')) {
 			const text = await shell.text();
-			if (text.includes(SHELL_MARKER)) shellText = text;
+			if (hasShellRoot(text)) shellText = text;
 		}
 	} catch {
 		/* 落到自带内容的极简页面 */

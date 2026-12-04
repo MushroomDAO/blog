@@ -189,9 +189,11 @@ source_url 为 https；published_at 为带时区的 ISO 8601、日历日期真�
 
 **最新一期**：在各源站 `latest.json` 里，只看外层结构合格、且窗口已经结束（当天 08:00 已过）的文档，取其中最新的 date；latest 落后的源站再按这个日期取一次 dated JSON。一份坏文档或未来日期不会把所有领域带到不存在的期号。
 
-**缓存**：源站在别的 Cloudflare zone，fetch 的 `cf` 缓存参数对它们不保证生效，所以用博客自己的 Cache API
-按源站 URL 缓存：已过去日期的 dated JSON 1 天；今天和 latest 5 分钟；404 只缓存 60 秒（不把「还没发布」
-长期缓存住）；超时、5xx、读取中断等临时故障不缓存。
+**缓存**：源站在别的 Cloudflare zone，fetch 的 `cf` 缓存参数对它们不保证生效，所以用博客自己的专用缓存
+（`caches.open('briefing-sources')`）按源站 URL 缓存，**只缓存外层结构合格、日期与请求一致的文档**；
+命中时同样检查状态、512 KiB 上限和结构。已过去日期的 dated JSON 1 天；今天和 latest 5 分钟；404 只缓存
+60 秒（不把「还没发布」长期缓存住）；超时、408、429、5xx、读取中断等临时故障不缓存。
+对外结果的缓存不长于任何组成部分：过去日期 1 小时、最新一期 5 分钟，有领域 404 或降级时 60 秒。
 
 **降级**：有源站临时故障时返回里带 `degraded: true`。一条数据都没有且有临时故障 → HTTP 503、不缓存
 （不是「这一期不存在」）；有数据但降级 → 只缓存 60 秒，源站恢复后很快补齐。
@@ -202,7 +204,8 @@ source_url 为 https；published_at 为带时区的 ISO 8601、日历日期真�
   所有源站都没数据时 `date` 为 null。date 格式不对时返回 isError / HTTP 400。
 - 页面 `/briefing/`（最新）和 `/briefing/YYYY-MM-DD/`：Pages Function 取 Astro 构建的外壳页 `/briefing-shell/`，
   用 HTMLRewriter 注入服务端渲染的内容（`functions/_lib/briefing-render.js`），爬虫不依赖 JS 也能看到内容。
-  指定日期但一条都没有时返回 404。
+  指定日期但一条都没有时返回 404；窗口还没结束的日期（北京时间当天 08:00 前）也是 404（接口返回 400），
+  「下一期」链接同样只在窗口结束后出现。源站配置逐项按 URL 解析，只接受纯 origin 的 https 地址，写错的视为未配置。
 - 专题页 `/topics/ai-coding-agents/`、`/topics/local-llm/` 在客户端取当天同领域或同标签的条目，显示在「今日播报相关」。
 
 ## `agent-feed-meta.json`：SSE 轮询专用的轻量端点

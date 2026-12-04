@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CACHE_TTL, loadBriefing, resolveSources, shiftDate, todayInBeijing } from './briefing-sources.js';
+import { CACHE_TTL, loadBriefing, loadBriefingWithMeta, resolveSources, shiftDate, todayInBeijing, windowClosed } from './briefing-sources.js';
 
 // 2026-12-04 10:00 北京时间
 const NOW = Date.parse('2026-12-04T02:00:00Z');
@@ -109,19 +109,28 @@ test('所有源站都没有数据：date 为 null，不抛错', async () => {
 	assert.equal(b.missing.length, 5);
 });
 
-test('缓存：过去日期长缓存，今天和 latest 短缓存，404 只缓存 60s，5xx 不缓存', async () => {
-	const { impl, calls } = fakeFetch({});
-	await loadBriefing(ENV, '2026-12-01', { fetchImpl: impl, now: NOW });
-	assert.equal(calls[0].cf.cacheTtlByStatus['200-299'], CACHE_TTL.dated);
-	assert.equal(calls[0].cf.cacheTtlByStatus['404'], 60);
-	assert.equal(calls[0].cf.cacheTtlByStatus['500-599'], 0);
-	calls.length = 0;
-	await loadBriefing(ENV, '2026-12-04', { fetchImpl: impl, now: NOW });
-	assert.equal(calls[0].cf.cacheTtlByStatus['200-299'], CACHE_TTL.recent);
-	calls.length = 0;
-	await loadBriefing(ENV, undefined, { fetchImpl: impl, now: NOW });
-	assert.ok(calls.every((c) => c.url.endsWith('/latest.json')));
-	assert.equal(calls[0].cf.cacheTtlByStatus['200-299'], CACHE_TTL.recent);
+test('对外 ttl：过去日期 3600、有 404 的领域或无数据时 60、降级时 60', async () => {
+	const ok = (domain, date) => doc(domain, date, [item(domain)]);
+	const { impl } = fakeFetch({
+		'https://world.test/briefing/2026-12-01.json': ok('world', '2026-12-01'),
+		'https://agent.test/briefing/2026-12-01.json': ok('agent', '2026-12-01'),
+		'https://eth.test/briefing/2026-12-01.json': ok('ethereum', '2026-12-01'),
+	});
+	assert.equal((await loadBriefingWithMeta(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache: null })).ttl, 3600);
+	const { impl: some404 } = fakeFetch({
+		'https://world.test/briefing/2026-12-01.json': ok('world', '2026-12-01'),
+		'https://agent.test/briefing/2026-12-01.json': 404,
+		'https://eth.test/briefing/2026-12-01.json': ok('ethereum', '2026-12-01'),
+	});
+	assert.equal((await loadBriefingWithMeta(ENV, '2026-12-01', { fetchImpl: some404, now: NOW, cache: null })).ttl, 60);
+	const { impl: all404 } = fakeFetch({
+		'https://world.test/briefing/2026-12-01.json': 404,
+		'https://agent.test/briefing/2026-12-01.json': 404,
+		'https://eth.test/briefing/2026-12-01.json': 404,
+	});
+	const none = await loadBriefingWithMeta(ENV, '2026-12-01', { fetchImpl: all404, now: NOW, cache: null });
+	assert.equal(none.ttl, 60);
+	assert.equal(none.briefing.date, null, '没有任何可用文档时 date 为 null（codex2#5）');
 });
 
 test('非法日期抛 RangeError（不发请求）', async () => {
@@ -213,4 +222,86 @@ test('codex#7: 用 Cache API 缓存成功响应和 404，命中时不再请求�
 	const b = await loadBriefing(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache });
 	assert.deepEqual(calls.map((c) => c.url), ['https://eth.test/briefing/2026-12-01.json']);
 	assert.equal(b.items.length, 1);
+});
+
+// ---- Codex review 第二轮 ----
+// 模拟 Cache API：和真实实现一样，每次 match 返回全新的 Response（不用 clone，clone 会 tee 数据流）
+function memCache() {
+	const raw = new Map();
+	const store = {
+		has: (k) => raw.has(k),
+		set: async (k, res) => raw.set(k, { status: res.status, headers: [...res.headers], body: await res.text() }),
+	};
+	return {
+		store,
+		match: async (req) => {
+			const e = raw.get(req.url);
+			return e && new Response(e.status === 404 ? null : e.body, { status: e.status, headers: e.headers });
+		},
+		put: async (req, res) => void (await store.set(req.url, res)),
+	};
+}
+
+test('codex2#1: 只缓存日期与请求一致、结构合格的文档；错期内容不缓存，源站修正后立即可见', async () => {
+	const cache = memCache();
+	let served = doc('world', '2026-12-02', [item(1)]); // 请求 12-01 却返回 12-02 的内容
+	const impl = async (url) =>
+		url === 'https://world.test/briefing/2026-12-01.json' ? new Response(JSON.stringify(served)) : new Response('x', { status: 404 });
+	const b1 = await loadBriefing(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache });
+	assert.match(b1.missing.find((m) => m.domain === 'world').reason, /date mismatch/);
+	assert.equal(cache.store.has('https://world.test/briefing/2026-12-01.json'), false);
+	served = doc('world', '2026-12-01', [item(1)]);
+	const b2 = await loadBriefing(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache });
+	assert.equal(b2.items.length, 1);
+});
+
+test('codex2#2: 缓存命中也检查状态、字节上限和结构；不合格的命中当作未命中', async () => {
+	const cache = memCache();
+	const url = 'https://world.test/briefing/2026-12-01.json';
+	await cache.store.set(url, new Response('中'.repeat(300000), { status: 200 })); // 超大
+	const calls = [];
+	const impl = async (u) => (calls.push(u), u === url ? new Response(JSON.stringify(doc('world', '2026-12-01', [item(1)]))) : new Response('x', { status: 404 }));
+	const b = await loadBriefing(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache });
+	assert.ok(calls.includes(url), '超大的缓存条目不被采用，回源重取');
+	assert.equal(b.items.length, 1);
+	await cache.store.set(url, new Response(JSON.stringify({ error: 'x' }), { status: 500 }));
+	const b2 = await loadBriefing(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache });
+	assert.equal(b2.items.length, 1);
+});
+
+test('codex2#3: 畸形源站配置只让该领域缺席，不抛异常', async () => {
+	const env = { ...ENV, WORLD_NEWS_BOT_URL: 'https://bad.test:99999', ETHEREUM_RESEARCH_BOT_URL: 'https://eth.test/some/path' };
+	const s = resolveSources(env);
+	assert.equal(s.world, null);
+	assert.equal(s.ethereum, null);
+	assert.equal(resolveSources({ AGENT_RESEARCH_BOT_URL: 'https://user:pw@agent.test' }).agent, null);
+	const { impl } = fakeFetch({ 'https://agent.test/briefing/2026-12-01.json': doc('agent', '2026-12-01', [item(1)]) });
+	const b = await loadBriefing(env, '2026-12-01', { fetchImpl: impl, now: NOW, cache: null });
+	assert.equal(b.items.length, 1);
+	assert.equal(b.missing.find((m) => m.domain === 'world').reason, 'no source configured');
+});
+
+test('codex2#4: 408 算临时故障；发现阶段临时故障即使补取 404 也保持降级', async () => {
+	const { impl } = fakeFetch({
+		'https://world.test/briefing/2026-12-01.json': 408,
+		'https://agent.test/briefing/2026-12-01.json': doc('agent', '2026-12-01', [item(1)]),
+		'https://eth.test/briefing/2026-12-01.json': doc('ethereum', '2026-12-01', [item(2)]),
+	});
+	const r = await loadBriefingWithMeta(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache: null });
+	assert.equal(r.briefing.degraded, true);
+	assert.equal(r.ttl, 60);
+	const { impl: impl2 } = fakeFetch({
+		'https://world.test/briefing/latest.json': 503,
+		'https://world.test/briefing/2026-12-04.json': 404,
+		'https://agent.test/briefing/latest.json': doc('agent', '2026-12-04', [item(1)]),
+		'https://eth.test/briefing/latest.json': doc('ethereum', '2026-12-04', [item(2)]),
+	});
+	const r2 = await loadBriefingWithMeta(ENV, undefined, { fetchImpl: impl2, now: NOW, cache: null });
+	assert.equal(r2.briefing.degraded, true);
+});
+
+test('codex2#7: 指定日期但窗口未结束 → RangeError；windowClosed 以北京时间 08:00 为界', async () => {
+	await assert.rejects(loadBriefing(ENV, '2026-12-05', { fetchImpl: async () => new Response('x'), now: NOW, cache: null }), /not closed/);
+	assert.equal(windowClosed('2026-12-04', Date.parse('2026-12-03T23:59:59Z')), false);
+	assert.equal(windowClosed('2026-12-04', Date.parse('2026-12-04T00:00:00Z')), true);
 });

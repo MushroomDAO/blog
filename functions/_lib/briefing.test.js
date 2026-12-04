@@ -157,12 +157,15 @@ test('validateDomainDoc：tags 必须在词表内，空数组允许', async () =
 });
 
 test('buildBriefing：缺领域进 missing（no data / error / 校验拒收）', async () => {
-	const res = await buildBriefing(DATE, {
-		world: { error: 'grok timeout' },
-		'ai-coding-agents': makeDoc('agent', []), // domain mismatch
-		'local-llm': makeDoc('local-llm', [makeItem()]),
-		// agent、ethereum 没给
-	});
+	const res = await buildBriefing(
+		DATE,
+		{
+			'ai-coding-agents': makeDoc('agent', []), // domain mismatch
+			'local-llm': makeDoc('local-llm', [makeItem()]),
+			// agent、ethereum 没给
+		},
+		{ world: 'grok timeout' },
+	);
 	assert.deepEqual(res.missing, [
 		{ domain: 'world', reason: 'grok timeout' },
 		{ domain: 'ai-coding-agents', reason: 'domain mismatch: expected ai-coding-agents, got "agent"' },
@@ -338,4 +341,19 @@ test('isUsableDoc：只认结构完整、领域匹配、日期合法的文档', 
 	assert.equal(isUsableDoc({ date: '2026-12-05', domain: 'agent' }, 'agent'), false);
 	assert.equal(isUsableDoc({ date: '2026-12-05', domain: 'world', items: [] }, 'agent'), false);
 	assert.equal(isUsableDoc({ date: '2026-02-30', domain: 'agent', items: [] }, 'agent'), false);
+});
+
+test('codex2#6: 文档自带 error 字段不会被当成取数失败，按文档正常校验', async () => {
+	const doc = { ...makeDoc('world', [makeItem({ one_liner: '短句' })]), error: 'upstream says hi' };
+	const res = await buildBriefing(DATE, { world: doc });
+	assert.equal(res.items.length, 1);
+	assert.ok(!res.missing.some((m) => m.domain === 'world'));
+	const long = await buildBriefing(DATE, {}, { world: 'x'.repeat(5000) });
+	assert.ok(long.missing[0].reason.length <= 201);
+});
+
+test('codex2#8: 年份限制在 2000–2999', () => {
+	assert.equal(isValidDate('0999-12-03'), false);
+	assert.equal(isValidDate('1999-12-31'), false);
+	assert.equal(isValidDate('2026-12-03'), true);
 });
