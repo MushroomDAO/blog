@@ -10,6 +10,7 @@ updatedDate: "2026-12-05"
 category: "Tech-News"
 tags: ["agent memory", "knowledge graph", "agent skills", "OKF", "本地优先"]
 heroImage: "../../assets/images/knowledge-compiler-okf-local-memory-offline-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-05T09:02:22Z"
 ---
 
 > **一句话结论**：Knowledge Compiler 把原始资料、整理后的知识、来源和校验信息落到本地 Markdown，适合给 AI 助手保留可检查的项目记忆；文件抽取和图谱浏览可以离线，跨资料理解与知识编译仍由宿主智能体完成。
