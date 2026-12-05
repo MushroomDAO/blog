@@ -10,6 +10,7 @@ updatedDate: "2026-12-05"
 category: "Tech-News"
 tags: ["LearnGraph", "knowledge graph", "AI教育", "learning analytics", "agent skills"]
 heroImage: "../../assets/images/learngraph-evidence-driven-learning-state-review-banner.jpg"
+lastPublishedAt: "2026-12-05T13:16:55Z"
 ---
 
 > **一句话结论**：LearnGraph 想把目标、知识路线、对话和练习接成可持续更新的学习过程；固定版本中确实有证据记录和状态重算逻辑，但图谱状态、成长星级与真实掌握能力仍需分开看。
