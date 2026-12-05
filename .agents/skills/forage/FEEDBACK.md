@@ -1669,3 +1669,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-04 — Codex Game Studio production quality gates
 - https://blog.mushroom.cv/blog/codex-gamestudio-skill-game-production-quality-gates/；MIT，独立Skill非后台多Agent运行时；阶段证据、HUD收敛、两次失败停止调试路线与交接。19doc/config固定哈希核对、12本地引用存在；静态审查非游戏/付费模型/真机/商店实测。三件套完成，公众号远程核验media_id：prCUE631thH1cmNLi42prEKGcdmy4lG_SB4p2jN0GsCMvWSaFnb-cOQ64IUVSOZG。
+
+## 2026-12-05 — Knowledge Compiler OKF local memory
+- https://blog.mushroom.cv/blog/knowledge-compiler-okf-local-memory-offline-boundaries/；GoogleCloudPlatform Apache2项目，非官方支持产品。分清抽取与Agent语义编译、本地工具与宿主模型网络、OKF格式与事实核验；部分ingest文档仍0.2。72原测试通过；示例lint/BM25/图谱导出与断网软件浏览器显示实测，不声称60FPS/真实PDF准确率/全套安全或模型效果。公众号远程核验media_id：prCUE631thH1cmNLi42prBmkmeKZzdE7wYQwPcd2VxEdZeonXQermyNGHvrc0NOY。

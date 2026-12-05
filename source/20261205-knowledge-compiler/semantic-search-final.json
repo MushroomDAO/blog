@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "knowledge-compiler-okf-local-memory-offline-boundaries",
+    "query": "Knowledge Compiler OKF 本地记忆",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "knowledge-compiler-okf-local-memory-offline-boundaries",
+          "title": "Knowledge Compiler: Local OKF Memory, Tested",
+          "url": "/blog/knowledge-compiler-okf-local-memory-offline-boundaries/",
+          "language": "en",
+          "excerpt": "Knowledge Compiler: Local OKF Memory, Tested Knowledge Compiler stores inspectable OKF memory in Markdown. We test local search and offline graph export, separating agent synthesis from file extraction. agent memory knowledge graph agent skills OKF 本地优先 What is Knowledge Compiler",
+          "score": 0.7528629
+        },
+        {
+          "article_id": "openknowledge-local-kb-ai-guide",
+          "title": "OpenKnowledge：普通人用 AI 搭建私人本地知识库的完整指南",
+          "url": "/blog/openknowledge-local-kb-ai-guide/",
+          "language": "zh",
+          "excerpt": "OpenKnowledge：普通人用 AI 搭建私人本地知识库的完整指南 Inkeep 开源的 AI-native Markdown 编辑器，Notion 遇上 VSCode 的体验，用 Claude/Codex/Cursor 帮你写入、整理、维护本地知识库。本文基于 Karpathy LLM Wiki 模式，手把手教你从零搭建一个真正「越用越聪明」的个人知识库——完全本地、完全免费、不依赖向量数据库。 知识库 AI工具 开源 本地优先 Claude Markdown 个人知识管理 LLM 你的知识为什么总是\"丢失\"？ OpenKnowledge 是什么",
+          "score": 0.557914
+        },
+        {
+          "article_id": "automem-agent-memory-skill-training-framework-guide",
+          "title": "AutoMem：让 Agent 自动学会管理记忆，32B 追平 Claude Opus 4.5",
+          "url": "/blog/automem-agent-memory-skill-training-framework-guide/",
+          "language": "zh",
+          "excerpt": "AutoMem：让 Agent 自动学会管理记忆，32B 追平 Claude Opus 4.5 Stanford 团队（arXiv:2607.01224）提出 AutoMem 框架：把元记忆（metamemory）引入 LLM Agent，用两个循环自动优化记忆能力——外循环用强 LLM 审查轨迹修改 scaffold，内循环把 agent 自己的好记忆决策转成训练信号。只优化记忆不动任务动作，Qwen2.5-32B 在 Crafter/MiniHack/NetHack 上性能提升 2x-4x，追平 Claude Opus 4.5 和 Gemini 3.",
+          "score": 0.5543998
+        },
+        {
+          "article_id": "memory-harness-local-first-programmable-auditable-long-term-memory",
+          "title": "Memory Harness: Local-First, Programmable & Auditable Long-Term Memory for AI Agents",
+          "url": "/blog/memory-harness-local-first-programmable-auditable-long-term-memory/",
+          "language": "en",
+          "excerpt": "Memory Harness: Local-First, Programmable & Auditable Long-Term Memory for AI Agents luoyif/memory-harness open-sources a six-layer auditable memory workspace (Evidence → Agent Asset), local hybrid RAG, 24 MCP tools, multi-AI collaboration with isolated drafts — all fully local, ",
+          "score": 0.54733825
+        },
+        {
+          "article_id": "orkas-local-first-desktop-agent-team-review",
+          "title": "Orkas：把专业Agent和编程助手放进桌面工作台",
+          "url": "/blog/orkas-local-first-desktop-agent-team-review/",
+          "language": "zh",
+          "excerpt": "Orkas：把专业Agent和编程助手放进桌面工作台 Orkas是MIT开源的桌面多智能体工作台，以Commander协调专业角色、编程CLI、项目待办和资料库。本文核对任务委派、范围记忆、上下文恢复与定时运行机制，区分源码版和官方打包版的账号、云同步及应用发布功能，并解释本地存储与云端推理的边界，给出源码启动条件、400文件资源清单核验结果及可操作的试用验收建议。 Orkas AI Agent 多智能体 本地优先 开源工具 Orkas 如何把目标变成协作？ 项目、记忆和资料库，分别保存什么？ 本地优先，为什么仍然可能联网？ 能把现有编程助手接进来吗？ ",
+          "score": 0.531684
+        },
+        {
+          "article_id": "obsidian-skills-agent-vault-local-memory",
+          "title": "obsidian-skills 上手：让 Claude Code 把 Obsidian 库当本地记忆层，Obsidian CEO 亲自写的 6 个 skill",
+          "url": "/blog/obsidian-skills-agent-vault-local-memory/",
+          "language": "zh",
+          "excerpt": "obsidian-skills 上手：让 Claude Code 把 Obsidian 库当本地记忆层，Obsidian CEO 亲自写的 6 个 skill kepano/obsidian-skills 是 Obsidian CEO Steph Ango 亲自维护的 Agent Skills 集合，48137 星、MIT。本文逐个拆解 6 个 skill 教 agent 做什么、写法上哪里值得学，给出把 Obsidian 库接成 Claude Code/Codex 本地记忆层的完整上手路径，并核实踩坑点：CLI 需 1.12.7+ 安装包且依赖桌面端运",
+          "score": 0.53158283
+        },
+        {
+          "article_id": "lim-stateful-local-inference-persistent-kv-cache",
+          "title": "LIM 调研：只有 2 星的本地推理管理器，把「KV-cache 永不丢弃」这件事做对了",
+          "url": "/blog/lim-stateful-local-inference-persistent-kv-cache/",
+          "language": "zh",
+          "excerpt": "LIM 调研：只有 2 星的本地推理管理器，把「KV-cache 永不丢弃」这件事做对了 调研 statefullm/lim：C++ 写的终端 LLM 控制器，基于 llama.cpp，核心设计是「持久化会话」——KV-cache 从不清空，每轮对话只追加新 token，输入成本是 O(input) 不是 O(total history)，跟大多数本地聊天工具「每轮重新处理全部历史」的做法完全不同。自带文件系统工具、网页搜索、PDF 阅读、即时撤销（/undo）和会话存档/恢复。作者自建的基准图表显示三种模式的解码耗时差异，但本文没有本地 GPU 环境实",
+          "score": 0.531528
+        },
+        {
+          "article_id": "llm-dock-docker-compose-local-llm-dashboard",
+          "title": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板",
+          "url": "/blog/llm-dock-docker-compose-local-llm-dashboard/",
+          "language": "zh",
+          "excerpt": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板 LLM-Dock 是一个管理本地 LLM 推理服务的 Web 面板：自动扫描 HuggingFace 缓存发现模型，llama.cpp 跑 GGUF、vLLM 跑 safetensors，3300-3400 端口段自动分配，一键起停，自动注册进 Open WebUI，还能在面板里直接跑 llama-bench 并把结果存库对比。前提是 Linux + NVIDIA。 本地推理 Docker llama.cpp vLLM 运维 开源 Open Web",
+          "score": 0.5302353
+        },
+        {
+          "article_id": "ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust",
+          "title": "ai-memory：让 AI 编程助手真正记住「上次做到哪了」，跨工具无缝交接，Rust 实现，Wiki 存 Git",
+          "url": "/blog/ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust/",
+          "language": "zh",
+          "excerpt": "ai-memory：让 AI 编程助手真正记住「上次做到哪了」，跨工具无缝交接，Rust 实现，Wiki 存 Git akitaonrails/ai-memory 是一个 Rust 实现的 AI 编程助手长期记忆方案，3953 stars，MIT 许可证。核心能力：用生命周期 Hook 自动捕获每次 Claude Code/Codex/Cursor 等会话的精华，会话结束时编译为结构化 Wiki 页面存入 Git 仓库（纯 Markdown，可 grep、可 Obsidian 同步）；下次无论用哪个工具打开同一目录，都能收到「上次做到哪里」的交接块。支持",
+          "score": 0.52869093
+        },
+        {
+          "article_id": "kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora",
+          "title": "Kev：Jared Palmer 开源本地决策模型，一次前向传播回答多个问题",
+          "url": "/blog/kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora/",
+          "language": "zh",
+          "excerpt": "Kev：Jared Palmer 开源本地决策模型，一次前向传播回答多个问题 Apache-2.0，LoRA + 块因果掩码，文档编码一次、多个问题并发出概率分布，不生成文字。4B 版 OOD 准确率 0.790，比 Jev 低 6~7 个点，上限 8192 token，本地 Mac 可跑。 decision-model local-ai qwen lora classification open-source 核心设计：一次编码，多路分支 三种问题类型 四个模型变体 训练细节 不足之处（文档已明写，不是挖出来的） 本地运行 横向对比 怎么看这件事",
+          "score": 0.5256415
+        }
+      ]
+    }
+  }
+]
