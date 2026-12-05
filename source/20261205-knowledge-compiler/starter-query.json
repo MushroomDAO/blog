@@ -1,0 +1,207 @@
+{
+  "query": "BigQuery partition pruning",
+  "tokens": [
+    "bigquery",
+    "big",
+    "query",
+    "partition",
+    "pruning"
+  ],
+  "vault": "/private/tmp/knowledge-compiler-20261205/examples/starter-vault",
+  "include_raw": false,
+  "total_results": 10,
+  "results": [
+    {
+      "id": "wiki/concepts/BigQuery Partition Pruning Check.md",
+      "rel_path": "wiki/concepts/BigQuery Partition Pruning Check.md",
+      "title": "BigQuery Partition Pruning Check",
+      "label": "BigQuery Partition Pruning Check",
+      "type": "Attested Computation",
+      "status": "stable",
+      "score": 19.4547,
+      "bm25_score": 19.4547,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "gcp/data",
+        "okf/attested-computation",
+        "observability/query-audit"
+      ],
+      "aliases": [],
+      "excerpt": "This Attested Computation turns the design rules in BigQuery Partitioning and Clustering into evidence. For each recent single-table query against a partitioned table, it compares the bytes the query processed with the logical size of the t...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/concepts/BigQuery Partitioning and Clustering.md",
+      "rel_path": "wiki/concepts/BigQuery Partitioning and Clustering.md",
+      "title": "BigQuery Partitioning and Clustering",
+      "label": "BigQuery Partitioning and Clustering",
+      "type": "concept",
+      "status": "stable",
+      "score": 11.4096,
+      "bm25_score": 11.4096,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "gcp/data",
+        "architecture/analytics",
+        "bigquery/storage-layout"
+      ],
+      "aliases": [],
+      "excerpt": "Partitioning divides a BigQuery table into segments by a time-unit column, ingestion time, or an integer range. Clustering sorts the storage blocks inside each segment by the values of up to four columns. Together they let BigQuery skip dat...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/patterns/Partition Filter Enforcement Guardrail.md",
+      "rel_path": "wiki/patterns/Partition Filter Enforcement Guardrail.md",
+      "title": "Partition Filter Enforcement Guardrail",
+      "label": "Partition Filter Enforcement Guardrail",
+      "type": "pattern",
+      "status": "stable",
+      "score": 10.9567,
+      "bm25_score": 10.9567,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "gcp/data",
+        "pattern/governance",
+        "bigquery/partitioning"
+      ],
+      "aliases": [],
+      "excerpt": "Setting require partition filter on a partitioned BigQuery table makes the engine reject any query that has no usable filter on the partitioning column. The guardrail turns a team convention (\"always filter by date\") into a rule that is enf...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/sources/BigQuery Governance Notes Summary.md",
+      "rel_path": "wiki/sources/BigQuery Governance Notes Summary.md",
+      "title": "BigQuery Governance Notes Summary",
+      "label": "BigQuery Governance Notes Summary",
+      "type": "source-summary",
+      "status": "stable",
+      "score": 9.6703,
+      "bm25_score": 9.6703,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "source/working-notes",
+        "gcp/bigquery",
+        "governance/data"
+      ],
+      "aliases": [],
+      "excerpt": "Distilled from BigQuery Governance Notes, working notes from a data platform governance review.[^governance-notes] Slow dashboards and unclear access to user-level columns had one root cause: a three-year-old unpartitioned table that every ...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/entities/BigQuery.md",
+      "rel_path": "wiki/entities/BigQuery.md",
+      "title": "BigQuery",
+      "label": "BigQuery",
+      "type": "entity",
+      "status": "stable",
+      "score": 9.1559,
+      "bm25_score": 9.1559,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "gcp/analytics",
+        "gcp/bigquery",
+        "entity/product"
+      ],
+      "aliases": [],
+      "excerpt": "BigQuery is Google Cloud's fully managed data platform for analytics. Its serverless architecture lets you query data with SQL without managing infrastructure, and its compute and storage layers are separate, so each can allocate resources ...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/concepts/index.md",
+      "rel_path": "wiki/concepts/index.md",
+      "title": "index",
+      "label": "index",
+      "type": "concept",
+      "status": "stable",
+      "score": 6.1609,
+      "bm25_score": 6.1609,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [],
+      "aliases": [],
+      "excerpt": "OKF v0.3 subdirectory index for wiki/concepts/ (see Master Index and Wiki Index). - BigQuery Partition Pruning Check: Attested BigQuery SQL computation that ranks recent single-table queries on partitioned tables by the share of the table t...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/synthesis/Production Readiness and Observability Checklist.md",
+      "rel_path": "wiki/synthesis/Production Readiness and Observability Checklist.md",
+      "title": "Production Readiness and Observability Checklist",
+      "label": "Production Readiness and Observability Checklist",
+      "type": "synthesis",
+      "status": "stable",
+      "score": 5.375,
+      "bm25_score": 5.375,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "gcp/operations",
+        "synthesis/production-readiness",
+        "architecture/observability"
+      ],
+      "aliases": [],
+      "excerpt": "This checklist is the launch gate for Google Cloud Serverless Analytics Reference. It unites five controls that are each defined in their own note, and asks for one piece of verifiable evidence per control. The selection follows the operati...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/synthesis/Google Cloud Serverless Analytics Reference.md",
+      "rel_path": "wiki/synthesis/Google Cloud Serverless Analytics Reference.md",
+      "title": "Google Cloud Serverless Analytics Reference",
+      "label": "Google Cloud Serverless Analytics Reference",
+      "type": "synthesis",
+      "status": "stable",
+      "score": 4.2665,
+      "bm25_score": 4.2665,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "gcp/architecture",
+        "synthesis/serverless",
+        "architecture/event-driven"
+      ],
+      "aliases": [],
+      "excerpt": "This synthesis connects stateless ingestion on Cloud Run, asynchronous delivery through Pub/Sub, stateful processing on Google Kubernetes Engine, a deduplication ledger in Cloud SQL for PostgreSQL, and partitioned analytics in BigQuery into...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/patterns/index.md",
+      "rel_path": "wiki/patterns/index.md",
+      "title": "index",
+      "label": "index",
+      "type": "concept",
+      "status": "stable",
+      "score": 3.6543,
+      "bm25_score": 3.6543,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [],
+      "aliases": [],
+      "excerpt": "OKF v0.3 subdirectory index for wiki/patterns/ (see Master Index and Wiki Index). - Idempotent Event Consumer and Dead-Letter Queue: Pair a deduplication key with a dead-letter topic so at-least-once Pub/Sub delivery produces exactly one du...",
+      "untrusted": false
+    },
+    {
+      "id": "wiki/patterns/Idempotent Event Consumer and Dead-Letter Queue.md",
+      "rel_path": "wiki/patterns/Idempotent Event Consumer and Dead-Letter Queue.md",
+      "title": "Idempotent Event Consumer and Dead-Letter Queue",
+      "label": "Idempotent Event Consumer and Dead-Letter Queue",
+      "type": "pattern",
+      "status": "stable",
+      "score": 3.3131,
+      "bm25_score": 3.3131,
+      "trust_tier": "unverified",
+      "is_stale": false,
+      "tags": [
+        "gcp/messaging",
+        "pattern/reliability",
+        "architecture/event-driven"
+      ],
+      "aliases": [],
+      "excerpt": "An idempotent consumer records a deduplication key together with the effect of a message, so a redelivered message changes nothing. A dead-letter topic takes messages that keep failing out of the main subscription, so one bad payload cannot...",
+      "untrusted": false
+    }
+  ]
+}

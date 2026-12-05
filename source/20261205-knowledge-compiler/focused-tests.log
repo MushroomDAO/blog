@@ -1,0 +1,273 @@
+test_adversarial_200kb_bracket_runs_and_unicode_dedup_and_raw_title_path_fencing (tests.test_vault_query_bm25.TestVaultQueryBM25.test_adversarial_200kb_bracket_runs_and_unicode_dedup_and_raw_title_path_fencing)
+Verify P1-Q1 (200KB '[' runs), P1-Q2 (raw title/path fencing), P1-Q3 (Unicode dedup), and P2 (customer variants). ... ok
+test_bm25_2000_note_latency_under_1_5_seconds (tests.test_vault_query_bm25.TestVaultQueryBM25.test_bm25_2000_note_latency_under_1_5_seconds)
+Benchmark pure-stdlib Okapi BM25 across 2,000 notes in well under 1.5s. ... ok
+test_check_duplicate_exists_probable_unknown (tests.test_vault_query_bm25.TestVaultQueryBM25.test_check_duplicate_exists_probable_unknown)
+Verify pre-ingest duplicate detection classifies exists, probable, and unknown accurately. ... ok
+test_cli_exit_codes_and_readonly_vault_cleanliness (tests.test_vault_query_bm25.TestVaultQueryBM25.test_cli_exit_codes_and_readonly_vault_cleanliness)
+Verify CLI exit codes (0 vs 2) and zero-file-write guarantee on a read-only vault. ... ok
+test_federation_provider_and_outbound_query_dlp_scrubbing (tests.test_vault_query_bm25.TestVaultQueryBM25.test_federation_provider_and_outbound_query_dlp_scrubbing)
+Verify federated BM25 search and outbound query DLP scrubbing across entity aliases, tables, and denylist. ... ok
+test_identifier_aware_tokenizer_and_hostile_syntax (tests.test_vault_query_bm25.TestVaultQueryBM25.test_identifier_aware_tokenizer_and_hostile_syntax)
+Tokenizer splits CamelCase, ACRONYM boundaries, snake/kebab-case, and neutralizes operators. ... ok
+test_multifield_bm25_weights_and_small_vault_positive_idf (tests.test_vault_query_bm25.TestVaultQueryBM25.test_multifield_bm25_weights_and_small_vault_positive_idf)
+Verify positive IDF on 1-note vaults and strict field weight ordering (title > aliases > tags > headings > body). ... ok
+test_raw_exclusion_by_default_and_untrusted_snippet_fence_breakout (tests.test_vault_query_bm25.TestVaultQueryBM25.test_raw_exclusion_by_default_and_untrusted_snippet_fence_breakout)
+Verify raw/ is excluded by default and fenced against tag-breakout when --include-raw is enabled. ... ok
+test_symlink_and_ignored_path_parts_skipped (tests.test_vault_query_bm25.TestVaultQueryBM25.test_symlink_and_ignored_path_parts_skipped)
+Symlinked markdown files and hidden directories are skipped, while dotted parent paths work. ... 🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_rrp5f_1b/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_9pl1qbo0/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_60rr2kx7/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_zc2wix63/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_4icu4tex/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_4icu4tex/SharedPatterns
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_64vp_x3g/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_5f5snxut/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_70tt7qbc/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_t_sdli_d/TestVault
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)ok
+test_canonical_content_hash_ignores_volatile_timestamps (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_canonical_content_hash_ignores_volatile_timestamps) ... ok
+test_extract_string_list_and_sync_patterns_fallback_parity (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_extract_string_list_and_sync_patterns_fallback_parity) ... ok
+test_is_stale_date_and_timezone_cases (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_is_stale_date_and_timezone_cases) ... ok
+test_malformed_yaml_rejected_in_both_modes (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_malformed_yaml_rejected_in_both_modes) ... ok
+test_migrate_legacy_sources_and_stamp_human_verification (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_migrate_legacy_sources_and_stamp_human_verification) ... ok
+test_normalize_verified_and_derive_trust_tier (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_normalize_verified_and_derive_trust_tier) ... ok
+test_okf_v03_conformance_and_backward_compat (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_okf_v03_conformance_and_backward_compat) ... ok
+test_pyyaml_and_stdlib_100_percent_structural_parity (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_pyyaml_and_stdlib_100_percent_structural_parity) ... ok
+test_rejects_yaml_anchors_aliases_and_merge_keys_in_both_modes (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_rejects_yaml_anchors_aliases_and_merge_keys_in_both_modes) ... ok
+test_round1_billion_laughs_bombs_rejected (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round1_billion_laughs_bombs_rejected) ... ok
+test_round1_fault_tolerant_alias_extraction_for_egress (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round1_fault_tolerant_alias_extraction_for_egress) ... ok
+test_round1_linear_body_stripping_and_deep_nesting_caps (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round1_linear_body_stripping_and_deep_nesting_caps) ... ok
+test_round1_migrate_and_stamp_nested_fields_and_injections (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round1_migrate_and_stamp_nested_fields_and_injections) ... ok
+test_round1_plain_scalar_quotes_asterisks_and_multiline_parity (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round1_plain_scalar_quotes_asterisks_and_multiline_parity) ... ok
+test_round1_stale_after_overflow_and_control_chars (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round1_stale_after_overflow_and_control_chars) ... ok
+test_round2_p1_a2_and_p1_h_parity_and_node_property_aliases (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round2_p1_a2_and_p1_h_parity_and_node_property_aliases) ... ok
+test_round3_p1_a4_alias_bomb_and_cycle_resistance (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round3_p1_a4_alias_bomb_and_cycle_resistance) ... ok
+test_round4_p1_a5_and_hash_prefixed_aliases (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_round4_p1_a5_and_hash_prefixed_aliases) ... ok
+test_size_cap_16kib_enforced_in_both_modes (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_size_cap_16kib_enforced_in_both_modes) ... ok
+test_validate_okf_concept_footnotes_and_attested_computation (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_validate_okf_concept_footnotes_and_attested_computation) ... ok
+test_vault_correct_fallback_with_nested_mappings_and_lists (tests.test_okf_conformance.TestOKFConformanceAndYAMLParity.test_vault_correct_fallback_with_nested_mappings_and_lists) ... ok
+test_dry_run_leaves_files_untouched (tests.test_vault_correct.TestVaultCorrectSuite.test_dry_run_leaves_files_untouched) ... ok
+test_frontmatter_date_update (tests.test_vault_correct.TestVaultCorrectSuite.test_frontmatter_date_update) ... ok
+test_full_correction_sweep_execution (tests.test_vault_correct.TestVaultCorrectSuite.test_full_correction_sweep_execution) ... ok
+test_historical_note_detection (tests.test_vault_correct.TestVaultCorrectSuite.test_historical_note_detection) ... ok
+test_replace_restatement_with_wikilink (tests.test_vault_correct.TestVaultCorrectSuite.test_replace_restatement_with_wikilink) ... ok
+test_extract_source_byte_parity (tests.test_extract_hardening.TestExtractSourceParity.test_extract_source_byte_parity) ... ok
+test_cli_exit_code_on_refused_target (tests.test_extract_hardening.TestOoxmlZipSecurity.test_cli_exit_code_on_refused_target) ... ok
+test_ooxml_extractors_block_unsafe_archives (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_extractors_block_unsafe_archives) ... [!] Unsafe or invalid OOXML ZIP archive: /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/tmpxh1fqkpz.docx
+[!] Unsafe or invalid OOXML ZIP archive: /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/tmpxh1fqkpz.docx
+[!] Unsafe or invalid OOXML ZIP archive: /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/tmpxh1fqkpz.docx
+ok
+test_ooxml_zip_rejects_absolute_path (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_absolute_path) ... ok
+test_ooxml_zip_rejects_deflate_bomb_ratio (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_deflate_bomb_ratio) ... ok
+test_ooxml_zip_rejects_encrypted_flag (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_encrypted_flag) ... ok
+test_ooxml_zip_rejects_max_entries (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_max_entries) ... ok
+test_ooxml_zip_rejects_path_traversal (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_path_traversal) ... ok
+test_ooxml_zip_rejects_spoofed_file_size (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_spoofed_file_size) ... ok
+test_ooxml_zip_rejects_symlink (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_symlink) ... ok
+test_ooxml_zip_rejects_unsupported_compress_method (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_unsupported_compress_method) ... ok
+test_ooxml_zip_rejects_xml_entity_bomb (tests.test_extract_hardening.TestOoxmlZipSecurity.test_ooxml_zip_rejects_xml_entity_bomb) ... ok
+test_pptx_media_filtering_disallowed_extension_and_long_name (tests.test_extract_hardening.TestOoxmlZipSecurity.test_pptx_media_filtering_disallowed_extension_and_long_name) ... ok
+test_pptx_media_unpacking_sanitization (tests.test_extract_hardening.TestOoxmlZipSecurity.test_pptx_media_unpacking_sanitization) ... ok
+test_safe_parse_xml_accepts_clean_xml (tests.test_extract_hardening.TestOoxmlZipSecurity.test_safe_parse_xml_accepts_clean_xml) ... ok
+test_safe_parse_xml_blocks_doctype_and_entity (tests.test_extract_hardening.TestOoxmlZipSecurity.test_safe_parse_xml_blocks_doctype_and_entity) ... ok
+test_stdlib_extractors_raise_on_unsafe_archive (tests.test_extract_hardening.TestOoxmlZipSecurity.test_stdlib_extractors_raise_on_unsafe_archive) ... ok
+test_pdftotext_fallback_empty_output (tests.test_extract_hardening.TestPdfExtractionHardening.test_pdftotext_fallback_empty_output) ... ok
+test_pdftotext_fallback_multipage (tests.test_extract_hardening.TestPdfExtractionHardening.test_pdftotext_fallback_multipage) ... ok
+test_pdftotext_fallback_single_page_no_trailing_ff (tests.test_extract_hardening.TestPdfExtractionHardening.test_pdftotext_fallback_single_page_no_trailing_ff) ... ok
+test_pdftotext_timeout_fails_closed (tests.test_extract_hardening.TestPdfExtractionHardening.test_pdftotext_timeout_fails_closed) ... [!] Failed to extract PDF sample.pdf via pdftotext: Command '['pdftotext']' timed out after 30 seconds
+ok
+test_extract_csv_custom_cap (tests.test_extract_hardening.TestTabularRowCaps.test_extract_csv_custom_cap) ... ok
+test_extract_csv_default_cap (tests.test_extract_hardening.TestTabularRowCaps.test_extract_csv_default_cap) ... ok
+test_extract_csv_pipe_escaping (tests.test_extract_hardening.TestTabularRowCaps.test_extract_csv_pipe_escaping) ... ok
+test_extract_xlsx_default_cap_and_pipe_escaping (tests.test_extract_hardening.TestTabularRowCaps.test_extract_xlsx_default_cap_and_pipe_escaping) ... ok
+test_process_target_propagates_max_rows (tests.test_extract_hardening.TestTabularRowCaps.test_process_target_propagates_max_rows) ... ok
+test_accepts_valid_public_https (tests.test_extract_hardening.TestUrlFetchSecurity.test_accepts_valid_public_https) ... ok
+test_extract_url_blocks_content_length_over_20mb (tests.test_extract_hardening.TestUrlFetchSecurity.test_extract_url_blocks_content_length_over_20mb) ... [!] URL Content-Length 26214400 exceeds limit of 20971520 bytes: https://big.example.com/file
+ok
+test_extract_url_blocks_streaming_body_over_20mb (tests.test_extract_hardening.TestUrlFetchSecurity.test_extract_url_blocks_streaming_body_over_20mb) ... [!] URL response exceeded maximum size limit of 20971520 bytes: https://stream.example.com/file
+ok
+test_extract_url_valid_https_success (tests.test_extract_hardening.TestUrlFetchSecurity.test_extract_url_valid_https_success) ... ok
+test_redirect_handler_blocks_private_ip (tests.test_extract_hardening.TestUrlFetchSecurity.test_redirect_handler_blocks_private_ip) ... ok
+test_rejects_missing_hostname (tests.test_extract_hardening.TestUrlFetchSecurity.test_rejects_missing_hostname) ... ok
+test_rejects_mixed_dns_records (tests.test_extract_hardening.TestUrlFetchSecurity.test_rejects_mixed_dns_records) ... ok
+test_rejects_non_https (tests.test_extract_hardening.TestUrlFetchSecurity.test_rejects_non_https) ... ok
+test_rejects_private_and_loopback_ips (tests.test_extract_hardening.TestUrlFetchSecurity.test_rejects_private_and_loopback_ips) ... ok
+test_rejects_userinfo (tests.test_extract_hardening.TestUrlFetchSecurity.test_rejects_userinfo) ... ok
+test_gate1_offline_plane1_socket_blocked (tests.test_v1_release_gates.TestV1ReleaseGates.test_gate1_offline_plane1_socket_blocked)
+Gate 1: Plane-1 workflow runs 100% offline with socket/DNS creation blocked. ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 0.971s
+
+OK
+
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+🚀 OKF v0.3 Knowledge Compiler Vault initialized at: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_bm25_test_t_sdli_d/my.git.workspace/VaultInDottedDir
+
+📁 Created Directory Hierarchy:
+  ├── raw/               (Immutable sources)
+  │   └── assets/        (Extracted diagrams & raster media)
+  ├── wiki/              (Structured knowledge graph)
+  │   ├── sources/       (Distilled source summaries)
+  │   ├── entities/      (Account, tool, product dossiers)
+  │   ├── concepts/      (Architectural deep-dives)
+  │   └── synthesis/     (Cross-cutting analyses)
+  ├── bases/             (Native Obsidian .base dynamic views)
+  ├── GEMINI.md          (Vault schema & compiler protocol)
+  ├── index.md           (Master catalog index)
+  └── log.md             (Chronological audit log)
+[✓] Successfully extracted PPTX (stdlib OOXML): deck_filter.pptx -> raw/deck_filter.md
+[✓] Successfully extracted PPTX (stdlib OOXML): deck.pptx -> raw/deck.md
+[✓] Successfully extracted PDF: sample.pdf -> raw/sample.md (SHA-256: 564b6a129a...)
+[✓] Successfully extracted PDF: sample.pdf -> raw/sample.md (SHA-256: 564b6a129a...)
+[✓] Successfully extracted PDF: sample.pdf -> raw/sample.md (SHA-256: 564b6a129a...)
+[✓] Successfully extracted CSV: metrics.csv -> raw/metrics.md
+[✓] Successfully extracted CSV: inventory.csv -> raw/inventory.md
+[✓] Successfully extracted CSV: pipes.csv -> raw/pipes.md
+[✓] Successfully extracted Excel: services.xlsx -> raw/services.md
+[✓] Successfully extracted Excel: services.xlsx -> raw/services.md
+[✓] Successfully extracted CSV: target_test.csv -> raw/target_test.md
+[✓] Successfully extracted URL: https://public.example.com/page -> raw/Safe Example.md
+[✓] Successfully extracted PPTX (stdlib OOXML): ServiceArchitecture.pptx -> raw/ServiceArchitecture.md
+[✓] Successfully extracted Excel: CapacityMatrix.xlsx -> raw/CapacityMatrix.md
+[✓] Successfully extracted DOCX: RunbookDoc.docx -> raw/RunbookDoc.md
+============================================================
+🔍 OKF v0.3 Knowledge Compiler Vault Audit Report
+============================================================
+📁 Vault Path: /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/kc_v1_gates_og7fmlu2/Gate1Vault (OKF Bundle Root: ., Concepts: wiki/, Spec: 0.3)
+📄 Total Markdown Files: 13
+📚 Total Wiki Concepts: 4
+🛡️ Trust Tiers (OKF §5.3): human-reviewed=0, machine-confirmed=0, unverified=4
+🧭 Explicit 5-Way Epistemic Frontmatter Edges: 1 (CORROBORATES=0, COMPLEMENTS=0, EXTENDS=1, CONTRADICTS=0, SUPERSEDES=0)
+------------------------------------------------------------
+✨ 100% HEALTHY! All links resolve, OKF conformance passes, and index is synchronized.
+============================================================
