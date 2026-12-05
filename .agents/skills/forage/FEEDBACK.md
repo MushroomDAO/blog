@@ -1672,3 +1672,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-05 — Knowledge Compiler OKF local memory
 - https://blog.mushroom.cv/blog/knowledge-compiler-okf-local-memory-offline-boundaries/；GoogleCloudPlatform Apache2项目，非官方支持产品。分清抽取与Agent语义编译、本地工具与宿主模型网络、OKF格式与事实核验；部分ingest文档仍0.2。72原测试通过；示例lint/BM25/图谱导出与断网软件浏览器显示实测，不声称60FPS/真实PDF准确率/全套安全或模型效果。公众号远程核验media_id：prCUE631thH1cmNLi42prBmkmeKZzdE7wYQwPcd2VxEdZeonXQermyNGHvrc0NOY。
+
+## 2026-12-05 — LearnGraph evidence and learning state
+- https://blog.mushroom.cv/blog/learngraph-evidence-driven-learning-state-review/；SunnyBoy-y/LearnGraph MIT早期项目。阅读、成长星、当前掌握状态分清；历史学习包已下线。15原测试+7合成SQLite状态投影场景通过；无真实模型、UI、语音、Android、HTTP授权与学习效果评测。公众号远程核验media_id：prCUE631thH1cmNLi42prIxJbnYDDEUNROHPI2GfYE1yAurJk8rOe6tlWARkn1Gy。
