@@ -1,0 +1,1582 @@
+Reading additional input from stdin...
+2026-12-05T16:12:03.801249Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-05T16:12:03.801485Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-05T16:12:03.801500Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-05T16:12:03.801508Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+OpenAI Codex v0.165.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a246fa-1169-7081-84c6-68a3ebbbcc72
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/perpay-alipay-static-code-reconciliation-boundaries.md and generate exactly three separate 16:9 pure white hand-drawn Little M illustrations with built-in image generation. Read skill references. Scene1 Little M sorts coins into subtly distinct order slots, account/time evidence cards, not real QR. Scene2 Little M verifies signed envelope and excludes duplicate envelope from a single fulfillment box. Scene3 Little M separates database ledger and master-key backup boxes beside manual exception desk. Minimal Chinese labels only if necessary. Red cap white spots cream stem black ink, lots white space. Do not generate banner or alter article/code/git. Save originals to assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/ then MUST copy each to src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png, -fig-02.png, -fig-03.png in same turn. Return all source paths and finish.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会使用 `mycelium-mushroom-illustrations`，先读文章和技能参考，再分别生成三张图，保存原图并复制到指定路径。不会修改文章、代码或 Git。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g 'SKILL.md' .agents /Users/jason/.codex/skills/mycelium-mushroom-illustrations /Users/jason/.codex/skills/.system/imagegen" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/Dev/mycelium/blog
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md
+/Users/jason/.codex/skills/.system/imagegen/SKILL.md
+.agents/skills/xhs-publisher/SKILL.md
+.agents/skills/banner-creator/SKILL.md
+.agents/skills/llm-wiki/SKILL.md
+.agents/skills/mage-vl/SKILL.md
+.agents/skills/source-scanner/SKILL.md
+.agents/skills/seo-geo/SKILL.md
+.agents/skills/xhs-mcp-cdp/SKILL.md
+.agents/skills/network-switch/SKILL.md
+.agents/skills/daily-video-planner/SKILL.md
+.agents/skills/xhs-mcp-docker/SKILL.md
+.agents/skills/blog-publisher/SKILL.md
+.agents/skills/mushroom/SKILL.md
+.agents/skills/forage/SKILL.md
+.agents/codex-skills/mycelium-mushroom-illustrations/SKILL.md
+.agents/codex-skills/mycelium-avatar-illustrations/SKILL.md
+.agents/codex-skills/mycelium-baobao-cat-illustrations/SKILL.md
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md && cat src/content/blog/perpay-alipay-static-code-reconciliation-boundaries.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+---
+title: "PerPay：支付宝静态码收款，自动对账仍有门槛"
+titleEn: "PerPay: Static Alipay QR Codes, Reconciliation Boundaries"
+description: "PerPay把个人支付宝静态收款码、金额分配、服务端查账和签名回调串成自部署流程，无需手机端挂机监听。我们固定源码版本，在隔离数据库中运行订单、流水、对账与通知测试，核查实际能力。它仍需要已上线且有账务明细查询权限的应用，金额异常、履约去重和退款处理需要业务方接手；多网站管理也不等于管理员权限隔离。"
+descriptionEn: "PerPay links static Alipay QR codes to orders with amount matching and signed callbacks. We test 95 local cases and explain permissions and payment limits."
+wechatTitle: "PerPay：静态码收款，自动对账有门槛"
+wechatDigest: "不用手机挂机，但仍需查账权限；95项本地测试核查订单、对账和通知边界。"
+pubDate: "2026-12-05"
+updatedDate: "2026-12-05"
+category: "Tech-News"
+tags: ["PerPay", "支付宝", "开源", "自托管", "支付系统"]
+heroImage: "../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-banner.jpg"
+---
+
+> **一句话结论**：PerPay让个人开发者用支付宝静态收款码接入自动对账与签名回调，省掉手机挂机监听；仍须取得账务查询权限，并由业务端负责验签、幂等履约和异常退款处理。
+
+## PerPay怎样知道是哪一笔订单？
+
+PerPay是可自部署的支付宝个人收款系统。我们核对的是 Mashiro0619/PerPay，MIT许可证，固定提交 `0580b8642ea2cb872269b90acfdbb925550e4d78`，package版本1.1.0；核查日期为2026年12月5日。
+
+一手仓库：https://github.com/Mashiro0619/PerPay
+
+它把订单与静态收款码连接起来的方法，是为订单分配不同的应付金额。例如商品原价10.00元，收银台可能要求付10.03元；这只是README举例，不代表每单固定加三分钱。付款人必须按照完整应付金额支付。
+
+服务器定时调用支付宝账务明细接口，再按收款账号、金额与付款时间匹配订单。匹配确认后，PerPay通知业务网站。这里的“免挂机”是免手机端监听程序，服务器仍要持续运行查账任务。
+
+![小M把不同金额的付款硬币放入对应订单凹槽，匹配结果送回业务网站](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png)
+
+金额相等还不足以成为完整支付证明。不同账号、时间窗口、金额槽位重用和重复流水都可能影响判断。项目保留候选证据、异常与争议处理，表明它把自动匹配当作一条有条件的业务规则，而非扫描二维码后就无条件发货。
+
+## 免商户签约，是否意味着没有接入门槛？
+
+仍有门槛。仓库要求准备收款码或经营码，以及一个已上线、开通“账务明细查询”权限的支付宝开放平台应用。对应接口是 `alipay.data.bill.accountlog.query`；应用处于开发中，或接口权限不足，不能按部署说明正常查账。
+
+配置指南：https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/alipay-setup.md
+
+“免商户签约”应按项目的静态码路径理解，不能推导为任何个人账户都必然获得该接口权限，也不是支付宝官方产品或平台认可的承诺。能否接入自己的账号，应以支付宝控制台当前审核和权限结果为准。
+
+| 环节 | 项目提供什么 | 仍需自己完成什么 |
+|---|---|---|
+| 收款入口 | 静态码收银台、应付金额分配 | 配置收款账号，确认应用上线和查账权限 |
+| 订单确认 | 查账、匹配、异常集中处理 | 核对金额不符、超时和重复付款 |
+| 业务通知 | 签名回调、退避重试、手动重发 | 验签、事件去重、订单版本检查与唯一履约 |
+| 退款处理 | 外部退款后的状态登记 | 实际退款转账、客户沟通与争议处理 |
+
+## 95项本地测试能证明什么？
+
+Mycelium Protocol在克隆目录安装锁定依赖，运行6个原仓库测试文件：流水规范化、API签名、订单存储、对账存储、通知模型及通知存储。结果为95项通过、0失败、0跳过。测试使用临时数据库及合成付款数据，没有配置真实支付宝凭据或发起真实付款。
+
+命令为 `node --experimental-strip-types --test --test-isolation=process --test-concurrency=2`，后接上述6个测试路径。实际环境是macOS ARM64、Node.js 26.10.0；项目声明的生产运行范围为Node.js 24.15以上、低于25，因此这次通过不能替代其推荐版本与Docker部署验证。
+
+原测试覆盖了金额字符串转整数分、非法时间拒绝、请求内容篡改拒绝、相同订单请求重放、重复扫描不重复结算，以及持久通知事件的重试与确认等行为。我们没有自行重写匹配算法来制造一个容易通过的演示，而是执行仓库已有实现及其断言。
+
+这些结果支持“所选本地账务逻辑能按测试预期工作”，不证明真实接口持续可用、付款匹配没有遗漏，或系统已经通过完整安全审计。未执行完整测试套件、前端端到端、真实收款、平台风控或业务发货联调。
+
+## 为什么回调成功还需要业务端去重？
+
+到账确认、通知送达、发货成功是三个不同状态。PerPay提供原生HMAC API及易支付V1/V2兼容接口；接入哪种协议，就应遵循相应的签名与回执规则，不能把它们混为一套。
+
+原生接入指南：https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/integration-quickstart.md
+
+原生通知要求对原始请求体进行验签，在业务事务提交后返回指定的JSON回执；简单返回文本 `success` 或HTTP 204不算有效确认。请求签名时间戳以秒计，Webhook时间戳以毫秒计，实现时也要分清。
+
+![小M让签名信封通过验签孔，再把重复事件挡在唯一发货盒外](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-02.png)
+
+业务端应按事件ID去重、检查订单金额与币种，并防止较旧订单版本覆盖新状态。浏览器返回商家页面仅用于展示，不能凭同步跳转参数发货。通知可能重试，而“第一次没有收到响应”不等于第一次没有执行成功。
+
+同样，“标记已退款”是登记外部退款结果，PerPay不直接发起退款转账。把这个按钮理解成钱已经退回，会让后台状态与真实资金发生分离。
+
+## 自部署的数据边界在哪里？
+
+一个实例可管理多个业务网站和多个支付宝账号，按固定、随机或权重分配；技术栈为Node.js、TypeScript、Hono、SQLite与React。Docker部署面向amd64/arm64，正式使用还需要HTTPS域名和反向代理。
+
+但多网站不等于多管理员隔离。隐私文档说明，后台切换网站是数据筛选，同一个管理员会话能够访问实例全部数据。项目主密钥保护数据库里的凭据，并不加密整个SQLite文件。
+
+隐私说明：https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/privacy.md
+
+![小M把数据库账本和主密钥分别装进备份盒，旁边保留人工异常处理台](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-03.png)
+
+查账可能带回该账户相应时段全部收支，包括与PerPay无关的交易、对方信息和备注。专用收款账号、备份与主密钥分别保存，因而属于这个架构的实际使用条件。我们会把它看作个人站点的收款与对账工作台，而不是已经替业务承担了资金、售后和权限管理的支付平台。
+
+想理解通知类工具的另一种依赖链，可对照本站的短信转发分析：https://blog.mushroom.cv/blog/sms-forwarding-esp32-ml307-local-notification-guide/
+
+## 常见问题
+
+### PerPay需要手机一直挂机吗？
+
+不需要手机端监听程序，但服务器仍要运行定时查账与通知任务。还需具备已上线应用及账务明细查询权限，不能只上传一个收款码就完成自动确认。
+
+### 能自动退款，也能免去业务端验签吗？
+
+不能。项目不直接执行退款转账；原生回调仍要求业务端验签、校验订单，并实现去重与幂等履约。退款登记和真实退钱是不同动作。
+
+### 95项测试通过，是否意味着可以直接生产收款？
+
+不意味着。此次仅运行6个原测试文件，使用临时数据库与合成数据，未验证真实支付宝权限、真实付款、推荐Node版本、Docker或完整安全与业务联调。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。第三方源码及文档保留原MIT许可证。
+
+<!--EN-->
+
+> **TL;DR**: PerPay connects static Alipay QR payments to orders through amount allocation, server-side reconciliation and signed callbacks. It removes phone-side monitoring, while application permissions, verified fulfillment and actual refunds remain separate responsibilities.
+
+## How does PerPay identify a payment?
+
+PerPay is a self-hosted personal Alipay collection system from Mashiro0619/PerPay. This review pins commit `0580b8642ea2cb872269b90acfdbb925550e4d78`, package version 1.1.0, under MIT, checked on December 5, 2026.
+
+Primary repository: https://github.com/Mashiro0619/PerPay
+
+The service assigns a small addition to an order's base price to distinguish payable amounts. The README illustrates a 10.00-yuan item requiring 10.03 yuan; it does not promise a fixed three-cent addition for every order. Customers must pay the exact displayed amount.
+
+A server periodically queries Alipay account transactions, matching account, amount and payment time before notifying the business website. Removing phone monitoring does not remove the continuously running server. Amount equality alone also does not establish an unconditional right to fulfill an order: account identity, timing, reused slots and duplicate transactions matter.
+
+![Little M places payments into distinct order slots before reporting a match](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png)
+
+## Does avoiding merchant signing remove prerequisites?
+
+No. The pinned setup guide requires a collection QR code and an online Alipay Open Platform application with account-detail query permission, specifically `alipay.data.bill.accountlog.query`. An application still in development or lacking permission cannot follow this workflow successfully.
+
+Setup guide: https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/alipay-setup.md
+
+The project's description of avoiding merchant signing refers to its static-code approach. It does not establish that every personal account will receive API access, or that Alipay endorses the software. Actual application approval and permissions must be checked in the platform console.
+
+| Stage | Supplied by PerPay | Retained responsibility |
+|---|---|---|
+| Collection | Static-code checkout and payable amounts | Account setup and query permission |
+| Confirmation | Transaction polling and conditional matching | Resolving wrong amounts, late and repeated payments |
+| Notification | Signatures, retries and manual resending | Verification, deduplication and unique fulfillment |
+| Refund | Recording an externally completed refund | Actual money transfer and customer support |
+
+## What did our 95 local tests establish?
+
+Mycelium Protocol installed locked dependencies inside a disposable clone and ran six original test files: `ledger-model`, `api-signature`, `order-store`, `reconciliation-store`, `notifications-model` and `notifications-store`. All95tests passed, with zero failures and skips. The fixtures use temporary databases and synthetic transactions, without real Alipay credentials or payments.
+
+The runner was `node --experimental-strip-types --test --test-isolation=process --test-concurrency=2`, followed by those six file paths. Our environment was macOS ARM64 with Node.js 26.10.0. The project's declared production engine range is Node.js>=24.15.0 and<25, so this run does not validate its recommended Node release or container deployment.
+
+Selected assertions cover integer-cent normalization, invalid timestamps, modified request rejection, exact order replay, repeated reconciliation and durable notification retry/acknowledgment. We ran the original implementation and assertions rather than replacing the matching logic with a simplified demonstration.
+
+Passing these cases supports the tested local accounting behaviors. It does not establish live API reliability, zero missed payments or a completed security audit. We did not run the full suite, browser end-to-end tests, real payment reconciliation, platform account checks or actual delivery integration.
+
+## Why must the receiving business still deduplicate?
+
+Payment confirmation, notification delivery and successful fulfillment are separate events. PerPay supports a native HMAC API and compatible EPayV 1/V 2 endpoints. Each protocol has its own signature and acknowledgment requirements.
+
+Native integration: https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/integration-quickstart.md
+
+For native callbacks, verify the raw request bytes and commit the business transaction before returning the specified JSON acknowledgment. A text `success` response or HTTP204 is not a valid native acknowledgment. Request authentication timestamps use seconds, while webhook timestamps use milliseconds.
+
+![Little M verifies a signed envelope and blocks duplicate events from the fulfillment box](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-02.png)
+
+The receiving website should check order identity, amount and currency, deduplicate event IDs and prevent older order versions from rolling state backward. A browser return URL is a display mechanism, not sufficient evidence to deliver goods. Retrying a notification does not prove the first attempt failed to perform its side effect.
+
+Likewise, marking an order refunded only records an external refund. PerPay does not initiate the refund transfer. Treating that label as proof that money moved would confuse accounting state with actual funds.
+
+## Where is the self-hosting boundary?
+
+One instance manages multiple websites and Alipay accounts, using fixed, random or weighted allocation. The stack includes Node.js, TypeScript, Hono, SQLite and React. Docker supports amd 64/arm 64, while a production setup requires HTTPS and a reverse proxy.
+
+Multiple websites do not create separate administrator tenants. The privacy documentation explicitly describes website switching as filtering under one administrator session. Its master key encrypts stored credentials, not the entire SQLite database.
+
+Privacy documentation: https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/privacy.md
+
+![Little M separates database and master-key backups while keeping an exception desk available](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-03.png)
+
+Polling may retrieve all income and spending during the queried interval, including unrelated transactions, counterparties and notes. A dedicated collection account and independently protected database/key backups follow from that design. PerPay is best understood as a collection and reconciliation workbench whose operator retains responsibility for fulfillment and exceptions.
+
+Related notification infrastructure analysis: https://blog.mushroom.cv/blog/sms-forwarding-esp32-ml307-local-notification-guide/
+
+## FAQ
+
+### Does PerPay require an always-on phone?
+
+No phone-side listener is required. A running server must still query transactions and deliver notifications, using an online application with the required account-query permission.
+
+### Does PerPay transfer refunds or remove callback verification?
+
+No. Refund labels record an externally completed transfer. Businesses must verify native callbacks, validate order details and deduplicate fulfillment.
+
+### Do 95 passing tests establish production readiness?
+
+No. Six selected original test files used synthetic fixtures and temporary databases. Live payments, platform approval, the recommended Node version, Docker and complete security or business integration were not tested.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party code and documentation retain their MIT license.
+
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc "rg --files -g 'AGENTS.md' -g '*perpay-alipay-static-code-reconciliation-boundaries*' -g '*fig-0*.png' assets src/assets/images | head -70" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/fig-01-original.png
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/fig-03-original.png
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/fig-02-original.png
+assets/deepseek-chat-demo-static-frontend-api-storage-guide-illustrations/originals/deepseek-chat-demo-static-frontend-api-storage-guide-fig-03-original.png
+assets/deepseek-chat-demo-static-frontend-api-storage-guide-illustrations/originals/deepseek-chat-demo-static-frontend-api-storage-guide-fig-02-original.png
+assets/deepseek-chat-demo-static-frontend-api-storage-guide-illustrations/originals/deepseek-chat-demo-static-frontend-api-storage-guide-fig-01-original.png
+assets/linger-polystrata-local-moe-agent-engineering-guide-illustrations/fig-01-original.png
+assets/linger-polystrata-local-moe-agent-engineering-guide-illustrations/fig-03-original.png
+assets/linger-polystrata-local-moe-agent-engineering-guide-illustrations/fig-02-original.png
+assets/praxis-1-open-world-action-model-engineering-illustrations/raw/praxis-1-open-world-action-model-engineering-fig-01.png
+assets/praxis-1-open-world-action-model-engineering-illustrations/raw/praxis-1-open-world-action-model-engineering-fig-03.png
+assets/praxis-1-open-world-action-model-engineering-illustrations/raw/praxis-1-open-world-action-model-engineering-fig-02.png
+src/assets/images/rea-video-nuphos-agent-workflow-review-fig-01.png
+src/assets/images/opengame-agent-game-studio-remix-verification-guide-fig-01.png
+src/assets/images/anatomy-claude-interactive-isometric-figures-fig-03.png
+src/assets/images/agent-skills-open-standard-progressive-disclosure-anthropic-fig-01.png
+src/assets/images/hardware-wallet-security-2026-claim-audit-fig-03.png
+src/assets/images/integral-maxed-oss-ai-native-professional-services-fig-04.png
+src/assets/images/step5-preview-vllm-verl-deployment-fig-03.png
+src/assets/images/lfm3-liquid-ai-local-multimodal-models-fig-03.png
+src/assets/images/vorssaint-utils-macos-menu-bar-toolkit-fig-03.png
+src/assets/images/onetake-envmanage-source-check-fig-03.png
+src/assets/images/codex-gamestudio-skill-game-production-quality-gates-fig-02.png
+src/assets/images/tokin-token-native-agent-rl-gateway-guide-fig-01.png
+src/assets/images/parallelhue-speculative-decoding-token-provenance-visualizer-fig-03.png
+src/assets/images/easel-open-source-social-media-agent-workbench-fig-04.png
+src/assets/images/whistle-17mb-local-speech-to-tool-calls-fig-04.png
+src/assets/images/nvidia-skillevaluator-agent-skill-quality-impact-evaluation-fig-03.png
+src/assets/images/docker-android-fig-03.png
+src/assets/images/eccv-2026-best-paper-heat-kernel-textures-uv-free-fig-01.png
+src/assets/images/fliggy-bangbang-model-harness-memory-agent-architecture-fig-02.png
+src/assets/images/cinderwatch-offline-tower-defense-ai-balance-review-fig-03.png
+src/assets/images/cinecode-code-rendered-video-production-guide-fig-02.png
+src/assets/images/bitterbot-desktop-local-ai-agent-dream-engine-p2p-economy-fig-04.png
+src/assets/images/minicpm-v47-moe-vision-deployment-fig-02.png
+src/assets/images/dense-mem-governed-ai-memory-mcp-evidence-provenance-fig-01.png
+src/assets/images/raven-multi-agent-harness-fig-03.png
+src/assets/images/nex-n2-5-mini-agentic-moe-mac-local-memory-guide-fig-02.png
+src/assets/images/skill2env-agent-training-environment-blueprints-fig-01.png
+src/assets/images/pagesift-rust-crawler-fig-03.png
+src/assets/images/rayline-arc-open-routing-model-cost-audit-fig-01.png
+src/assets/images/hermes-agent-nous-research-self-improving-skill-loop-fig-04.png
+src/assets/images/ascii-portrait-browser-animation-fig-02.png
+src/assets/images/netron-graph-source-checked-code-flow-guide-fig-03.png
+src/assets/images/pinme-ipfs-deploy-cli-mac-review-fig-01.png
+src/assets/images/cortex-hub-self-hosted-mcp-agent-memory-code-intelligence-conductor-fig-02.png
+src/assets/images/ai-native-callcenter-self-hosted-fig-03.png
+src/assets/images/openhoopvision-basketball-video-analysis-fig-02.png
+src/assets/images/greedy-institutions-coser-young-people-autonomy-fig-01.png
+src/assets/images/gws-google-workspace-cli-discovery-dynamic-commands-agent-skills-fig-02.png
+src/assets/images/openhoopvision-basketball-video-analysis-fig-03.png
+src/assets/images/ai-native-callcenter-self-hosted-fig-02.png
+src/assets/images/cortex-hub-self-hosted-mcp-agent-memory-code-intelligence-conductor-fig-03.png
+src/assets/images/netron-graph-source-checked-code-flow-guide-fig-02.png
+src/assets/images/decision-models-comparison-fig-01.png
+src/assets/images/ascii-portrait-browser-animation-fig-03.png
+src/assets/images/pagesift-rust-crawler-fig-02.png
+src/assets/images/kujira-js-procedural-whale-animation-fig-01.png
+src/assets/images/nex-n2-5-mini-agentic-moe-mac-local-memory-guide-fig-03.png
+src/assets/images/raven-multi-agent-harness-fig-02.png
+src/assets/images/minicpm-v47-moe-vision-deployment-fig-03.png
+src/assets/images/qwen3-8-27b-qsa-24gb-context-runtime-review-fig-01.png
+src/assets/images/cinderwatch-offline-tower-defense-ai-balance-review-fig-02.png
+src/assets/images/cinecode-code-rendered-video-production-guide-fig-03.png
+src/assets/images/fliggy-bangbang-model-harness-memory-agent-architecture-fig-03.png
+src/assets/images/nvidia-skillevaluator-agent-skill-quality-impact-evaluation-fig-02.png
+src/assets/images/docker-android-fig-02.png
+src/assets/images/parallelhue-speculative-decoding-token-provenance-visualizer-fig-02.png
+src/assets/images/android-reverse-engineering-claude-code-skill-r8-kotlin-name-recovery-fig-04.png
+src/assets/images/praxis-1-open-world-action-model-engineering-fig-01.png
+
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '1,95p' src/content/blog/perpay-alipay-static-code-reconciliation-boundaries.md" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "PerPay：支付宝静态码收款，自动对账仍有门槛"
+titleEn: "PerPay: Static Alipay QR Codes, Reconciliation Boundaries"
+description: "PerPay把个人支付宝静态收款码、金额分配、服务端查账和签名回调串成自部署流程，无需手机端挂机监听。我们固定源码版本，在隔离数据库中运行订单、流水、对账与通知测试，核查实际能力。它仍需要已上线且有账务明细查询权限的应用，金额异常、履约去重和退款处理需要业务方接手；多网站管理也不等于管理员权限隔离。"
+descriptionEn: "PerPay links static Alipay QR codes to orders with amount matching and signed callbacks. We test 95 local cases and explain permissions and payment limits."
+wechatTitle: "PerPay：静态码收款，自动对账有门槛"
+wechatDigest: "不用手机挂机，但仍需查账权限；95项本地测试核查订单、对账和通知边界。"
+pubDate: "2026-12-05"
+updatedDate: "2026-12-05"
+category: "Tech-News"
+tags: ["PerPay", "支付宝", "开源", "自托管", "支付系统"]
+heroImage: "../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-banner.jpg"
+---
+
+> **一句话结论**：PerPay让个人开发者用支付宝静态收款码接入自动对账与签名回调，省掉手机挂机监听；仍须取得账务查询权限，并由业务端负责验签、幂等履约和异常退款处理。
+
+## PerPay怎样知道是哪一笔订单？
+
+PerPay是可自部署的支付宝个人收款系统。我们核对的是 Mashiro0619/PerPay，MIT许可证，固定提交 `0580b8642ea2cb872269b90acfdbb925550e4d78`，package版本1.1.0；核查日期为2026年12月5日。
+
+一手仓库：https://github.com/Mashiro0619/PerPay
+
+它把订单与静态收款码连接起来的方法，是为订单分配不同的应付金额。例如商品原价10.00元，收银台可能要求付10.03元；这只是README举例，不代表每单固定加三分钱。付款人必须按照完整应付金额支付。
+
+服务器定时调用支付宝账务明细接口，再按收款账号、金额与付款时间匹配订单。匹配确认后，PerPay通知业务网站。这里的“免挂机”是免手机端监听程序，服务器仍要持续运行查账任务。
+
+![小M把不同金额的付款硬币放入对应订单凹槽，匹配结果送回业务网站](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png)
+
+金额相等还不足以成为完整支付证明。不同账号、时间窗口、金额槽位重用和重复流水都可能影响判断。项目保留候选证据、异常与争议处理，表明它把自动匹配当作一条有条件的业务规则，而非扫描二维码后就无条件发货。
+
+## 免商户签约，是否意味着没有接入门槛？
+
+仍有门槛。仓库要求准备收款码或经营码，以及一个已上线、开通“账务明细查询”权限的支付宝开放平台应用。对应接口是 `alipay.data.bill.accountlog.query`；应用处于开发中，或接口权限不足，不能按部署说明正常查账。
+
+配置指南：https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/alipay-setup.md
+
+“免商户签约”应按项目的静态码路径理解，不能推导为任何个人账户都必然获得该接口权限，也不是支付宝官方产品或平台认可的承诺。能否接入自己的账号，应以支付宝控制台当前审核和权限结果为准。
+
+| 环节 | 项目提供什么 | 仍需自己完成什么 |
+|---|---|---|
+| 收款入口 | 静态码收银台、应付金额分配 | 配置收款账号，确认应用上线和查账权限 |
+| 订单确认 | 查账、匹配、异常集中处理 | 核对金额不符、超时和重复付款 |
+| 业务通知 | 签名回调、退避重试、手动重发 | 验签、事件去重、订单版本检查与唯一履约 |
+| 退款处理 | 外部退款后的状态登记 | 实际退款转账、客户沟通与争议处理 |
+
+## 95项本地测试能证明什么？
+
+Mycelium Protocol在克隆目录安装锁定依赖，运行6个原仓库测试文件：流水规范化、API签名、订单存储、对账存储、通知模型及通知存储。结果为95项通过、0失败、0跳过。测试使用临时数据库及合成付款数据，没有配置真实支付宝凭据或发起真实付款。
+
+命令为 `node --experimental-strip-types --test --test-isolation=process --test-concurrency=2`，后接上述6个测试路径。实际环境是macOS ARM64、Node.js 26.10.0；项目声明的生产运行范围为Node.js 24.15以上、低于25，因此这次通过不能替代其推荐版本与Docker部署验证。
+
+原测试覆盖了金额字符串转整数分、非法时间拒绝、请求内容篡改拒绝、相同订单请求重放、重复扫描不重复结算，以及持久通知事件的重试与确认等行为。我们没有自行重写匹配算法来制造一个容易通过的演示，而是执行仓库已有实现及其断言。
+
+这些结果支持“所选本地账务逻辑能按测试预期工作”，不证明真实接口持续可用、付款匹配没有遗漏，或系统已经通过完整安全审计。未执行完整测试套件、前端端到端、真实收款、平台风控或业务发货联调。
+
+## 为什么回调成功还需要业务端去重？
+
+到账确认、通知送达、发货成功是三个不同状态。PerPay提供原生HMAC API及易支付V1/V2兼容接口；接入哪种协议，就应遵循相应的签名与回执规则，不能把它们混为一套。
+
+原生接入指南：https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/integration-quickstart.md
+
+原生通知要求对原始请求体进行验签，在业务事务提交后返回指定的JSON回执；简单返回文本 `success` 或HTTP 204不算有效确认。请求签名时间戳以秒计，Webhook时间戳以毫秒计，实现时也要分清。
+
+![小M让签名信封通过验签孔，再把重复事件挡在唯一发货盒外](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-02.png)
+
+业务端应按事件ID去重、检查订单金额与币种，并防止较旧订单版本覆盖新状态。浏览器返回商家页面仅用于展示，不能凭同步跳转参数发货。通知可能重试，而“第一次没有收到响应”不等于第一次没有执行成功。
+
+同样，“标记已退款”是登记外部退款结果，PerPay不直接发起退款转账。把这个按钮理解成钱已经退回，会让后台状态与真实资金发生分离。
+
+## 自部署的数据边界在哪里？
+
+一个实例可管理多个业务网站和多个支付宝账号，按固定、随机或权重分配；技术栈为Node.js、TypeScript、Hono、SQLite与React。Docker部署面向amd64/arm64，正式使用还需要HTTPS域名和反向代理。
+
+但多网站不等于多管理员隔离。隐私文档说明，后台切换网站是数据筛选，同一个管理员会话能够访问实例全部数据。项目主密钥保护数据库里的凭据，并不加密整个SQLite文件。
+
+隐私说明：https://github.com/Mashiro0619/PerPay/blob/0580b8642ea2cb872269b90acfdbb925550e4d78/docs/privacy.md
+
+![小M把数据库账本和主密钥分别装进备份盒，旁边保留人工异常处理台](../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-03.png)
+
+查账可能带回该账户相应时段全部收支，包括与PerPay无关的交易、对方信息和备注。专用收款账号、备份与主密钥分别保存，因而属于这个架构的实际使用条件。我们会把它看作个人站点的收款与对账工作台，而不是已经替业务承担了资金、售后和权限管理的支付平台。
+
+想理解通知类工具的另一种依赖链，可对照本站的短信转发分析：https://blog.mushroom.cv/blog/sms-forwarding-esp32-ml307-local-notification-guide/
+
+## 常见问题
+
+### PerPay需要手机一直挂机吗？
+
+不需要手机端监听程序，但服务器仍要运行定时查账与通知任务。还需具备已上线应用及账务明细查询权限，不能只上传一个收款码就完成自动确认。
+
+### 能自动退款，也能免去业务端验签吗？
+
+不能。项目不直接执行退款转账；原生回调仍要求业务端验签、校验订单，并实现去重与幂等履约。退款登记和真实退钱是不同动作。
+
+### 95项测试通过，是否意味着可以直接生产收款？
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张图会分别聚焦：金额槽位与账号、时间证据；回调验签与重复履约拦截；账本和主密钥分开备份及人工异常处理。统一用红帽白点、米白菌柄的小M，保持纯白底和大量留白。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import hashlib
+p=Path('src/content/blog/perpay-alipay-static-code-reconciliation-boundaries.md')
+print('article_sha256',hashlib.sha256(p.read_bytes()).hexdigest())
+for p in [Path('assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations'),*[Path(f'src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-{i:02d}.png') for i in range(1,4)]]:
+ print(str(p), 'EXISTS' if p.exists() else 'available')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+article_sha256 726ec23c29d141973ab5010324534477aa58e18a2ec3d18cea917668564c4c46
+assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations available
+src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png available
+src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-02.png available
+src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-03.png available
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张图已分别生成，场景和短标签检查通过。现在保存原图、复制到指定的 `fig-01/02/03.png`，并核对尺寸、文件一致性和文章未改动。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import shutil, hashlib, struct
+base=Path('/Users/jason/Dev/mycelium/blog')
+folder=base/'assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations'
+folder.mkdir(parents=True,exist_ok=True)
+sources=[
+('/Users/jason/.codex/generated_images/01a246fa-1169-7081-84c6-68a3ebbbcc72/exec-5a6246dd-18c5-469a-b1d9-9a3af6cc1963.png','01-order-slots-evidence.png'),
+('/Users/jason/.codex/generated_images/01a246fa-1169-7081-84c6-68a3ebbbcc72/exec-72c8cc98-952b-4c5b-a58e-9af317d012ca.png','02-signed-envelope-deduplication.png'),
+('/Users/jason/.codex/generated_images/01a246fa-1169-7081-84c6-68a3ebbbcc72/exec-35fa5494-cec0-407b-9047-9105a6cf8594.png','03-separated-backups-exceptions.png')]
+for i,(source,name) in enumerate(sources,1):
+ original=folder/name
+ target=base/f'src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-{i:02d}.png'
+ assert not original.exists() and not target.exists(), 'Refusing to overwrite existing asset'
+ shutil.copy2(source,original)
+ shutil.copy2(original,target)
+ data=original.read_bytes()
+ assert data[:8]==b'\\x89PNG\\r\\n\\x1a\\n'
+ w,h=struct.unpack('>II',data[16:24])
+ assert hashlib.sha256(data).digest()==hashlib.sha256(target.read_bytes()).digest()
+ print(f'{i}: {w}x{h}, 16:9={w*9==h*16}, copies identical, {len(data)} bytes')
+ print(original)
+ print(target)
+p=base/'src/content/blog/perpay-alipay-static-code-reconciliation-boundaries.md'
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='726ec23c29d141973ab5010324534477aa58e18a2ec3d18cea917668564c4c46'
+print('Article unchanged; exactly three original PNGs saved.')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 27ms:
+1: 1672x941, 16:9=False, copies identical, 1233207 bytes
+/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/01-order-slots-evidence.png
+/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png
+2: 1672x941, 16:9=False, copies identical, 1163205 bytes
+/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/02-signed-envelope-deduplication.png
+/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-02.png
+3: 1672x941, 16:9=False, copies identical, 1151343 bytes
+/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/03-separated-backups-exceptions.png
+/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-03.png
+Article unchanged; exactly three original PNGs saved.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已用内置生图生成三张并完成复制。原生尺寸为 1672×941，约 16:9。文章、代码和 Git 未改动。
+
+| 场景 | 原图 | 指定副本 |
+|---|---|---|
+| 金额分拣与证据 | [01 原图](/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/01-order-slots-evidence.png) | [fig-01](/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png) |
+| 验签与去重 | [02 原图](/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/02-signed-envelope-deduplication.png) | [fig-02](/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-02.png) |
+| 分开备份与人工异常 | [03 原图](/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/03-separated-backups-exceptions.png) | [fig-03](/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-03.png) |
+hook: Stop
+hook: Stop Completed
+tokens used
+44,208
+已用内置生图生成三张并完成复制。原生尺寸为 1672×941，约 16:9。文章、代码和 Git 未改动。
+
+| 场景 | 原图 | 指定副本 |
+|---|---|---|
+| 金额分拣与证据 | [01 原图](/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/01-order-slots-evidence.png) | [fig-01](/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-01.png) |
+| 验签与去重 | [02 原图](/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/02-signed-envelope-deduplication.png) | [fig-02](/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-02.png) |
+| 分开备份与人工异常 | [03 原图](/Users/jason/Dev/mycelium/blog/assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/03-separated-backups-exceptions.png) | [fig-03](/Users/jason/Dev/mycelium/blog/src/assets/images/perpay-alipay-static-code-reconciliation-boundaries-fig-03.png) |
