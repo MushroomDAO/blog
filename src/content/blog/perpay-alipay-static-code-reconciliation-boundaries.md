@@ -10,6 +10,7 @@ updatedDate: "2026-12-05"
 category: "Tech-News"
 tags: ["PerPay", "支付宝", "开源", "自托管", "支付系统"]
 heroImage: "../../assets/images/perpay-alipay-static-code-reconciliation-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-05T16:19:08Z"
 ---
 
 > **一句话结论**：PerPay让个人开发者用支付宝静态收款码接入自动对账与签名回调，省掉手机挂机监听；仍须取得账务查询权限，并由业务端负责验签、幂等履约和异常退款处理。
