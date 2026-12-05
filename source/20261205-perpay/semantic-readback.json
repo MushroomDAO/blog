@@ -1,0 +1,38 @@
+[
+  {
+    "id": "9b5871e71ca5d736febdb60a4089a7c065c9fc7533a60336",
+    "metadata": {
+      "article_id": "perpay-alipay-static-code-reconciliation-boundaries",
+      "content_hash": "7cec13069cb709b8",
+      "excerpt": "PerPay：支付宝静态码收款，自动对账仍有门槛 PerPay把个人支付宝静态收款码、金额分配、服务端查账和签名回调串成自部署流程，无需手机端挂机监听。我们固定源码版本，在隔离数据库中运行订单、流水、对账与通知测试，核查实际能力。它仍需要已上线且有账务明细查询权限的应用，金额异常、履约去重和退款处理需要业务方接手；多网站管理也不等于管理员权限隔离。 PerPay 支付宝 开源 自托管 支付系统 PerPay怎样知道是哪一笔订单？ 免商户签约，是否意味着没有接入门槛？ 95项本地测试能证明什么？ 为什么回调成功还需要业务端去重？ 自部署的数据边界在哪里？ ",
+      "language": "zh",
+      "tags": [
+        "PerPay",
+        "支付宝",
+        "开源",
+        "自托管",
+        "支付系统"
+      ],
+      "title": "PerPay：支付宝静态码收款，自动对账仍有门槛",
+      "url": "/blog/perpay-alipay-static-code-reconciliation-boundaries/"
+    }
+  },
+  {
+    "id": "a26ee78b4e11a073d73d2789295b98730281404d3ce9af83",
+    "metadata": {
+      "article_id": "perpay-alipay-static-code-reconciliation-boundaries",
+      "content_hash": "3da0231888045775",
+      "excerpt": "PerPay: Static Alipay QR Codes, Reconciliation Boundaries PerPay links static Alipay QR codes to orders with amount matching and signed callbacks. We test 95 local cases and explain permissions and payment limits. PerPay 支付宝 开源 自托管 支付系统 How does PerPay identify a payment? Does av",
+      "language": "en",
+      "tags": [
+        "PerPay",
+        "支付宝",
+        "开源",
+        "自托管",
+        "支付系统"
+      ],
+      "title": "PerPay: Static Alipay QR Codes, Reconciliation Boundaries",
+      "url": "/blog/perpay-alipay-static-code-reconciliation-boundaries/"
+    }
+  }
+]

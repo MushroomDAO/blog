@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "perpay-alipay-static-code-reconciliation-boundaries",
+    "query": "PerPay 支付宝 静态码 对账",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "perpay-alipay-static-code-reconciliation-boundaries",
+          "title": "PerPay：支付宝静态码收款，自动对账仍有门槛",
+          "url": "/blog/perpay-alipay-static-code-reconciliation-boundaries/",
+          "language": "zh",
+          "excerpt": "PerPay：支付宝静态码收款，自动对账仍有门槛 PerPay把个人支付宝静态收款码、金额分配、服务端查账和签名回调串成自部署流程，无需手机端挂机监听。我们固定源码版本，在隔离数据库中运行订单、流水、对账与通知测试，核查实际能力。它仍需要已上线且有账务明细查询权限的应用，金额异常、履约去重和退款处理需要业务方接手；多网站管理也不等于管理员权限隔离。 PerPay 支付宝 开源 自托管 支付系统 PerPay怎样知道是哪一笔订单？ 免商户签约，是否意味着没有接入门槛？ 95项本地测试能证明什么？ 为什么回调成功还需要业务端去重？ 自部署的数据边界在哪里？ ",
+          "score": 0.7571013
+        },
+        {
+          "article_id": "crypto-stablecoin-cross-border-payment-systematic-analysis",
+          "title": "比 Stripe 便宜 80%：稳定币正在系统性重写跨境支付的成本结构",
+          "url": "/blog/crypto-stablecoin-cross-border-payment-systematic-analysis/",
+          "language": "zh",
+          "excerpt": "比 Stripe 便宜 80%：稳定币正在系统性重写跨境支付的成本结构 跨境支付的综合费率高达 5.5%–6.6%，根源是 SWIFT 代理行模式的多层中介。本文系统分析 2025–2026 年加密支付的最新进展——稳定币交易额超 18 万亿美元、Solana 百毫秒最终性、Stripe USDC 集成、GENIUS/MiCA 双轨监管合规路径，以及加密旅游消费者 3 倍生命周期价值的实证数据，揭示从出入金摩擦到退单机制缺失的结构性阻碍，并绘制 2026 年后系统性融合的三阶段路径图。 稳定币 跨境支付 Stripe USDC Solana SWIFT ",
+          "score": 0.5370891
+        },
+        {
+          "article_id": "deepseek-chat-demo-static-frontend-api-storage-guide",
+          "title": "DeepSeek chat-demo：纯静态聊天，API与数据边界要分清",
+          "url": "/blog/deepseek-chat-demo-static-frontend-api-storage-guide/",
+          "language": "zh",
+          "excerpt": "DeepSeek chat-demo：纯静态聊天，API与数据边界要分清 DeepSeek官方chat-demo可作为静态网站部署，也可下载发行包在浏览器中打开，无需自建应用服务器。本文核对前端实现、API协议、密钥和会话存储、附件上传以及ZIP导入导出的边界，记录本地构建、类型检查和模拟流式回复验证，说明个人使用与团队共享时该如何选择架构，避免把零应用后端误当成离线推理或免费API。 DeepSeek 静态网站 聊天应用 React 本地存储 “纯静态”具体省掉了什么？ 怎么运行，是否只有一个HTML？ 为什么换一个API地址不一定就能用？ 密钥和聊天",
+          "score": 0.50985074
+        },
+        {
+          "article_id": "pinme-ipfs-deploy-cli-mac-review",
+          "title": "PinMe 实测：一条命令部署到 IPFS，全栈模板却悄悄落到 Cloudflare Worker",
+          "url": "/blog/pinme-ipfs-deploy-cli-mac-review/",
+          "language": "zh",
+          "excerpt": "PinMe 实测：一条命令部署到 IPFS，全栈模板却悄悄落到 Cloudflare Worker PinMe 是 glitternetwork 的零配置部署 CLI，3742 星、MIT 协议，最近一次提交在 2026-09-12。本机用 npx 实测：`pinme --version` 输出 2.0.12、`pinme upload` 在未登录时正确拒绝。但自定义域名绑定要 USD 钱包余额，全栈 `pinme create/save` 实际部署的是 Cloudflare Worker + D1，并非纯去中心化基础设施；package.json 里还",
+          "score": 0.5085109
+        },
+        {
+          "article_id": "parallelhue-speculative-decoding-token-provenance-visualizer",
+          "title": "ParallelHue 拆解：一个证据对不上就拒绝上色的投机解码可视化工具",
+          "url": "/blog/parallelhue-speculative-decoding-token-provenance-visualizer/",
+          "language": "zh",
+          "excerpt": "ParallelHue 拆解：一个证据对不上就拒绝上色的投机解码可视化工具 hikarioyama/ParallelHue（MIT，35 star，零运行时依赖）把本地大模型的多路并发流式输出画进终端，只有调度器和反分词器的遥测跟 SSE 逐字节对得上，才按验证步上色。真正的 exact 模式只支持 vLLM 0.26.x，靠 7 个内部方法挂钩实现，官方的有效证据只有一次 16 路 GLM 运行（16,384 个 token）。我们在 Mac mini 上跑通了 72 个测试，用模拟服务器确认了它在证据不足时会失败或降级，另外发现：只要模型名里带 qw",
+          "score": 0.5082385
+        },
+        {
+          "article_id": "jarvis-py-local-voice-assistant-privacy-teardown",
+          "title": "jarvis-py 拆解：标着「离线」的 Python 语音助手，联网时默认把录音明文发给 Google",
+          "url": "/blog/jarvis-py-local-voice-assistant-privacy-teardown/",
+          "language": "zh",
+          "excerpt": "jarvis-py 拆解：标着「离线」的 Python 语音助手，联网时默认把录音明文发给 Google Shaan-alpha/jarvis-py 是一个 6 star、MIT 协议的 Python 桌面语音助手：openWakeWord 唤醒、Ollama phi3、fastembed 记忆、三层路由。我们读完代码并在 Mac mini 上实测：269 个测试全过，但联网时语音默认经明文 HTTP 发给 Google，唤醒阈值 0.3 下 18 条近音干扰句有 11 条误唤醒，文档 RAG 的 0.6 阈值让 6 个真问题一个都没注入。 语音助手 本",
+          "score": 0.50743794
+        },
+        {
+          "article_id": "airaccount-contract-v0-17-2-beta3-release",
+          "title": "AirAccount 合约 v0.17.2-beta.3：把地基打扎实，为主网做准备",
+          "url": "/blog/airaccount-contract-v0-17-2-beta3-release/",
+          "language": "zh",
+          "excerpt": "AirAccount 合约 v0.17.2-beta.3：把地基打扎实，为主网做准备 beta.3 不加新功能，只做一件事：把代码底座整理干净。链上版本自检、消除重复逻辑、错误信息更友好、安全防护更严、测试覆盖更全——679 条 Forge 测试，零失败。这是一个团队认真对待未来的信号。 AirAccount SmartContract WebAuthn Passkey 无密码登录 智能钱包 开源 Sepolia AirAccount 是什么 beta.3 做了什么 合约现在会\"自报家门\"了 一个\"必须保持同步\"的注释，被彻底消灭了 报错信息从\"天书\"变",
+          "score": 0.5051264
+        },
+        {
+          "article_id": "vitalik-paranoid-ai-zkapi-tor",
+          "title": "Vitalik’s Paranoid AI: zkAPI, Tor and Local Rewriting",
+          "url": "/blog/vitalik-paranoid-ai-zkapi-tor/",
+          "language": "en",
+          "excerpt": "Vitalik’s Paranoid AI: zkAPI, Tor and Local Rewriting A source-based review of Vitalik’s paranoid AI stack: zkAPI payments, Tor isolation, local rewriting, cover traffic, deployment blockers and engineering checks. Vitalik Buterin zkAPI Tor AI隐私 本地LLM What does the stack actually",
+          "score": 0.5049886
+        },
+        {
+          "article_id": "gh-copilot-code-review-cli",
+          "title": "亲测可用！用 GitHub CLI 一键呼叫 Copilot Code Review",
+          "url": "/blog/gh-copilot-code-review-cli/",
+          "language": "zh",
+          "excerpt": "亲测可用！用 GitHub CLI 一键呼叫 Copilot Code Review GitHub CLI v2.88.0 新功能实测：在终端直接邀请 Copilot 审查 PR，无需跳转浏览器，附隐私风险提示 github copilot cli code-review developer-tools 核心能力 如何使用 免费吗？ 隐私警告（必读） 能用其他 AI CLI 吗？ 额外优化：大型团队福音 总结",
+          "score": 0.49732417
+        },
+        {
+          "article_id": "alibaba-open-code-review-agent-deterministic-hybrid-llm",
+          "title": "alibaba-open-code-review-agent-deterministic-hybrid-llm",
+          "url": "/blog/alibaba-open-code-review-agent-deterministic-hybrid-llm/",
+          "language": "en",
+          "excerpt": "alibaba-open-code-review-agent-deterministic-hybrid-llm alibaba/open-code-review, ⭐20,233, Apache-2.0, Go, released 2026-05-18. Alibaba Group's internal AI code review assistant, open-sourced after 2 years serving tens of thousands of developers and finding millions of defects. C",
+          "score": 0.49683082
+        }
+      ]
+    }
+  }
+]
