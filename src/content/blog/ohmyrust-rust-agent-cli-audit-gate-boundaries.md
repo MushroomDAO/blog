@@ -10,6 +10,7 @@ updatedDate: "2026-12-06"
 category: "Tech-News"
 tags: ["ohmyrust", "Rust", "agent skills", "AI编程", "Clippy"]
 heroImage: "../../assets/images/ohmyrust-rust-agent-cli-audit-gate-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-06T08:10:15Z"
 ---
 
 > **一句话结论**：ohmyrust把Rust工程规范做成Agent技能和可执行检查工具，适合整理构建、lint与测试流程；但“零依赖”只描述Node脚本，扫描满分和总状态pass也不能替代逐项验证。
