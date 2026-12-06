@@ -1,0 +1,43 @@
+✅ Access token obtained
+ℹ️  已群发列表读不到（freepublish: 48001 api unauthorized rid: 6b14bc5f-7b54152e-04e03691）
+   草稿箱只反映「还没发的」：发布后草稿会被手工删掉，所以
+   「草稿箱里没有」不等于「没发过」。已发的靠本地发布记录 + MemPalace 兜底。
+账本：blog 1072 篇 + 公众号草稿箱 1 条 + 本地发布记录 1055 条 + MemPalace 5004 抽屉
+
+── 查：https://github.com/Robbyant/lingbot-map
+   ❌ [BLOG  ] LingBot开源模型地图：9个仓库、海外复用与上手路线
+      一手源相同: robbyant/lingbot-map
+   ❌ [发过 2026-11-05] LingBot开源地图：9个仓库如何选
+      一手源相同: robbyant/lingbot-map
+
+── 查：LingBot-Map
+   ❌ [BLOG  ] LingBot开源模型地图：9个仓库、海外复用与上手路线
+      正文出现实体名「lingbot-map」
+   ⚠️  [发过 ] drafts-map
+      标题相似度 33%
+   ❌ [发过 2026-11-05] LingBot开源地图：9个仓库如何选
+      正文出现实体名「lingbot-map」
+   ❌ [知识库] # 我认为这件事值得关注。LingBot-Map是蚂蚁灵波科技开  **Summary**: 我认为这件事值得关注。Li
+      正文出现实体名「lingbot-map」
+
+── 查：https://github.com/Robbyant/lingbot-world-v2
+   ❌ [BLOG  ] LingBot开源模型地图：9个仓库、海外复用与上手路线
+      一手源相同: robbyant/lingbot-world-v2
+   ❌ [发过 2026-11-05] LingBot开源地图：9个仓库如何选
+      一手源相同: robbyant/lingbot-world-v2
+
+── 查：LingBot-World
+   ❌ [BLOG  ] LingBot开源模型地图：9个仓库、海外复用与上手路线
+      正文出现实体名「lingbot-world」
+   ❌ [发过 2026-11-05] LingBot开源地图：9个仓库如何选
+      正文出现实体名「lingbot-world」
+   ❌ [知识库] # 我认为这件事值得关注。LingBot-Map是蚂蚁灵波科技开  **Summary**: 我认为这件事值得关注。Li
+      正文出现实体名「lingbot-world」
+
+```dedup-result
+{"duplicate":true,"localLedgersRead":true,"wechatError":""}
+```
+查到重复或疑似重复 —— 先人工确认再决定写不写。
+注意：
+  · 公众号/发过记录有、blog 没有 ＝ 上次 blog 那步失败了，应该补发 blog 而不是重写。
+  · 几本账不一致本身就是信号，说明上次的发布流程中途断了，先把断的那段补上。

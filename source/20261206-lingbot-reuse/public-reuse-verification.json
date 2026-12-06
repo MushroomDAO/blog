@@ -1,0 +1,116 @@
+{
+  "checkedAt": "2026-12-06T01:38:14.520604+00:00",
+  "blogStatus": 200,
+  "blogUrl": "https://blog.mushroom.cv/blog/lingbot-open-model-family-repositories-ecosystem-review/",
+  "title": "LingBot开源模型地图：9个仓库、海外复用与上手路线",
+  "images": [
+    {
+      "url": "https://blog.mushroom.cv/_astro/lingbot-open-model-family-repositories-ecosystem-review-banner.CUtsDKl4.jpg",
+      "status": 200
+    },
+    {
+      "url": "https://blog.mushroom.cv/_astro/lingbot-open-model-family-repositories-ecosystem-review-banner.CUtsDKl4_Z13kgg5.webp",
+      "status": 200
+    },
+    {
+      "url": "https://blog.mushroom.cv/_astro/lingbot-open-model-family-repositories-ecosystem-review-fig-01.DJsRwwpZ_1HXxqv.webp",
+      "status": 200
+    },
+    {
+      "url": "https://blog.mushroom.cv/_astro/lingbot-open-model-family-repositories-ecosystem-review-fig-02.D3IHVt1H_Zot65W.webp",
+      "status": 200
+    },
+    {
+      "url": "https://blog.mushroom.cv/_astro/lingbot-open-model-family-repositories-ecosystem-review-fig-03.BxhKRL6A_Z297avh.webp",
+      "status": 200
+    }
+  ],
+  "sitemapListed": true,
+  "firstPageRank": 114,
+  "ordering": "Existing Nov5article; retain historical dates, not republished or reordered.",
+  "semanticVerified": true,
+  "semanticResponse": {
+    "results": [
+      {
+        "article_id": "lingbot-open-model-family-repositories-ecosystem-review",
+        "title": "LingBot开源模型地图：9个仓库、海外复用与上手路线",
+        "url": "/blog/lingbot-open-model-family-repositories-ecosystem-review/",
+        "language": "zh",
+        "excerpt": "LingBot开源模型地图：9个仓库、海外复用与上手路线 LingBot是灵波科技覆盖视觉、深度、三维重建、VLA、视频动作与世界生成的模型家族。本文逐一介绍9个仓库，核对斯坦福OpenWAM、FastOPD、LeRobot和timm的复用证据，澄清35.3%到51.2%的评测含义与World2.0非商业许可，并报告本机CPU加载VisionSmall权重的结果和部署边界。 LingBot 具身智能 机器人 世界模型 开源模型 先看完整地图：七类能力，九个仓库 视觉、深度与地图：先解决“看到了什么” VLA 与 VA：动作策略和未来预测有什么区别？ Wo",
+        "score": 0.71641874
+      },
+      {
+        "article_id": "lieflat-charts-agent-skill-data-visualization",
+        "title": "Lieflat Charts 实测：一套遵循 Agent Skills 格式的数据可视化 skill，但\"开源\"这个词用错了",
+        "url": "/blog/lieflat-charts-agent-skill-data-visualization/",
+        "language": "zh",
+        "excerpt": "Lieflat Charts 实测：一套遵循 Agent Skills 格式的数据可视化 skill，但\"开源\"这个词用错了 实测 Agent Skills 生态里的数据可视化 skill Lieflat Charts（moxt.ai 出品，兼容 Claude Code/Codex）：装上后用本站今天的真实采集数据（forage 雷达）跑出一张 Tick Rows 图，记录选型过程和产出。GitHub 4633 star，但作者在 X 上说\"我开源的\"其实不准确——License 是 PolyForm Noncommercial 1.0.0，只允许学习、",
+        "score": 0.6310201
+      },
+      {
+        "article_id": "openmaple-local-managed-agent-platform-guide",
+        "title": "本地就能跑的 Agent 平台：OpenMaple 自托管 managed-agent 控制面入门",
+        "url": "/blog/openmaple-local-managed-agent-platform-guide/",
+        "language": "zh",
+        "excerpt": "本地就能跑的 Agent 平台：OpenMaple 自托管 managed-agent 控制面入门 OpenMaple（Apache-2.0 开源）是一个能在本地一键跑起来的 managed-agent 控制面：它把内部 Agent 平台常见的能力拆成一套资源模型——Agent、Environment、Session、Vault、Runtime Pool、Sandbox Pool、Event Log，外加 SDK / CLI / REST API。一条 setup-local-docker.sh 起 Web(8080)、API(27951)、MySQL、",
+        "score": 0.6018803
+      },
+      {
+        "article_id": "gemma-4-released--a-new-benchmark-for-local-open-source-mode",
+        "title": "Gemma 4 发布：本地开源模型的新标杆",
+        "url": "/blog/gemma-4-released--a-new-benchmark-for-local-open-source-mode/",
+        "language": "zh",
+        "excerpt": "Gemma 4 发布：本地开源模型的新标杆 Google DeepMind 发布 Gemma 4，支持原生多模态、256K 长文本、Agent 友好，开源模型也能媲美闭源旗舰 gemma gemini llm open-source ai-agent 四档规模，全场景覆盖 技术特性有点炸 性能表现 上手体验 值得试试",
+        "score": 0.6017395
+      },
+      {
+        "article_id": "kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora",
+        "title": "Kev：Jared Palmer 开源本地决策模型，一次前向传播回答多个问题",
+        "url": "/blog/kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora/",
+        "language": "zh",
+        "excerpt": "Kev：Jared Palmer 开源本地决策模型，一次前向传播回答多个问题 Apache-2.0，LoRA + 块因果掩码，文档编码一次、多个问题并发出概率分布，不生成文字。4B 版 OOD 准确率 0.790，比 Jev 低 6~7 个点，上限 8192 token，本地 Mac 可跑。 decision-model local-ai qwen lora classification open-source 核心设计：一次编码，多路分支 三种问题类型 四个模型变体 训练细节 不足之处（文档已明写，不是挖出来的） 本地运行 横向对比 怎么看这件事",
+        "score": 0.59722984
+      },
+      {
+        "article_id": "tencent-hunyuanmt-hy-mt15-translation-model",
+        "title": "王炸：440MB 翻译模型打赢 Qwen3-32B，腾讯 HunyuanMT 开源了",
+        "url": "/blog/tencent-hunyuanmt-hy-mt15-translation-model/",
+        "language": "zh",
+        "excerpt": "王炸：440MB 翻译模型打赢 Qwen3-32B，腾讯 HunyuanMT 开源了 腾讯开源 HunyuanMT（Hy-MT 1.5），通过 AngelSlim 压缩后仅 440MB，在 FLORES-200 XCOMET 翻译质量评测中超过 Qwen3-32B（65GB）。支持 33 种语言，可完全离线运行在手机上，专业翻译能力碾压通用大模型。 腾讯 HunyuanMT 翻译模型 开源 AngelSlim 多语言 本地部署 模型压缩 这件事有多炸 两件事，一起放出来 1. HunyuanMT（Hy-MT 1.5）— 翻译模型本体 2. AngelSl",
+        "score": 0.59719193
+      },
+      {
+        "article_id": "lingchat-ai-galgame-emotion-desktop-pet-tauri",
+        "title": "LingChat：沉浸式 AI 恋爱游戏伴侣，18 类情绪识别 + 截屏感知 + Live2D，Tauri 2 + Vue 3",
+        "url": "/blog/lingchat-ai-galgame-emotion-desktop-pet-tauri/",
+        "language": "zh",
+        "excerpt": "LingChat：沉浸式 AI 恋爱游戏伴侣，18 类情绪识别 + 截屏感知 + Live2D，Tauri 2 + Vue 3 SlimeBoyOwO/LingChat，AGPL-3.0，Rust，2,255 stars。沉浸式 AI 恋爱游戏（Galgame）聊天软件：自训练 18 类情绪识别模型、截屏感知主动评论、Live2D 角色服装切换、VITS 语音合成（GPU 约 1 秒）、多角色剧情脚本 + 好感系统、番茄计时 / 日程管理。架构：Tauri 2 Rust 后端 + Vue 3 前端 + PixiJS Live2D 渲染。API 驱动，默认",
+        "score": 0.59632075
+      },
+      {
+        "article_id": "llm-dock-docker-compose-local-llm-dashboard",
+        "title": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板",
+        "url": "/blog/llm-dock-docker-compose-local-llm-dashboard/",
+        "language": "zh",
+        "excerpt": "本地跑了七八个模型服务，端口和参数全靠记？LLM-Dock 用 Docker Compose 给你一块面板 LLM-Dock 是一个管理本地 LLM 推理服务的 Web 面板：自动扫描 HuggingFace 缓存发现模型，llama.cpp 跑 GGUF、vLLM 跑 safetensors，3300-3400 端口段自动分配，一键起停，自动注册进 Open WebUI，还能在面板里直接跑 llama-bench 并把结果存库对比。前提是 Linux + NVIDIA。 本地推理 Docker llama.cpp vLLM 运维 开源 Open Web",
+        "score": 0.5887668
+      },
+      {
+        "article_id": "tradingagents-multi-agent-llm-financial-trading-framework",
+        "title": "TradingAgents：把交易公司搬进 AI——96k Stars 的多 Agent 金融交易框架",
+        "url": "/blog/tradingagents-multi-agent-llm-financial-trading-framework/",
+        "language": "zh",
+        "excerpt": "TradingAgents：把交易公司搬进 AI——96k Stars 的多 Agent 金融交易框架 TauricResearch 开源的多 Agent LLM 量化交易框架，96k+ stars，Apache 2.0。用 LangGraph 构建 7 种专职角色：基本面/情绪/新闻/技术分析师 + 多空研究员 + 交易员 + 风控/投资组合经理。支持 OpenAI/Claude/Gemini/DeepSeek/Kimi/Qwen/GLM/Ollama 等全系列 LLM，覆盖美股/港股/A股/加密货币，附 arXiv 论文 2412.20138。 多A",
+        "score": 0.58568954
+      },
+      {
+        "article_id": "lilbot-agent-local-coding-trial",
+        "title": "LilBot-agent 试用手记：用 Python 把本地 AI 塞进一个全屏驾驶舱",
+        "url": "/blog/lilbot-agent-local-coding-trial/",
+        "language": "zh",
+        "excerpt": "LilBot-agent 试用手记：用 Python 把本地 AI 塞进一个全屏驾驶舱 LilBot-agent 是纯 Python 开源本地编码 Agent，Windows 优先，原生适配 DeepSeek 等 OpenAI 兼容模型，内置全屏 TUI 驾驶舱、多子代理/Team 协作、五层权限沙箱、持久化记忆、MCP 外部工具对接，153 Stars，本文从开发者试用视角逐层拆解。 本地Agent AI编程 DeepSeek MCP Python 多智能体 Windows 开源工具 为什么会有 LilBot-agent？ 快速安装与第一次启动（Win",
+        "score": 0.58386534
+      }
+    ]
+  }
+}

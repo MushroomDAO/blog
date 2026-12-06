@@ -1,0 +1,52 @@
+{
+  "construction": {
+    "status": "Author experiment verified, not production or measurement validation",
+    "author": "Pedro Enrique Pérez González",
+    "project": "Pic on Site Lab",
+    "source": "https://www.linkedin.com/posts/pedro-enrique-p%C3%A9rez-gonz%C3%A1lez-1980119a_lab-realitycapture-computervision-activity-7483130751434182656-E3MH",
+    "retrieval": "Public author post fetched via Jina Reader after web open failed; full response retained in private task folder only",
+    "findings": [
+      "Pump-room point cloud reconstructed from ordinary phone-video frames.",
+      "Author explicitly has not compared accuracy against conventional laser scanning.",
+      "Their current compute setup cannot process videos longer than2minutes. This is the experiment configuration, not a universal LingBot-Map limit.",
+      "Potential revisit, contextual documentation and comparisons described as possibilities, not proven deployed customer outcomes.",
+      "Geographic identification Spain not independently verified in this pass; Spanish-language post/URL alone does not prove nationality or company location."
+    ]
+  },
+  "realtime": {
+    "status": "Author-reported measurement, not reproduced by us",
+    "source": "https://kaarelkaarelson.com/lingbot/",
+    "repository": "https://github.com/kaarelkaarelson/lingbot-world-v2-realtime",
+    "author": "Kaarel Kaarelson",
+    "settings": {
+      "model": "LingBot-World2.0 1.3B",
+      "gpu": "single RTX5090",
+      "resolution": "832x464",
+      "denoisingSteps": 4,
+      "framesPerChunk": 16,
+      "warmup": "steady state after warmup",
+      "secondsPerChunk": 0.98,
+      "framesPerSecond": 16.1
+    },
+    "interpretation": "Throughput is16frames divided by generation+decode time per chunk, not input-to-photon latency. Do not conflate with AMD stage demo, first-frame latency, or all single GPUs."
+  },
+  "nvidia": {
+    "status": "Upstream integration and attribution verified, not universal standard designation",
+    "sources": [
+      "https://github.com/NVIDIA/flashdreams",
+      "https://github.com/NVIDIA/flashdreams/blob/main/THIRD-PARTY-NOTICES",
+      "https://github.com/NVIDIA/flashdreams/actions/runs/29109229230"
+    ],
+    "interpretation": "NVIDIA-owned repository includes LingBot integrations. Thirdparty notice names integrations_v2/lingbot/impl and retains separate upstream licensing; integration does not establish an industry reference standard."
+  },
+  "amd": {
+    "status": "Project-account IFA2026claim has public mirror; AMD original recording/test configuration not independently retrieved",
+    "source": "https://x.com/robbyant_brain/status/2096139745135137111",
+    "mirror": "https://www.teapawt.org/jiangbonadia",
+    "interpretation": "Do not claim independently reproduced performance or use RTX5090results as AMDdemo results."
+  },
+  "academia": {
+    "status": "Existing article documents specific OpenWAM/FastOPD/LeRobot/timm reuse with model-version distinctions; does not establish World2as universal academic benchmark"
+  },
+  "reviewScope": "Existing blog reuse; no article rewrite, new benchmark, model download/inference or production construction evaluation. New claim review stored in KB and source record."
+}

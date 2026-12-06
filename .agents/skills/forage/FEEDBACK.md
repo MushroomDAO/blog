@@ -1681,3 +1681,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-06 — Postiz重复素材复用
 - 复用postiz-agentic-social-media-scheduling-open-source，公开文章/5图片/sitemap/列表/语义搜索核验，未改日期或重部署。旧公众号ID不在当前1条远程草稿箱，draft/get40007，已发布列表48001；保留旧凭证标记recorded，不重复创建。KB复用原项目记录并补当前核验。
+
+## 2026-12-06 — LingBot生态素材复用与案例限定
+- 复用lingbot-open-model-family-repositories-ecosystem-review，公开文章/5图片/sitemap/列表/语义核验，未重写或重部署。新案例入KB：Pic on Site作者确认工地泵房重建实验，但未对标激光精度、其当前配置不能处理>2分钟视频；KaarelKaarelson16.1FPS是RTX5090、832x464、4步预热后作者成绩；NVIDIA FlashDreams集成不等于通用标准，AMD原演示配置未独立核验。旧公众号ID查询40007、远程1稿无匹配、已发布48001无权限，标记recorded不重建。
