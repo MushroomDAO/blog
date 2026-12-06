@@ -1684,3 +1684,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-06 — LingBot生态素材复用与案例限定
 - 复用lingbot-open-model-family-repositories-ecosystem-review，公开文章/5图片/sitemap/列表/语义核验，未重写或重部署。新案例入KB：Pic on Site作者确认工地泵房重建实验，但未对标激光精度、其当前配置不能处理>2分钟视频；KaarelKaarelson16.1FPS是RTX5090、832x464、4步预热后作者成绩；NVIDIA FlashDreams集成不等于通用标准，AMD原演示配置未独立核验。旧公众号ID查询40007、远程1稿无匹配、已发布48001无权限，标记recorded不重建。
+
+## 2026-12-06 — ohmyrust audit/gate边界
+- https://blog.mushroom.cv/blog/ohmyrust-rust-agent-cli-audit-gate-boundaries/；agnogad/ohmyrust MIT0.1.0，Node运行零包依赖≠Rust工具链零安装。原测试16通过1失败（生成示例缺license，cargo-deny阻断），另7隔离场景；行文本扫描漏掉换行unwrap，gate顶层pass可含degraded。无缓存提速、真实迁移、AI代码质量对照或GUI测试。公众号远程完整核验media_id：prCUE631thH1cmNLi42prEzMm4wVBwPt08I0KlKxtkMne8l-KogvBGpfU3niGPCQ。

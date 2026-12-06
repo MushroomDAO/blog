@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "ohmyrust-rust-agent-cli-audit-gate-boundaries",
+    "query": "ohmyrust Rust 工程检查",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "ohmyrust-rust-agent-cli-audit-gate-boundaries",
+          "title": "ohmyrust：Rust工程检查，满分不等于验证完成",
+          "url": "/blog/ohmyrust-rust-agent-cli-audit-gate-boundaries/",
+          "language": "zh",
+          "excerpt": "ohmyrust：Rust工程检查，满分不等于验证完成 ohmyrust把Rust技能与Node命令行工具放在一起，帮AI助手建立诊断、初始化、静态扫描和交付检查流程。我们固定源码，运行原测试与隔离样例，核对零依赖含义、换行unwrap漏检及degraded总状态边界。它能组织工程纪律，但仍依赖Rust工具链和外部检查器，不能把扫描满分当成类型安全证明。 ohmyrust Rust agent skills AI编程 Clippy ohmyrust解决的是哪一层问题？ 零依赖，为什么还需要安装其他工具？ 本机原测试为什么是16通过、1失败？ 为什么aud",
+          "score": 0.6847856
+        },
+        {
+          "article_id": "rust-anything-record-replay-rust-migration-guide",
+          "title": "rust-anything: Record, Replay and Verify a Rust Rewrite",
+          "url": "/blog/rust-anything-record-replay-rust-migration-guide/",
+          "language": "en",
+          "excerpt": "rust-anything: Record, Replay and Verify a Rust Rewrite An engineering guide to rust-anything: recorded behavior, Rust bridges, replay gates, batch costs, shadow execution, and the limits of a passing migration. Rust 代码迁移 MCP 差分测试 开发工具 What does the tool actually write? The engin",
+          "score": 0.5386642
+        },
+        {
+          "article_id": "pi-rust-agent-runtime",
+          "title": "pi-rust: A Rust Coding Agent You Can Embed and Test",
+          "url": "/blog/pi-rust-agent-runtime/",
+          "language": "en",
+          "excerpt": "pi-rust: A Rust Coding Agent You Can Embed and Test Review pi-rust v0.10.0: embeddable Rust agents, Mac installation, native plugins, durable sessions, remote mode, and a verified local tool-call smoke test. pi-rust Rust AI Agent 开发工具 本地测试 What makes the architecture useful? How ",
+          "score": 0.53160447
+        },
+        {
+          "article_id": "adk-rust-zavora-ai-rust-agent-framework-43-crates-modular",
+          "title": "ADK-Rust：43 个 crate 拆开来用，社区复刻的 Rust Agent 运行时",
+          "url": "/blog/adk-rust-zavora-ai-rust-agent-framework-43-crates-modular/",
+          "language": "zh",
+          "excerpt": "ADK-Rust：43 个 crate 拆开来用，社区复刻的 Rust Agent 运行时 zavora-ai 社区维护的 ADK-Rust v2.2.0——不是 Google 官方项目，但把 Agent 运行时拆成 43 个可独立发布的 crate，按需引用。Type-safe、全异步、568 μs agent loop 开销，支持 Gemini/OpenAI/Anthropic/Ollama，含 graph 工作流、durable resume、realtime 语音、adk-skill 解析。本文做一次工程拆解。 rust agent-runtim",
+          "score": 0.520655
+        },
+        {
+          "article_id": "ra-jit-blaze-rust-live-builds",
+          "title": "ra-jit Is Now blaze: Rust Builds and Live Patching",
+          "url": "/blog/ra-jit-blaze-rust-live-builds/",
+          "language": "en",
+          "excerpt": "ra-jit Is Now blaze: Rust Builds and Live Patching ra-jit is now blaze. We audit warm Rust build benchmarks, memory costs, live patching limits and platform support, with a functional smoke test on an M4 Mac. Rust ra-jit blaze 编译器 热更新 开发工具 How does blaze reduce edit time? What do",
+          "score": 0.5187038
+        },
+        {
+          "article_id": "orion-core-rust-agent-harness-local-llm-teardown",
+          "title": "orion-core 实测：3 星 Rust 库给本地小模型补上 Agent 循环，工具调用靠文本约定，中文 token 少估一半多",
+          "url": "/blog/orion-core-rust-agent-harness-local-llm-teardown/",
+          "language": "zh",
+          "excerpt": "orion-core 实测：3 星 Rust 库给本地小模型补上 Agent 循环，工具调用靠文本约定，中文 token 少估一半多 orion-core 是从桌面应用 OrionPod 拆出的 Rust Agent harness（MIT，3 star，crates.io 下载 74 次）：提供工具调用循环、按整轮裁剪的上下文预算、10 种聊天模板和 15 种流式事件，但不带工具、沙箱、记忆和 MCP，现成后端只有一个 OpenAI 兼容 HTTP 客户端。我们在 M4 Mac mini 上接 mlx_lm.server + Qwen2.5-1.5B ",
+          "score": 0.513768
+        },
+        {
+          "article_id": "ondine-rust-mermaid-compiler",
+          "title": "Ondine：Rust 重写 Mermaid，速度之外先看布局与体积口径",
+          "url": "/blog/ondine-rust-mermaid-compiler/",
+          "language": "zh",
+          "excerpt": "Ondine：Rust 重写 Mermaid，速度之外先看布局与体积口径 Ondine 用 Rust 把 Mermaid 文本编译为 SVG，可在构建时替文档网站完成解析与布局。本文定位仓库，拆解极小挂载代码与 WASM 编译器的区别，核对 33 类图、612 个向量的官方性能报告，解释热调用、冷启动和布局质量的不同问题，并给出 Markdown、Vite 与 Node 接入及迁移验收方法。 Ondine Mermaid Rust SVG Developer Tools Rust 重写，究竟换掉哪一段？ 210 字节，为什么不是完整 Mermaid 的替",
+          "score": 0.51227206
+        },
+        {
+          "article_id": "makepad-relax-rust-jit-live-compilation",
+          "title": "Makepad Relax: Rust JIT, Live Patches and Real Limits",
+          "url": "/blog/makepad-relax-rust-jit-live-compilation/",
+          "language": "en",
+          "excerpt": "Makepad Relax: Rust JIT, Live Patches and Real Limits Inspect Makepad Relax's Rust JIT, lazy compilation, hot patches, borrow-check timing and bootstrap requirements, with a local fixture and benchmark limits. Rust Makepad JIT Compiler Hot Reload Which part of the toolchain does ",
+          "score": 0.50969493
+        },
+        {
+          "article_id": "pagesift-rust-crawler",
+          "title": "PageSift: A Rust Crawler for AI, Beyond the Headlines",
+          "url": "/blog/pagesift-rust-crawler/",
+          "language": "en",
+          "excerpt": "PageSift: A Rust Crawler for AI, Beyond the Headlines PageSift offers Rust crawling and content extraction for AI. We audit benchmark denominators, SDK versions and deployment, with a Python smoke test on a Mac. PageSift Rust 爬虫 数据提取 RAG 开源工具 Where does PageSift fit? Why bounded ",
+          "score": 0.50483966
+        },
+        {
+          "article_id": "minimind-64m-llm-training-from-scratch-guide",
+          "title": "MiniMind 64M: Learn LLM Training From Scratch",
+          "url": "/blog/minimind-64m-llm-training-from-scratch-guide/",
+          "language": "en",
+          "excerpt": "MiniMind 64M: Learn LLM Training From Scratch Explore MiniMind's 64M training pipeline, model architecture, cost caveats and local random-weight checks, with a practical learning and validation workflow. MiniMind 小语言模型 预训练 SFT PyTorch 开源 What does “1/2700 of GPT-3” compare? Which",
+          "score": 0.50442654
+        }
+      ]
+    }
+  }
+]
