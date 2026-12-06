@@ -1,0 +1,6 @@
+{
+  "exitCode": 4,
+  "generatedLicenseField": false,
+  "unlicensedDiagnostic": true,
+  "manifest": "[package]\nname = \"fixture\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n# Pin a concrete commit rev from anomalyco/rune dev branch before building.\n[dependencies]\n# rune = { git = \"https://github.com/anomalyco/rune\", rev = \"<pin-dev-commit>\" }\n# rune-kit = { git = \"https://github.com/anomalyco/rune\", rev = \"<pin-dev-commit>\" }\n\n# Copy into Cargo.toml (or [workspace.lints] in a workspace)\n\n[lints.rust]\nunsafe_code = \"warn\"\nmissing_debug_implementations = \"warn\"\n\n[lints.clippy]\n# Safety & explicitness\nundocumented_unsafe_blocks = \"deny\"\nallow_attributes_without_reason = \"deny\"\n\n# No panics in production paths (tests exempted via clippy.toml)\nunwrap_used = \"deny\"\nexpect_used = \"deny\"\npanic = \"deny\"\n\n# Prevent silent lossy casts\ncast_possible_truncation = \"warn\"\ncast_sign_loss = \"warn\"\ncast_lossless = \"warn\"\n\n# Readability, async safety & hygiene\nawait_holding_lock = \"deny\"\nlarge_futures = \"warn\"\nfn_params_excessive_bools = \"deny\"\ndbg_macro = \"deny\"\ntodo = \"warn\"\n"
+}

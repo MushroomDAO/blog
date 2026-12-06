@@ -1,0 +1,106 @@
+
+> ohmyrust@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ SKILL.md exists, stays under 500 lines, and has valid frontmatter (0.777292ms)
+✔ all referenced Tier-3 files and assets exist (0.398292ms)
+✔ doctor detects Rust project, missing lints, and RUSTC_WRAPPER conflicts (396.430459ms)
+✔ init scaffolds clippy.toml, deny.toml, justfile, linker, and [lints] idempotently (3.349875ms)
+✔ gate fails cleanly with exit_code 2 when Cargo.toml is missing (0.27475ms)
+✔ audit catches production unwrap and undocumented unsafe while allowing #[cfg(test)] (1.169917ms)
+✔ init supports workspace [workspace.lints] and --ci github (1.3765ms)
+✔ scaffold creates a complete cli project with .ohmyrust/project.json and clean audit (1.934834ms)
+✔ audit flags SILENT_ERROR_DROP, UNPINNED_GIT_DEP, and TOKIO_FULL_IN_LIB (0.86475ms)
+✔ clean reports target size accurately in dry-run (45.287416ms)
+✔ ohmyrust.mjs dispatcher prints help and bin/install.js supports --dry-run (88.0035ms)
+✔ audit flags PROD_PANIC_MACRO and respects justified waivers in .ohmyrust/project.json (1.045667ms)
+✔ scaffolded cli and lib Rust files pass rustfmt --check (60.88425ms)
+✔ audit resets #[cfg(test)] scope after test block/use and ignores comments/strings (0.636709ms)
+✔ audit inspects workspace member Cargo.toml and --strict fails on warnings (1.3655ms)
+✔ scaffold rejects path traversal and init rejects invalid linker/ci (0.314709ms)
+✖ gate passes end-to-end on a real zero-dep binary Rust crate (no doctest crash) (4177.236208ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4839.041667
+
+✖ failing tests:
+
+test at test/doctor.test.mjs:371:1
+✖ gate passes end-to-end on a real zero-dep binary Rust crate (no doctest crash) (4177.236208ms)
+  AssertionError [ERR_ASSERTION]: {
+    "status": "fail",
+    "exit_code": 2,
+    "score": 100,
+    "cwd": "/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/ohmyrust-e2e-kIAofg/e2e-bin",
+    "gates": [
+      {
+        "name": "static_audit",
+        "status": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "fmt",
+        "command": "cargo fmt --check",
+        "status": "pass",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 65,
+        "output": ""
+      },
+      {
+        "name": "clippy",
+        "command": "cargo clippy --all-targets --all-features -- -D warnings",
+        "status": "pass",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 1261,
+        "output": ""
+      },
+      {
+        "name": "test",
+        "command": "cargo test",
+        "status": "pass",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 1254,
+        "output": ""
+      },
+      {
+        "name": "deny",
+        "command": "cargo deny check",
+        "status": "fail",
+        "exit_code": 4,
+        "timed_out": false,
+        "duration_ms": 1524,
+        "output": "exception\",\n   │    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ unmatched license allowance\n\nwarning[license-not-encountered]: license was not encountered\n   ┌─ /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/ohmyrust-e2e-kIAofg/e2e-bin/deny.toml:14:4\n   │\n14 │   \"BSD-2-Clause\",\n   │    ━━━━━━━━━━━━ unmatched license allowance\n\nwarning[license-not-encountered]: license was not encountered\n   ┌─ /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/ohmyrust-e2e-kIAofg/e2e-bin/deny.toml:15:4\n   │\n15 │   \"BSD-3-Clause\",\n   │    ━━━━━━━━━━━━ unmatched license allowance\n\nwarning[license-not-encountered]: license was not encountered\n   ┌─ /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/ohmyrust-e2e-kIAofg/e2e-bin/deny.toml:16:4\n   │\n16 │   \"ISC\",\n   │    ━━━ unmatched license allowance\n\nwarning[license-not-encountered]: license was not encountered\n   ┌─ /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/ohmyrust-e2e-kIAofg/e2e-bin/deny.toml:11:4\n   │\n11 │   \"MIT\",\n   │    ━━━ unmatched license allowance\n\nwarning[license-not-encountered]: license was not encountered\n   ┌─ /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/ohmyrust-e2e-kIAofg/e2e-bin/deny.toml:17:4\n   │\n17 │   \"Unicode-3.0\",\n   │    ━━━━━━━━━━━ unmatched license allowance\n\nwarning[license-not-encountered]: license was not encountered\n   ┌─ /private/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/ohmyrust-e2e-kIAofg/e2e-bin/deny.toml:18:4\n   │\n18 │   \"Zlib\",\n   │    ━━━━ unmatched license allowance"
+      },
+      {
+        "name": "machete",
+        "status": "degraded",
+        "reason": "cargo-machete not installed"
+      }
+    ]
+  }
+  
+  'fail' !== 'pass'
+  
+      at TestContext.<anonymous> (file:///private/tmp/ohmyrust-20261206/test/doctor.test.mjs:378:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'fail',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

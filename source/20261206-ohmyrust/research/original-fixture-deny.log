@@ -1,0 +1,64 @@
+advisories ok, bans ok, licenses FAILED, sources ok
+warning[no-license-field]: license expression was not specified in manifest for crate 'fixture = 0.1.0'
+ ├ fixture v0.1.0
+
+warning[unlicensed]: a valid license expression could not be retrieved for the crate
+  ┌─ path+file:///private<temporary-original-fixture>/fixture#0.1.0-synthesized.toml:2:9
+  │
+2 │ name = "fixture"
+  │         ━━━━━━━
+  │
+  ├ fixture v0.1.0 (*)
+
+error[unlicensed]: fixture = 0.1.0 is unlicensed
+ ├ fixture v0.1.0 (*)
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:12:4
+   │
+12 │   "Apache-2.0",
+   │    ━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:13:4
+   │
+13 │   "Apache-2.0 WITH LLVM-exception",
+   │    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:14:4
+   │
+14 │   "BSD-2-Clause",
+   │    ━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:15:4
+   │
+15 │   "BSD-3-Clause",
+   │    ━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:16:4
+   │
+16 │   "ISC",
+   │    ━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:11:4
+   │
+11 │   "MIT",
+   │    ━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:17:4
+   │
+17 │   "Unicode-3.0",
+   │    ━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /private<temporary-original-fixture>/fixture/deny.toml:18:4
+   │
+18 │   "Zlib",
+   │    ━━━━ unmatched license allowance
+
+mbx[savings]: swept up 11.2 GiB logical so far. the broom is content-addressed.

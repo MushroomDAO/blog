@@ -1,0 +1,16 @@
+advisories ok, bans ok, licenses FAILED, sources ok
+warning[no-license-field]: license expression was not specified in manifest for crate 'local_fixture = 0.1.0'
+ ├ local_fixture v0.1.0
+
+warning[unlicensed]: a valid license expression could not be retrieved for the crate
+  ┌─ path+file:///private<temporary-fixture>/fixture#local_fixture@0.1.0-synthesized.toml:2:9
+  │
+2 │ name = "local_fixture"
+  │         ━━━━━━━━━━━━━
+  │
+  ├ local_fixture v0.1.0 (*)
+
+error[unlicensed]: local_fixture = 0.1.0 is unlicensed
+ ├ local_fixture v0.1.0 (*)
+
+mbx[savings]: 11.2 GiB logical of build debris binned so far. cargo clean remains unemployed.

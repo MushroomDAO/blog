@@ -1,0 +1,373 @@
+[
+  {
+    "scenario": "real_cargo_gate_zero_crate_dependencies",
+    "result": {
+      "exitCode": 2,
+      "report": {
+        "status": "fail",
+        "exit_code": 2,
+        "score": 100,
+        "cwd": "<temporary-fixture>/fixture",
+        "gates": [
+          {
+            "name": "static_audit",
+            "status": "pass",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "name": "fmt",
+            "command": "cargo fmt --check",
+            "status": "pass",
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 56,
+            "output": ""
+          },
+          {
+            "name": "clippy",
+            "command": "cargo clippy --all-targets --all-features -- -D warnings",
+            "status": "pass",
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 168,
+            "output": ""
+          },
+          {
+            "name": "test",
+            "command": "cargo test",
+            "status": "pass",
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 366,
+            "output": ""
+          },
+          {
+            "name": "deny",
+            "command": "cargo deny check",
+            "status": "fail",
+            "exit_code": 4,
+            "timed_out": false,
+            "duration_ms": 1075,
+            "output": "warning[no-license-field]: license expression was not specified in manifest for crate 'local_fixture = 0.1.0'\n ├ local_fixture v0.1.0\n\nwarning[unlicensed]: a valid license expression could not be retrieved for the crate\n  ┌─ path+file:///private<temporary-fixture>/fixture#local_fixture@0.1.0-synthesized.toml:2:9\n  │\n2 │ name = \"local_fixture\"\n  │         ━━━━━━━━━━━━━\n  │\n  ├ local_fixture v0.1.0 (*)\n\nerror[unlicensed]: local_fixture = 0.1.0 is unlicensed\n ├ local_fixture v0.1.0 (*)"
+          },
+          {
+            "name": "machete",
+            "status": "degraded",
+            "reason": "cargo-machete not installed"
+          }
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "scenario": "controlled_optional_tool_unavailability",
+    "result": {
+      "exitCode": 0,
+      "report": {
+        "status": "pass",
+        "exit_code": 0,
+        "score": 100,
+        "cwd": "<temporary-fixture>/fixture",
+        "gates": [
+          {
+            "name": "static_audit",
+            "status": "pass",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "name": "fmt",
+            "command": "cargo fmt --check",
+            "status": "pass",
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 478,
+            "output": ""
+          },
+          {
+            "name": "clippy",
+            "command": "cargo clippy --all-targets --all-features -- -D warnings",
+            "status": "pass",
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 220,
+            "output": ""
+          },
+          {
+            "name": "test",
+            "command": "cargo test",
+            "status": "pass",
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 670,
+            "output": ""
+          },
+          {
+            "name": "deny",
+            "status": "degraded",
+            "reason": "cargo-deny not installed"
+          },
+          {
+            "name": "machete",
+            "status": "degraded",
+            "reason": "cargo-machete not installed"
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    "method": "PATH shim only rejects cargo deny/machete/nextest; fmt/clippy/test use realcargo. This proves aggregator semantics, not completeauditavailability."
+  },
+  {
+    "scenario": "project_only_skill_install",
+    "exitCode": 0,
+    "skillWritten": true,
+    "output": "Installed ohmyrust skill -> <temporary-fixture>/install-project/.agents/skills/ohmyrust\n"
+  },
+  {
+    "scenario": "multiline_unwrap_audit_miss",
+    "result": {
+      "exitCode": 0,
+      "report": {
+        "status": "pass",
+        "exit_code": 0,
+        "score": 100,
+        "cwd": "<temporary-fixture>/fixture",
+        "files_scanned": 1,
+        "errors": 0,
+        "warnings": 0,
+        "waived_count": 0,
+        "findings": []
+      },
+      "stderr": ""
+    },
+    "actualCargoCheckExit": 0,
+    "rustSource": "pub fn demo() -> u8 {\n    None::<u8>.unwrap\n    ()\n}\n",
+    "interpretation": "Audit misses line-broken production unwrap; actualcargo check acceptsvalidsyntax. Functionnotexecuted,not a securityexploit or fullfalse-negative survey."
+  },
+  {
+    "scenario": "single_line_unwrap_detected",
+    "result": {
+      "exitCode": 2,
+      "report": {
+        "status": "fail",
+        "exit_code": 2,
+        "score": 85,
+        "cwd": "<temporary-fixture>/fixture",
+        "files_scanned": 1,
+        "errors": 1,
+        "warnings": 0,
+        "waived_count": 0,
+        "findings": [
+          {
+            "rule": "PROD_UNWRAP",
+            "severity": "error",
+            "file": "src/lib.rs",
+            "line": 2,
+            "message": "Avoid .unwrap()/.expect() in production code; propagate with ? or handle explicitly."
+          }
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "scenario": "environment_config_wrapper_conflict",
+    "result": {
+      "exitCode": 2,
+      "report": {
+        "status": "issues",
+        "exit_code": 2,
+        "core": {
+          "rustc": {
+            "installed": true,
+            "version": "rustc 1.98.1 (48a229cea 2026-09-01)"
+          },
+          "cargo": {
+            "installed": true,
+            "version": "cargo 1.98.1 (797e8a9bc 2026-08-05)"
+          },
+          "rustfmt": {
+            "installed": true,
+            "version": "rustfmt 1.9.0-stable (48a229ceae 2026-09-01)"
+          },
+          "clippy": {
+            "installed": true,
+            "version": "clippy 0.1.98 (48a229ceae 2026-09-01)"
+          }
+        },
+        "tooling": {
+          "build_and_cache": {
+            "kache": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_gc": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_steward": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_hakari": {
+              "installed": false,
+              "version": null
+            },
+            "sccache": {
+              "installed": false,
+              "version": null
+            },
+            "mold": {
+              "installed": false,
+              "version": null
+            },
+            "lld": {
+              "installed": false,
+              "version": null
+            }
+          },
+          "fast_iteration": {
+            "blaze": {
+              "installed": false,
+              "version": null
+            },
+            "relax": {
+              "installed": false,
+              "version": null
+            },
+            "bacon": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_nextest": {
+              "installed": false,
+              "version": null
+            },
+            "just": {
+              "installed": false,
+              "version": null
+            }
+          },
+          "quality_and_security": {
+            "cargo_deny": {
+              "installed": true,
+              "version": "cargo-deny 0.20.2"
+            },
+            "cargo_audit": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_machete": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_llvm_cov": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_mutants": {
+              "installed": false,
+              "version": null
+            },
+            "cargo_semver_checks": {
+              "installed": false,
+              "version": null
+            }
+          },
+          "porting": {
+            "rust_anything": {
+              "installed": false,
+              "version": null
+            },
+            "fast_anything": {
+              "installed": false,
+              "version": null
+            }
+          }
+        },
+        "project": {
+          "cwd": "<temporary-fixture>/fixture",
+          "is_rust_project": true,
+          "is_workspace": false,
+          "tokio_full_in_lib": false,
+          "has_cargo_lock": true,
+          "has_rust_toolchain": false,
+          "has_clippy_toml": false,
+          "has_lints_section": false,
+          "has_deny_toml": true,
+          "has_justfile": false,
+          "ci_cache": null,
+          "project_memory": null,
+          "rustc_wrappers": [
+            {
+              "source": "env:RUSTC_WRAPPER",
+              "value": "kache"
+            },
+            {
+              "source": "project:.cargo/config.toml",
+              "value": "sccache"
+            }
+          ],
+          "rustc_wrapper_conflict": true
+        },
+        "blocking": [
+          "Multiple RUSTC_WRAPPER tools configured (env:RUSTC_WRAPPER=kache, project:.cargo/config.toml=sccache). Keep only one."
+        ],
+        "degraded": [
+          "build_and_cache.kache",
+          "build_and_cache.cargo_gc",
+          "build_and_cache.cargo_steward",
+          "build_and_cache.cargo_hakari",
+          "build_and_cache.sccache",
+          "build_and_cache.mold",
+          "build_and_cache.lld",
+          "fast_iteration.blaze",
+          "fast_iteration.relax",
+          "fast_iteration.bacon",
+          "fast_iteration.cargo_nextest",
+          "fast_iteration.just",
+          "quality_and_security.cargo_audit",
+          "quality_and_security.cargo_machete",
+          "quality_and_security.cargo_llvm_cov",
+          "quality_and_security.cargo_mutants",
+          "quality_and_security.cargo_semver_checks",
+          "porting.rust_anything",
+          "porting.fast_anything"
+        ],
+        "recommendations": [
+          "Add clippy.toml (assets/clippy.toml) for BeautifulRust rules.",
+          "Add [lints] section (assets/lints.toml) to Cargo.toml."
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "scenario": "generated_rust_project_has_external_crates",
+    "result": {
+      "exitCode": 0,
+      "report": {
+        "status": "ok",
+        "exit_code": 0,
+        "kind": "lib",
+        "name": "scaffold-demo",
+        "path": "<temporary-fixture>/scaffold-demo",
+        "dry_run": false,
+        "files": [
+          "clippy.toml",
+          "deny.toml",
+          "justfile",
+          ".gitignore",
+          ".ohmyrust/project.json",
+          "Cargo.toml",
+          "src/lib.rs"
+        ]
+      },
+      "stderr": ""
+    },
+    "manifest": "[package]\nname = \"scaffold-demo\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\nthiserror = \"2\"\n\n# Copy into Cargo.toml (or [workspace.lints] in a workspace)\n\n[lints.rust]\nunsafe_code = \"warn\"\nmissing_debug_implementations = \"warn\"\n\n[lints.clippy]\n# Safety & explicitness\nundocumented_unsafe_blocks = \"deny\"\nallow_attributes_without_reason = \"deny\"\n\n# No panics in production paths (tests exempted via clippy.toml)\nunwrap_used = \"deny\"\nexpect_used = \"deny\"\npanic = \"deny\"\n\n# Prevent silent lossy casts\ncast_possible_truncation = \"warn\"\ncast_sign_loss = \"warn\"\ncast_lossless = \"warn\"\n\n# Readability, async safety & hygiene\nawait_holding_lock = \"deny\"\nlarge_futures = \"warn\"\nfn_params_excessive_bools = \"deny\"\ndbg_macro = \"deny\"\ntodo = \"warn\"\n"
+  }
+]
