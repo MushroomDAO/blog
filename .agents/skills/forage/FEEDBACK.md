@@ -1678,3 +1678,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-05 — PerPay static-code reconciliation
 - https://blog.mushroom.cv/blog/perpay-alipay-static-code-reconciliation-boundaries/；Mashiro0619/PerPay MIT。金额分配+服务端查账+签名回调，免手机监听仍需已上线应用与账务查询权限。95原测试通过（Node26，项目推荐Node24未验证）；无真实收款或生产审计。退款仅登记外部结果，多站点不是管理员隔离。公众号完整正文远程核验：prCUE631thH1cmNLi42prP__darNGOxpj0bP22P4-fH8Rm8KkFsZknm2czcsumK2。
+
+## 2026-12-06 — Postiz重复素材复用
+- 复用postiz-agentic-social-media-scheduling-open-source，公开文章/5图片/sitemap/列表/语义搜索核验，未改日期或重部署。旧公众号ID不在当前1条远程草稿箱，draft/get40007，已发布列表48001；保留旧凭证标记recorded，不重复创建。KB复用原项目记录并补当前核验。
