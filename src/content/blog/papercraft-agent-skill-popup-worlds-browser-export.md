@@ -10,6 +10,7 @@ updatedDate: "2026-12-07"
 category: "Tech-News"
 tags: ["Papercraft", "agent skills", "Three.js", "AI编程", "开源"]
 heroImage: "../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-banner.jpg"
+lastPublishedAt: "2026-12-07T03:47:53Z"
 ---
 
 > **一句话结论**：Papercraft把立体纸艺的造型、材质、动作与导出方法做成Agent技能和可运行模板，适合制作纸艺风格网页、场景与动画；安装后仍需围绕自己的题材编写场景并检查结果。
