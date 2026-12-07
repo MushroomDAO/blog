@@ -10,6 +10,7 @@ updatedDate: "2026-12-07"
 category: "Tech-News"
 tags: ["Research Loop", "agent skills", "AI研究", "开源", "证据核验"]
 heroImage: "../../assets/images/research-loop-skills-evidence-record-checker-review-banner.jpg"
+lastPublishedAt: "2026-12-07T01:12:50Z"
 ---
 
 > **一句话结论**：Research Loop Skills帮助AI助手把研究问题、来源、检查结果和不确定性留成可交接的记录；它提供研究方法和格式检查，结论是否成立仍要回到原始证据。
