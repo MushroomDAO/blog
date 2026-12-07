@@ -1,0 +1,41 @@
+3D template: day, dusk, night
+  ok   builds in three moods with no page error
+  ok   the hero's cards do not cut into each other
+  ok   overview: every look gate passes (storybook)
+  ok   mood-dusk: every look gate passes (dusk)
+  ok   mood-night: every look gate passes (night)
+3D template: a vertical frame
+  ok   9:16 renders at 1080x1920 with no page error  (1080, 1920)
+  ok   the hero's cards do not cut into each other at 9:16
+the other pages
+  ok   structures sampler builds with no page error
+  ok   2D template builds with no page error
+video: which step, which colour, on both paths
+  ok   fast path: two clips encode
+  ok   fast path: the frames came the expected way  2 of 2 clips through WebCodecs
+  ok   fast path, clip a: every frame is its own step  15 frames, steps [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  ok   fast path, clip a: greys and colours are the ones drawn  worst grey off by 1.0, worst colour by 2.0 (limits 5, 8)
+  ok   fast path, clip b: every frame is its own step  12 frames, steps [7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2]
+  ok   fast path, clip b: greys and colours are the ones drawn  worst grey off by 1.0, worst colour by 2.0 (limits 5, 8)
+  ok   PNG path: two clips encode
+  ok   PNG path: the frames came the expected way  0 of 2 clips through WebCodecs
+  ok   PNG path, clip a: every frame is its own step  15 frames, steps [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  ok   PNG path, clip a: greys and colours are the ones drawn  worst grey off by 1.0, worst colour by 1.0 (limits 5, 8)
+  ok   PNG path, clip b: every frame is its own step  12 frames, steps [7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2]
+  ok   PNG path, clip b: greys and colours are the ones drawn  worst grey off by 1.0, worst colour by 1.0 (limits 5, 8)
+a film: light over time, lamps, lit panes, an image card with its own back, stills at a film time
+  ok   the film page builds, plays and turns to night with no page error
+  ok   H.mixMood turns the day to night  mean luma 182 -> 48, ground rgb [220. 204. 167.] -> [35. 44. 78.]
+  ok   the glow mask of the image card lights up at night  pane luma 157 by day, 237 at night, the card round it 36
+  ok   the lamps come on as the light turns  near bush / far bush luma 1.00 by day, 1.68 at night
+  ok   the image card shows its own back art from behind, the right way round  front [200.  22.   5.], back [ 0.  0. 29.], its stripe on the left [147.  86.  41.]
+  ok   a light set from a cue plays
+  ok   restart() puts the starting light back  mean luma 48 after the cue, 182 in the still taken after it (day 182)
+  ok   a time= still is the frame the video has at that time  mean difference 0.85 levels (limit 4)
+sound
+  ok   the template's opening renders with its paper sounds
+  ok   paper alone is audible and keeps the kit's quiet level  peak -24.5 dBFS (expected -60 to -6)
+  ok   the same clip mixes with a music file
+  ok   the mix sits at -16 LUFS and does not clip  -16.0 LUFS, peak -14.0 dBFS
+  ok   --loop leaves the music unfaded at the end  last quarter second -30.2 dB faded, -18.1 dB with --loop
+browser: 34/34 checks passed

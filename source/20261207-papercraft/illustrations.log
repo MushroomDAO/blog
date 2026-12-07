@@ -1,0 +1,807 @@
+Reading additional input from stdin...
+2026-12-07T03:44:06.952935Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T03:44:06.952964Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T03:44:06.952968Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T03:44:06.952972Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a24e9a-0712-7d93-a1b6-4188b097f530
+--------
+user
+Use $mycelium-mushroom-illustrations 读取 src/content/blog/papercraft-agent-skill-popup-worlds-browser-export.md，只生成3张独立16:9纯白手绘小M正文图：1小M把有印花与厚度的纸片沿铰链折成立体小屋，体现层叠与柔和阴影；2小M组合纸艺工具、舞台与自己创作的场景，分清可复用库/固定harness/作品内容，避免画成旧传送带模板；3小M用同一条时间尺对齐横屏、竖屏和视频胶片，表达固定时间与多画幅输出。小M按技能参考，不要拼图，不要banner。每张完成后复制到 src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-01.png、fig-02.png、fig-03.png。原图另存 assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/。完成复制后结束，不修改文章，不发布或提交。
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 技能读取文章和小M参考，逐张生成并检查三张图，再把每张的原图和正文副本保存到指定位置。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/papercraft-agent-skill-popup-worlds-browser-export.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Papercraft：把纸艺风格做成可运行的网页和动画"
+titleEn: "Papercraft: Pop-Up Worlds, Templates and Browser Export"
+description: "Papercraft把纸张厚度、折叠铰链、层叠印刷、光照和移轴镜头整理为Agent技能，并附带浏览器模板与视频导出脚本。本文固定源码，实跑十七项基础测试、二十八项抠图检查和三十四项Chrome渲染检查，说明安装指令、场景创作与导出依赖的区别。画廊方向图、真实运行模板和未经测试的引擎移植建议需分开看。"
+descriptionEn: "Papercraft packages a pop-up paper style, browser templates and video capture tools. We run original tests and separate built scenes from generated concept art."
+wechatTitle: "Papercraft：立体纸艺网页与动画"
+wechatDigest: "实跑纸艺模板、抠图与视频导出，看看一个技能怎样把折纸视觉变成可运行场景。"
+pubDate: "2026-12-07"
+updatedDate: "2026-12-07"
+category: "Tech-News"
+tags: ["Papercraft", "agent skills", "Three.js", "AI编程", "开源"]
+heroImage: "../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-banner.jpg"
+---
+
+> **一句话结论**：Papercraft把立体纸艺的造型、材质、动作与导出方法做成Agent技能和可运行模板，适合制作纸艺风格网页、场景与动画；安装后仍需围绕自己的题材编写场景并检查结果。
+
+## Papercraft到底能做什么？
+
+Papercraft让编程助手制作像立体书一样展开的网页、游戏场景和动画。项目为 `xikhar/papercraft`，MIT许可，技能元数据版本0.7.0；本次核对固定提交 `30e9aaff8aa244e2237f3ea8921952dcd2e8cda8`，日期为2026年12月7日。
+
+完整仓库：https://github.com/xikhar/papercraft
+
+它的画面由印在厚纸上的平面零件组成：树木可以由交叉纸片构成立体感，房屋可以折成盒体，物件从折线处弹起。柔和阴影、纸边厚度、层叠色块和浅景深镜头，共同让浏览器场景接近拍摄纸模型的效果。
+
+源码明确把用途放在屏幕上的纸艺视觉。它不提供真实折纸教学、可打印裁切图样，也不是论文或文档处理工具。素材中换行的作者主页与 `/papercraft` 应合并为上面的完整仓库地址。
+
+## 为什么它不只是一句“画成纸艺风”？
+
+项目同时提供视觉规则、构造函数、固定模板、参考图和检查脚本。技能要求Agent把题材拆成可切、可折、可叠放的零件，再决定印刷纹理、光照、镜头和运动方式。
+
+比如树的体积来自纸片交叉，屋顶来自折面，而不是把普通圆柱和立方体简单染成棕色。纸面需要适当厚度与切边，前景和远景需要不同清晰度；印花也会分层，避免所有细节都像贴在单一平面上的一张图片。
+
+![小M把印花纸片沿折线立起，用厚度、叠层和柔和阴影组成纸艺小屋](../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-01.png)
+
+这套方法允许从不同主题出发：灯塔小镇、雪地村落、火星基地或品牌落地页都能用同一类纸构造表达。具体世界的内容仍由创作者和Agent设计，画廊不是拿来整套复制的素材菜单。
+
+## 一键安装，会装好哪些东西？
+
+README提供的指令就是：
+
+```bash
+npx skills add xikhar/papercraft
+```
+
+它用于把技能与配套资源接到支持Agent Skills的编程助手。Skills CLI文档也将 `add` 描述为下载和配置技能的入口。本轮检查了安装说明，没有向当前用户的全局技能目录执行安装，也没有实测所有客户端的自动加载。
+
+安装说明：https://www.skills.sh/docs/cli
+
+技能包中的文件与真正运行画面所需的环境，要分别准备：
+
+| 层次 | 包里提供什么 | 使用者还需要什么 |
+|---|---|---|
+| Agent技能 | SKILL.md与按需阅读的参考文档 | 能加载技能、编写代码的客户端与模型 |
+| 浏览器画面 | 3D与2D模板、纸艺库、示例场景 | HTTP服务与浏览器；3D模板默认从CDN加载Three.js |
+| 辅助脚本 | 抠图、画面测量、捕获与导出脚本 | Python及相应依赖 |
+| 视频成品 | 固定时钟捕获、编码与音频混合流程 | Playwright、Chrome、ffmpeg等环境 |
+
+因此，运行这条安装命令不等于已经生成一款新游戏，也不等于视频工具链全部就绪。另一方面，生成式图片工具是可选路径；源码允许用代码绘制纸面，只有用户要求时才引入图片生成。
+
+## 怎样从模板变成自己的作品？
+
+浏览器实现可以按三层理解：`assets/lib/`负责纸面、折页、动作与声音；harness负责渲染器、镜头、光照、输入和时钟；`scene.js`则定义当前作品的主题、构件和编排。
+
+3D模板使用Three.js，默认HTML将依赖固定到 `three@0.187.0` 的CDN地址；2D模板使用Canvas。模板可以通过本地HTTP服务打开，3D还提供纸构造类型的展示页。默认依赖CDN这一点，也说明“本机运行”与“完全离线”需要分开确认。
+
+![小M将纸艺零件、舞台装置和自己设计的场景组合起来，保持底层工具与作品内容分开](../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-02.png)
+
+我更看重它把创作意图变成可调的代码：纸片沿哪条线站起、摄像机怎样移动、夜晚哪些窗户发光，都有明确的控制位置。它给Agent提供了较完整的起点，后续质量仍取决于场景设计和反复查看实际画面。
+
+## 本机实际跑通了什么？
+
+Mycelium Protocol在隔离克隆和临时Python环境中运行原始测试，没有修改上游代码。环境为macOS ARM64、Node.js26.10.0、Python3.12.15、Chrome158.0.8127.108、Playwright1.65.3与ffmpeg9.0.2。独立的浏览器探测显示ANGLE Metal的Apple M4渲染器。
+
+| 原始测试入口 | 本轮结果 | 检查内容 |
+|---|---|---|
+| tests/unit.mjs | 17项通过 | 不依赖图形引擎的运动、形状、声音等基础逻辑 |
+| tests/cutouts.py | 28/28通过 | 已知图样的抠图、透明边缘、命名和错误处理 |
+| tests/browser.py | 34/34通过 | 真实Chrome页面、尺寸、光照、视频帧与音频导出 |
+
+浏览器检查包含白天、黄昏和夜晚的画面门槛、角色纸片相交检查、1080×1920竖屏、2D模板与构造展示页。视频部分分别走WebCodecs和PNG帧路径，核对帧数、步进和颜色；还检查了影片的昼夜变化、重新开始后的光照恢复，以及指定时刻静帧与视频帧的一致性。
+
+声音检查验证了纸张音效可导出、与音乐文件混合、音量门槛和循环末尾处理。它们是脚本化的输出检查，我们没有进行主观听感评审，也没有测量宣传中的编码速度。
+
+这些结果证明固定模板和所覆盖的输出流程在本机可运行。本轮没有让AI从零创作一款新游戏，没有用实体手机测试，也没有比较不同Agent生成作品的质量。
+
+## 同一个世界怎样输出横屏、竖屏和视频？
+
+`capture.py`根据固定时钟推进场景，再输出静帧或视频。它提供16:9、9:16、方形和4K等尺寸选项，另有安全区、音频与循环参数。镜头和布局还需要配合作品内容检查，不能仅靠改变分辨率保证每种画幅都好看。
+
+![小M用同一条时间尺对齐横屏、竖屏与视频胶片，强调相同场景的可重复捕获](../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-03.png)
+
+本轮实测覆盖了1080×1920竖屏和多个较小尺寸的视频测试，不代表所有分辨率、所有设备都已经验证。实际做短视频时，可先检查一个静帧，再确认时间轴、字幕安全区和音频，最后导出完整片段。
+
+## 画廊效果图和可运行模板，如何分辨？
+
+仓库说明，主画廊的五个世界来自作者的源游戏；`gallery/range/`下另外16张是生成的设计方向图，不是对应场景已经完成代码构建的证明。纸艺UI图可以帮助确定视觉方向，不能据此认定库里有一整套同样的交互组件。
+
+本文封面采用仓库自带的 `autumn-farmland.jpg`，不是本轮生成的新作品。我们另外查看了本机模板的实际渲染，两者在研究记录中分别保存了来源。
+
+Godot、Unity、Unreal和Blender也出现在文档中，但 `references/engines.md` 明确标为未经测试的移植建议，浏览器才是其主要实现路径。本轮没有运行这些引擎。
+
+引擎说明：https://github.com/xikhar/papercraft/blob/30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/references/engines.md
+
+本机旧版quick_validate还因不认识 `compatibility` 元数据字段而报错。现行Agent Skills规范明确允许该字段，本轮按其公开字段约定检查通过；这不能替代每个客户端的实际加载验证，也不应把旧检查器的拒绝直接当成项目格式错误。
+
+现行规范：https://agentskills.io/specification
+
+我的判断是，它适合想用代码控制纸艺视觉的互动页面和小型动画项目。先用模板验证环境，再替换自己的场景，比只把漂亮方向图当成交付结果更容易定位问题。若关注更广泛的游戏生产流程，可继续看本站的技能工作流研究：https://blog.mushroom.cv/blog/codex-gamestudio-skill-game-production-quality-gates/
+
+## 常见问题
+
+### Papercraft能生成真实可打印的折纸图纸吗？
+
+项目技能明确不以真实折纸说明或可打印图样为用途。它主要生成屏幕上的立体纸艺视觉、互动场景、网页和动画。
+
+### 安装指令是否会自动生成一个完整游戏？
+
+不会。该指令安装技能与资源，具体场景仍需编写和检查；视频捕获还依赖Python、Playwright、Chrome与ffmpeg等环境。
+
+### 本文是否验证了全部引擎和客户端？
+
+没有。本轮原始基础、抠图与Chrome测试分别通过17、28和34项；其他引擎移植、实体手机、多客户端自动加载与新游戏生成质量未测。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。第三方代码与图片保留各自许可。
+
+<!--EN-->
+
+> **TL;DR**: Papercraft combines a pop-up paper visual method with agent guidance, working browser templates and capture tools. Creators still design their scenes and verify the resulting images, interaction and exports.
+
+## What does Papercraft make?
+
+Papercraft helps a coding assistant build web pages, game scenes and animations that unfold like a pop-up book. We reviewed the MIT-licensed xikhar/papercraft repository at commit `30e9aaff8aa244e2237f3ea8921952dcd2e8cda8` on December 7, 2026; its skill metadata identifies version 0.7.0.
+
+Repository: https://github.com/xikhar/papercraft
+
+Its objects resemble illustrated cardstock pieces. Crossed cards give trees volume, folded faces form houses, and hinges raise pieces from the ground. Thin edges, layered prints, soft shadows and shallow focus make the scene feel like a photographed miniature.
+
+The skill explicitly targets on-screen paper aesthetics. It is not a source of real folding instructions, printable craft patterns or document processing. The line break in the supplied link should be repaired to the full repository URL above.
+
+## What makes it more than a style prompt?
+
+The package includes material rules, construction functions, a harness, references and checking scripts. It guides an agent to translate a subject into cut, folded and layered pieces before choosing prints, light, framing and motion.
+
+A tree's volume can come from intersecting cards; a roof from folded faces. Paper thickness, visible cut edges, layered artwork and a controlled focus band all contribute to the visual result. The creator's brief determines the actual world rather than turning the gallery into a menu of parts to copy.
+
+![Little M folds printed cards into a paper house with visible thickness, layers and soft shadows](../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-01.png)
+
+## What does the installation command provide?
+
+The README gives this command:
+
+```bash
+npx skills add xikhar/papercraft
+```
+
+It installs the skill and supporting resources for a compatible agent. The Skills CLI documentation describes add as the download-and-configuration entry point. We inspected these instructions without installing into the user's global skill directories or testing automatic loading in every client.
+
+CLI documentation: https://www.skills.sh/docs/cli
+
+| Layer | Included | Additional requirements |
+|---|---|---|
+| Agent guidance | SKILL.md and reference documents | A client and model able to load and use skills |
+| Browser scene | 3D/2D templates, libraries and examples | HTTP serving and a browser; the default 3D template loads Three.js from a CDN |
+| Helper scripts | Cutouts, measurement and capture utilities | Python and the relevant packages |
+| Video export | Fixed-clock capture, encoding and audio mixing | Playwright, Chrome and ffmpeg |
+
+Installing guidance does not itself produce a new game or configure every export dependency. Image generation is optional: paper artwork can be drawn in code, with image tools introduced when the user requests them.
+
+## How does a template become your own project?
+
+The browser code has three useful layers. Assets/lib supplies paper construction, motion and sound. The harness handles the renderer, camera, lighting, input and clock. Scene.js defines a particular project's objects and choreography.
+
+The 3D template uses Three.js and pins its default CDN dependency to version 0.187.0. The 2D template uses Canvas. Both can be served over HTTP, and the 3D package includes a structure sampler. Local execution with a CDN dependency should not be mistaken for a fully offline setup.
+
+![Little M combines reusable paper tools, a stage harness and an original scene](../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-02.png)
+
+This provides concrete places to control hinge motion, camera movement and illuminated windows. It gives an agent a substantial starting point while leaving the quality of the finished scene dependent on design and inspection.
+
+## What did the local tests verify?
+
+Mycelium Protocol ran unchanged upstream tests in an isolated clone and temporary Python environment. The machine used macOS ARM64, Node.js 26.10.0, Python 3.12.15, Chrome 158.0.8127.108, Playwright 1.65.3 and ffmpeg 9.0.2. A separate browser probe reported an ANGLE Metal Apple M4 renderer.
+
+| Original test entry | Result | Coverage |
+|---|---|---|
+| tests/unit.mjs | 17 passed | Engine-free motion, geometry and sound logic |
+| tests/cutouts.py | 28/28 passed | Known-shape cutouts, alpha edges, naming and error handling |
+| tests/browser.py | 34/34 passed | Real Chrome pages, frame sizes, light, video and audio export |
+
+The browser suite checks day, dusk and night look gates, hero-card intersections, 1080×1920 portrait output, the 2D template and structure sampler. Video checks exercise both WebCodecs and PNG paths, comparing frame counts, step order and colours. Film checks cover changing light, restart state, and agreement between a timed still and its video frame.
+
+Audio checks cover paper sound export, mixing, level thresholds and loop-ending behavior. We did not perform subjective listening evaluation or measure the advertised encoding speed.
+
+These results establish that the tested templates and export paths run on this machine. We did not ask an AI to build a new game from scratch, test a physical phone or compare generated project quality across agents.
+
+## How does one world produce several formats?
+
+Capture.py advances the scene on a fixed clock and exports stills or video. Options include landscape, portrait, square and 4K sizes, with safe-area, audio and loop controls. The camera and layout still need inspection for each composition; changing dimensions alone cannot ensure a good frame.
+
+![Little M aligns landscape, portrait and video outputs with one shared timeline](../../assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-03.png)
+
+Our tests include 1080×1920 portrait output and several smaller video fixtures, not every resolution or device. A practical workflow is to inspect a still, check timing and safe areas, then export the complete clip.
+
+## Which gallery images represent built scenes?
+
+The repository describes five main-gallery worlds as stills from the author's source game. Sixteen additional images under gallery/range are generated direction frames, not proof that the depicted scenes were implemented. The paper-UI image offers visual direction rather than a demonstrated component library.
+
+This article's cover adopts the bundled autumn-farmland.jpg. It is not a new work generated in our test. We also inspected an actual local template capture and recorded these sources separately.
+
+Godot, Unity, Unreal and Blender appear in the documentation, but references/engines.md explicitly calls them untested porting notes. The implemented path is browser-first; we did not run those engines.
+
+Engine notes: https://github.com/xikhar/papercraft/blob/30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/references/engines.md
+
+Our older quick_validate utility rejected the compatibility metadata field. The current Agent Skills specification explicitly permits it; the documented field contract checked separately passes. That does not establish loading behavior in every client, and the old validator's rejection should not be treated as proof that the project violates the current format.
+
+Current specification: https://agentskills.io/specification
+
+Papercraft is useful for interactive pages and small animations where code-level control over a paper aesthetic matters. Start by running a template, then replace the scene and inspect the output. For broader game-production workflows, see: https://blog.mushroom.cv/blog/codex-gamestudio-skill-game-production-quality-gates/
+
+## FAQ
+
+### Does Papercraft generate printable folding patterns?
+
+That is explicitly outside the skill's intended use. It targets on-screen paper-style scenes, interfaces, games and animations.
+
+### Does installing the skill create a complete game?
+
+No. Installation supplies guidance and resources. A project still needs scene implementation and verification, while capture and video export require the appropriate browser and Python tooling.
+
+### Were all clients and engines tested?
+
+No. The original unit, cutout and Chrome suites passed 17, 28 and 34 checks respectively. Other-engine ports, physical phones, multi-client loading and AI-generated new-game quality were not evaluated.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party code and images retain their own licenses.
+
+exec
+/bin/zsh -lc 'ls -ld src/assets/images assets assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ls: assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations: No such file or directory
+drwxr-xr-x@   73 jason  staff   2336 Dec  7 08:11 assets
+drwxr-xr-x@ 2191 jason  staff  70112 Dec  7 10:39 src/assets/images
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc "rg --files --hidden src/assets/images assets -g '*papercraft-agent-skill-popup-worlds-browser-export*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-banner.jpg
+
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'mkdir -p assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations && cp -n /Users/jason/.codex/generated_images/01a24e9a-0712-7d93-a1b6-4188b097f530/exec-4ab44e86-336c-4fcc-970d-54e9d11880b5.png assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/01-hinged-paper-cottage.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'sips -g pixelWidth -g pixelHeight /Users/jason/.codex/generated_images/01a24e9a-0712-7d93-a1b6-4188b097f530/exec-4ab44e86-336c-4fcc-970d-54e9d11880b5.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a24e9a-0712-7d93-a1b6-4188b097f530/exec-4ab44e86-336c-4fcc-970d-54e9d11880b5.png
+  pixelWidth: 1672
+  pixelHeight: 941
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/01-hinged-paper-cottage.png -gravity center -crop 1664x936+0+0 +repage src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 300ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -ping -format '%w %h' /Users/jason/.codex/generated_images/01a24e9a-0712-7d93-a1b6-4188b097f530/exec-9f7c0aad-34b3-4188-9924-ebac96f2190e.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+1672 941
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp -n /Users/jason/.codex/generated_images/01a24e9a-0712-7d93-a1b6-4188b097f530/exec-9f7c0aad-34b3-4188-9924-ebac96f2190e.png assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/02-paper-harbor-stage.png && magick assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/02-paper-harbor-stage.png -gravity center -crop 1664x936+0+0 +repage src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 260ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+前两张已保存。第三张会让小M把游标压在同一刻度上，用灯塔和帆船在三种输出中的位置表现同一时刻。
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n /Users/jason/.codex/generated_images/01a24e9a-0712-7d93-a1b6-4188b097f530/exec-df04cab9-823c-489a-8493-93b0773afb6e.png assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/03-fixed-time-capture.png && magick assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/03-fixed-time-capture.png -gravity center -crop 1664x936+0+0 +repage src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-03.png && magick identify -ping -format '%f %wx%h %m\\n' src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-0[123].png assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/*.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 258ms:
+papercraft-agent-skill-popup-worlds-browser-export-fig-01.png 1664x936 PNG
+papercraft-agent-skill-popup-worlds-browser-export-fig-02.png 1664x936 PNG
+papercraft-agent-skill-popup-worlds-browser-export-fig-03.png 1664x936 PNG
+01-hinged-paper-cottage.png 1672x941 PNG
+02-paper-harbor-stage.png 1672x941 PNG
+03-fixed-time-capture.png 1672x941 PNG
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已生成 3 张独立的白底手绘小M正文图。正文副本仅裁去少量边缘留白，均已核验为 **1664 × 936（16:9）PNG**。
+
+1. [折起纸屋](/Users/jason/Dev/mycelium/blog/src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-01.png) · 小M沿折线推起印花纸墙，切边、叠印和柔和投影呈现纸片的厚度与层次。
+2. [搭建纸艺舞台](/Users/jason/Dev/mycelium/blog/src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-02.png) · 小M把原创灯塔装进固定舞台，侧挂的零件架单独呈现可复用库。
+3. [对齐同一时刻](/Users/jason/Dev/mycelium/blog/src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-03.png) · 小M按住时间尺上的游标，让横屏、竖屏和视频胶片对齐同一时刻。
+
+三张未裁切原图已另存到[原图目录](/Users/jason/Dev/mycelium/blog/assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/)。
+hook: Stop
+hook: Stop Completed
+tokens used
+34,815
+已生成 3 张独立的白底手绘小M正文图。正文副本仅裁去少量边缘留白，均已核验为 **1664 × 936（16:9）PNG**。
+
+1. [折起纸屋](/Users/jason/Dev/mycelium/blog/src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-01.png) · 小M沿折线推起印花纸墙，切边、叠印和柔和投影呈现纸片的厚度与层次。
+2. [搭建纸艺舞台](/Users/jason/Dev/mycelium/blog/src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-02.png) · 小M把原创灯塔装进固定舞台，侧挂的零件架单独呈现可复用库。
+3. [对齐同一时刻](/Users/jason/Dev/mycelium/blog/src/assets/images/papercraft-agent-skill-popup-worlds-browser-export-fig-03.png) · 小M按住时间尺上的游标，让横屏、竖屏和视频胶片对齐同一时刻。
+
+三张未裁切原图已另存到[原图目录](/Users/jason/Dev/mycelium/blog/assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/)。

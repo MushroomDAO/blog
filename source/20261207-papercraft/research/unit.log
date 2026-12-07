@@ -1,0 +1,23 @@
+=== 1. paperkit-2d.js ===
+  PASS  shape.ngon builds clean regular polygons
+  PASS  shape.roundedRect builds smooth rectangle resting on y=0
+  PASS  shape.cloud builds smooth round-puffed cloud on flat base (no spikes)
+  PASS  validateOutline catches self-intersections, NaN, and degenerate polygons
+=== 2. paper-motion.js ===
+  PASS  FlapSpring meets rise overshoot & settle acceptance bands
+  PASS  smootherstep endpoints, midpoint, descending range, and monotonicity
+  PASS  glideSchedule holds cleanly, slows at dips, and is strictly monotonic
+  PASS  polarCameraPos computes exact spherical coordinates
+  PASS  checkContinuity passes smooth paths (incl. PI wrap) and catches teleports
+  PASS  checkContinuity skips the step across a cut and checks a loop seam
+  PASS  checkContinuity flags non-finite values and pitch snaps
+=== 3. paper-sound.js ===
+  PASS  FLAP_PRESETS warm/crisp/soft exist and warm is default
+  PASS  synthFlap passes hygiene, determinism, and spectral warmth
+  PASS  encodeWav16 produces valid 16-bit PCM RIFF/WAVE bytes
+  PASS  createFlapCollector picks nearest/largest single winner and deduplicates keys
+  PASS  createFlapCollector still speaks after the clock restarts
+=== 4. paper-music.js ===
+  PASS  synthFeltPiano generates clean, warm, click-free notes
+
+ALL 17 UNIT TESTS PASSED!

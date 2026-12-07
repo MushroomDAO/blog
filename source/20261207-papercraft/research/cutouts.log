@@ -1,0 +1,36 @@
+magenta backdrop
+  ok   magenta: five pieces in reading order  ['white', 'red', 'ring', 'mustard', 'tall']
+  ok   magenta: no rim from the backdrop  edge error mean 5.3, 95th centile 39.4 (limits 6.5, 45)
+  ok   magenta: the hole in the ring is clear
+  ok   magenta: the light piece keeps a light edge  0.0 % of its edge pixels are dark or tinted (limit 1.5)
+magenta_jpg backdrop
+  ok   magenta_jpg: five pieces in reading order  ['white', 'red', 'ring', 'mustard', 'tall']
+  ok   magenta_jpg: no rim from the backdrop  edge error mean 9.9, 95th centile 37.5 (limits 11.5, 45)
+  ok   magenta_jpg: the hole in the ring is clear
+  ok   magenta_jpg: the light piece keeps a light edge  0.2 % of its edge pixels are dark or tinted (limit 1.5)
+green backdrop
+  ok   green: five pieces in reading order  ['white', 'red', 'ring', 'mustard', 'tall']
+  ok   green: no rim from the backdrop  edge error mean 5.1, 95th centile 37.5 (limits 6.5, 45)
+  ok   green: the hole in the ring is clear
+  ok   green: the light piece keeps a light edge  0.0 % of its edge pixels are dark or tinted (limit 1.5)
+blue backdrop
+  ok   blue: five pieces in reading order  ['white', 'red', 'ring', 'mustard', 'tall']
+  ok   blue: no rim from the backdrop  edge error mean 3.4, 95th centile 25.0 (limits 6.5, 45)
+  ok   blue: the hole in the ring is clear
+  ok   blue: the light piece keeps a light edge  0.0 % of its edge pixels are dark or tinted (limit 1.5)
+white backdrop
+  ok   white: pieces in reading order  ['red', 'ring', 'mustard', 'tall']
+  ok   white: no rim from the backdrop  edge error mean 2.3, 95th centile 6.2 (limits 8, 30)
+  ok   white: the hole in the ring is clear
+names and small pieces
+  ok   six names for five pieces fails and writes nothing  extract_cutouts.py: --names gives 6 name(s) for 5 piece(s); nothing written. Match the list to the pieces above (reading order), or change --min-area.
+  ok   the dropped small island is reported
+  ok   six names fit once --min-area keeps the star  ['white', 'red', 'ring', 'mustard', 'tall', 'star']
+  ok   a name with a path in it is refused
+  ok   --despill 0 runs
+  ok   a missing sheet is a plain error
+  ok   --keep-holes keeps the hole in the ring
+transparent sheet
+  ok   five pieces from the alpha alone
+  ok   the alpha is kept as it came (dark outlines survive)  largest change 0
+cutouts: 28/28 checks passed
