@@ -10,6 +10,7 @@ updatedDate: "2026-12-07"
 category: "Tech-News"
 tags: ["Coqui TTS", "XTTS", "语音合成", "开源", "本地AI"]
 heroImage: "../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-07T00:45:18Z"
 ---
 
 > **一句话结论**：Coqui TTS把多种语音模型接到统一接口，适合语音合成与克隆实验；选择时应分别确认模型能力、流式接口、维护分支和权重许可。
