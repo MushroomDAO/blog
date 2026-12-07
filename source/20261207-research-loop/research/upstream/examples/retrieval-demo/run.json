@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "question": "On the hand-built synthetic-lookup-v1 fixture, how many queries return their expected corpus item or null under exact string lookup versus strip-plus-casefold lookup?",
+  "mode": "computational",
+  "status": "complete",
+  "recorded_at": "2026-11-07",
+  "budget": {
+    "max_iterations": 1,
+    "iterations_used": 1
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Hand-built synthetic query fixture and evaluation rule",
+      "location": "fixture.json",
+      "accessed_at": "2026-11-07",
+      "access": "full",
+      "limitations": "Eight manually selected cases. Labels intentionally accept case and whitespace variants; no sampling frame, independent holdout, or real-world coverage."
+    },
+    {
+      "id": "S2",
+      "title": "Deterministic standard-library lookup evaluation",
+      "location": "evaluate.py",
+      "accessed_at": "2026-11-07",
+      "access": "full",
+      "limitations": "Small demonstration script. It returns the first normalized match and does not study collisions, Unicode edge cases, or latency."
+    },
+    {
+      "id": "S3",
+      "title": "Executed fixture results, including query-level outputs",
+      "location": "results.json",
+      "accessed_at": "2026-11-07",
+      "access": "full",
+      "limitations": "Deterministic outputs from this fixture only. These are synthetic demonstration results, not a model benchmark or evidence of general effectiveness."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "In the executed eight-query fixture, exact string lookup matched 4 expected labels and strip-plus-casefold lookup matched 8, a difference of 4 correct queries.",
+      "kind": "observation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "locator": "corpus, queries, and evaluation.decision_rule",
+          "relation": "supports",
+          "note": "Defines the eight inputs, expected values, and fixture-only correct-count comparison."
+        },
+        {
+          "source_id": "S2",
+          "locator": "exact_lookup, normalized_lookup, and evaluate functions",
+          "relation": "supports",
+          "note": "Defines the two lookup methods and equality-based correct-query counts."
+        },
+        {
+          "source_id": "S3",
+          "locator": "query_count, correct_counts, observed_difference_correct_queries, and query_results",
+          "relation": "supports",
+          "note": "Actual execution recorded 8 total queries, counts of 4 and 8, and their difference of 4."
+        }
+      ],
+      "confidence": "high",
+      "limits": "High confidence applies to the deterministic counts, checked by a second agent through manual enumeration and a rerun. No general performance inference is made."
+    },
+    {
+      "id": "C2",
+      "text": "Strip-plus-casefold lookup would produce more correct answers than exact lookup on an unspecified real-world retrieval workload.",
+      "kind": "hypothesis",
+      "status": "unresolved",
+      "evidence": [],
+      "confidence": "low",
+      "limits": "The hand-built fixture cannot establish generalization. A defined workload, representative independent evaluation data, and an ambiguity policy would be required."
+    }
+  ],
+  "decisions": [
+    {
+      "iteration": 0,
+      "action": "Define an exploratory demonstration with exact equality as baseline and strip-plus-casefold as the alternative.",
+      "rationale": "Use a small visible fixture to demonstrate reproducible research artifacts; the decision rule only compares correct-label counts on the specified cases."
+    },
+    {
+      "iteration": 1,
+      "action": "Run python3 examples/retrieval-demo/evaluate.py from the repository root and retain its complete results.json output.",
+      "rationale": "Record actual execution, including each query result, before asserting the observed counts. The one-iteration execution budget is now used."
+    }
+  ],
+  "review": {
+    "verdict": "pass",
+    "reviewer": "Second-agent artifact review (root)",
+    "critical_open": 0,
+    "notes": "Inspected all eight labels and both lookup functions, independently enumerated exact-match outcomes, reran evaluate.py, and confirmed byte-identical results. Scope limited to this synthetic fixture; see verification.md. This is not independent empirical replication."
+  },
+  "closeout": {
+    "answer": "For the eight synthetic queries, exact lookup matches 4 expected labels and strip-plus-casefold matches 8. The counts were rechecked; real-world generalization remains unresolved.",
+    "limitations": "Hand-built synthetic demonstration with labels chosen to accept normalization. It does not establish real-world generalization, scientific effectiveness, or model benchmark performance.",
+    "next_step": "No further step is needed for this record demonstration. A real retrieval claim would require a defined workload, representative independent evaluation data, and an ambiguity policy.",
+    "reason": "The single planned demonstration and its bounded artifact review are complete; no claim about external performance was tested."
+  }
+}

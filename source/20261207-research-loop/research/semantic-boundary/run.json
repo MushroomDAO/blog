@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "question": "Does the evidence support this arithmetic claim?",
+  "mode": "evidence",
+  "status": "complete",
+  "budget": {
+    "max_iterations": 3,
+    "iterations_used": 0
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Arithmetic evidence",
+      "location": "evidence.txt",
+      "accessed_at": "2026-12-07",
+      "access": "full",
+      "limitations": ""
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Two plus two equals five.",
+      "kind": "observation",
+      "status": "supported",
+      "confidence": "high",
+      "limits": "This fixture only.",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "locator": "line1",
+          "relation": "supports",
+          "note": "The source states 2+2=4."
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "review": {
+    "verdict": "pass",
+    "reviewer": "Synthetic fixture label; not an independent reviewer",
+    "critical_open": 0,
+    "notes": "Checks demonstrate record rules only."
+  },
+  "closeout": {
+    "answer": "Five.",
+    "limitations": "Synthetic bookkeeping fixture.",
+    "next_step": "None for this fixture.",
+    "reason": "Completed planned check."
+  }
+}

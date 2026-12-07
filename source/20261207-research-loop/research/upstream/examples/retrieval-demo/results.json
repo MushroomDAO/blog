@@ -1,0 +1,127 @@
+{
+  "fixture_id": "synthetic-lookup-v1",
+  "record_date": "2026-11-07",
+  "data_kind": "hand-built synthetic fixture",
+  "outcome": "correct query count",
+  "query_count": 8,
+  "correct_counts": {
+    "exact_string_lookup": 4,
+    "strip_casefold_lookup": 8
+  },
+  "observed_difference_correct_queries": 4,
+  "query_results": [
+    {
+      "query": "Alpha",
+      "expected": "Alpha",
+      "observations": {
+        "exact_string_lookup": {
+          "returned": "Alpha",
+          "correct": true
+        },
+        "strip_casefold_lookup": {
+          "returned": "Alpha",
+          "correct": true
+        }
+      }
+    },
+    {
+      "query": "alpha",
+      "expected": "Alpha",
+      "observations": {
+        "exact_string_lookup": {
+          "returned": null,
+          "correct": false
+        },
+        "strip_casefold_lookup": {
+          "returned": "Alpha",
+          "correct": true
+        }
+      }
+    },
+    {
+      "query": "ALPHA",
+      "expected": "Alpha",
+      "observations": {
+        "exact_string_lookup": {
+          "returned": null,
+          "correct": false
+        },
+        "strip_casefold_lookup": {
+          "returned": "Alpha",
+          "correct": true
+        }
+      }
+    },
+    {
+      "query": " beta ",
+      "expected": "beta",
+      "observations": {
+        "exact_string_lookup": {
+          "returned": null,
+          "correct": false
+        },
+        "strip_casefold_lookup": {
+          "returned": "beta",
+          "correct": true
+        }
+      }
+    },
+    {
+      "query": "Gamma",
+      "expected": "Gamma",
+      "observations": {
+        "exact_string_lookup": {
+          "returned": "Gamma",
+          "correct": true
+        },
+        "strip_casefold_lookup": {
+          "returned": "Gamma",
+          "correct": true
+        }
+      }
+    },
+    {
+      "query": "gamma",
+      "expected": "Gamma",
+      "observations": {
+        "exact_string_lookup": {
+          "returned": null,
+          "correct": false
+        },
+        "strip_casefold_lookup": {
+          "returned": "Gamma",
+          "correct": true
+        }
+      }
+    },
+    {
+      "query": "delta",
+      "expected": null,
+      "observations": {
+        "exact_string_lookup": {
+          "returned": null,
+          "correct": true
+        },
+        "strip_casefold_lookup": {
+          "returned": null,
+          "correct": true
+        }
+      }
+    },
+    {
+      "query": "",
+      "expected": null,
+      "observations": {
+        "exact_string_lookup": {
+          "returned": null,
+          "correct": true
+        },
+        "strip_casefold_lookup": {
+          "returned": null,
+          "correct": true
+        }
+      }
+    }
+  ],
+  "scope": "No inference to real-world retrieval, scientific effectiveness, model benchmarking, or unseen data."
+}

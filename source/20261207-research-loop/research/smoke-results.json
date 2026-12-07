@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-07T01:06:14.960987+00:00",
+  "cases": [
+    {
+      "name": "init refuses overwrite",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "stderr": "ERROR: [Errno 17] File exists: '/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/research-loop-review-e9_42jav/initial'\n"
+    },
+    {
+      "name": "valid complete local record",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "stdout": "Record checks passed. Scientific validity and source accuracy still require review.\n",
+      "stderr": ""
+    },
+    {
+      "name": "contradictory prose is not interpreted",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "stdout": "Record checks passed. Scientific validity and source accuracy still require review.\n",
+      "stderr": ""
+    },
+    {
+      "name": "unavailable source cannot support claim",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "stdout": "",
+      "stderr": "ERROR: claims[0].evidence[0]: unavailable sources cannot serve as evidence\nERROR: claims[0]: supported requires accessible supports evidence\n"
+    },
+    {
+      "name": "unknown source identifier rejected",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "stdout": "",
+      "stderr": "ERROR: claims[0].evidence[0].source_id: unknown source 'missing'\nERROR: claims[0]: supported requires accessible supports evidence\n"
+    },
+    {
+      "name": "over-budget recorded count rejected",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "stdout": "",
+      "stderr": "ERROR: budget.iterations_used: exceeds max_iterations\n"
+    },
+    {
+      "name": "complete record requires reviewer label",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "stdout": "",
+      "stderr": "ERROR: review.reviewer: expected a nonempty string\n"
+    },
+    {
+      "name": "completed investigation may retain unresolved claim",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "stdout": "Record checks passed. Scientific validity and source accuracy still require review.\n",
+      "stderr": ""
+    },
+    {
+      "name": "syntactically valid URL with declared full access accepted",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "stdout": "Record checks passed. Scientific validity and source accuracy still require review.\n",
+      "stderr": ""
+    }
+  ],
+  "passedAssertions": 9,
+  "scope": "Original unmodified CLI invoked as a subprocess in temporary fixtures. Self-check, no second researcher or model agent. No real research-quality, cost, loading, retrieval or prompt-injection evaluation."
+}

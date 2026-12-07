@@ -1,0 +1,850 @@
+Reading additional input from stdin...
+2026-12-07T01:09:12.293277Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T01:09:12.293306Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T01:09:12.293310Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T01:09:12.293313Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a24e0c-33cb-7c50-be40-247ba81c5466
+--------
+user
+Use $mycelium-mushroom-illustrations 读取 src/content/blog/research-loop-skills-evidence-record-checker-review.md，只生成3张独立16:9纯白手绘小M正文图：1小M沿研究纸带在分岔处返回问题或走向停止点，体现可回退且有界研究；2三份转述的线索归回同一份原始试点记录，不能算三份独立证据；3字段检查孔放过了结论卡，小M还需拿放大镜对照原始证据。小M严格用技能参考形象。不要拼图、不要banner。生成后必须复制到 src/assets/images/research-loop-skills-evidence-record-checker-review-fig-01.png、fig-02.png、fig-03.png，原图另存 assets/research-loop-skills-evidence-record-checker-review-illustrations/。完成复制后结束，不修改文章，不发布，不提交。
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会用 `mycelium-mushroom-illustrations` 读取正文和小M形象参考，逐张生成三幅图，核对画面与尺寸后复制到指定位置。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/research-loop-skills-evidence-record-checker-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Research Loop Skills：让AI研究留下可核对的证据"
+titleEn: "Research Loop Skills: Evidence Records and Their Limits"
+description: "Research Loop Skills用七个Markdown技能组织提问、证据、假设、执行、核验与交付，并提供零依赖Python记录检查器。我们复跑十四项原测试、七项格式检查与九个CLI场景，区分引用完整、预算记账和科学结论正确。合成检索示例可以复现，但项目尚无真实研究质量、效率或成本改善的对照评测。"
+descriptionEn: "Research Loop Skills structures agent research with seven skills and a Python record checker. Local tests verify bookkeeping rules and expose semantic limits."
+wechatTitle: "Research Loop：研究记录过关不等于结论正确"
+wechatDigest: "复跑原测试和九个CLI场景，看七个研究技能如何保留证据、记录疑点并及时收尾。"
+pubDate: "2026-12-07"
+updatedDate: "2026-12-07"
+category: "Tech-News"
+tags: ["Research Loop", "agent skills", "AI研究", "开源", "证据核验"]
+heroImage: "../../assets/images/research-loop-skills-evidence-record-checker-review-banner.jpg"
+---
+
+> **一句话结论**：Research Loop Skills帮助AI助手把研究问题、来源、检查结果和不确定性留成可交接的记录；它提供研究方法和格式检查，结论是否成立仍要回到原始证据。
+
+## Research Loop Skills解决什么问题？
+
+Research Loop Skills让AI做调研时留下“哪条证据支持哪个判断、检查过什么、为什么停止”的记录。项目来自wrencanfly，采用MIT许可，本次核对固定提交 `52333290066262c448e423795eac7eddee5f51e5`，日期为2026年12月7日。
+
+一手仓库：https://github.com/wrencanfly/research-loop-skills
+
+它适合工具选型、技术方案评估、资料综述和已有分析复核：下一位读者不必只接受上一位Agent的结论，而能顺着来源定位、执行结果和局限继续检查。它没有自带搜索引擎、模型服务或自主科研调度器；这些能力由使用它的客户端和工具提供。
+
+这套方法值得关注的一点，是允许研究以“当前证据不足”结束。问题可能已经得到有用回答，例如暂不推广某个工具，但关于工具真实效果的假设仍然没有定论。记录完整与假设成立，是不同结果。
+
+## 七个技能，是不是每次都要全部执行？
+
+不是。`research-loop`按当前缺少的研究材料选择下一步；它的六个同伴分别处理问题定义、证据、可区分的解释、执行、核验与表达。已有一份分析时，可以直接进入核验，而不必重建一条完整流水线。
+
+| 技能 | 需要解决的问题 | 主要交付物 |
+|---|---|---|
+| research-loop | 现在该做什么、何时停？ | 当前状态、下一步与交接 |
+| research-frame | 问题是否能影响决定？ | 范围、证据标准、停止条件 |
+| research-evidence | 哪条来源支持或反对判断？ | 主张与来源对应表、缺口 |
+| research-hypothesize | 哪个检查能区分不同解释？ | 对照、判断规则和测试计划 |
+| research-execute | 实际做了什么？ | 原始结果、失败与方法变更 |
+| research-verify | 结论与证据是否相符？ | 检查记录、异议和局限 |
+| research-synthesize | 现在能回答到哪一步？ | 答案、未知项、下一步 |
+
+默认最多三轮实质研究迭代，是技能给出的工作约定；一轮指为解决重要不确定性而新增的检索或测试，不是每次工具调用。这个约定需要Agent遵守，Python脚本并不会在后台计费超限时自动切断服务。
+
+![小M沿研究纸带检查证据，在分岔处返回问题或走向明确停止点](../../assets/images/research-loop-skills-evidence-record-checker-review-fig-01.png)
+
+## 怎样留下能继续核对的研究记录？
+
+仓库给出的材料目录包含 `plan.md`、`evidence-map.md`、`checks.md` 和 `decision-brief.md`。结构化 `run.json` 是可选补充，只有Markdown也能使用这套方法。
+
+可选命令行工具要求Python3.9以上，仅使用标准库。它提供 `init` 创建记录和 `check` 检查记录，不需要安装Python第三方包。这个“零依赖”描述的是记录工具，并不表示使用AI、联网检索或运行其他实验没有依赖与费用。
+
+例如，在克隆仓库内可以这样创建一个有边界的问题：
+
+```bash
+python3 scripts/research_run.py init runs/tool-review \
+  --question "现有证据是否支持下季度向全团队推广工具X？" \
+  --max-iterations 3
+python3 scripts/research_run.py check runs/tool-review
+```
+
+`init`创建的是初始记录骨架，不会自动执行调研。随后需要Agent或研究者填写来源、主张、检查和收尾信息。`check`通过也可能只表示一份planning记录格式合格，不代表任务已完成。
+
+技能目录符合Agent Skills的元数据加Markdown结构。本轮七个目录的格式检查通过，但没有在多个客户端测试自动触发；使用时应保留七个同级文件夹，避免总控技能的相对链接失效。
+
+格式规范：https://agentskills.io/specification
+记录字段说明：https://github.com/wrencanfly/research-loop-skills/blob/52333290066262c448e423795eac7eddee5f51e5/docs/run-format.md
+
+## 多篇材料，为什么可能只有一份证据？
+
+项目自带一个虚构的工具推广练习：试点笔记报告解决率从68%升至76%，供应商文章又复述同一试点。一篇复述不会增加一份独立效果证据；这两个数字的差是8个百分点，也不能在没有对照、工单构成发生变化时直接解释成工具的因果效果。
+
+练习还列出无法取得正文的论文，以及夹在素材中的无关指令。已保存的示例结论将这些限制明确保留。它展示了方法想要求Agent做什么，但我们本轮只是阅读这些既有材料，没有重新运行一次AI抗提示注入实验。
+
+![小M发现三张转述卡片的线索都接回同一份原始试点记录，避免把重复来源算成独立验证](../../assets/images/research-loop-skills-evidence-record-checker-review-fig-02.png)
+
+这类来源依赖判断，比增加摘要长度更能改变研究结论。适合保留在证据表中的，不只是链接，还包括原文位置、访问范围，以及它到底支持、反对还是不足以判断当前主张。
+
+## 本地跑了什么，结果如何？
+
+Mycelium Protocol没有把项目安装进当前用户的全局技能目录。我们在隔离克隆上使用macOS ARM64、Python3.12.15，运行未修改的原始测试和脚本，并保留源码哈希与结果。
+
+| 检查 | 本轮结果 | 结果能支持的范围 |
+|---|---|---|
+| 原始unittest套件 | 14项通过 | 已覆盖的记录校验行为 |
+| 七个技能的quick_validate格式检查 | 7项通过 | 元数据与基本格式合规 |
+| 仓库合成检索示例 | 结果文件逐字节一致 | 固定输入的可复现性 |
+| 另做的CLI场景检查 | 9项断言通过 | 创建、拒绝条件和语义不检查的边界 |
+
+检索示例只有3条语料、8条手工挑选的查询。精确字符串匹配得到4/8，先去掉两端空白并统一大小写则得到8/8。标签本就接受这些变体，因此这组结果演示了如何保存输入、方法和输出，不能证明真实检索或科研效率提高。
+
+示例内的 `record_date` 固定来自输入夹具，复跑仍显示2026年11月7日；它不是这次执行的计时时间。我们的复现记录另存实际日期，避免把为了稳定输出而保留的日期当成执行凭证。
+
+## 为什么写错结论仍能通过check？
+
+我们构造的本地证据文件写着 `2+2=4`，却把引用它的主张改成 `2+2=5`。当引用ID、定位、关系标签、review和收尾字段齐全时，原始CLI仍返回0，并提示科学有效性与来源准确性还需检查。
+
+这符合工具声明的范围：它没有读取正文并推理引用是否支持主张。另一项检查把来源地址换成保留的 `.invalid` 域名、将access声明为full，仍通过格式检查；脚本只校验URL结构，不会联网确认内容可访问。
+
+相对地，把来源明确标成unavailable却继续作为支持证据、引用不存在的ID、记录超预算轮数或缺少reviewer名称，都会被拒绝。`complete`也允许保留unresolved假设，只要其任务收尾满足规则。
+
+![小M把记录卡送过字段检查孔，随后仍拿放大镜对照原始证据，说明格式通过之后还要内容核验](../../assets/images/research-loop-skills-evidence-record-checker-review-fig-03.png)
+
+因此，接入自己的研究流程时，应保留两个步骤：先用CLI查记账错误，再根据来源和结果检查结论。reviewer字段里有名字，不等于验证过复核者身份，也不能证明独立复核实际发生。
+
+## 适合怎样开始使用？
+
+我建议选一个会影响当前决定的小问题，先写“什么证据会让我改变判断”，再保存来源定位和实际检查结果。遇到无法访问的原始材料，就写清楚只能回答到哪一步，避免用转述数量制造确定感。
+
+项目说明其设计受Anthropic研究启发，同时明确并非Anthropic关联产品，也未由该研究验证其工作流效果。本轮同样没有测量真实研究质量、节省时间、成本或跨模型表现。MIT覆盖项目自身文件，外链材料仍遵循各自条款。
+
+项目验证说明：https://github.com/wrencanfly/research-loop-skills/blob/52333290066262c448e423795eac7eddee5f51e5/docs/validation.md
+来源与解释边界：https://github.com/wrencanfly/research-loop-skills/blob/52333290066262c448e423795eac7eddee5f51e5/docs/source-notes.md
+
+如果还需要把研究材料保存为跨会话可查询的本地笔记，可结合另一类工具阅读；技能规定研究方法，知识编译工具负责材料组织，两者职责不同：https://blog.mushroom.cv/blog/knowledge-compiler-okf-local-memory-offline-boundaries/
+
+## 常见问题
+
+### Research Loop Skills会自动搜索论文和运行实验吗？
+
+不会自行启动后台服务。技能告诉已有Agent如何选择和执行步骤，实际检索、模型调用和实验工具由客户端及当前环境提供。
+
+### check返回成功，是否代表结论已经核实？
+
+不是。它检查结构、引用关系和收尾规则，不判断正文是否忠于证据，也不确认URL内容、来源可信度或独立复核是否发生。
+
+### 本轮是否证明了研究质量或效率提升？
+
+没有。本轮完成14项原测试、7项格式检查、合成示例复现和9项CLI断言，没有进行真实任务对照、独立评审或效率成本评估。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。第三方代码与材料保留各自许可。
+
+<!--EN-->
+
+> **TL;DR**: Research Loop Skills helps an agent leave an inspectable trail of questions, sources, checks and uncertainty. Its optional checker validates records; conclusions still need verification against evidence.
+
+## What problem does Research Loop Skills address?
+
+Research Loop Skills records which evidence supports a judgment, what was checked and why an investigation stopped. We reviewed wrencanfly's MIT-licensed repository at commit `52333290066262c448e423795eac7eddee5f51e5` on December7,2026.
+
+Primary repository: https://github.com/wrencanfly/research-loop-skills
+
+It suits tool selection, technical evaluation, evidence synthesis and reviewing an existing analysis. A successor can inspect source locators and actual results instead of inheriting a verdict alone. The package does not supply a search engine, model service or autonomous research scheduler; the host agent provides those capabilities.
+
+A useful design choice is allowing an investigation to end with insufficient evidence. A team can decide against a rollout for now while the tool's effectiveness remains unresolved. Concluding a bounded task does not require confirming its hypothesis.
+
+## Must every task run all seven skills?
+
+No. The research-loop orchestrator routes work according to the missing artifact. Its six companions address framing, evidence, hypotheses, execution, verification and synthesis. Reviewing an existing analysis can begin with verification rather than restarting a pipeline.
+
+| Skill | Main question | Artifact |
+|---|---|---|
+| research-loop | What next, and when should we stop? | State, next step and handoff |
+| research-frame | Can the question change a decision? | Scope, evidence standard and stopping rule |
+| research-evidence | What supports or contradicts each claim? | Claim-source map and gaps |
+| research-hypothesize | Which check distinguishes alternatives? | Comparison and test plan |
+| research-execute | What actually happened? | Results, failures and deviations |
+| research-verify | Does the evidence warrant the conclusion? | Checks, objections and limits |
+| research-synthesize | What can we answer now? | Answer, uncertainty and next step |
+
+The default of three substantive iterations is guidance for the agent. An iteration is a new retrieval or test addressing a material uncertainty, not an individual tool call. The Python utility does not interrupt spending or schedule execution.
+
+![Little M follows a research paper trail, returning to the question or taking a bounded exit](../../assets/images/research-loop-skills-evidence-record-checker-review-fig-01.png)
+
+## What does a research run preserve?
+
+The suggested directory contains plan.md, evidence-map.md, checks.md and decision-brief.md. A structured run.json is optional; Markdown-only work remains supported.
+
+The command-line utility uses Python3.9+ and the standard library. Its zero-dependency claim concerns record creation and checking, not the external agent, search tools, experiments or model costs.
+
+```bash
+python3 scripts/research_run.py init runs/tool-review \
+  --question "Does existing evidence support a team-wide rollout next quarter?" \
+  --max-iterations 3
+python3 scripts/research_run.py check runs/tool-review
+```
+
+Run these from the cloned repository. Init creates a planning skeleton rather than conducting research. An agent or researcher must populate sources, claims, decisions and closeout fields. A successful check can describe a valid planning record, not a completed investigation.
+
+The seven folders passed our quick_validate metadata checks. We did not test automatic triggering across clients. Keep sibling folders together so the orchestrator's relative references remain intact.
+
+Format specification: https://agentskills.io/specification
+Record contract: https://github.com/wrencanfly/research-loop-skills/blob/52333290066262c448e423795eac7eddee5f51e5/docs/run-format.md
+
+## Why can several articles amount to one source?
+
+The repository's fictional rollout exercise reports a pilot's resolution rate increasing from68%to76%, then has a vendor article repeat that pilot. Repetition adds no independent outcome evidence. The change is eight percentage points; without a control and with changed ticket composition, it does not establish the tool's causal effect.
+
+The exercise includes an inaccessible paper and an unrelated instruction embedded in source material. Its saved brief preserves these limitations. We inspected those existing artifacts; we did not rerun an AI prompt-injection resistance experiment.
+
+![Little M traces three retellings back to one underlying pilot record](../../assets/images/research-loop-skills-evidence-record-checker-review-fig-02.png)
+
+An evidence map therefore needs source dependence, access scope and a recoverable passage, not just a long list of URLs. It should say whether each source supports, contradicts or leaves a claim unresolved.
+
+## What did we actually run?
+
+Mycelium Protocol used an isolated clone, macOS ARM64 and Python3.12.15 without installing skills into the user's global configuration. We ran unchanged upstream code and preserved source hashes and outputs.
+
+| Check | Result | Scope |
+|---|---|---|
+| Original unittest suite | 14passed | Covered record-validation behaviors |
+| Skill metadata validation | 7passed | Basic format compliance |
+| Synthetic retrieval example | Byte-identical result file | Reproducibility on fixed inputs |
+| Additional CLI scenarios | 9assertions passed | Creation, rejection rules and documented semantic limits |
+
+The retrieval example uses three corpus strings and eight manually chosen queries. Exact matching scores4/8; strip-plus-casefold matching scores8/8. Its labels intentionally accept those variants. The result demonstrates inspectable artifacts, not realistic retrieval performance or improved research productivity.
+
+The result's record_date comes from the fixture, so reruns retain November7,2026. It is not our execution timestamp. We saved the actual reproduction date separately.
+
+## Why can an incorrect claim still pass check?
+
+Our local evidence file states2+2=4, but a claim citing it states2+2=5. With complete identifiers, locators, relation labels, review metadata and closeout fields, the original CLI returns0 and explicitly says scientific validity and source accuracy still need review.
+
+This matches its stated scope: it does not interpret prose to determine evidential support. Another case supplies a reserved .invalid URL and declares full access. That also passes the format check because the utility validates URL structure without fetching the source.
+
+In contrast, unavailable evidence used as support, unknown source identifiers, recorded iteration overruns and missing reviewer names are rejected. A completed investigation may legitimately retain an unresolved hypothesis when the closeout requirements are satisfied.
+
+![Little M first checks record fields, then compares the claim with the actual evidence](../../assets/images/research-loop-skills-evidence-record-checker-review-fig-03.png)
+
+Use two steps in an integration: check bookkeeping, then inspect sources and results. A nonempty reviewer field neither authenticates an identity nor proves independent review happened.
+
+## How should you start?
+
+Choose a narrow question that affects a current decision. Before gathering more material, write down what evidence would change your judgment. Preserve source locators and completed checks. If primary material is unavailable, explain the resulting limit rather than treating repeated summaries as corroboration.
+
+The project attributes inspiration to Anthropic research while explicitly disclaiming affiliation or validation of its workflow by that study. We likewise measured no real research quality, time savings, cost effectiveness or cross-model behavior. MIT covers the project's own files; external material retains its own terms.
+
+Project validation notes: https://github.com/wrencanfly/research-loop-skills/blob/52333290066262c448e423795eac7eddee5f51e5/docs/validation.md
+Source interpretation notes: https://github.com/wrencanfly/research-loop-skills/blob/52333290066262c448e423795eac7eddee5f51e5/docs/source-notes.md
+
+For organizing materials as persistent local notes, see our related review. Research skills define a method; knowledge compilation organizes its inputs and outputs: https://blog.mushroom.cv/blog/knowledge-compiler-okf-local-memory-offline-boundaries/
+
+## FAQ
+
+### Does Research Loop Skills automatically search papers or run experiments?
+
+It does not start a background research service. Skills guide an existing agent; the host client and environment supply retrieval, models and experimental tools.
+
+### Does a successful check verify the conclusion?
+
+No. The checker validates structure, references and closeout conditions. It does not establish evidential support, URL contents, source credibility or actual independent review.
+
+### Did this review demonstrate productivity or quality gains?
+
+No. We ran14original tests,7metadata checks, a synthetic reproduction and9CLI assertions. We conducted no matched real-task study, independent review or time-and-cost evaluation.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party code and sources retain their own licenses.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'rg --files --hidden /Users/jason/.codex/skills/mycelium-mushroom-illustrations' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/agents/openai.yaml
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md
+
+exec
+/bin/zsh -lc "rg --files --hidden src/assets/images assets -g '*research-loop-skills-evidence-record-checker-review*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/research-loop-skills-evidence-record-checker-review-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{mushroom-ip,style-dna,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'ls -laR /Users/jason/.codex/skills/mycelium-mushroom-illustrations/assets' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ls: /Users/jason/.codex/skills/mycelium-mushroom-illustrations/assets: No such file or directory
+
+ succeeded in 0ms:
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'ls -ld src/assets/images assets /Users/jason/.codex/generated_images' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+drwxr-xr-x@   68 jason  staff   2176 Dec  7 07:42 /Users/jason/.codex/generated_images
+drwxr-xr-x@   72 jason  staff   2304 Dec  7 07:43 assets
+drwxr-xr-x@ 2187 jason  staff  69984 Dec  7 08:08 src/assets/images
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'file /Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/*.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-018f95d4-b0f1-460c-9068-8a7390c824c8.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-69d53f5c-cc07-4e41-96cf-cd041a2271c8.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-cf3ca6b5-aeb1-4d6f-ae74-58b5f6b108e8.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+codex
+第二张的三条线都接回了同一份记录，但卡片上出现了正文没有的引语。我会把它们换成简短的转述标签，再导出正文图。
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "mkdir -p 'assets/research-loop-skills-evidence-record-checker-review-illustrations'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n '/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-69d53f5c-cc07-4e41-96cf-cd041a2271c8.png' 'assets/research-loop-skills-evidence-record-checker-review-illustrations/01-bounded-research-loop.png' && cmp '/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-69d53f5c-cc07-4e41-96cf-cd041a2271c8.png' 'assets/research-loop-skills-evidence-record-checker-review-illustrations/01-bounded-research-loop.png' && magick 'assets/research-loop-skills-evidence-record-checker-review-illustrations/01-bounded-research-loop.png' -gravity center -crop 1664x936+0+0 +repage -fuzz 3% -fill white -opaque white -depth 8 PNG24:'src/assets/images/research-loop-skills-evidence-record-checker-review-fig-01.png' && magick identify -format '%f %wx%h %[pixel:p{0,0}]\\n' 'src/assets/images/research-loop-skills-evidence-record-checker-review-fig-01.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+research-loop-skills-evidence-record-checker-review-fig-01.png 1664x936 srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n '/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-2f525528-941d-4788-9921-a8383b0cda01.png' 'assets/research-loop-skills-evidence-record-checker-review-illustrations/02-shared-pilot-record.png' && cmp '/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-2f525528-941d-4788-9921-a8383b0cda01.png' 'assets/research-loop-skills-evidence-record-checker-review-illustrations/02-shared-pilot-record.png' && magick 'assets/research-loop-skills-evidence-record-checker-review-illustrations/02-shared-pilot-record.png' -gravity center -crop 1664x936+0+0 +repage -fuzz 3% -fill white -opaque white -depth 8 PNG24:'src/assets/images/research-loop-skills-evidence-record-checker-review-fig-02.png' && magick identify -format '%f %wx%h %[pixel:p{0,0}]\\n' 'src/assets/images/research-loop-skills-evidence-record-checker-review-fig-02.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+research-loop-skills-evidence-record-checker-review-fig-02.png 1664x936 srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n '/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-018f95d4-b0f1-460c-9068-8a7390c824c8.png' 'assets/research-loop-skills-evidence-record-checker-review-illustrations/03-field-check-and-evidence.png' && cmp '/Users/jason/.codex/generated_images/01a24e0c-33cb-7c50-be40-247ba81c5466/exec-018f95d4-b0f1-460c-9068-8a7390c824c8.png' 'assets/research-loop-skills-evidence-record-checker-review-illustrations/03-field-check-and-evidence.png' && magick 'assets/research-loop-skills-evidence-record-checker-review-illustrations/03-field-check-and-evidence.png' -gravity center -crop 1664x936+0+0 +repage -fuzz 3% -fill white -opaque white -depth 8 PNG24:'src/assets/images/research-loop-skills-evidence-record-checker-review-fig-03.png' && magick identify -format '%f %wx%h %[pixel:p{0,0}]\\n' 'src/assets/images/research-loop-skills-evidence-record-checker-review-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 36ms:
+research-loop-skills-evidence-record-checker-review-fig-03.png 1664x936 srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+3 张独立的小M正文图已保存，均为纯白背景、1664 × 936 像素（16:9）。
+
+1. [研究纸带的分岔：返回问题或停止](/Users/jason/Dev/mycelium/blog/src/assets/images/research-loop-skills-evidence-record-checker-review-fig-01.png)
+2. [三份转述追溯到同一份试点记录](/Users/jason/Dev/mycelium/blog/src/assets/images/research-loop-skills-evidence-record-checker-review-fig-02.png)
+3. [字段检查通过后，小M用放大镜核对原始证据](/Users/jason/Dev/mycelium/blog/src/assets/images/research-loop-skills-evidence-record-checker-review-fig-03.png)
+
+[三张原始 PNG](/Users/jason/Dev/mycelium/blog/assets/research-loop-skills-evidence-record-checker-review-illustrations/) 已另存。
+hook: Stop
+hook: Stop Completed
+tokens used
+37,569
+3 张独立的小M正文图已保存，均为纯白背景、1664 × 936 像素（16:9）。
+
+1. [研究纸带的分岔：返回问题或停止](/Users/jason/Dev/mycelium/blog/src/assets/images/research-loop-skills-evidence-record-checker-review-fig-01.png)
+2. [三份转述追溯到同一份试点记录](/Users/jason/Dev/mycelium/blog/src/assets/images/research-loop-skills-evidence-record-checker-review-fig-02.png)
+3. [字段检查通过后，小M用放大镜核对原始证据](/Users/jason/Dev/mycelium/blog/src/assets/images/research-loop-skills-evidence-record-checker-review-fig-03.png)
+
+[三张原始 PNG](/Users/jason/Dev/mycelium/blog/assets/research-loop-skills-evidence-record-checker-review-illustrations/) 已另存。
