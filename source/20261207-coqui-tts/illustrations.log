@@ -1,0 +1,771 @@
+Reading additional input from stdin...
+2026-12-07T00:42:09.082302Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T00:42:09.082329Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T00:42:09.082333Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-07T00:42:09.082336Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a24df3-6f1c-7013-9b74-f71f5d7576d8
+--------
+user
+Use $mycelium-mushroom-illustrations 读取 src/content/blog/coqui-tts-xtts-streaming-model-license-boundaries.md，只生成3张16:9纯白手绘小M正文图：1原库与社区版本分开，2音频重叠分块与播放器缓冲分开，3代码与模型各自许可。小M按技能参考，不要人物。不要banner，不要拼图。每张生成后必须复制到 src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png、fig-02.png、fig-03.png。原图另存 assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/。完成复制后结束；不要修改文章、发布或提交。
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读取正文和小M造型参考，逐张生成、检查并保存。每张原图都会归档，再复制到你指定的 `fig-01` 至 `fig-03` 路径。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/coqui-tts-xtts-streaming-model-license-boundaries.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Coqui TTS：语音克隆、流式接口与模型许可"
+titleEn: "Coqui TTS: XTTS Streaming and Model License Boundaries"
+description: "Coqui TTS提供多模型语音合成、训练与克隆接口，但流式能力取决于具体模型。本文核对原库、社区维护分支与XTTS模型卡，区分MPL代码许可和CPML权重许可，并以五个合成张量样例检查音频分块逻辑。没有下载权重、试听克隆语音或测量端到端延迟，安装版本、参考音频与商用条件都需要分别确认，避免误用。"
+descriptionEn: "Coqui TTS offers speech synthesis and cloning. We check XTTS chunks, streaming APIs, model licenses and the community fork, without running speech inference."
+wechatTitle: "Coqui TTS：克隆与流式能力怎么选"
+wechatDigest: "核对模型、维护分支和五项分块检查，区分开源代码与语音模型的使用条件。"
+pubDate: "2026-12-07"
+updatedDate: "2026-12-07"
+category: "Tech-News"
+tags: ["Coqui TTS", "XTTS", "语音合成", "开源", "本地AI"]
+heroImage: "../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-banner.jpg"
+---
+
+> **一句话结论**：Coqui TTS把多种语音模型接到统一接口，适合语音合成与克隆实验；选择时应分别确认模型能力、流式接口、维护分支和权重许可。
+
+## Coqui TTS能做什么？
+
+Coqui TTS是把文字转成语音的工具库，也提供训练、微调和数据处理工具。用户给出的原仓库是 coqui-ai/TTS；本次核对固定提交 `dbf1a08a0d4e47fdad6172e433eeb34bc6b13b4e`，版本0.22.0，代码采用MPL-2.0。
+
+原仓库：https://github.com/coqui-ai/TTS
+
+它的价值在于提供多种模型和Python接口，减少每换一种语音架构就重写调用层的工作。但“多语言、多说话人、克隆、流式”属于模型能力集合，不代表任选一个模型都同时具备全部功能。单说话人模型、多说话人模型和需要参考音频的克隆模型，输入条件也不同。
+
+例如，XTTS-v2模型卡列出17种语言，包含中文，并说明可以使用约6秒参考音频进行跨语言克隆，输出采样率为24kHz。这些是模型卡的能力说明，本轮没有试听验证，也不能由语言数量推导每种语言质量相同。
+
+XTTS模型卡：https://huggingface.co/coqui/XTTS-v2
+
+## 原仓库与社区分支怎么区分？
+
+截至2026年12月7日的核对，GitHub原仓库没有设置archived标志，但维护中的社区文档已明确称其为unmaintained，并提供独立的 `idiap/coqui-ai-TTS` 分支。仓库未归档与仍在持续维护，是两个不同判断。
+
+| 对象 | 安装分发名称 | 本次核对的区别 |
+|---|---|---|
+| coqui-ai/TTS原库 | TTS | 固定源码0.22.0，setup.py要求Python≥3.9且<3.12 |
+| idiap/coqui-ai-TTS社区分支 | coqui-tts | 当前文档标注0.28.0，有后续维护与安装说明 |
+| XTTS-v2模型权重 | 模型目录或下载资源 | 独立模型版本、文件和许可，不能只看pip包版本 |
+
+两个Python分发仍使用 `TTS` 导入命名空间。照着旧文章安装 `TTS`，却套用社区新版文档中的接口或依赖条件，容易混入版本问题。建议为选定分支建立独立环境，并保存包、模型文件和配置的实际版本。
+
+社区仓库：https://github.com/idiap/coqui-ai-TTS
+社区文档：https://coqui-tts.readthedocs.io/en/latest/index.html
+
+![小M把原版工具盒与社区维护工具盒放在不同轨道，并各自连接版本标签](../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png)
+
+## “支持流式”是否意味着普通调用会自动边生成边播放？
+
+XTTS原始源码有专用的 `inference_stream`，逐步产生音频波形块；`tts_to_file` 则是生成并保存文件的便捷入口。把完整文件生成接口包在HTTP服务里，不会自动变成同样的流式生成流程。
+
+源码先获取文本生成的潜在表示，再经音频解码器得到波形，并处理相邻块的重叠与淡入淡出。接到网页或语音助手时，还要自己处理传输、缓冲、采样率和播放队列。模型产出第一块与用户真正听到第一声，中间仍有工程环节。
+
+旧XTTS文档写有低于200毫秒的流式延迟宣传，但本轮没有核对到足以复现该数字的本机基准，也没有计时。它不能直接当成Mac、CPU、冷启动或完整网络播放链路的承诺。
+
+原版模型文档：https://docs.coqui.ai/en/latest/models/xtts.html
+
+同一份旧文档还保留16种语言、约3秒参考音频的说明，与目前模型卡的17种、约6秒不同。因此应引用具体版本和来源，而不是把不同页面的数字拼成统一规格。
+
+![小M把连续音频切成小块并交叠拼接，另一端的播放器保留独立缓冲区](../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png)
+
+## 五项本地检查实际证明了什么？
+
+Mycelium Protocol在macOS ARM64上，使用已有Python3.12.15和Torch2.14.0，以CPU合成张量检查原始 `Xtts.handle_chunks` 方法。通过AST提取未修改的方法，避免为检查分块逻辑而加载整套模型依赖。
+
+五项断言全部通过：首块暂存重叠尾部；后续块不重复输出旧前缀；淡入淡出两端符合预期；短尾块输出待处理尾部；没有前块时的短块分支按源码返回。可复核脚本及源码哈希随研究归档保存。
+
+这只是波形分块的组件检查。原仓库helpers测试尝试加载时，先后因缺少coqpit和scipy而阻断，没有得到完整测试套件的通过结果。我们没有向共用环境安装这些依赖，也没有修改上游代码。
+
+尤其需要说明：Python3.12不在原版setup.py支持范围内，提取方法执行成功不能证明原版TTS能在这个环境完成安装或推理。本轮没有下载权重、提供真人参考录音、合成语音、评估自然度或测量延迟。
+
+## 代码开源，为什么模型还要单独看许可？
+
+原库的MPL-2.0适用于代码。模型目录为不同模型记录了独立许可，不能把整个模型目录理解为统一的MPL资源。XTTS-v2对应CPML，模型下载管理器还包含使用条款确认流程。
+
+XTTS权重附带的CPML 1.0.0明确把非商业使用限制写到模型及其输出。是否用于付费产品、客户配音或其他商业场景，应根据实际授权判断；本轮没有代替用户接受条款，也没有验证商业授权的取得渠道。
+
+权重许可原文：https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt
+
+![小M分别检查代码工具箱和音频模型盒子的两张许可卡，避免用同一印章覆盖两者](../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png)
+
+我的判断是，Coqui TTS适合需要比较模型、控制调用流程、保留本地部署选项的开发者。若只需要固定中文朗读，先选满足质量和许可要求的具体模型，再决定是否需要完整工具库；相关本地语音研究可参阅本站：https://blog.mushroom.cv/blog/qora-voca-zh-small-offline-mandarin-tts-guide/
+
+## 常见问题
+
+### Coqui TTS中的每个模型都支持语音克隆吗？
+
+不是。克隆、多说话人与语言覆盖取决于具体模型和配置；XTTS-v2的能力不能推广为整个模型目录的共同能力。
+
+### 原版TTS和社区coqui-tts能混着安装吗？
+
+不建议在同一个环境混装。二者共享TTS导入命名空间，依赖和版本可能不同，应选定分支后在独立环境按对应文档安装。
+
+### 本文是否实测了克隆效果和200毫秒延迟？
+
+没有。本文完成五项合成张量分块检查及源码核对，没有运行预训练语音推理；模型卡效果与文档延迟属于作者说明。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。第三方代码与模型遵循各自许可。
+
+<!--EN-->
+
+> **TL;DR**: Coqui TTS connects multiple speech models through a common API. Evaluate each model's features, streaming entry point, maintenance branch and weight license separately.
+
+## What does Coqui TTS provide?
+
+Coqui TTS turns text into speech and supplies training, fine-tuning and dataset utilities. We reviewed coqui-ai/TTS at commit `dbf1a08a0d4e47fdad6172e433eeb34bc6b13b4e`, version0.22.0, with MPL-2.0 code.
+
+Original repository: https://github.com/coqui-ai/TTS
+
+A shared Python interface makes comparing architectures easier. However, multilingual synthesis, multiple speakers, voice cloning and streaming describe capabilities across models. A single model does not necessarily implement all of them. A fixed-speaker synthesizer and a model conditioned on reference audio require different inputs.
+
+The current XTTS-v2 card lists 17 languages, including Chinese, a roughly six-second voice reference and 24kHz output. These are model-card statements, not listening results from our review. Language coverage does not establish equal pronunciation or speaker similarity across languages.
+
+Model card: https://huggingface.co/coqui/XTTS-v2
+
+## Which repository and package should you use?
+
+At our December7,2026 check, the original repository was not marked archived on GitHub. The community documentation nevertheless calls it unmaintained and points to idiap/coqui-ai-TTS. Archive status and ongoing maintenance are different facts.
+
+| Component | Distribution | Version boundary |
+|---|---|---|
+| Original coqui-ai/TTS | TTS | Reviewed0.22.0; setup.py requires Python≥3.9 and<3.12 |
+| Community idiap/coqui-ai-TTS | coqui-tts | Current documentation identifies0.28.0 and later maintenance |
+| XTTS-v2 weights | Model files | Separate weights, configuration and license |
+
+Both distributions retain the TTS import namespace. Mixing an old package installation with new community documentation can produce misleading compatibility problems. Choose a branch, use an isolated environment, and record the actual package and model revisions.
+
+Community repository: https://github.com/idiap/coqui-ai-TTS
+Community documentation: https://coqui-tts.readthedocs.io/en/latest/index.html
+
+![Little M separates original and community toolboxes onto tracks with distinct version labels](../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png)
+
+## Does a file-generation call automatically stream speech?
+
+The original XTTS implementation exposes inference_stream for incremental waveform output. The convenience tts_to_file interface produces a saved file. Wrapping that file interface in an HTTP endpoint does not automatically implement model streaming.
+
+The streaming path generates latent representations, decodes audio and handles overlaps between waveform chunks. An application still needs transport, buffering, sample-rate handling and playback queues. Receiving a model chunk and hearing the first sound are separate events.
+
+The older XTTS documentation advertises streaming latency below200ms. We did not measure latency or establish a matching local benchmark configuration. That claim cannot be treated as a guarantee for a Mac, CPU, cold start or complete network playback path.
+
+Original model documentation: https://docs.coqui.ai/en/latest/models/xtts.html
+
+That documentation also retains16languages and a three-second reference, whereas the current model card states17 and six seconds. Cite the exact version and source rather than combining these into one specification.
+
+![Little M overlaps waveform chunks while a separate player maintains its own buffer](../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png)
+
+## What did the five local checks verify?
+
+Mycelium Protocol used existing Python3.12.15 and Torch2.14.0 on macOS ARM64 to check the original Xtts.handle_chunks method with synthetic CPU tensors. AST extraction preserved the method without importing the full model stack.
+
+All five assertions passed: the first chunk withholds its overlap; subsequent chunks exclude the old prefix; crossfade endpoints preserve the expected old and new samples; a short final chunk flushes pending output; and the no-previous-chunk fallback follows the implementation. The reproducible script and source hash are archived with the research.
+
+These are waveform-formatting checks. Attempts to load the original helper tests stopped at missing coqpit and scipy dependencies, before a complete test result. We installed no additional packages in the shared environment and changed no upstream code.
+
+Python3.12 lies outside the original package's supported range. Executing an extracted method does not establish full installation or inference compatibility. We downloaded no weights, supplied no real reference voice and performed no speech synthesis, listening evaluation or latency measurement.
+
+## Why does the model license differ from the code license?
+
+MPL-2.0 covers the original code. Individual catalog entries have their own model licenses; the catalog is not a uniform collection of MPL weights. XTTS-v2 uses CPML, and the download manager includes a terms-acceptance step.
+
+The supplied CPML1.0.0 restricts the model and its outputs to noncommercial use. A paid product or customer voice service therefore needs an appropriate authorization assessment. We did not accept terms on the user's behalf or verify the availability of a separate commercial agreement.
+
+Weight license: https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt
+
+![Little M checks separate license cards for code and model weights](../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png)
+
+Coqui TTS is useful when developers need model comparison, control over integration and a local deployment option. For a narrow reading task, first choose a model that meets quality and licensing needs, then decide whether the full library is necessary. Related local speech research: https://blog.mushroom.cv/blog/qora-voca-zh-small-offline-mandarin-tts-guide/
+
+## FAQ
+
+### Does every Coqui model support voice cloning?
+
+No. Cloning, speaker selection and language coverage depend on the selected model and configuration. XTTS-v2 features are not guarantees for every catalog entry.
+
+### Should TTS and coqui-tts share one environment?
+
+Use separate environments rather than mixing distributions. They share the TTS import namespace but can differ in dependencies and APIs. Follow the documentation for the chosen branch.
+
+### Did this review measure cloning quality or200ms latency?
+
+No. It checked source code and five synthetic waveform cases without pretrained inference. Model quality and latency statements remain author claims.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party code and weights retain their own licenses.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{mushroom-ip,style-dna,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'pwd; ls -ld assets src/assets/images; ls -la /Users/jason/.codex/skills/mycelium-mushroom-illustrations/assets' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+/Users/jason/Dev/mycelium/blog
+drwxr-xr-x@   71 jason  staff   2272 Dec  6 15:09 assets
+drwxr-xr-x@ 2182 jason  staff  69824 Dec  6 15:09 src/assets/images
+ls: /Users/jason/.codex/skills/mycelium-mushroom-illustrations/assets: No such file or directory
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden -g '*coqui-tts-xtts-streaming-model-license-boundaries*' -g '"'!node_modules'"' -g '"'!.git'"'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/content/blog/coqui-tts-xtts-streaming-model-license-boundaries.md
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mkdir -p assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations && cp -n /Users/jason/.codex/generated_images/01a24df3-6f1c-7013-9b74-f71f5d7576d8/exec-7eee5039-554f-4109-9ffa-4e17cf149be5.png assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/01-repository-versions.png && cp assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/01-repository-versions.png src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png && sips -g pixelWidth -g pixelHeight src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 6ms:
+/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png
+  pixelWidth: 1672
+  pixelHeight: 941
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick; command -v convert' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+/opt/homebrew/bin/convert
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'cp -n /Users/jason/.codex/generated_images/01a24df3-6f1c-7013-9b74-f71f5d7576d8/exec-bb151699-85b8-4bfa-bea6-db996a73050e.png assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/02-chunk-overlap-and-player-buffer.png && cp assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/02-chunk-overlap-and-player-buffer.png src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png && sips -g pixelWidth -g pixelHeight src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png
+  pixelWidth: 1672
+  pixelHeight: 941
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+前两张已分别归档并复制。第三张会让小M核对两张许可卡，分别标明原库代码的 MPL-2.0 和 XTTS-v2 权重的 CPML。
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n /Users/jason/.codex/generated_images/01a24df3-6f1c-7013-9b74-f71f5d7576d8/exec-1210cfab-6708-4e80-9348-6946bec06529.png assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/03-code-and-model-licenses.png && cp assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/03-code-and-model-licenses.png src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png && magick identify -format '%f %wx%h %[pixel:p{0,0}] %[pixel:p{50,50}] %[pixel:p{600,20}]\\n' assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/*.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+01-repository-versions.png 1672x941 srgb(253,255,255) srgb(254,254,254) srgb(255,254,255)
+02-chunk-overlap-and-player-buffer.png 1672x941 srgb(255,255,255) srgb(254,254,254) srgb(255,255,255)
+03-code-and-model-licenses.png 1672x941 srgb(253,255,255) srgb(254,254,254) srgb(254,254,254)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/01-repository-versions.png -fuzz 2.5% -fill white -opaque white -background white -gravity center -extent 1680x945 PNG24:src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png && magick identify -format '%f %wx%h %[pixel:p{54,52}]\\n' src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/02-chunk-overlap-and-player-buffer.png -fuzz 2.5% -fill white -opaque white -background white -gravity center -extent 1680x945 PNG24:src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png && magick identify -format '%f %wx%h %[pixel:p{54,52}]\\n' src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/03-code-and-model-licenses.png -fuzz 2.5% -fill white -opaque white -background white -gravity center -extent 1680x945 PNG24:src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png && magick identify -format '%f %wx%h %[pixel:p{54,52}]\\n' src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 57ms:
+coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png 1680x945 srgb(255,255,255)
+
+hook: PostToolUse
+ succeeded in 71ms:
+coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png 1680x945 srgb(255,255,255)
+
+ succeeded in 71ms:
+coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png 1680x945 srgb(255,255,255)
+
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+codex
+已生成 3 张独立的纯白手绘小M正文图，均已保存为 1680 × 945（16:9）PNG。
+
+1. [原库 TTS 与社区分支 coqui-tts](/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png)
+2. [音频分块的重叠拼接与播放器缓冲](/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png)
+3. [原库代码的 MPL-2.0 与 XTTS-v2 权重的 CPML](/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png)
+
+[原始生成图已单独归档](/Users/jason/Dev/mycelium/blog/assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/)。
+hook: Stop
+hook: Stop Completed
+tokens used
+33,914
+已生成 3 张独立的纯白手绘小M正文图，均已保存为 1680 × 945（16:9）PNG。
+
+1. [原库 TTS 与社区分支 coqui-tts](/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-01.png)
+2. [音频分块的重叠拼接与播放器缓冲](/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-02.png)
+3. [原库代码的 MPL-2.0 与 XTTS-v2 权重的 CPML](/Users/jason/Dev/mycelium/blog/src/assets/images/coqui-tts-xtts-streaming-model-license-boundaries-fig-03.png)
+
+[原始生成图已单独归档](/Users/jason/Dev/mycelium/blog/assets/coqui-tts-xtts-streaming-model-license-boundaries-illustrations/)。

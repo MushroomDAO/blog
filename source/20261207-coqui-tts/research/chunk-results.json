@@ -1,0 +1,29 @@
+{
+  "sourceSha256": "92c7204ee54796f62b5daf02f04e87592d98c5a32bbcfe88e5ad8fa2fe3805b1",
+  "method": "AST-extracted unmodified Xtts.handle_chunks; synthetic CPU tensors only",
+  "python": "3.12.15",
+  "torch": "2.14.0",
+  "cases": [
+    {
+      "name": "first chunk withholds overlap",
+      "passed": true
+    },
+    {
+      "name": "successive chunk advances without duplicate prefix",
+      "passed": true
+    },
+    {
+      "name": "crossfade endpoints retain old then new",
+      "passed": true
+    },
+    {
+      "name": "short final chunk flushes pending tail",
+      "passed": true
+    },
+    {
+      "name": "short no-previous fallback",
+      "passed": true
+    }
+  ],
+  "limitation": "Not full TTS import or pretrained inference; no audio quality, cloning or latency measurement. Original test_helpers blocked before collection by missing coqpit/scipy; no environment packages installed."
+}
