@@ -1690,3 +1690,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-07 — Coqui TTS / XTTS模型与许可边界
 - https://blog.mushroom.cv/blog/coqui-tts-xtts-streaming-model-license-boundaries/；原库0.22.0与社区coqui-tts区分，代码MPL不等于模型CPML；模型卡17语种/6秒参考与旧文档16/3不混合。5项CPU合成分块检查通过，完整依赖测试未运行；无语音推理、克隆质量或200ms延迟实测。公众号远程完整核验media_id：prCUE631thH1cmNLi42prC3nAW8zZFTsuCw9EPwe57t3HcNZuai_QwYjcKDK5R5B。
+
+## 2026-12-07 — Research Loop Skills研究记录与结论核验
+- https://blog.mushroom.cv/blog/research-loop-skills-evidence-record-checker-review/；MIT七技能+Python标准库记录器，14原测试、7格式检查和9CLI断言通过。合成示例4/8对8/8仅演示记录；格式检查不读证据语义、不抓URL、不认证reviewer、不实时限费。未验证研究质量、效率、成本或跨客户端表现。公众号远程完整核验media_id：prCUE631thH1cmNLi42prHjh6mpiVHj9RClNQvRsuqUygGDU0EAti3fTuj7OsVtp。
