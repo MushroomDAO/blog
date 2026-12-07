@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=papercraft-agent-skill-popup-worlds-browser-export
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Papercraft：立体纸艺网页与动画」(20 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.326 seconds
+  ✓ route built: /blog/papercraft-agent-skill-popup-worlds-browser-export/
+[3/5] committing article to git…
+[main 3bb230ff] feat(blog): publish papercraft-agent-skill-popup-worlds-browser-export
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   2094a803..3bb230ff  main -> main
+  ✓ 已进 origin/main @ 3bb230ff
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1082 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 3bb230ff
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://d505695d.blog-mushroom.pages.dev
+✅ 部署完成 @ 3bb230ff
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/papercraft-agent-skill-popup-worlds-browser-export/ → 200
+[4.7] updating semantic search index for papercraft-agent-skill-popup-worlds-browser-export…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/papercraft-agent-skill-popup-worlds-browser-export/
