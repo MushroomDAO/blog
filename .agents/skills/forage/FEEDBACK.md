@@ -1687,3 +1687,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-06 — ohmyrust audit/gate边界
 - https://blog.mushroom.cv/blog/ohmyrust-rust-agent-cli-audit-gate-boundaries/；agnogad/ohmyrust MIT0.1.0，Node运行零包依赖≠Rust工具链零安装。原测试16通过1失败（生成示例缺license，cargo-deny阻断），另7隔离场景；行文本扫描漏掉换行unwrap，gate顶层pass可含degraded。无缓存提速、真实迁移、AI代码质量对照或GUI测试。公众号远程完整核验media_id：prCUE631thH1cmNLi42prEzMm4wVBwPt08I0KlKxtkMne8l-KogvBGpfU3niGPCQ。
+
+## 2026-12-07 — Coqui TTS / XTTS模型与许可边界
+- https://blog.mushroom.cv/blog/coqui-tts-xtts-streaming-model-license-boundaries/；原库0.22.0与社区coqui-tts区分，代码MPL不等于模型CPML；模型卡17语种/6秒参考与旧文档16/3不混合。5项CPU合成分块检查通过，完整依赖测试未运行；无语音推理、克隆质量或200ms延迟实测。公众号远程完整核验media_id：prCUE631thH1cmNLi42prC3nAW8zZFTsuCw9EPwe57t3HcNZuai_QwYjcKDK5R5B。

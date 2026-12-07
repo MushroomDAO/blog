@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "coqui-tts-xtts-streaming-model-license-boundaries",
+    "query": "Coqui XTTS 流式合成 模型许可",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "coqui-tts-xtts-streaming-model-license-boundaries",
+          "title": "Coqui TTS：语音克隆、流式接口与模型许可",
+          "url": "/blog/coqui-tts-xtts-streaming-model-license-boundaries/",
+          "language": "zh",
+          "excerpt": "Coqui TTS：语音克隆、流式接口与模型许可 Coqui TTS提供多模型语音合成、训练与克隆接口，但流式能力取决于具体模型。本文核对原库、社区维护分支与XTTS模型卡，区分MPL代码许可和CPML权重许可，并以五个合成张量样例检查音频分块逻辑。没有下载权重、试听克隆语音或测量端到端延迟，安装版本、参考音频与商用条件都需要分别确认，请避免误用。 Coqui TTS XTTS 语音合成 开源 本地AI Coqui TTS能做什么？ 原仓库与社区分支怎么区分？ “支持流式”是否意味着普通调用会自动边生成边播放？ 五项本地检查实际证明了什么？ 代码开源，为",
+          "score": 0.7234742
+        },
+        {
+          "article_id": "krea-2-turbo-open-weight-text-to-image-license-hardware",
+          "title": "Krea 2 Turbo 值不值得本地跑？12.8B 开放权重文生图：8 步出图、年收入百万美元以下可商用",
+          "url": "/blog/krea-2-turbo-open-weight-text-to-image-license-hardware/",
+          "language": "zh",
+          "excerpt": "Krea 2 Turbo 值不值得本地跑？12.8B 开放权重文生图：8 步出图、年收入百万美元以下可商用 Krea 2 Turbo 是 Krea 从零训练的 12.8B 参数文生图 DiT，用 TDM 蒸馏到 8 步、关闭 CFG，支持 1K–2K 分辨率。本文从个人开发者本地出图的角度拆它：官方全套 bf16 权重约 35.7GB，社区 Q4 GGUF 主干 7.49GB；许可证允许年收入低于 100 万美元的主体商用，但要求内容过滤、衍生模型名须以 Krea 开头，且 Krea 可提前 30 天通知终止授权。并和 FLUX.2 klein 4B/9",
+          "score": 0.52797914
+        },
+        {
+          "article_id": "irodori-tts-anime-japanese-local-tts",
+          "title": "一个日语动漫风 TTS 微调模型，附带五种量化版本——以及一句很诚实的免责声明",
+          "url": "/blog/irodori-tts-anime-japanese-local-tts/",
+          "language": "zh",
+          "excerpt": "一个日语动漫风 TTS 微调模型，附带五种量化版本——以及一句很诚实的免责声明 Irodori-TTS-v4.1-Anime 是基于 Irodori-TTS-v4.1-Small 用动漫风语音数据微调的日语 TTS 模型，MIT 协议，同时提供 int8/int4/float8 共五种量化变体。作者主动写明：基座模型的标注流程未公开，微调数据是独立标注的，所以 caption 条件控制和 emoji 控制的行为可能和基座不一样。 TTS 语音合成 本地推理 日语 量化 开源 微调 local-first 先说清楚这是什么 值得写的两个点 一、量化矩阵给得",
+          "score": 0.51734674
+        },
+        {
+          "article_id": "qwen-image-2-1-dit-rgba-local-deploy-guide",
+          "title": "Qwen-Image-2.1 工程实践：7B DiT + 原生 RGBA，阿里开源图像生成模型本地部署指南",
+          "url": "/blog/qwen-image-2-1-dit-rgba-local-deploy-guide/",
+          "language": "zh",
+          "excerpt": "Qwen-Image-2.1 工程实践：7B DiT + 原生 RGBA，阿里开源图像生成模型本地部署指南 阿里千问 2026-09-20 开源。7.1B 参数 32 层 Block-Causal DiT + Qwen3-VL-8B 文本编码器 + 64 通道 RGBA VAE，合计约 15B。原生支持透明图层、多参考图（最多 10 张）、中英文文字渲染、最高 2K 分辨率、局部编辑。Diffusers/ComfyUI/SGLang/vLLM 当日支持。关键限制：H100 BF16 需 56.5GB 显存，无量化版本，许可证从 v1 的 Apache 2",
+          "score": 0.5138231
+        },
+        {
+          "article_id": "codex-gamestudio-skill-game-production-quality-gates",
+          "title": "Codex Game Studio：游戏制作先过验收门槛",
+          "url": "/blog/codex-gamestudio-skill-game-production-quality-gates/",
+          "language": "zh",
+          "excerpt": "Codex Game Studio：游戏制作先过验收门槛 Codex Game Studio 将玩法、UI、工程、测试和发布检查组织为可按任务加载的技能文档，适合已有游戏项目分阶段推进。它不启动后台多代理，也不自带游戏引擎、素材生产线或真机验收。本次核对引用、阶段门槛和交接规则，解释可复用的价值、所需工具，以及为什么有源码和截图仍不足以证明游戏能稳定交付。 codex agent skills ai编程 game development gamestudio 找到的仓库是什么？ 多角色如何协作？ 从原型到上线，每一阶段要拿出什么？ 为什么 UI 和反复修",
+          "score": 0.51373476
+        },
+        {
+          "article_id": "kimi-k3-technical-analysis-architecture-training-open-frontier",
+          "title": "Kimi K3 技术深析：KDA、Stable LatentMoE 与首个开源 3T 级模型",
+          "url": "/blog/kimi-k3-technical-analysis-architecture-training-open-frontier/",
+          "language": "zh",
+          "excerpt": "Kimi K3 技术深析：KDA、Stable LatentMoE 与首个开源 3T 级模型 Kimi K3 是全球首个开源 2.8T 参数模型，同步发布权重与技术报告。本文结合 GitHub 通讯仓库与 HuggingFace 权重仓库，深析 Kimi Delta Attention（KDA）、Stable LatentMoE（16/896 专家）、MXFP4 量化感知训练等核心架构创新，以及 AgentENV 训练基础设施的技术联系。 一、两个仓库 二、架构概览 三、核心架构创新 3.1 Kimi Delta Attention（KDA） 3.2 A",
+          "score": 0.51243025
+        },
+        {
+          "article_id": "glm-5-3-flash-ox-alpha-320b-native-multimodal-open-source",
+          "title": "GLM-5.3-Flash（Ox Alpha）开源：321B MoE 原生多模态，30T token 预训练，稀疏+线性注意力混合架构，MIT",
+          "url": "/blog/glm-5-3-flash-ox-alpha-320b-native-multimodal-open-source/",
+          "language": "zh",
+          "excerpt": "GLM-5.3-Flash（Ox Alpha）开源：321B MoE 原生多模态，30T token 预训练，稀疏+线性注意力混合架构，MIT 2026-08-26 晚，智谱 z.ai 开源 GLM-5.3-Flash（代号 Ox Alpha）。约 321B 参数、激活 18B 的 MoE 模型，GLM-5 系列首个原生多模态版本，原生支持文字、图片、视频处理，使用 30T 多模态 token 预训练。架构上首次引入稀疏注意力与线性注意力混合（DSA），并配套异步强化学习训练基础设施。权重已上传 HuggingFace（zai-org/GLM-5.3-F",
+          "score": 0.50912046
+        },
+        {
+          "article_id": "lieflat-charts-agent-skill-data-visualization",
+          "title": "Lieflat Charts 实测：一套遵循 Agent Skills 格式的数据可视化 skill，但\"开源\"这个词用错了",
+          "url": "/blog/lieflat-charts-agent-skill-data-visualization/",
+          "language": "zh",
+          "excerpt": "Lieflat Charts 实测：一套遵循 Agent Skills 格式的数据可视化 skill，但\"开源\"这个词用错了 实测 Agent Skills 生态里的数据可视化 skill Lieflat Charts（moxt.ai 出品，兼容 Claude Code/Codex）：装上后用本站今天的真实采集数据（forage 雷达）跑出一张 Tick Rows 图，记录选型过程和产出。GitHub 4633 star，但作者在 X 上说\"我开源的\"其实不准确——License 是 PolyForm Noncommercial 1.0.0，只允许学习、",
+          "score": 0.50872016
+        },
+        {
+          "article_id": "microsoft-trellis2-native-3d-generation-o-voxel-pbr",
+          "title": "TRELLIS.2：微软 4B 参数图像转 3D 生成模型，引入原生 O-Voxel 表示",
+          "url": "/blog/microsoft-trellis2-native-3d-generation-o-voxel-pbr/",
+          "language": "zh",
+          "excerpt": "TRELLIS.2：微软 4B 参数图像转 3D 生成模型，引入原生 O-Voxel 表示 微软开源的 4B 参数 3D 生成模型。引入 O-Voxel（无等值面约束的稀疏体素）解决复杂拓扑问题，支持开放曲面、非流形几何和内部封闭结构。H100 上 512³ 约 3 秒，1024³ 约 17 秒。支持完整 PBR 材质（颜色/粗糙度/金属度/透明度），MIT License，arXiv 2512.14692，当前 10.4k stars。 3D生成 微软 O-Voxel PBR材质 图像转3D 生成模型 Mycelium 核心创新：O-Voxel 表示 ",
+          "score": 0.5055488
+        },
+        {
+          "article_id": "aura-streaming-avatar-causal-distillation-guide",
+          "title": "AURA流式数字人：实时生成的前提与开放边界",
+          "url": "/blog/aura-streaming-avatar-causal-distillation-guide/",
+          "language": "zh",
+          "excerpt": "AURA流式数字人：实时生成的前提与开放边界 AURA 把肖像与语音变成分块输出的数字人视频，通过因果注意力、滚动缓存和两阶段蒸馏减少生成等待。本文核对 Kyutai 论文、推理源码与模型卡，区分 H100 上的论文吞吐、公开代码速度和首帧延迟，检查部分数据发布及非商业许可，并运行百轮缓存张量验证，解释从研究模型接入实时对话产品还需要补齐哪些工程环节。 AURA Kyutai 数字人 流式生成 模型蒸馏 流式数字人到底省掉了什么等待？ 20.7 fps 与 9.7 fps，哪个才算实时？ 为什么缓存不必随视频一直增长？ 两阶段蒸馏为什么要一起做？ 公开了",
+          "score": 0.5045756
+        }
+      ]
+    }
+  }
+]
