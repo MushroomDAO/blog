@@ -1,0 +1,81 @@
+test_automatic_dev_stage_requires_exact_offer_and_keeps_boot_unverified (test_boot_client.BootClientTests.test_automatic_dev_stage_requires_exact_offer_and_keeps_boot_unverified) ... ok
+test_bluetooth_feature_receipt_classic_le_and_errors (test_boot_client.BootClientTests.test_bluetooth_feature_receipt_classic_le_and_errors) ... ok
+test_boot_verification_binds_reply_to_capsule_and_link (test_boot_client.BootClientTests.test_boot_verification_binds_reply_to_capsule_and_link) ... ok
+test_capsule_transport_checks_early_reply_between_bounded_writes (test_boot_client.BootClientTests.test_capsule_transport_checks_early_reply_between_bounded_writes) ... ok
+test_classic_inquiry_receipt_only_lists_unpaired_keyboard_candidates (test_boot_client.BootClientTests.test_classic_inquiry_receipt_only_lists_unpaired_keyboard_candidates) ... ok
+test_deploy_checks_hidden_digest_then_verifies_new_link (test_boot_client.BootClientTests.test_deploy_checks_hidden_digest_then_verifies_new_link) ... ok
+test_dev_ready_hardware_is_bounded_and_not_connection_proof (test_boot_client.BootClientTests.test_dev_ready_hardware_is_bounded_and_not_connection_proof) ... ok
+test_fixed_sd_dev_ready_is_not_model_reply (test_boot_client.BootClientTests.test_fixed_sd_dev_ready_is_not_model_reply) ... ok
+test_fixed_sd_dev_warm_deploy_reuses_existing_nonce_protocol (test_boot_client.BootClientTests.test_fixed_sd_dev_warm_deploy_reuses_existing_nonce_protocol) ... ok
+test_legacy_refused (test_boot_client.BootClientTests.test_legacy_refused) ... ok
+test_observe_approved_dev_after_disconnect_without_authorizing_reboot (test_boot_client.BootClientTests.test_observe_approved_dev_after_disconnect_without_authorizing_reboot) ... ok
+test_reboot_is_bound_to_verified_capsule_link_and_nonce (test_boot_client.BootClientTests.test_reboot_is_bound_to_verified_capsule_link_and_nonce) ... ok
+test_sd_dev_approval_refuses_other_mode_before_request (test_boot_client.BootClientTests.test_sd_dev_approval_refuses_other_mode_before_request) ... ok
+test_staging_only (test_boot_client.BootClientTests.test_staging_only) ... ok
+test_prompt_bounds (test_chat.ChatTests.test_prompt_bounds) ... ok
+test_request_matches_answer_and_does_not_reboot (test_chat.ChatTests.test_request_matches_answer_and_does_not_reboot) ... ok
+test_session_change_and_not_ready (test_chat.ChatTests.test_session_change_and_not_ready) ... ok
+test_status (test_chat.ChatTests.test_status) ... ok
+test_native_sample_requires_actual_cores_and_f16c (test_cpu_profile.CpuProfileTests.test_native_sample_requires_actual_cores_and_f16c) ... ok
+test_same_workload_and_real_options (test_cpu_profile.CpuProfileTests.test_same_workload_and_real_options) ... ok
+test_actual_separate_process_contention_and_release (test_device_lease.LeaseTests.test_actual_separate_process_contention_and_release) ... ok
+test_nested_same_thread_and_thread_contention (test_device_lease.LeaseTests.test_nested_same_thread_and_thread_contention) ... ok
+test_no_symlink_follow (test_device_lease.LeaseTests.test_no_symlink_follow) ... ok
+test_reject_untrusted_identity (test_device_lease.LeaseTests.test_reject_untrusted_identity) ... ok
+test_release_on_exception (test_device_lease.LeaseTests.test_release_on_exception) ... ok
+test_supported_mutations_refused_before_network_and_stop_allowed (test_device_lease.LeaseTests.test_supported_mutations_refused_before_network_and_stop_allowed) ... ok
+test_cpu_workspace_is_not_gpu_execution (test_gpu_info.GpuInfoTests.test_cpu_workspace_is_not_gpu_execution) ... ok
+test_exact_bar_pairing (test_gpu_info.GpuInfoTests.test_exact_bar_pairing) ... ok
+test_native_iommu_no_dma_authority (test_gpu_info.GpuInfoTests.test_native_iommu_no_dma_authority) ... ok
+test_negative_and_malformed (test_gpu_info.GpuInfoTests.test_negative_and_malformed) ... ok
+test_preboot_status_and_bar_size (test_gpu_info.GpuInfoTests.test_preboot_status_and_bar_size) ... ok
+test_read_bound_to_live_session (test_gpu_info.GpuInfoTests.test_read_bound_to_live_session) ... ok
+test_released_dma_address_is_not_active_mapping (test_gpu_info.GpuInfoTests.test_released_dma_address_is_not_active_mapping) ... ok
+test_ble_read_only (test_hardwarebridge.HardwareBridgeTests.test_ble_read_only) ... ok
+test_lab_ascii_tap (test_hardwarebridge.HardwareBridgeTests.test_lab_ascii_tap) ... ok
+test_legacy_status (test_hardwarebridge.HardwareBridgeTests.test_legacy_status) ... ok
+test_new_board_capabilities_fail_closed (test_hardwarebridge.HardwareBridgeTests.test_new_board_capabilities_fail_closed) ... ok
+test_uart_page (test_hardwarebridge.HardwareBridgeTests.test_uart_page) ... ok
+test_uart_request_and_disabled (test_hardwarebridge.HardwareBridgeTests.test_uart_request_and_disabled) ... ok
+test_rate_and_identity (test_metrics.MetricsTests.test_rate_and_identity) ... ok
+test_read_only_and_session_change (test_metrics.MetricsTests.test_read_only_and_session_change) ... ok
+test_four_model_capsules_keep_same_pair (test_models.ModelCapsules.test_four_model_capsules_keep_same_pair) ... skipped 'FAT tools required'
+test_expected_model_rejects_wrong_reply (test_models.ModelClient.test_expected_model_rejects_wrong_reply) ... ok
+test_model_switch_same_build (test_models.ModelClient.test_model_switch_same_build) ... ok
+test_card_capsule (test_ram_media.RamMediaTests.test_card_capsule) ... skipped 'FAT tools required'
+test_three_nonzero_pages_use_only_twelve_kib_on_the_wire (test_ram_media.SparseUploadTests.test_three_nonzero_pages_use_only_twelve_kib_on_the_wire) ... ok
+test_acceptance_and_probe_through_bridge_protocol (test_release_loop.ReleaseTests.test_acceptance_and_probe_through_bridge_protocol) ... skipped 'FAT tools required'
+test_acceptance_lost_link_reconciles_without_replaying (test_release_loop.ReleaseTests.test_acceptance_lost_link_reconciles_without_replaying) ... skipped 'FAT tools required'
+test_acceptance_preflight_stops_before_intent (test_release_loop.ReleaseTests.test_acceptance_preflight_stops_before_intent) ... skipped 'FAT tools required'
+test_acceptance_process_interruption_retains_intent_through_recovery (test_release_loop.ReleaseTests.test_acceptance_process_interruption_retains_intent_through_recovery) ... skipped 'FAT tools required'
+test_acceptance_three_distinct_builds_responsive_rollback_and_restart (test_release_loop.ReleaseTests.test_acceptance_three_distinct_builds_responsive_rollback_and_restart) ... skipped 'FAT tools required'
+test_ambiguous_persists_and_reconcile_no_replay (test_release_loop.ReleaseTests.test_ambiguous_persists_and_reconcile_no_replay) ... skipped 'FAT tools required'
+test_archive_corruption_blocks_acceptance (test_release_loop.ReleaseTests.test_archive_corruption_blocks_acceptance) ... skipped 'FAT tools required'
+test_busy_managed_deploy_creates_no_intent (test_release_loop.ReleaseTests.test_busy_managed_deploy_creates_no_intent) ... skipped 'FAT tools required'
+test_export_and_refresh (test_release_loop.ReleaseTests.test_export_and_refresh) ... skipped 'FAT tools required'
+test_managed_deploy_holds_lease_through_verification (test_release_loop.ReleaseTests.test_managed_deploy_holds_lease_through_verification) ... skipped 'FAT tools required'
+test_pin_and_metadata_refusals (test_release_loop.ReleaseTests.test_pin_and_metadata_refusals) ... skipped 'FAT tools required'
+test_stale_reply_and_power_loss (test_release_loop.ReleaseTests.test_stale_reply_and_power_loss) ... skipped 'FAT tools required'
+test_verified_upgrade_and_rollback (test_release_loop.ReleaseTests.test_verified_upgrade_and_rollback) ... skipped 'FAT tools required'
+test_bad_header (test_sd_manifest.SdManifestTests.test_bad_header) ... ok
+test_bad_path_and_noncanonical_padding (test_sd_manifest.SdManifestTests.test_bad_path_and_noncanonical_padding) ... ok
+test_candidate_choice_and_fallback (test_sd_manifest.SdManifestTests.test_candidate_choice_and_fallback) ... ok
+test_card_binding (test_sd_manifest.SdManifestTests.test_card_binding) ... ok
+test_each_file_tampered_or_truncated (test_sd_manifest.SdManifestTests.test_each_file_tampered_or_truncated) ... ok
+test_manifest_is_deterministic (test_sd_manifest.SdManifestTests.test_manifest_is_deterministic) ... ok
+test_missing_file (test_sd_manifest.SdManifestTests.test_missing_file) ... ok
+test_missing_io_falls_back (test_sd_manifest.SdManifestTests.test_missing_io_falls_back) ... ok
+test_refuse_oversized_command (test_sd_manifest.SdManifestTests.test_refuse_oversized_command) ... ok
+test_refuse_unsupported_extra_files (test_sd_manifest.SdManifestTests.test_refuse_unsupported_extra_files) ... ok
+test_roundtrip_pair_and_all_files (test_sd_manifest.SdManifestTests.test_roundtrip_pair_and_all_files) ... ok
+test_unlisted_catalog_command (test_sd_manifest.SdManifestTests.test_unlisted_catalog_command) ... ok
+test_wrong_build_id (test_sd_manifest.SdManifestTests.test_wrong_build_id) ... ok
+test_fragmented_records (test_verify_uart.VerifyTests.test_fragmented_records) ... ok
+test_gap_and_reboot (test_verify_uart.VerifyTests.test_gap_and_reboot) ... ok
+test_wrong_value (test_verify_uart.VerifyTests.test_wrong_value) ... ok
+test_wrong_version_or_skipped_counter (test_verify_uart.VerifyTests.test_wrong_version_or_skipped_counter) ... ok
+
+----------------------------------------------------------------------
+Ran 76 tests in 0.190s
+
+OK (skipped=15)
