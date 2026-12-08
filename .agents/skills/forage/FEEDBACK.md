@@ -1714,3 +1714,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-08 — Anthropic全天候Agent工程指导
 - https://blog.mushroom.cv/blog/anthropic-always-on-agents-durable-inbox-outbox-guide/；核实William Hu 11月13日原文，独立评论与SQLite教学代码，20项本地故障测试通过；无模型/托管服务/真实通知测试。明确空闲无推理不等于服务免费，定时器原子提交、审批恢复、不确定投递核对。公众号failed：40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。 Blog/KB/索引独立完成，保留凭证待白名单修复。
+
+## 2026-12-08 — Little City手绘城市沙盒
+- https://blog.mushroom.cv/blog/littlecity-browser-city-builder-threejs-mobile-review/；MIT/免费浏览器入口核实，原单元2772通过6跳过、选定浏览器32通过1跳过，类型/lint/构建通过；无真实手机/全E2E/LC_FULL/性能保证。强调规则生成、撤销与本地存档/导出区分。原README封面复用，4图已保存。审计3告警保留未改依赖。公众号failed：40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。 Blog/KB/索引独立完成。
