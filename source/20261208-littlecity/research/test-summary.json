@@ -1,0 +1,51 @@
+{
+  "revision": "f4afa4f7bd1c30c2cef674324d23e448356ffb56",
+  "node": "26.10.0",
+  "versions": {
+    "three": "0.187.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1",
+    "playwright": "1.65.1"
+  },
+  "typecheck": "passed",
+  "lint": "passed",
+  "unit": {
+    "passed": 2772,
+    "skipped": 6,
+    "filesPassed": 210
+  },
+  "selectedE2E": {
+    "passed": 32,
+    "skipped": 1,
+    "files": 5,
+    "skip": "20-second frame-pacing observation is recorded, not a gate"
+  },
+  "build": "passed; chunk size warning retained",
+  "originalCodeModified": false,
+  "browserObservation": {
+    "checkedAt": "2026-12-08T15:07:25.004Z",
+    "browser": "159.0.8154.6",
+    "desktopViewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "phoneViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "blocks": 437,
+      "floors": 398,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "uncaughtErrors": [],
+    "physicalPhone": false,
+    "notes": "Local upstream dev build, original browser helper, no external posts; browser observation and screenshots, not a throughput benchmark."
+  },
+  "physicalPhone": false,
+  "fullTier": false,
+  "benchmark": false,
+  "publicForumPosting": false
+}
