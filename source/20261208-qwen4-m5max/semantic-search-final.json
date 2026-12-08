@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "qwen4-m5max-local-agent-fixed-budget-recovery-review",
+    "query": "Qwen4 M5 Max 本地 Agent 恢复",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "qwen4-m5max-local-agent-fixed-budget-recovery-review",
+          "title": "Qwen4本地Agent：固定预算续写与工具去重",
+          "url": "/blog/qwen4-m5max-local-agent-fixed-budget-recovery-review/",
+          "language": "zh",
+          "excerpt": "Qwen4本地Agent：固定预算续写与工具去重 Qwen4 M5 Max Local Agent为指定oMLX与Qwen Code提供原生视频和定额续写补丁，围绕本地Agent的中断恢复与重复工具操作组织部署。本文核对源码，完成配置与十项组件检查，区分作者吞吐、缓存和交付统计口径，并说明模型权重、官方应用、代码执行授权及完整实机验证仍需单独准备。 Qwen4 oMLX Qwen Code 本地部署 AI编程 开源 完整仓库地址与项目定位是什么？ 固定16,384输出预算，为什么还需要续写补丁？ 换了工具调用ID，怎样避免把同一件事做两遍？ 原生视频补丁",
+          "score": 0.71390235
+        },
+        {
+          "article_id": "apodex-1-1-mini-working-capability-local-agent-guide",
+          "title": "Apodex 1.1 Mini 调研：训「持续干活的能力」，不是训「聊得更像」，35B 本地可跑",
+          "url": "/blog/apodex-1-1-mini-working-capability-local-agent-guide/",
+          "language": "zh",
+          "excerpt": "Apodex 1.1 Mini 调研：训「持续干活的能力」，不是训「聊得更像」，35B 本地可跑 调研 Apodex/Apodex-1.1-mini：Qwen3.5-35B-A3B（256 专家/8 激活，约 3B 激活参数）的 Agent 微调版，Apache-2.0，图文输入文本输出，中英双语。配套论文 arXiv:2608.23283 提出「working capability」概念——不是比谁推理更强，而是比谁能在文件/搜索/代码环境里持续干活、失败后能恢复、最终交付可验证的结果。训练分两条线：Environment Scaling（扩展可验证的",
+          "score": 0.57893693
+        },
+        {
+          "article_id": "cohesity-agent-resilience-backup-restore-ai-agents",
+          "title": "Agent Resilience 拆解：Cohesity 想给 AI 员工装 Time Machine，现在只护得住亚马逊 Bedrock",
+          "url": "/blog/cohesity-agent-resilience-backup-restore-ai-agents/",
+          "language": "zh",
+          "excerpt": "Agent Resilience 拆解：Cohesity 想给 AI 员工装 Time Machine，现在只护得住亚马逊 Bedrock 2026-09-16 Cohesity 发布 Agent Resilience，备份/恢复 AI Agent 的记忆、配置、权限和依赖拓扑；核实后发现目前只支持 AWS Bedrock、限定部分客户、年底才 GA，微软和谷歌仍在路线图。我们核实了两篇官方一手源，并对照本地部署场景给出现成能抄的开源思路。 AI Agent Cohesity 灾难恢复 本地部署 Agent 记忆 企业级AI基础设施 Cohesity 到",
+          "score": 0.55495125
+        },
+        {
+          "article_id": "automem-agent-memory-skill-training-framework-guide",
+          "title": "AutoMem：让 Agent 自动学会管理记忆，32B 追平 Claude Opus 4.5",
+          "url": "/blog/automem-agent-memory-skill-training-framework-guide/",
+          "language": "zh",
+          "excerpt": "AutoMem：让 Agent 自动学会管理记忆，32B 追平 Claude Opus 4.5 Stanford 团队（arXiv:2607.01224）提出 AutoMem 框架：把元记忆（metamemory）引入 LLM Agent，用两个循环自动优化记忆能力——外循环用强 LLM 审查轨迹修改 scaffold，内循环把 agent 自己的好记忆决策转成训练信号。只优化记忆不动任务动作，Qwen2.5-32B 在 Crafter/MiniHack/NetHack 上性能提升 2x-4x，追平 Claude Opus 4.5 和 Gemini 3.",
+          "score": 0.5530829
+        },
+        {
+          "article_id": "801-30b-pretraining-rsi-report-release-boundaries",
+          "title": "801-30B：一次预训练里的Agent自改进，权重仍待发布",
+          "url": "/blog/801-30b-pretraining-rsi-report-release-boundaries/",
+          "language": "zh",
+          "excerpt": "801-30B：一次预训练里的Agent自改进，权重仍待发布 801-30B 报告讨论如何让 Agent 改进一场无法轻易重跑的预训练，通过调试、后训练潜力评估与经验量化建立小循环。本文核对官方仓库、论文和受限数据集的公开元数据，区分三百亿总参数与三十亿激活参数，拆解四项 Agent 评测均分，并说明权重仍待发布、成绩未经本地复现，帮助读者先借鉴工程方法，再判断部署条件。 预训练 MoE AI Agent RSI 模型评测 先看发布状态：现在到底能拿到什么？ 一次不能重来的训练，怎样自我改进？ 30B-A3B 与 11.8T tokens，分别意味着什么",
+          "score": 0.55259085
+        },
+        {
+          "article_id": "munder-difflin-multi-agent-harness-claude-codex-local-first",
+          "title": "Munder Difflin：本地优先多 Agent Harness，把 Claude Code / Codex / Grok 包成一群克隆员工",
+          "url": "/blog/munder-difflin-multi-agent-harness-claude-codex-local-first/",
+          "language": "zh",
+          "excerpt": "Munder Difflin：本地优先多 Agent Harness，把 Claude Code / Codex / Grok 包成一群克隆员工 Munder Difflin（MIT，3888 stars，Electron+React+TypeScript）是一个本地多 Agent Harness 桌面应用，把 Claude Code、OpenAI Codex、xAI Grok、Kimi Code、Qwen、GitHub Copilot CLI 等 12 种 CLI 包成真实 PTY 进程，用像素风 The Office 场景可视化——每个 Agent ",
+          "score": 0.54617035
+        },
+        {
+          "article_id": "magpie-multi-agent-model-gateway",
+          "title": "Magpie：把多 Agent、多模型和配置资源收进一个本地网关",
+          "url": "/blog/magpie-multi-agent-model-gateway/",
+          "language": "zh",
+          "excerpt": "Magpie：把多 Agent、多模型和配置资源收进一个本地网关 Magpie 是 yetone 开源的 MIT 多模型网关与 Agent 配置管理工具。本文核对模型路由、订阅桥接、会话、MCP 与技能分发的实际边界，给出渐进接入和回退方案，解释隐私脱敏默认关闭、统计设置与代理链路风险。 Magpie AI Agent 模型网关 MCP 本地工具 为什么工具越多，配置反而成了负担？ 账号切换、路由组和会话，各解决什么？ Library 会不会覆盖自己的 AGENTS.md 和技能？ 本地网关就一定更安全吗？ 怎样接入，出问题怎样退回？ 常见问题 一个 A",
+          "score": 0.5441889
+        },
+        {
+          "article_id": "flowix-markdown-notebook-agent-memory-mcp-claude-code-codex",
+          "title": "Flowix：Markdown 笔记本变成 AI Agent 的持久记忆，MCP 直连 Claude Code / Codex / Hermes",
+          "url": "/blog/flowix-markdown-notebook-agent-memory-mcp-claude-code-codex/",
+          "language": "zh",
+          "excerpt": "Flowix：Markdown 笔记本变成 AI Agent 的持久记忆，MCP 直连 Claude Code / Codex / Hermes Flowix 是一个开源（MIT）的本地优先桌面 Markdown 笔记本，329 stars，基于 Tauri 2 + TypeScript + Rust。核心定位：把用户的笔记变成 AI Agent 的持久上下文。内置 flowix-cli MCP server，Codex、Claude Code、OpenCode、Hermes 等工具通过 MCP 或 CLI 直接读写同一份笔记；附带 dsh-flowix",
+          "score": 0.538447
+        },
+        {
+          "article_id": "m1-max-64gb-local-ai-model-selection-memory-guide",
+          "title": "M1 Max 64GB Local AI Complete Guide: Qwen3 Model Selection, Memory Management & Multi-Model Scheduling",
+          "url": "/blog/m1-max-64gb-local-ai-model-selection-memory-guide/",
+          "language": "en",
+          "excerpt": "M1 Max 64GB Local AI Complete Guide: Qwen3 Model Selection, Memory Management & Multi-Model Scheduling Continuously updated: the optimal local AI stack for M1 Max 64GB MacBook. Covers Apple Intelligence 3B reuse, Qwen3-30B-A3B/27B/32B full 8-bit deployment, oMLX multi-model sched",
+          "score": 0.53799886
+        },
+        {
+          "article_id": "meta-muse-glimmer-30b-local-agent-dense-multimodal-apache",
+          "title": "meta-muse-glimmer-30b-local-agent-dense-multimodal-apache",
+          "url": "/blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache/",
+          "language": "en",
+          "excerpt": "meta-muse-glimmer-30b-local-agent-dense-multimodal-apache Meta open-sources Muse Glimmer 30B: 29.6B parameters, Dense architecture, image+text input, 131K context, distilled from Muse Spark with focused training on Agent tasks, multi-step reasoning, Tool Use, Coding, and failure ",
+          "score": 0.5357844
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=qwen4-m5max-local-agent-fixed-budget-recovery-review
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Qwen4本地Agent：续写怎样避免重复操作」(23 字)
+  ✓ frontmatter OK (tags=6, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.363 seconds
+  ✓ route built: /blog/qwen4-m5max-local-agent-fixed-budget-recovery-review/
+[3/5] committing article to git…
+[main 49632a8e] feat(blog): publish qwen4-m5max-local-agent-fixed-budget-recovery-review
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   c074b60c..49632a8e  main -> main
+  ✓ 已进 origin/main @ 49632a8e
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1085 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 49632a8e
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://1ae9f31d.blog-mushroom.pages.dev
+✅ 部署完成 @ 49632a8e
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/qwen4-m5max-local-agent-fixed-budget-recovery-review/ → 200
+[4.7] updating semantic search index for qwen4-m5max-local-agent-fixed-budget-recovery-review…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/qwen4-m5max-local-agent-fixed-budget-recovery-review/
