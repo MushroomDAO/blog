@@ -1699,3 +1699,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-08 — HardwareBridge AI硬件在环源码预览
 - https://blog.mushroom.cv/blog/hardwarebridge-ai-cores3-agent-hardware-loop-review/；CoreS3桥接主机Agent与匹配x86运行时，非MCU跑大模型/通用Linux部署。Mac原测试61通过15因FAT工具跳过，4C++主机程序通过；无实机验证。公众号：failed；40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。Blog/KB/索引独立完成，保留失败凭证待白名单修复。
+
+## 2026-12-08 — NovaHarness金融Agent执行框架改进
+- https://blog.mushroom.cv/blog/novaharness-financial-agent-rsi-randomized-pool-review/；同题轨迹对比、随机开关评估、留出验证。10项合成组件检查通过；未跑付费模型/金融接口/完整RSI或基准，作者13.4%仅GLM三基准相对提升。仓库无许可证，不假设MIT。公众号：failed；40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。Blog/KB/索引独立完成，失败凭证待白名单修复。
