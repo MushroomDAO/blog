@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "hardwarebridge-ai-cores3-agent-hardware-loop-review",
+    "query": "HardwareBridge CoreS3 硬件 闭环",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "hardwarebridge-ai-cores3-agent-hardware-loop-review",
+          "title": "HardwareBridge AI：CoreS3连接Agent与硬件验证",
+          "url": "/blog/hardwarebridge-ai-cores3-agent-hardware-loop-review/",
+          "language": "zh",
+          "excerpt": "HardwareBridge AI：CoreS3连接Agent与硬件验证 HardwareBridge AI通过CoreS3与ESP32-S3，把AI助手接到兼容目标设备，组织状态观察、受限USB操作和带回执的更新流程。本文固定源码，运行主机测试，区分61项通过、15项跳过与4个C++测试程序的覆盖范围，说明启动胶囊、物理授权、异常恢复和外部运行时的前提。未进行实机验证。 HardwareBridge AI ESP32-S3 MCP AI编程 开源 HardwareBridge AI是什么？ Agent、CoreS3与目标设备分别负责什么？ MCP接口能",
+          "score": 0.662747
+        },
+        {
+          "article_id": "hi3d-v1-geometry-refinement",
+          "title": "Hi3D v1.0：开源了什么，怎样接入3D资产生产？",
+          "url": "/blog/hi3d-v1-geometry-refinement/",
+          "language": "zh",
+          "excerpt": "Hi3D v1.0：开源了什么，怎样接入3D资产生产？ Hi3D v1.0公开了基于Sparc3D的几何精修推理代码与权重，需要同一物体的粗网格和参考图。本文核对1536³稀疏分辨率、官方评测与生产验证说法，检查模型文件、Linux CUDA硬件要求、自定义商业许可，并给出从粗模到可验收资产的部署与测试路径。Mac用户应把它作为远程GPU工作流，而非已支持的本地模型。 Hi3D Sparc3D 3D生成 几何精修 CUDA 仓库究竟开放了什么？ 1536³意味着什么？ 官方横评应该怎样读？ 普通电脑、Mac和消费显卡能跑吗？ 怎样接入现有流水线？ 到“能",
+          "score": 0.574477
+        },
+        {
+          "article_id": "anthropic-mhs-model-hardware-standard-ai-agents-physical-devices-open-hardware",
+          "title": "Anthropic MHS：AI 正式接管物理世界——开源硬件的下一个机会在哪里",
+          "url": "/blog/anthropic-mhs-model-hardware-standard-ai-agents-physical-devices-open-hardware/",
+          "language": "zh",
+          "excerpt": "Anthropic MHS：AI 正式接管物理世界——开源硬件的下一个机会在哪里 Anthropic 发布模型硬件标准（MHS）研究预览，统一 AI Agent 操控实体设备的接口层，已接入 Genentech/CMU/QuEra/LeRobot/树莓派。分析开源硬件接入 MHS 的工程路径与优先项目。 Anthropic MHS robotics open hardware AI agent Claude lab automation physical AI 这件事比\"AI 写代码\"重要得多 MHS 的工作原理：一套\"物理世界的 MCP\" 核心架构：标",
+          "score": 0.5512253
+        },
+        {
+          "article_id": "h3c-minimax-h3-metal-inference",
+          "title": "h3.c：MiniMax-H3的Mac原生推理引擎",
+          "url": "/blog/h3c-minimax-h3-metal-inference/",
+          "language": "zh",
+          "excerpt": "h3.c：MiniMax-H3的Mac原生推理引擎 h3.c是antirez为Apple Silicon开发的MiniMax-H3原生音视频推理引擎。本文梳理C与Metal执行管线、去噪步数和层数、结果复用及SSD流式加载的取舍，核对作者报告的速度与内存数据，并记录M4上的构建和1768个基础检查；未下载模型权重，未测试真实生成，不把低驻留张量存储等同整机内存需求。 h3.c MiniMax-H3 Apple Silicon Metal 本地AI 它在本地推理栈中负责哪一层？ 第一次运行，怎样区分构建成功与生成成功？ 快速预设到底省掉了什么？ “2GiB",
+          "score": 0.54621303
+        },
+        {
+          "article_id": "minicpm-v47-moe-vision-deployment",
+          "title": "MiniCPM-V 4.7：35B-A3B视觉模型与端侧部署解析",
+          "url": "/blog/minicpm-v47-moe-vision-deployment/",
+          "language": "zh",
+          "excerpt": "MiniCPM-V 4.7：35B-A3B视觉模型与端侧部署解析 MiniCPM-V 4.7 35B-A3B受到关注，真正值得拆解的是视觉压缩与端侧专家调度。本文核查Hugging Face热榜快照，解释35B总参数、A3B激活量和3GB运行内存的区别，整理官方评测、LES与DSpark、量化文件和部署入口，并用模型配置及GGUF头部检查说明已验证事实与尚未复现的性能边界。 MiniCPM-V OpenBMB MoE 端侧AI 视觉语言模型 “Trending前三”该怎样记录？ 35B、A3B、3GB，分别是什么？ LES如何减少等待，又为什么不是剪掉专",
+          "score": 0.5406654
+        },
+        {
+          "article_id": "hardware-wallet-security-2026-claim-audit",
+          "title": "硬件钱包安全吗？核查七大品牌的泄露、漏洞与后门争议",
+          "url": "/blog/hardware-wallet-security-2026-claim-audit/",
+          "language": "zh",
+          "excerpt": "硬件钱包安全吗？核查七大品牌的泄露、漏洞与后门争议 硬件钱包的安全不能只看芯片认证。本文核查 Ledger、Trezor、COLDCARD、Tangem、BitBox、SafePal 与 Keystone 的公开事件，区分客户资料泄露、种子缺陷、物理攻击和供应链植入，纠正流传图片的日期、品牌与损失统计，并说明升级、核对渠道与按公告迁移资产的适用条件。 Hardware Wallet Security Ledger Trezor Self-Custody 图片里有哪些品牌，哪些地方对不上？ 七个品牌分别发生了什么？ Ledger：客户数据泄露与设备植入是两",
+          "score": 0.53860384
+        },
+        {
+          "article_id": "minimax-h3-context-ir-prompt-orchestration-multimodal-video",
+          "title": "H3-Context-IR：MiniMax H3 系统里那个不开源的「意图翻译层」，为什么说它才是真正的创作入口",
+          "url": "/blog/minimax-h3-context-ir-prompt-orchestration-multimodal-video/",
+          "language": "zh",
+          "excerpt": "H3-Context-IR：MiniMax H3 系统里那个不开源的「意图翻译层」，为什么说它才是真正的创作入口 MiniMax H3 的完整系统由三个模块组成：H3-Context-IR、H3-Base 和 H3-Regenerate-2K。开源的是 H3-Base，但官方强烈建议接入 H3-Context-IR。它是一套「托管式预处理与编排系统」，负责把用户的自然语言创作意图（含图像、音频、视频参考）转换成 H3-Base 可以直接执行的结构化上下文中间表示（Context Intermediate Representation）。本文深度拆解 H3",
+          "score": 0.5310449
+        },
+        {
+          "article_id": "decision30-multimodal-system-one",
+          "title": "Decision 3.0：让文字、图片和视频直接进入决策接口",
+          "url": "/blog/decision30-multimodal-system-one/",
+          "language": "zh",
+          "excerpt": "Decision 3.0：让文字、图片和视频直接进入决策接口 Decision 3.0 将文本、JSON、图片和视频接入 System One 决策接口，返回选项概率而不生成长回答。本文核对六个规格的官方模型卡与推理代码，区分请求与前向计算，更新 Jev 0.3.2 评测与 MI325X 延迟，并分析小模型的泛化边界、视频采样限制、服务吞吐和内存代价，给出业务验证的接入路径。 Decision 3.0 vLLM Semantic Router System One 多模态 决策模型 开源 不生成回答，具体怎样得到决策？ 六个规格怎样比较？ 文字、图片、视",
+          "score": 0.5278364
+        },
+        {
+          "article_id": "applied-compute-specific-intelligence-enterprise-ai-workflow-training",
+          "title": "Applied Compute 深度拆解：OpenAI 系团队的「具体智能」，RL 三环架构如何把企业 AI 做成工业品",
+          "url": "/blog/applied-compute-specific-intelligence-enterprise-ai-workflow-training/",
+          "language": "zh",
+          "excerpt": "Applied Compute 深度拆解：OpenAI 系团队的「具体智能」，RL 三环架构如何把企业 AI 做成工业品 Applied Compute 创始团队来自 OpenAI Codex 与 o1，CEO Yash Patil 的核心判断：前沿模型商品化之后，竞争层移到后训练。产品「具体智能（Specific Intelligence）」以强化学习为核心机制，围绕 Rollout-Eval-Inference 三环构建企业专用 AI 闭环。DoorDash 菜单提取、Cognition 代码缺陷检测、Mercor 人才评估是已披露的三个案例。30 ",
+          "score": 0.52722955
+        },
+        {
+          "article_id": "flux3-black-forest-labs-multimodal-video-audio-action-local-deployment-guide",
+          "title": "FLUX.3 深度解析：图像+视频+音频+机器人动作，一个模型，本地部署完整指南与硬件成本评估",
+          "url": "/blog/flux3-black-forest-labs-multimodal-video-audio-action-local-deployment-guide/",
+          "language": "zh",
+          "excerpt": "FLUX.3 深度解析：图像+视频+音频+机器人动作，一个模型，本地部署完整指南与硬件成本评估 Black Forest Labs 于2026-07-23发布FLUX.3，单一多模态基础模型联合学习图像/视频/音频/动作，Early Access API已上线。本文深度解析FLUX.3架构、能力、评测数据，以及现有FLUX.1/2系列全套本地部署方案：mflux（Apple Silicon）、ComfyUI（NVIDIA）、硬件选配建议和成本对比。 FLUX 图像生成 视频生成 多模态 Black Forest Labs 本地部署 Apple Silic",
+          "score": 0.52697015
+        }
+      ]
+    }
+  }
+]

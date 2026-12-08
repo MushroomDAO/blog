@@ -1696,3 +1696,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-07 — Papercraft纸艺风格与浏览器导出
 - https://blog.mushroom.cv/blog/papercraft-agent-skill-popup-worlds-browser-export/；xikhar/papercraft MIT0.7.0，17基础+28抠图+34Chrome原检查通过。技能/可复用库/harness/自定义scene分层；主画廊与16张方向图分开，其他引擎只是未测移植建议。未运行新AI游戏生成或全局安装。旧格式检查器不认compatibility，现行规范允许。Jina403后GitHub正文补抓，12图存botmedia。公众号远程完整核验media_id：prCUE631thH1cmNLi42prKUTlIOPAK68HXZHf0N470yollwE1-j5V5RCV5sBYZ3O。
+
+## 2026-12-08 — HardwareBridge AI硬件在环源码预览
+- https://blog.mushroom.cv/blog/hardwarebridge-ai-cores3-agent-hardware-loop-review/；CoreS3桥接主机Agent与匹配x86运行时，非MCU跑大模型/通用Linux部署。Mac原测试61通过15因FAT工具跳过，4C++主机程序通过；无实机验证。公众号：failed；40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。。Blog/KB/索引独立完成，保留失败凭证待白名单修复。
