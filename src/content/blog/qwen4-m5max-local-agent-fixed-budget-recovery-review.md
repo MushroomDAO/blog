@@ -10,6 +10,7 @@ updatedDate: "2026-12-08"
 category: "Tech-News"
 tags: ["Qwen4", "oMLX", "Qwen Code", "本地部署", "AI编程", "开源"]
 heroImage: "../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-banner.jpg"
+lastPublishedAt: "2026-12-08T13:59:35Z"
 ---
 
 > **一句话结论**：Qwen4 M5 Max Local Agent是固定版本的本地部署补丁预览，重点是原生视频、输出用尽后的有限续写，以及续写期间识别已执行工具；它没有打包模型或官方应用，也没有提供跨进程“恰好执行一次”的保证。
