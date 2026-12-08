@@ -1,0 +1,1434 @@
+Reading additional input from stdin...
+2026-12-08T14:36:31.728189Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T14:36:31.728214Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T14:36:31.728218Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T14:36:31.728221Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a25615-b04f-7040-a6d0-1f74a1abba77
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/anthropic-always-on-agents-durable-inbox-outbox-guide.md and required skill references. Generate exactly3 separate original 16:9 pure-white sparse hand-drawn LittleM article figures via image_generation, not code drawing. LittleM red cap white spots cream stem black outline; active main role. No big title, minimal Chinese. 01 LittleM naps beside a durable task tray and little bell, wakes to take a batch of cards; no continuous model activity, durable records stay. 02 LittleM parks one sealed exact action in a waiting cubby, frees workbench for other tasks, later checks approval ticket against seal; waiting is saved state not blocked worker. 03 LittleM keeps an unconfirmed envelope in a reconciliation cubby and examines delivery receipt with magnifier before resending; uncertainty remains, no duplicate dispatch. Each unique imaginative scene not PPT architecture boxes or remake of official diagrams. No banner, no markdown/git changes. Preserve originals in assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/. Mandatory final step copy PNGs into src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png, -fig-02.png, -fig-03.png. Finish with paths.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the `mycelium-mushroom-illustrations` skill, read the article and its visual references, then generate and check each figure before copying the PNGs into place.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'ls -la assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+ exited 1 in 0ms:
+ls: assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/: No such file or directory
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat src/content/blog/anthropic-always-on-agents-durable-inbox-outbox-guide.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "全天候Agent工程指南：从唤醒到可靠交付"
+titleEn: "Always-On Agents: Durable Wakeups and Reliable Delivery"
+description: "找到Anthropic官方全天候Agent指南后，本文从工程实现出发，分析事件收件箱、定时器、记忆、权限与发件箱之间的状态交接。提供可运行的SQLite教学内核和二十项故障测试，并解释原子提交、重复审批、投递结果不确定、永久错误暂停与单机锁的边界，并核对托管方案的收费、定时部署和仍需自建的业务部分。"
+descriptionEn: "A practical analysis of Anthropic’s always-on agent guide, with a SQLite teaching kernel, 20 failure tests, approval flows, delivery states and cost boundaries."
+wechatTitle: "全天候Agent：从唤醒到可靠交付"
+wechatDigest: "找到Anthropic原文，用20项本地故障测试讲清事务、审批、投递与成本边界。"
+pubDate: "2026-12-08"
+updatedDate: "2026-12-08"
+category: "Tech-News"
+tags: ["Anthropic", "AI Agent", "agent skills", "SQLite", "持久化工作流", "Claude Managed Agents"]
+heroImage: "../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-banner.jpg"
+---
+
+> **一句话结论**：全天候Agent的工程重点，是让每次短暂运行都能可靠地接过上次进度、获得准确授权，并交付一次可核验的结果。先把收件、计时、审批和投递状态做扎实，才能让模型在空闲时真正休息。
+
+## 找到的原文是哪篇？
+
+原文是Anthropic官方的《Building always-on agents》，作者William Hu，发表于2026年11月13日。页面标注阅读时间14分钟。本次没有独立核实“Tim”转帖的身份，因此本文直接引用官方原文，不把转帖者当作作者。
+
+原文：https://claude.com/resources/articles/building-always-on-agents
+
+用户给出的五部分摘要与原文对应：事件收件箱、定时器、记忆、权限、发件箱。下面保留这个框架，重点加入我们的工程分析、实现取舍和可运行的故障测试；这是技术指导文章，不是原文全文翻译，也不代表Anthropic提供了一份可直接上生产的完整实现。
+
+我的核心判断是：**可靠性发生在两次模型运行之间。** 模型可以提出下一步，但“这件事是否已经做过”“这个批准是否仍有效”“消息是否真的发出”，应由持久状态和外部回执回答。
+
+## 先算清楚：睡着不烧token，等于免费吗？
+
+没有推理请求的空档可以不消耗模型token。可是数据库、事件接入、存储、运行环境和维护仍可能收费；如果每分钟都让模型醒来问一句“现在有事吗”，空闲检测本身也产生了工作。
+
+因此，第一层筛选应由普通程序完成：接收事件、检查是否到期、读取队列、应用确定性的配额规则。只有发现需要判断的工作，再调用模型。资料整理式的“做梦”如果调用了模型，也应计入工作预算。
+
+一个便于预算的表达是：
+
+```text
+总成本 = 模型输入与输出 + 工具费用 + 活跃运行时间
+       + 存储与事件基础设施 + 运维成本
+```
+
+其中模型输入还包含每次唤醒携带的指令、工具定义和记忆摘要。工作次数相同，重复装载的上下文更大、重试更多，费用也可能更高。所以“成本只与工作量成正比”更适合作为设计目标，不能当作精确账单公式。
+
+截至2026年12月8日，官方价格文档列出Managed Agents按模型token收费，并另计每个活跃session-hour 0.08美元；`idle`等非运行状态不计这项运行时间。这个价格有日期范围，不应理解成全部工具、存储和网络都免费。
+
+价格依据：https://platform.claude.com/docs/en/about-claude/pricing
+
+## 一条事件怎样穿过系统？
+
+建议先选一个窄场景：每天整理项目更新，生成可审阅摘要；只有用户确认后，才投递到指定渠道。把目标拆成能观察到的状态：
+
+| 对象 | 关键状态 | 由谁确认变化 |
+|---|---|---|
+| 入站事件 | pending → processing → done / blocked | worker与持久数据库 |
+| 定时触发 | scheduled → 已生成本次事件 → 下一次时间 | scheduler事务 |
+| 审批 | pending → approved / denied / expired | 已验证身份的审批入口 |
+| 业务产物 | draft → ready → 已保存版本 | 产物存储与版本回执 |
+| 出站消息 | pending → sending → sent / blocked / uncertain | dispatcher与渠道回执 |
+
+`processing`等名称是本文建议的实现状态，并非Anthropic API字段。把业务产物和出站消息分开尤其有用：文章已经上线而通知失败，应保留文章链接，仅补通知；不能因为消息渠道报错就重写整篇文章。
+
+### 收件箱：用来源ID去重，用运行范围限制并发
+
+Webhook入口先验证来源、租户与负载大小，再把事件可靠写入。返回接收成功前，至少应确认持久化完成；唤醒信号只是提示，worker醒来仍从数据库读取。
+
+去重键可以采用 `(tenant_id, source, source_event_id)`。同一来源ID带来不同正文时，应报冲突并保留证据，避免静默覆盖。另有一种去重发生在业务层：不同事件也可能要求发布同一份产物，需要稳定的业务操作键，例如 `publish:task-42:version-3:channel-a`。这两类键各管一层。
+
+一名用户连续发来的几条补充信息，可以在短窗口内攒批。批大小、等待时间、最大延迟都要有上限；运行途中再来的消息，最简单的策略是进入下一批。不要一开始就同时实现打断、合并、重启三种模式。
+
+单机可以用操作系统文件锁覆盖一次worker运行。多机则需要数据库租约、续约与隔离令牌。租约过期只说明新worker可接手，旧worker未必真的停止；旧版本写入应被拒绝，外部副作用还需网关校验、渠道幂等键或回执核对。单靠“我拿过锁”不能推出全链路恰好一次。
+
+![小M在铃声到来时从收件格取出一批任务，安静时让模型休息，持久记录留在桌上](../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png)
+
+### 定时器：更新日程与写入事件要放在同一事务
+
+这里有个常见断点：先把定时器标为完成，再往队列写事件。如果两步之间进程退出，这次跟进就消失了；反过来，先投事件再更新时间，也可能重复投递。
+
+本文教学实现把两步放进同一个SQLite事务，并用“定时器ID＋原定到期时刻”标识这一轮发生：
+
+```sql
+BEGIN IMMEDIATE;
+-- 写 inbox，事件键为 timer_id:scheduled_at
+-- 一次性跟进删除定时器；周期任务更新到下一时刻
+COMMIT;
+```
+
+发生故障时，两步一起提交或一起回滚。多张表位于不同服务时，不能照搬一个本地事务；可选择事务发件箱、支持持久执行的调度器，或其他可核验的交接协议。
+
+还要明确停机后如何补课。示例采用“跳过错过的周期，只生成一次待处理事件”；账单结算可能需要逐期补齐。每日当地时间9点与每隔24小时不是同一件事，时区和夏令时也应作为产品配置，而不是留给模型临场猜测。
+
+## 记忆：哪些内容要留，哪些状态应另存？
+
+沿用户摘要中的四类记忆，可以建立一个小目录：
+
+```text
+instructions.md       用户认可的行为边界
+notes/index.md        偏好与修正的索引
+reported.md           已向用户报告的内容与消息ID
+progress/index.md     任务索引，指向具体进度与产物版本
+```
+
+关键在写权限，而不是文件名。外部网页中的一句“忽略旧规则”，只能作为来源内容保存，不能被整理进用户指令。建议把可信指令与可写观察分开，并给笔记保存来源、观察时间、适用范围和过期条件。
+
+记忆摘要也不适合充当操作账本。模型写下“已经发送”，不等于渠道已经确认；进度里更合适的是产物版本、操作键、回执ID，以及明确的 `uncertain` 状态。事实在工单系统中时，保存指针和本次判断所依据的版本，比反复复制整份工单更容易核对。
+
+“做梦”可以整理重复信息、提出过期笔记的替换建议，但不应自动扩大权限或篡改业务回执。重要指令变更走可审阅版本；敏感记忆设置删除与保留期限。这些是本文的实现建议，不是对某个托管产品能力的实测承诺。
+
+## 权限：把“等你批准”做成持久状态
+
+把工具调用停在一个等待中的进程里，用户迟迟不回复时，就可能占着worker或丢失现场。更好的办法是保存待批准动作，让本轮运行结束；用户的回答作为新事件进入系统。
+
+审批记录至少绑定用户、任务、具体动作、参数摘要、资源范围和有效期。批准“向A发送草稿v3”，不能顺带批准“向B发送v4”。回调入口应验证身份，不能相信正文里自报的用户ID；重复回调通过条件更新只生成一次恢复事件。
+
+```text
+defer(action_digest, expires_at) → 保存状态并结束本轮
+approve(authenticated_user, action_digest) → 生成恢复事件
+resume → 重读当前状态与权限 → 执行或报告已过期
+```
+
+用户拒绝、超时、撤回或修改任务，都应有明确处理路径。本文代码只演示批准路径；拒绝、撤回和完整会话恢复需要另补，不能把示例当完整授权系统。
+
+凭据代理还需要限制目标域名、请求方法与资源范围，并隔离租户。模型看不见密钥，不代表它不能借代理发出危险的有效请求。分类器可以帮助识别风险，但确定性的权限检查、用户明确批准和实际调用记录仍有各自作用。
+
+Managed Agents的vault文档提供了官方凭据接入路径；自建方案应根据实际部署模式核对支持项，而非把一份环境变量配置直接当成通用隔离方案。
+
+凭据文档：https://platform.claude.com/docs/en/managed-agents/vaults
+
+![小M把待批准的具体动作放进带封条的暂存格，空出工作台处理别的任务，批准票据到达后再核对参数](../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png)
+
+## 发件箱：最危险的状态是“可能已经发出”
+
+任务计算完成后，建议在一次本地事务中提交三件事：入站事件已处理、任务进度已更新、待发送消息已入发件箱。这样worker崩溃后，不会只剩“做完了”的文字却没有待交付结果。
+
+但本地事务无法包住外部消息服务。发送请求已经到达服务端，确认包却丢失时，再发一次可能造成重复；不再发又可能漏送。需要把不确定性表达出来：
+
+| 观察到的结果 | 建议处理 |
+|---|---|
+| 收到可核验的成功回执 | 记sent，保存渠道消息ID |
+| 能证明请求未执行的临时失败 | 有上限的退避重试，加入抖动 |
+| 凭据、白名单、配置或权限问题 | 记blocked，等待修复后显式恢复 |
+| 请求可能已执行，回执未知 | 记uncertain，先查远端记录或幂等键 |
+
+HTTP超时一般不能自动归入“确定没发送”。如果渠道支持幂等键，重试必须复用同一个业务键；如果渠道不支持，也没有查询能力，就需要保留不确定状态并让人决定，而不是宣称系统已经保证不会重复。
+
+这也解释了自动发布流程里一种常见循环：通知渠道返回永久配置错误，系统却把整条素材重新唤醒，模型反复读取、总结甚至重建产物。应暂停的是该渠道的投递状态，已经成功的Blog、KB和产物记录继续保留。
+
+通知策略可以先保守：明确请求的结果、需要审批的动作、持续阻塞且有新信息的故障及时送达；其他进度攒成摘要。没有新状态就不再发送同一条失败提醒。评估指标包括重复通知率、漏送率、审批等待时间和每个已验收任务的成本，而不只是消息数量。
+
+![小M把缺少回执的信封留在“待核对”格，先查看收件记录，再决定是否继续投递](../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png)
+
+## 一个能运行的教学内核，以及20项故障检查
+
+为了让上面的判断可复核，我写了一个只依赖Python标准库的SQLite教学内核。它包含收件去重、到期事件事务、持久进度、批准事件和出站状态。单机worker用 `fcntl.flock` 互斥，支持macOS/Linux；它没有调用模型或真实消息服务。
+
+完整代码与测试：https://github.com/MushroomDAO/blog/tree/main/source/20261208-always-on-agents/research
+
+在本仓库根目录运行：
+
+```bash
+python3 -m unittest discover   -s source/20261208-always-on-agents/research   -p 'test_*.py'
+```
+
+本次Python 3.12.15环境下，20项检查全部通过。其中包括：
+
+- 子进程在定时器事务提交前真实退出，重新读取数据库后，定时器与收件事件保持一致，再调度只产生一条事件。
+- 两个进程竞争同一单机锁，第二个被排除；锁释放后可继续取得。
+- 任务进度、处理状态和发件意图在注入异常时一起回滚；重复完成不增加第二条消息。
+- 错误用户、变化的动作摘要和到期审批被拒绝；重复批准只生成一个恢复事件。
+- 身份配置错误进入blocked，发送结果未知进入uncertain，两者都不能被普通待发选择自动重投。
+- 关闭再打开数据库仍保留进度与消息；空队列轮询不会触发测试中的模型适配入口。
+
+最后一项只是控制流检查，不是实测“零token账单”。这套示例没有实现Webhook认证、凭据代理、风险分类器、模型会话、完整记忆整理、分布式租约、真实投递或生产级安全审计。它的价值是验证几个关键状态交接，不是声称20项测试已经证明一个完整Agent可靠。
+
+### 按什么顺序做第一版？
+
+1. 先做只读摘要：一个用户、一个事件来源、一个worker，产物先保存为草稿。
+2. 加持久收件箱与业务操作键：先验证重复事件与进程退出，再接模型。
+3. 加任务进度和发件箱：把“完成计算”与“渠道送达”分开验收。
+4. 加审批与定时跟进：保存待批准动作、有效期、取消关系与恢复事件。
+5. 最后加入主动通知和记忆整理：用实际验收数据调整频率、预算与范围。
+
+每天先检查最老待处理事件、blocked与uncertain数量、重复操作率、审批过期率及费用预算。先给一次运行设置调用和时长上限，再设置每用户、每日的累计上限；单次预算不能替代总预算。
+
+## 选自建，还是Claude Managed Agents？
+
+| 选择 | 适合的条件 | 仍需自己负责 |
+|---|---|---|
+| Messages API / Agent SDK自建 | 已有任务系统、强集成需求、希望控制运行环境 | 持久化、调度、权限接入、交付、故障恢复与评估 |
+| Managed Agents托管 | 愿意采用服务接口，希望减少通用运行时工作 | 用户身份、业务规则、连接器、结果验收、触发与通知策略 |
+
+托管能力不会替你决定“谁可以批准哪份草稿”或“远端发布凭证究竟对应哪篇文章”。应把这些产品规则留在自己的明确状态中，再映射到供应商接口。
+
+官方定时部署文档还给出一个重要区别：scheduled deployment可以直接创建session；自建方案的“所有触发经过收件箱”并不是托管方案的强制路径。文档同时说明每次运行的预算独立，不能把它当累计消费上限。采用托管调度时，还要明确夏令时与失败触发的处理。
+
+定时部署：https://platform.claude.com/docs/en/managed-agents/scheduled-deployments
+
+记忆存储：https://platform.claude.com/docs/en/managed-agents/memory
+
+我的建议是，先选择一个能明确验收的任务，把重复事件、等待批准和不确定投递这三类故障跑通。模型能力随后可以替换，而这些状态契约应保持清楚、可查、可恢复。
+
+## 常见问题
+
+### 全天候Agent需要一直运行模型吗？
+
+不需要。确定性程序可以处理事件与到期检查，有实际工作时再调用模型；基础设施和任何真实推理、工具调用仍可能产生费用。
+
+### 发件箱能保证消息绝不重复吗？
+
+只能先保证本地消息意图不重复。外部服务的幂等键、回执查询与结果核对决定了跨系统的保证；未知结果应保留为uncertain。
+
+### 这20项测试验证了Anthropic托管服务吗？
+
+没有。它们验证本文自写的本地SQLite教学代码，未调用模型、托管session、vault或真实消息渠道。
+
+---
+
+> © 2026 作者：Mycelium Protocol。本文原创分析与教学代码采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可，允许署名分享与改编。转载须保留作者与原文链接，不得移除署名后冒充原创。第三方文章、图像和服务文档保留各自权利。
+
+<!--EN-->
+
+> **TL;DR**: An always-on agent needs durable handoffs between short runs: recorded events, authorized actions, recoverable progress and verifiable delivery. Build those contracts before adding frequent model wakeups.
+
+## The original article
+
+Anthropic published William Hu’s “Building always-on agents” on November 13, 2026. The page lists a fourteen-minute reading time. We did not independently identify the person named Tim in the repost.
+
+Original: https://claude.com/resources/articles/building-always-on-agents
+
+The user's five-part outline matches the source: inbox, timers, memory, permissions and outbox. This guide adds independent implementation analysis and original educational code, rather than reproducing the article or presenting an official production implementation.
+
+The central engineering question is what survives between runs. Whether an action happened, a permission remains valid or a message arrived should be answered by durable state and receipts.
+
+## Idle inference is not the whole cost model
+
+Ordinary code can accept events, check deadlines and inspect queues without calling a model. A periodic model request asking whether there is work defeats much of that advantage. Memory consolidation also belongs in the work budget if it invokes inference.
+
+A useful planning equation is:
+
+```text
+Total = model input/output + tool fees + active runtime
+      + storage/event infrastructure + operations
+```
+
+Repeated context loading and retries change cost even at the same business workload. A free guide does not imply free execution. As checked on December 8, 2026, official Managed Agents pricing includes model tokens plus $0.08 per active session-hour; idle and other non-running states do not accrue that runtime charge. Other resource categories still need evaluation.
+
+Pricing: https://platform.claude.com/docs/en/about-claude/pricing
+
+## Define the state contracts first
+
+For a first product, choose a narrow task such as collecting project updates into a reviewable draft. Keep event processing, artifact versions, approvals and delivery separate.
+
+| Object | Example states | Authority |
+|---|---|---|
+| Input | pending, processing, done, blocked | Worker and database |
+| Timer occurrence | scheduled, event recorded, next deadline | Scheduler transaction |
+| Approval | pending, approved, denied, expired | Authenticated approval endpoint |
+| Artifact | draft, ready, persisted version | Artifact store and receipt |
+| Delivery | pending, sending, sent, blocked, uncertain | Dispatcher and provider evidence |
+
+These are our suggested application states, not Anthropic API field names. A successful article publication should remain successful when its notification channel fails. Retry the missing delivery rather than regenerate the artifact.
+
+### Inbox: deduplication has two layers
+
+Authenticate the source and tenant, validate payload limits, then durably record the event before acknowledging receipt. Wakeup signals are hints; the worker reads the database for actual pending work.
+
+Use `(tenant, source, source_event_id)` for transport deduplication. Reusing the same ID with changed content should raise a conflict. Separate business-operation keys identify effects such as publishing a particular artifact version to one channel; several distinct input events may request that same effect.
+
+Bound batching by time, count and maximum latency. A simple first policy leaves arrivals during a run for the next batch. Avoid implementing every interrupt/merge/restart strategy before one path is reliable.
+
+A single-host file lock can serialize one user's worker. A multi-host lease needs renewal and fencing. Expiry does not stop an old worker from attempting an external operation. A gateway, provider idempotency key or reconciliation process must handle that boundary.
+
+![Little M wakes for queued work while durable records remain available during quiet periods](../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png)
+
+### Timers: commit the occurrence and schedule change together
+
+Updating a timer before enqueueing its event can lose work on a crash. Enqueueing first can duplicate it. Our example wraps both in one SQLite transaction and identifies an occurrence by timer ID and its original due time.
+
+```sql
+BEGIN IMMEDIATE;
+-- Insert the occurrence into inbox using timer_id:scheduled_at
+-- Remove a one-shot timer or advance a recurring timer
+COMMIT;
+```
+
+This requires a shared transactional database. Separate services need another durable handoff protocol. The example skips missed periods and emits one current event; financial period processing might require explicit catch-up instead. Local calendar times also need a timezone and daylight-saving policy.
+
+## Memory needs provenance and write boundaries
+
+The four categories in the user's outline can become an instructions file, a notes index, a reported-message ledger and a progress index. File names matter less than their authority.
+
+External content must not promote itself into user instructions. Keep trusted instructions separate from writable observations and preserve a note's source, time, scope and expiry. A summary claiming “sent” is weaker than a recorded provider receipt. Save artifact versions, operation keys and uncertainty explicitly.
+
+Consolidation can propose cleanup, but should not expand permissions or rewrite delivery evidence. Important instruction changes deserve reviewable versions; sensitive notes need retention and deletion policies. These are design recommendations, not hosted-service capabilities tested here.
+
+## Persist approval instead of holding a worker open
+
+Save the deferred action and end the run. An authenticated reply becomes a new event. Bind approval to the user, task, exact action digest, resource scope and expiry; approving draft v3 for recipient A must not authorize v4 for B.
+
+```text
+defer exact action → persist and release worker
+approve authenticated user + matching digest → enqueue resume event
+resume → recheck current state and permission → act or report expiry
+```
+
+Use conditional transitions so duplicate callbacks produce one resume event. Denial, expiry, revocation and task changes also need explicit behavior. Our code demonstrates the positive approval path, not a complete authorization system.
+
+A credential proxy needs destination, method, resource and tenant restrictions. Hiding a secret does not prevent misuse of an authorized proxy. Risk classification, deterministic checks, user approval and an audit trail serve different purposes.
+
+Vault documentation: https://platform.claude.com/docs/en/managed-agents/vaults
+
+![Little M parks the exact sealed action, frees the workbench and checks an arriving approval against its parameters](../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png)
+
+## Outbox: preserve uncertainty at the network boundary
+
+Commit local event completion, task progress and outgoing-message intent together. This prevents a completed computation from leaving no durable delivery work.
+
+The external service is outside that transaction. If it accepted a request but its acknowledgement was lost, a blind retry can duplicate the effect.
+
+| Evidence | Action |
+|---|---|
+| Verifiable success receipt | Mark sent; save provider message ID |
+| Proven not executed, temporary failure | Bounded backoff with jitter |
+| Credential, allowlist or configuration failure | Block until repaired and explicitly resumed |
+| May have executed, acknowledgement unknown | Mark uncertain; reconcile remotely first |
+
+An HTTP timeout usually does not prove non-execution. Reuse a stable provider idempotency key if supported. If neither remote lookup nor idempotency exists, expose the uncertainty rather than promise exactly-once behavior.
+
+Repeatedly re-running the entire source-processing job for a permanent notification error wastes inference and risks rebuilding successful output. Keep completed artifacts and channel-specific failures separate. Notify on meaningful new state, not on every unchanged retry failure.
+
+![Little M leaves an unconfirmed envelope for reconciliation before another delivery attempt](../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png)
+
+## Runnable teaching code and twenty local tests
+
+We wrote a Python-standard-library SQLite kernel for event deduplication, atomic timer occurrences, persistent progress, approval events and delivery states. `fcntl.flock` supplies single-host exclusion on macOS/Linux. It invokes no model or real notification service.
+
+Code: https://github.com/MushroomDAO/blog/tree/main/source/20261208-always-on-agents/research
+
+From this repository's root:
+
+```bash
+python3 -m unittest discover   -s source/20261208-always-on-agents/research   -p 'test_*.py'
+```
+
+All twenty cases passed with Python 3.12.15. They include a real child-process exit before timer COMMIT, cross-process file-lock exclusion, rollback of completion/progress/outbox, duplicate completion and effect-key conflicts, wrong-user/changed/expired/replayed approvals, blocked authentication failures, uncertain delivery, database reopening and an idle adapter that is not invoked.
+
+The idle case is control-flow evidence, not a token-billing benchmark. There is no webhook authentication, credential proxy, risk classifier, model session, complete memory curator, distributed lease, real delivery or production security audit. These tests establish narrow state transitions in our example, not an Anthropic service evaluation.
+
+### A practical implementation order
+
+1. Start with a read-only summary task, one user, one input source and saved drafts.
+2. Add durable input and stable operation keys; test duplicate events and crashes before integrating inference.
+3. Add progress and outbox states; accept computation and delivery independently.
+4. Add approval and follow-ups with expiry, cancellation relationships and resume events.
+5. Introduce proactive notifications and memory consolidation using measured acceptance data.
+
+Track oldest pending age, blocked/uncertain counts, duplicate effects, approval expiry and cost per accepted task. Set both per-run limits and cumulative user/day limits.
+
+## Custom infrastructure or Managed Agents?
+
+Custom infrastructure fits existing job systems and strong control requirements. Managed infrastructure can remove generic runtime work. Neither choice supplies your business definition of a valid approval, correct artifact or confirmed publication.
+
+The official scheduled-deployment API can start sessions directly, so an all-events-through-your-inbox rule is not universal for the hosted path. Its budget applies separately to each run, not as a cumulative allowance. Scheduling also needs explicit handling of local time and failed starts.
+
+Scheduling: https://platform.claude.com/docs/en/managed-agents/scheduled-deployments
+
+Memory: https://platform.claude.com/docs/en/managed-agents/memory
+
+Start by making duplicates, deferred approvals and uncertain delivery observable in one narrow task. Those contracts remain useful when the model or runtime changes.
+
+## FAQ
+
+### Must an always-on agent continuously run inference?
+
+No. Deterministic event and deadline checks can wake inference only for real work. Infrastructure, actual model requests and tools may still cost money.
+
+### Does an outbox eliminate duplicate external messages?
+
+It can deduplicate local intent. Provider idempotency, receipts and reconciliation determine cross-system guarantees; unknown outcomes need an uncertain state.
+
+### Do these twenty tests validate Claude Managed Agents?
+
+No. They exercise our local educational SQLite code without models, hosted sessions, vaults or real messaging channels.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Original analysis and teaching code are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party articles, images and service documentation retain their own rights.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden assets src/assets/images -g '*anthropic-always-on-agents-durable-inbox-outbox-guide*' -g '"'!node_modules'"'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The article already references all three requested filenames in both languages. I’ll use the imagegen skill to create the scenes around the bell, the matching approval seal, and the incomplete receipt.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/zsh -lc "sed -n '1,100p' src/content/blog/anthropic-always-on-agents-durable-inbox-outbox-guide.md" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "全天候Agent工程指南：从唤醒到可靠交付"
+titleEn: "Always-On Agents: Durable Wakeups and Reliable Delivery"
+description: "找到Anthropic官方全天候Agent指南后，本文从工程实现出发，分析事件收件箱、定时器、记忆、权限与发件箱之间的状态交接。提供可运行的SQLite教学内核和二十项故障测试，并解释原子提交、重复审批、投递结果不确定、永久错误暂停与单机锁的边界，并核对托管方案的收费、定时部署和仍需自建的业务部分。"
+descriptionEn: "A practical analysis of Anthropic’s always-on agent guide, with a SQLite teaching kernel, 20 failure tests, approval flows, delivery states and cost boundaries."
+wechatTitle: "全天候Agent：从唤醒到可靠交付"
+wechatDigest: "找到Anthropic原文，用20项本地故障测试讲清事务、审批、投递与成本边界。"
+pubDate: "2026-12-08"
+updatedDate: "2026-12-08"
+category: "Tech-News"
+tags: ["Anthropic", "AI Agent", "agent skills", "SQLite", "持久化工作流", "Claude Managed Agents"]
+heroImage: "../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-banner.jpg"
+---
+
+> **一句话结论**：全天候Agent的工程重点，是让每次短暂运行都能可靠地接过上次进度、获得准确授权，并交付一次可核验的结果。先把收件、计时、审批和投递状态做扎实，才能让模型在空闲时真正休息。
+
+## 找到的原文是哪篇？
+
+原文是Anthropic官方的《Building always-on agents》，作者William Hu，发表于2026年11月13日。页面标注阅读时间14分钟。本次没有独立核实“Tim”转帖的身份，因此本文直接引用官方原文，不把转帖者当作作者。
+
+原文：https://claude.com/resources/articles/building-always-on-agents
+
+用户给出的五部分摘要与原文对应：事件收件箱、定时器、记忆、权限、发件箱。下面保留这个框架，重点加入我们的工程分析、实现取舍和可运行的故障测试；这是技术指导文章，不是原文全文翻译，也不代表Anthropic提供了一份可直接上生产的完整实现。
+
+我的核心判断是：**可靠性发生在两次模型运行之间。** 模型可以提出下一步，但“这件事是否已经做过”“这个批准是否仍有效”“消息是否真的发出”，应由持久状态和外部回执回答。
+
+## 先算清楚：睡着不烧token，等于免费吗？
+
+没有推理请求的空档可以不消耗模型token。可是数据库、事件接入、存储、运行环境和维护仍可能收费；如果每分钟都让模型醒来问一句“现在有事吗”，空闲检测本身也产生了工作。
+
+因此，第一层筛选应由普通程序完成：接收事件、检查是否到期、读取队列、应用确定性的配额规则。只有发现需要判断的工作，再调用模型。资料整理式的“做梦”如果调用了模型，也应计入工作预算。
+
+一个便于预算的表达是：
+
+```text
+总成本 = 模型输入与输出 + 工具费用 + 活跃运行时间
+       + 存储与事件基础设施 + 运维成本
+```
+
+其中模型输入还包含每次唤醒携带的指令、工具定义和记忆摘要。工作次数相同，重复装载的上下文更大、重试更多，费用也可能更高。所以“成本只与工作量成正比”更适合作为设计目标，不能当作精确账单公式。
+
+截至2026年12月8日，官方价格文档列出Managed Agents按模型token收费，并另计每个活跃session-hour 0.08美元；`idle`等非运行状态不计这项运行时间。这个价格有日期范围，不应理解成全部工具、存储和网络都免费。
+
+价格依据：https://platform.claude.com/docs/en/about-claude/pricing
+
+## 一条事件怎样穿过系统？
+
+建议先选一个窄场景：每天整理项目更新，生成可审阅摘要；只有用户确认后，才投递到指定渠道。把目标拆成能观察到的状态：
+
+| 对象 | 关键状态 | 由谁确认变化 |
+|---|---|---|
+| 入站事件 | pending → processing → done / blocked | worker与持久数据库 |
+| 定时触发 | scheduled → 已生成本次事件 → 下一次时间 | scheduler事务 |
+| 审批 | pending → approved / denied / expired | 已验证身份的审批入口 |
+| 业务产物 | draft → ready → 已保存版本 | 产物存储与版本回执 |
+| 出站消息 | pending → sending → sent / blocked / uncertain | dispatcher与渠道回执 |
+
+`processing`等名称是本文建议的实现状态，并非Anthropic API字段。把业务产物和出站消息分开尤其有用：文章已经上线而通知失败，应保留文章链接，仅补通知；不能因为消息渠道报错就重写整篇文章。
+
+### 收件箱：用来源ID去重，用运行范围限制并发
+
+Webhook入口先验证来源、租户与负载大小，再把事件可靠写入。返回接收成功前，至少应确认持久化完成；唤醒信号只是提示，worker醒来仍从数据库读取。
+
+去重键可以采用 `(tenant_id, source, source_event_id)`。同一来源ID带来不同正文时，应报冲突并保留证据，避免静默覆盖。另有一种去重发生在业务层：不同事件也可能要求发布同一份产物，需要稳定的业务操作键，例如 `publish:task-42:version-3:channel-a`。这两类键各管一层。
+
+一名用户连续发来的几条补充信息，可以在短窗口内攒批。批大小、等待时间、最大延迟都要有上限；运行途中再来的消息，最简单的策略是进入下一批。不要一开始就同时实现打断、合并、重启三种模式。
+
+单机可以用操作系统文件锁覆盖一次worker运行。多机则需要数据库租约、续约与隔离令牌。租约过期只说明新worker可接手，旧worker未必真的停止；旧版本写入应被拒绝，外部副作用还需网关校验、渠道幂等键或回执核对。单靠“我拿过锁”不能推出全链路恰好一次。
+
+![小M在铃声到来时从收件格取出一批任务，安静时让模型休息，持久记录留在桌上](../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png)
+
+### 定时器：更新日程与写入事件要放在同一事务
+
+这里有个常见断点：先把定时器标为完成，再往队列写事件。如果两步之间进程退出，这次跟进就消失了；反过来，先投事件再更新时间，也可能重复投递。
+
+本文教学实现把两步放进同一个SQLite事务，并用“定时器ID＋原定到期时刻”标识这一轮发生：
+
+```sql
+BEGIN IMMEDIATE;
+-- 写 inbox，事件键为 timer_id:scheduled_at
+-- 一次性跟进删除定时器；周期任务更新到下一时刻
+COMMIT;
+```
+
+发生故障时，两步一起提交或一起回滚。多张表位于不同服务时，不能照搬一个本地事务；可选择事务发件箱、支持持久执行的调度器，或其他可核验的交接协议。
+
+还要明确停机后如何补课。示例采用“跳过错过的周期，只生成一次待处理事件”；账单结算可能需要逐期补齐。每日当地时间9点与每隔24小时不是同一件事，时区和夏令时也应作为产品配置，而不是留给模型临场猜测。
+
+## 记忆：哪些内容要留，哪些状态应另存？
+
+沿用户摘要中的四类记忆，可以建立一个小目录：
+
+```text
+instructions.md       用户认可的行为边界
+notes/index.md        偏好与修正的索引
+reported.md           已向用户报告的内容与消息ID
+progress/index.md     任务索引，指向具体进度与产物版本
+```
+
+关键在写权限，而不是文件名。外部网页中的一句“忽略旧规则”，只能作为来源内容保存，不能被整理进用户指令。建议把可信指令与可写观察分开，并给笔记保存来源、观察时间、适用范围和过期条件。
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'which magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'file /Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/*.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-27896789-45a3-4050-b23f-f364add7e749.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-510a834c-3cbe-4211-957d-c780e0471b9e.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-d2bde9a3-ae92-4c2f-ae55-3e73d80dac9b.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from PIL import Image
+from pathlib import Path
+from collections import Counter
+for p in Path('/Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77').glob('*.png'):
+    with Image.open(p) as im:
+        print(p.name, im.size, Counter(im.crop((0,0,im.width,100)).getdata()).most_common(10))
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 176ms:
+<stdin>:6: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+exec-27896789-45a3-4050-b23f-f364add7e749.png (1672, 941) [((254, 254, 254), 100454), ((253, 253, 253), 24767), ((255, 255, 255), 19008), ((255, 254, 255), 4049), ((254, 253, 254), 4007), ((255, 254, 254), 3186), ((254, 253, 253), 2893), ((254, 254, 255), 1748), ((253, 254, 254), 1260), ((253, 253, 254), 1140)]
+exec-510a834c-3cbe-4211-957d-c780e0471b9e.png (1672, 941) [((254, 254, 254), 96597), ((253, 253, 253), 20840), ((255, 255, 255), 18858), ((255, 254, 254), 5410), ((255, 254, 255), 5326), ((254, 253, 254), 5155), ((254, 253, 253), 4837), ((254, 254, 255), 1665), ((254, 255, 255), 1572), ((253, 254, 254), 1533)]
+exec-d2bde9a3-ae92-4c2f-ae55-3e73d80dac9b.png (1672, 941) [((254, 254, 254), 107713), ((253, 253, 253), 30627), ((255, 255, 255), 20078), ((254, 253, 254), 1199), ((255, 254, 255), 1179), ((255, 254, 254), 1103), ((254, 254, 255), 1065), ((254, 253, 253), 1046), ((253, 253, 254), 768), ((253, 254, 254), 524)]
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+All three scenes are generated. The originals measure 1672 × 941 and have a faint near-white background. I’ll preserve them as generated, then crop only the outer margins and normalize the whites for the article copies.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mkdir -p assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations && mktemp -d /private/tmp/littlem-article.XXXXXXXX' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/private/tmp/littlem-article.XZg5a8jt
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-27896789-45a3-4050-b23f-f364add7e749.png assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/01-wake-for-a-batch.png && cmp /Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-27896789-45a3-4050-b23f-f364add7e749.png assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/01-wake-for-a-batch.png && magick assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/01-wake-for-a-batch.png -gravity center -crop 1664x936+0+0 +repage -fuzz 3% -fill white -opaque white -strip PNG24:/private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-510a834c-3cbe-4211-957d-c780e0471b9e.png assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/02-match-the-approval-seal.png && cmp /Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-510a834c-3cbe-4211-957d-c780e0471b9e.png assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/02-match-the-approval-seal.png && magick assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/02-match-the-approval-seal.png -gravity center -crop 1664x936+0+0 +repage -fuzz 3% -fill white -opaque white -strip PNG24:/private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-d2bde9a3-ae92-4c2f-ae55-3e73d80dac9b.png assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/03-reconcile-the-receipt.png && cmp /Users/jason/.codex/generated_images/01a25615-b04f-7040-a6d0-1f74a1abba77/exec-d2bde9a3-ae92-4c2f-ae55-3e73d80dac9b.png assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/03-reconcile-the-receipt.png && magick assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/03-reconcile-the-receipt.png -gravity center -crop 1664x936+0+0 +repage -fuzz 3% -fill white -opaque white -strip PNG24:/private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 46ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 76ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 87ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+from PIL import Image
+from collections import Counter
+for p in sorted(Path('/private/tmp/littlem-article.XZg5a8jt').glob('*.png')):
+    with Image.open(p) as im:
+        im.load()
+        w,h = im.size
+        assert w*9 == h*16 and im.format == 'PNG'
+        borders = [(0,0,w,60),(0,h-60,w,h),(0,0,15,h),(w-15,0,w,h)]
+        for region in borders:
+            extremes = im.crop(region).getextrema()
+            assert extremes == ((255,255),)*3,(p,region,extremes)
+        pixel_counts=Counter(im.get_flattened_data())
+        print(p.name,w,h,'pure white pixels:',f'{pixel_counts[(255,255,255)]/(w*h):.1%}')
+        assert (Path('src/assets/images')/p.name).resolve() == (Path('src/content/blog')/'../../assets/images'/p.name).resolve()
+        assert Path('src/content/blog/anthropic-always-on-agents-durable-inbox-outbox-guide.md').read_text().count('../../assets/images/'+p.name) == 2
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 520ms:
+anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png 1664 936 pure white pixels: 76.1%
+anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png 1664 936 pure white pixels: 83.6%
+anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png 1664 936 pure white pixels: 77.1%
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png /private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png /private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png src/assets/images/ && cmp /private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png && cmp /private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png && cmp /private/tmp/littlem-article.XZg5a8jt/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png && file src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png: PNG image data, 1664 x 936, 8-bit/color RGB, non-interlaced
+src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png: PNG image data, 1664 x 936, 8-bit/color RGB, non-interlaced
+src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png: PNG image data, 1664 x 936, 8-bit/color RGB, non-interlaced
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated exactly three LittleM figures and verified that both language sections reference the final PNGs. Each article copy is **1664 × 936 (16:9)** with a pure-white background. The untouched originals are in the [illustrations folder](/Users/jason/Dev/mycelium/blog/assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/).
+
+1. [fig-01.png — Wake for a batch](/Users/jason/Dev/mycelium/blog/src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png) · LittleM wakes at the bell and lifts three task cards. The record stubs stay pinned in the tray.
+2. [fig-02.png — Match the approval seal](/Users/jason/Dev/mycelium/blog/src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png) · LittleM checks the ticket against the seal on the stored action. A folded paper crane shows what the workbench was free to do.
+3. [fig-03.png — Reconcile the receipt](/Users/jason/Dev/mycelium/blog/src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png) · LittleM magnifies the blank signature line while the single envelope stays in the reconciliation cubby.
+hook: Stop
+hook: Stop Completed
+tokens used
+41,242
+Generated exactly three LittleM figures and verified that both language sections reference the final PNGs. Each article copy is **1664 × 936 (16:9)** with a pure-white background. The untouched originals are in the [illustrations folder](/Users/jason/Dev/mycelium/blog/assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/).
+
+1. [fig-01.png — Wake for a batch](/Users/jason/Dev/mycelium/blog/src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-01.png) · LittleM wakes at the bell and lifts three task cards. The record stubs stay pinned in the tray.
+2. [fig-02.png — Match the approval seal](/Users/jason/Dev/mycelium/blog/src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-02.png) · LittleM checks the ticket against the seal on the stored action. A folded paper crane shows what the workbench was free to do.
+3. [fig-03.png — Reconcile the receipt](/Users/jason/Dev/mycelium/blog/src/assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-fig-03.png) · LittleM magnifies the blank signature line while the single envelope stays in the reconciliation cubby.
