@@ -1,0 +1,1317 @@
+Reading additional input from stdin...
+2026-12-08T02:37:47.265539Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T02:37:47.265564Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T02:37:47.265569Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T02:37:47.265572Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a25383-a95c-7b72-b551-8b343970e056
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/novaharness-financial-agent-rsi-randomized-pool-review.md. Generate exactly 3 separate original 16:9 pure white hand-drawn Little M article illustrations using image_generation. Read skill references first. Little M has red mushroom cap with white spots, cream stem, black outline, not solid black. Sparse marks, no large titles, minimal Chinese optional. Anchors: 01 compare two same-question evidence chains and locate a broken connection; 02 assign balanced on/off candidate switch combinations to repeated questions; 03 carry a promising candidate from pool to a separate held-out validation gate, no automatic final approval. Each a distinct imaginative scene, no PPT boxes or recreated paper figures. Do not create banner or change markdown or git state. Preserve originals in assets/novaharness-financial-agent-rsi-randomized-pool-review-illustrations/. Mandatory final step: copy generated images to src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png, -fig-02.png, -fig-03.png. Use image_generation tool for each, never Python drawing. Finish with paths.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill, read its references and the article, then generate and check each of the three scenes before copying the PNGs into place.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat src/content/blog/novaharness-financial-agent-rsi-randomized-pool-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+ succeeded in 0ms:
+---
+title: "NovaHarness：金融Agent怎样验证自我改进"
+titleEn: "NovaHarness: Testing Financial Agent Harness Evolution"
+description: "NovaHarness通过对比同题运行轨迹、修改工具与提示词、随机分组评估和留出验证，研究金融Agent的执行框架自我改进。核对论文与版本代码，运行十项合成组件检查，解释作者成绩与成本，并梳理云端金融工具、模型接口、沙箱、受限数据和许可证的复现前提。组件检查尚不能代表完整金融任务效果或实际投资收益。"
+descriptionEn: "NovaHarness evolves financial agent harnesses with randomized evaluation. We check ten synthetic cases and explain reported results, cloud needs and licensing."
+wechatTitle: "NovaHarness：金融Agent的自我改进实验"
+wechatDigest: "十项合成组件检查，核对随机评估与留出验证，分清作者成绩、云端依赖和授权范围。"
+pubDate: "2026-12-08"
+updatedDate: "2026-12-08"
+category: "Tech-News"
+tags: ["NovaHarness", "金融Agent", "AI编程", "agent skills", "随机实验"]
+heroImage: "../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-banner.jpg"
+---
+
+> **一句话结论**：NovaHarness尝试让金融Agent修改自己的工具、提示词与执行流程，再用随机评估和留出任务筛选改动；它公开了研究代码，但完整复现仍依赖模型服务、云沙箱及部分未公开的金融工具。
+
+## 从截断链接找到的NovaHarness是什么？
+
+原素材的论文编号与GitHub名称被省略了。两个截断地址均返回404；本次沿前缀检索，找到相互引用的一手来源：论文 `2612.07186` 和 `NashnovaResearch/NovaHarness`。本文以这组互相确认的来源为对象，不把省略号直接补成未经核实的链接。
+
+论文：https://arxiv.org/abs/2612.07186
+
+代码：https://github.com/NashnovaResearch/NovaHarness
+
+作者为Ziyang He、Yong Hu，arXiv v1提交于2026年12月4日。源码核对固定提交 `e6772395876aa2b9385d70ccaa7a5b85c3284109`；以下能力和限制以2026年12月8日读取的版本为准。
+
+这里的harness指围绕模型组织任务的执行框架：工具、提示词、控制流程、技能、中间件、子任务协作与沙箱接口。NovaHarness改进的是这一层配置和代码，模型权重没有在这套过程中重新训练。
+
+一个实际例子是财报问答：模型会算比例，并不保证它取对公司、报告期、财务口径和来源。改进工具或证据处理顺序，有机会减少这些流程错误。这与直接声称模型获得了更好的投资判断，是两回事。
+
+## 为什么先比较同一道题的不同运行？
+
+Agent的单次得分会受执行路径影响。论文在特定训练任务的重复运行中观察到明显波动，因此把同题的较好与较差轨迹放在一起分析，而不是看到一次低分就改提示词。
+
+作者把金融分析拆成七个证据环节：实体、报告期与版本、定义与口径、来源与检索、推导、引用、判断覆盖。比较轨迹时，先定位哪一个环节让答案失去依据，再提出对应改动；证据不足时也可以不改。
+
+例如，两次回答都给出了增长率，但较差的一次把季度数据与年度数据混用。可讨论的改动就应该围绕时间口径检查，而不是添加一句笼统的“请更认真思考”。这只是解释机制的例子，不是本次实测的金融样本。
+
+![小M比较同一道问题的两份证据链，找到其中一处断开的连接](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png)
+
+## 多项改动一起试，怎样知道哪项有效？
+
+候选改动多时，逐个跑完整任务集会重复花费模型调用和判分成本。NovaHarness把多项改动放入随机开关池，在同一批题目中改变哪些改动启用，再根据得分估计各项影响。
+
+这不是随意把代码混在一起。源码处理互斥候选与依赖关系：改同一处定义的候选不能同时启用；有前置要求的候选需要先满足依赖。合成检查还确认，在没有这类约束的四次运行分组内，每个候选会开启两次、关闭两次。
+
+随机分组有助于分离“题目本来容易”与“这个改动有效”。但如果一个候选始终开启，数据就无法识别它相对于关闭时的效果。源码会标记这种不可估计状态；不能只看一个看起来很大的统计量就宣布改进成立。
+
+![小M给同一批问题上的候选开关分配不同组合，保留开启与关闭的对照](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-02.png)
+
+评估池里的早期通过也不等于最终合并。候选还要通过未参与这一轮筛选的留出任务重新验证，避免把对当前样本的迎合当成可推广的能力。真实项目中，这种第二道验收比“Agent说它修好了”更有参考价值。
+
+![小M将评估池中表现较好的改动送到另一扇留出任务检查门前，等待独立验收](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-03.png)
+
+## 论文里的提升，具体比较了什么？
+
+以下均为作者报告，Mycelium Protocol没有重新运行金融基准。论文比较FrontierFinance、FinFIRST、Hedge-Bench，并分别使用GLM-5.3-Flash与DeepSeek-V4.1-Flash；每个基准和模型组合独立演化，不能据此认定同一套改动已经跨领域通用。
+
+| 作者报告的结果 | 应怎样理解 |
+|---|---|
+| GLM-5.3-Flash上，相对Self-Harness的平均提升为13.4% | 三个基准的相对提升平均值，不是增加13.4个百分点，也不是投资收益 |
+| FrontierFinance上的GLM Mean@3由45.49升到55.69 | 相对起始Pi框架增加10.20分，评分范围为0–100 |
+| 固定八候选对照中，11.95小时变为4.52小时 | 该实验墙钟时间减少62.2%，不是任意任务的保证 |
+| 同一八候选实验，2600次判分变为1868次 | 判分次数减少28.2%，并不等于所有费用同比减少 |
+
+Mean@3是每题三次运行得分的均值，再跨题平均。另一模型也有结果，但摘要中常被引用的13.4%对应GLM这组三基准比较，不能笼统扩大成所有设置的平均值。
+
+论文把理想并行条件下的评估摊销复杂度描述为从O(K)走向O(1)。这里包含并行资源和统计设计前提；模型推理、沙箱、判分及留出验证仍需要真实预算。也不要把上面的62.2%与论文另一组消融实验的数字拼接成一个结论。
+
+## 本地十项检查验证了什么？
+
+本次在macOS ARM64、Python 3.12.15与NumPy 2.5.3环境中，导入固定版本未修改的三个上游模块：`factorial_eval.py`、`factorial_fit.py`、`minibatch/pool.py`。运行的是我们编写的十项合成组件检查，全部通过；不是上游完整测试套件。
+
+| 检查范围 | 实际观察 |
+|---|---|
+| 随机调度 | 无约束候选四次内两开两关；加入新候选保留既有自由候选安排 |
+| 约束处理 | 互斥候选不共启；依赖候选满足前置要求；同定义编辑被识别为冲突 |
+| 回归与可识别性 | 合成数据恢复预设的+2、−1效果；始终开启的候选标为不可估计 |
+| 失败与晋级 | 容量失败与框架失败分开处理；level1只表示早期门槛；预算耗尽可返回不确定 |
+
+其中的+2、−1是人为构造的数据单位，不是金融任务得分提升。测试脚本和结果保存在本文对应的研究归档中，可用于复核这些具体行为。
+
+本次没有调用付费模型、NashNova金融接口或E2B，没有下载受限数据，也没有运行完整RSI、留出基准、真实投资任务或沙箱安全审计。因此，本地检查支持的是组件行为与设计解释，不能背书论文成绩或端到端可靠性。
+
+## 想复现，哪些东西还需要自己准备？
+
+仓库包含两层东西，使用前值得分清：
+
+- `novaharness/`是已经演化出的FrontierFinance框架。金融工具实际运行在NashNova服务器上，服务端实现未包含在代码中，需要对应token。
+- `src/rsi/`是演化框架，可以接入自己的起始harness和基准，不必使用NashNova金融工具；但仍需要模型端点、沙箱和判分配置。
+
+README的运行环境要求包括Linux、Python 3.12、Node.js 20及以上与bubblewrap；示例还需要OpenAI兼容模型服务和E2B密钥。此次Mac组件检查不代表整套流程已支持macOS原生运行。
+
+FrontierFinance数据是受限访问数据，需要使用者手动接受条款。仓库提供101个测试任务ID，不等于已经提供全部题目和评分细则。官方测试脚本的三次运行设置会触发模型与判分调用，本次没有执行。建议先明确数据权限和调用预算，再决定是否跑完整基准。
+
+授权方面，在固定版本仓库及元数据中未找到代码许可证，不能把“公开可读”写成“MIT开源”或擅自假设商用授权。论文标注CC BY-NC-ND 4.0；本文是独立解读，不是论文全文翻译，本文自己的许可也不覆盖第三方论文、图片或代码。
+
+## 常见问题
+
+### NovaHarness会训练模型权重吗？
+
+本项目研究的是harness的递归改进，包括工具、提示词和控制流程；这里没有把模型权重训练作为改进步骤。
+
+### 下载仓库就能完整运行金融Agent吗？
+
+还需要准备模型服务、E2B及相关配置。演化后的金融框架使用NashNova服务端工具，代码中不包含其实现；FrontierFinance数据还需要单独取得访问许可。
+
+### 十项检查通过，是否证明论文提升可复现？
+
+不能。它们只检查随机调度、合成统计与晋级等局部行为，没有运行论文的模型、金融数据、完整演化和留出评估。
+
+---
+
+> © 2026 作者：Mycelium Protocol。本文原创分析采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可，允许署名分享与改编。转载须保留作者与原文链接，不得移除署名后冒充原创。第三方代码、论文与图片保留各自授权条件。
+
+<!--EN-->
+
+> **TL;DR**: NovaHarness evolves a financial agent's tools, prompts and execution flow, then filters changes through randomized evaluation and held-out validation. Public code does not make its hosted tools, datasets or licensing prerequisites disappear.
+
+## What is NovaHarness?
+
+The supplied arXiv number and GitHub name were truncated. Both literal partial URLs returned 404. We resolved them through reciprocal primary-source links: arXiv paper `2612.07186` links to `NashnovaResearch/NovaHarness`, and its README links back to that exact paper.
+
+Paper: https://arxiv.org/abs/2612.07186
+
+Repository: https://github.com/NashnovaResearch/NovaHarness
+
+The paper is by Ziyang He and Yong Hu; v1 was submitted on December 4, 2026. This review pins repository commit `e6772395876aa2b9385d70ccaa7a5b85c3284109`, checked on December 8, 2026.
+
+A harness organizes how a model works: tools, prompts, control flow, skills, middleware, subtasks and sandbox interfaces. NovaHarness changes this surrounding framework. Its improvement loop does not train model weights.
+
+For financial questions, an otherwise capable model can still select the wrong company, reporting period, accounting definition or source. Better execution and evidence handling can address such failures without implying better real-world investment returns.
+
+## Why compare repeated attempts at the same task?
+
+A single low score does not necessarily identify a stable defect. The paper compares higher- and lower-scoring traces for the same task, then looks for failures along a seven-link financial evidence chain: entity, period/version, definition, source/retrieval, derivation, citation and judgment coverage.
+
+A proposed change should target the observed failure; the proposer can also abstain. For example, inconsistent reporting periods suggest a period check rather than an unspecified instruction to think harder. This is an explanatory example, not a financial sample tested in this review.
+
+![Little M compares two evidence chains for the same question and locates a broken link](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png)
+
+## How does the randomized candidate pool work?
+
+Testing every proposed change independently can duplicate expensive model and grading runs. NovaHarness instead varies which candidates are enabled within shared task evaluations and estimates their effects from these comparisons.
+
+The implementation handles mutually exclusive changes and prerequisites. Changes to the same top-level definition cannot simply be enabled together. Our synthetic checks also confirmed that an unconstrained four-run block enables each candidate twice and disables it twice.
+
+This design helps separate task difficulty from a candidate's effect. It still needs identifiable comparisons: a candidate that is always enabled cannot provide an on-versus-off estimate. The code marks that effect as non-estimable; a large numeric statistic alone should not override that flag.
+
+![Little M assigns candidate switch combinations to repeated questions, preserving on/off comparisons](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-02.png)
+
+Passing an early pool threshold is not final merge approval. Candidates need validation on held-out tasks, which tests whether an apparent improvement survives beyond the samples used to select it.
+
+![Little M carries a promising candidate from the evaluation pool to a separate held-out validation gate](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-03.png)
+
+## What do the reported improvements mean?
+
+These are author-reported results, not measurements reproduced by Mycelium Protocol. The paper evaluates FrontierFinance, FinFIRST and Hedge-Bench with GLM-5.3-Flash and DeepSeek-V4.1-Flash. Each model/benchmark combination evolves separately from the Pi starting harness; this is not evidence that one evolved configuration transfers universally.
+
+| Author-reported result | Scope |
+|---|---|
+| 13.4% average relative gain over Self-Harness | The three GLM-5.3-Flash benchmark comparisons, not a 13.4-point gain or investment return |
+| FrontierFinance GLM Mean@3: 45.49 to 55.69 | A 10.20-point increase over the starting harness on a 0–100 scale |
+| Fixed eight-candidate experiment: 11.95 to 4.52 hours | 62.2% less wall time in that specific comparison |
+| Same experiment: 2,600 to 1,868 graded runs | 28.2% fewer graded runs, not necessarily the same reduction in every expense |
+
+Mean@3 averages three scores per task and then averages across tasks. The other backbone has separate results; the quoted 13.4% should remain attached to its GLM comparison.
+
+The idealized O(K)-to-O(1) amortization claim assumes parallel evaluation resources and a particular statistical design. Inference, grading, sandbox execution and held-out validation still consume resources. The eight-candidate figures should also remain separate from other ablation experiments in the paper.
+
+## What did we actually test locally?
+
+We imported three unmodified upstream modules, `factorial_eval.py`, `factorial_fit.py` and `minibatch/pool.py`, on macOS ARM64 with Python 3.12.15 and NumPy 2.5.3. All ten checks in our own synthetic component script passed. This was not the upstream full test suite.
+
+Coverage included balanced free-candidate scheduling, schedule preservation when adding a candidate, exclusivity, dependencies and edit-conflict grouping. Synthetic regression recovered preset effects of +2 and −1, while an always-on candidate was marked non-estimable. Other cases checked capacity-versus-harness failure treatment, early level1 status and an inconclusive outcome at the budget limit.
+
+Those effects use artificial data units. They are not observed financial benchmark gains. No paid model, NashNova tool, E2B execution, gated dataset, complete RSI run, held-out benchmark, investment task or sandbox security audit was performed. The script and results are retained in this article's research archive for checking the narrow claims above.
+
+## What remains necessary for reproduction?
+
+The repository contains two distinct layers. The evolved `novaharness/` financial harness calls NashNova-hosted tools whose server implementations are not included. It needs the relevant token. The generic `src/rsi/` framework can evolve a custom starting harness and benchmark without those financial tools, but still needs model, sandbox and judge configuration.
+
+The documented environment includes Linux, Python 3.12, Node.js 20 or later and bubblewrap. The example setup also needs an OpenAI-compatible model endpoint and E2B credentials. Our Mac component checks do not establish native macOS support for the complete system.
+
+FrontierFinance requires manual acceptance of dataset access terms. The 101 bundled test IDs are not the full questions and rubrics. The official three-rollout test entry point incurs inference and grading calls; we did not run it or accept dataset terms on the user's behalf.
+
+No code license was found at the pinned revision or in repository metadata. Public readability should not be presented as MIT licensing or assumed commercial permission. The paper carries CC BY-NC-ND 4.0. This article is independent analysis, not a full translation, and its own license does not relicense third-party materials.
+
+## FAQ
+
+### Does NovaHarness train model weights?
+
+Its improvement loop changes the harness, including tools, prompts and control flow. Model weight training is not the improvement step studied here.
+
+### Can the downloaded repository run the full financial agent by itself?
+
+Additional model and sandbox services are required. The evolved financial harness also uses NashNova server tools not implemented in the repository, and FrontierFinance requires separate data access.
+
+### Do ten passing checks reproduce the paper's gains?
+
+No. They cover synthetic scheduling, statistics and candidate-status behavior. They do not reproduce the models, financial tasks, full evolution loop or held-out evaluation.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party code, papers and images retain their own licensing conditions.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden --no-ignore assets src/assets/images -g '*novaharness*' -g '**/novaharness-financial-agent-rsi-randomized-pool-review-illustrations/**'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/novaharness-financial-agent-rsi-randomized-pool-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "NovaHarness：金融Agent怎样验证自我改进"
+titleEn: "NovaHarness: Testing Financial Agent Harness Evolution"
+description: "NovaHarness通过对比同题运行轨迹、修改工具与提示词、随机分组评估和留出验证，研究金融Agent的执行框架自我改进。核对论文与版本代码，运行十项合成组件检查，解释作者成绩与成本，并梳理云端金融工具、模型接口、沙箱、受限数据和许可证的复现前提。组件检查尚不能代表完整金融任务效果或实际投资收益。"
+descriptionEn: "NovaHarness evolves financial agent harnesses with randomized evaluation. We check ten synthetic cases and explain reported results, cloud needs and licensing."
+wechatTitle: "NovaHarness：金融Agent的自我改进实验"
+wechatDigest: "十项合成组件检查，核对随机评估与留出验证，分清作者成绩、云端依赖和授权范围。"
+pubDate: "2026-12-08"
+updatedDate: "2026-12-08"
+category: "Tech-News"
+tags: ["NovaHarness", "金融Agent", "AI编程", "agent skills", "随机实验"]
+heroImage: "../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-banner.jpg"
+---
+
+> **一句话结论**：NovaHarness尝试让金融Agent修改自己的工具、提示词与执行流程，再用随机评估和留出任务筛选改动；它公开了研究代码，但完整复现仍依赖模型服务、云沙箱及部分未公开的金融工具。
+
+## 从截断链接找到的NovaHarness是什么？
+
+原素材的论文编号与GitHub名称被省略了。两个截断地址均返回404；本次沿前缀检索，找到相互引用的一手来源：论文 `2612.07186` 和 `NashnovaResearch/NovaHarness`。本文以这组互相确认的来源为对象，不把省略号直接补成未经核实的链接。
+
+论文：https://arxiv.org/abs/2612.07186
+
+代码：https://github.com/NashnovaResearch/NovaHarness
+
+作者为Ziyang He、Yong Hu，arXiv v1提交于2026年12月4日。源码核对固定提交 `e6772395876aa2b9385d70ccaa7a5b85c3284109`；以下能力和限制以2026年12月8日读取的版本为准。
+
+这里的harness指围绕模型组织任务的执行框架：工具、提示词、控制流程、技能、中间件、子任务协作与沙箱接口。NovaHarness改进的是这一层配置和代码，模型权重没有在这套过程中重新训练。
+
+一个实际例子是财报问答：模型会算比例，并不保证它取对公司、报告期、财务口径和来源。改进工具或证据处理顺序，有机会减少这些流程错误。这与直接声称模型获得了更好的投资判断，是两回事。
+
+## 为什么先比较同一道题的不同运行？
+
+Agent的单次得分会受执行路径影响。论文在特定训练任务的重复运行中观察到明显波动，因此把同题的较好与较差轨迹放在一起分析，而不是看到一次低分就改提示词。
+
+作者把金融分析拆成七个证据环节：实体、报告期与版本、定义与口径、来源与检索、推导、引用、判断覆盖。比较轨迹时，先定位哪一个环节让答案失去依据，再提出对应改动；证据不足时也可以不改。
+
+例如，两次回答都给出了增长率，但较差的一次把季度数据与年度数据混用。可讨论的改动就应该围绕时间口径检查，而不是添加一句笼统的“请更认真思考”。这只是解释机制的例子，不是本次实测的金融样本。
+
+![小M比较同一道问题的两份证据链，找到其中一处断开的连接](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png)
+
+## 多项改动一起试，怎样知道哪项有效？
+
+候选改动多时，逐个跑完整任务集会重复花费模型调用和判分成本。NovaHarness把多项改动放入随机开关池，在同一批题目中改变哪些改动启用，再根据得分估计各项影响。
+
+这不是随意把代码混在一起。源码处理互斥候选与依赖关系：改同一处定义的候选不能同时启用；有前置要求的候选需要先满足依赖。合成检查还确认，在没有这类约束的四次运行分组内，每个候选会开启两次、关闭两次。
+
+随机分组有助于分离“题目本来容易”与“这个改动有效”。但如果一个候选始终开启，数据就无法识别它相对于关闭时的效果。源码会标记这种不可估计状态；不能只看一个看起来很大的统计量就宣布改进成立。
+
+![小M给同一批问题上的候选开关分配不同组合，保留开启与关闭的对照](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-02.png)
+
+评估池里的早期通过也不等于最终合并。候选还要通过未参与这一轮筛选的留出任务重新验证，避免把对当前样本的迎合当成可推广的能力。真实项目中，这种第二道验收比“Agent说它修好了”更有参考价值。
+
+![小M将评估池中表现较好的改动送到另一扇留出任务检查门前，等待独立验收](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-03.png)
+
+## 论文里的提升，具体比较了什么？
+
+以下均为作者报告，Mycelium Protocol没有重新运行金融基准。论文比较FrontierFinance、FinFIRST、Hedge-Bench，并分别使用GLM-5.3-Flash与DeepSeek-V4.1-Flash；每个基准和模型组合独立演化，不能据此认定同一套改动已经跨领域通用。
+
+| 作者报告的结果 | 应怎样理解 |
+|---|---|
+| GLM-5.3-Flash上，相对Self-Harness的平均提升为13.4% | 三个基准的相对提升平均值，不是增加13.4个百分点，也不是投资收益 |
+| FrontierFinance上的GLM Mean@3由45.49升到55.69 | 相对起始Pi框架增加10.20分，评分范围为0–100 |
+| 固定八候选对照中，11.95小时变为4.52小时 | 该实验墙钟时间减少62.2%，不是任意任务的保证 |
+| 同一八候选实验，2600次判分变为1868次 | 判分次数减少28.2%，并不等于所有费用同比减少 |
+
+Mean@3是每题三次运行得分的均值，再跨题平均。另一模型也有结果，但摘要中常被引用的13.4%对应GLM这组三基准比较，不能笼统扩大成所有设置的平均值。
+
+论文把理想并行条件下的评估摊销复杂度描述为从O(K)走向O(1)。这里包含并行资源和统计设计前提；模型推理、沙箱、判分及留出验证仍需要真实预算。也不要把上面的62.2%与论文另一组消融实验的数字拼接成一个结论。
+
+## 本地十项检查验证了什么？
+
+本次在macOS ARM64、Python 3.12.15与NumPy 2.5.3环境中，导入固定版本未修改的三个上游模块：`factorial_eval.py`、`factorial_fit.py`、`minibatch/pool.py`。运行的是我们编写的十项合成组件检查，全部通过；不是上游完整测试套件。
+
+| 检查范围 | 实际观察 |
+|---|---|
+| 随机调度 | 无约束候选四次内两开两关；加入新候选保留既有自由候选安排 |
+| 约束处理 | 互斥候选不共启；依赖候选满足前置要求；同定义编辑被识别为冲突 |
+| 回归与可识别性 | 合成数据恢复预设的+2、−1效果；始终开启的候选标为不可估计 |
+| 失败与晋级 | 容量失败与框架失败分开处理；level1只表示早期门槛；预算耗尽可返回不确定 |
+
+其中的+2、−1是人为构造的数据单位，不是金融任务得分提升。测试脚本和结果保存在本文对应的研究归档中，可用于复核这些具体行为。
+
+本次没有调用付费模型、NashNova金融接口或E2B，没有下载受限数据，也没有运行完整RSI、留出基准、真实投资任务或沙箱安全审计。因此，本地检查支持的是组件行为与设计解释，不能背书论文成绩或端到端可靠性。
+
+## 想复现，哪些东西还需要自己准备？
+
+仓库包含两层东西，使用前值得分清：
+
+- `novaharness/`是已经演化出的FrontierFinance框架。金融工具实际运行在NashNova服务器上，服务端实现未包含在代码中，需要对应token。
+- `src/rsi/`是演化框架，可以接入自己的起始harness和基准，不必使用NashNova金融工具；但仍需要模型端点、沙箱和判分配置。
+
+README的运行环境要求包括Linux、Python 3.12、Node.js 20及以上与bubblewrap；示例还需要OpenAI兼容模型服务和E2B密钥。此次Mac组件检查不代表整套流程已支持macOS原生运行。
+
+FrontierFinance数据是受限访问数据，需要使用者手动接受条款。仓库提供101个测试任务ID，不等于已经提供全部题目和评分细则。官方测试脚本的三次运行设置会触发模型与判分调用，本次没有执行。建议先明确数据权限和调用预算，再决定是否跑完整基准。
+
+授权方面，在固定版本仓库及元数据中未找到代码许可证，不能把“公开可读”写成“MIT开源”或擅自假设商用授权。论文标注CC BY-NC-ND 4.0；本文是独立解读，不是论文全文翻译，本文自己的许可也不覆盖第三方论文、图片或代码。
+
+## 常见问题
+
+### NovaHarness会训练模型权重吗？
+
+本项目研究的是harness的递归改进，包括工具、提示词和控制流程；这里没有把模型权重训练作为改进步骤。
+
+### 下载仓库就能完整运行金融Agent吗？
+
+还需要准备模型服务、E2B及相关配置。演化后的金融框架使用NashNova服务端工具，代码中不包含其实现；FrontierFinance数据还需要单独取得访问许可。
+
+### 十项检查通过，是否证明论文提升可复现？
+
+不能。它们只检查随机调度、合成统计与晋级等局部行为，没有运行论文的模型、金融数据、完整演化和留出评估。
+
+---
+
+> © 2026 作者：Mycelium Protocol。本文原创分析采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可，允许署名分享与改编。转载须保留作者与原文链接，不得移除署名后冒充原创。第三方代码、论文与图片保留各自授权条件。
+
+<!--EN-->
+
+> **TL;DR**: NovaHarness evolves a financial agent's tools, prompts and execution flow, then filters changes through randomized evaluation and held-out validation. Public code does not make its hosted tools, datasets or licensing prerequisites disappear.
+
+## What is NovaHarness?
+
+The supplied arXiv number and GitHub name were truncated. Both literal partial URLs returned 404. We resolved them through reciprocal primary-source links: arXiv paper `2612.07186` links to `NashnovaResearch/NovaHarness`, and its README links back to that exact paper.
+
+Paper: https://arxiv.org/abs/2612.07186
+
+Repository: https://github.com/NashnovaResearch/NovaHarness
+
+The paper is by Ziyang He and Yong Hu; v1 was submitted on December 4, 2026. This review pins repository commit `e6772395876aa2b9385d70ccaa7a5b85c3284109`, checked on December 8, 2026.
+
+A harness organizes how a model works: tools, prompts, control flow, skills, middleware, subtasks and sandbox interfaces. NovaHarness changes this surrounding framework. Its improvement loop does not train model weights.
+
+For financial questions, an otherwise capable model can still select the wrong company, reporting period, accounting definition or source. Better execution and evidence handling can address such failures without implying better real-world investment returns.
+
+## Why compare repeated attempts at the same task?
+
+A single low score does not necessarily identify a stable defect. The paper compares higher- and lower-scoring traces for the same task, then looks for failures along a seven-link financial evidence chain: entity, period/version, definition, source/retrieval, derivation, citation and judgment coverage.
+
+A proposed change should target the observed failure; the proposer can also abstain. For example, inconsistent reporting periods suggest a period check rather than an unspecified instruction to think harder. This is an explanatory example, not a financial sample tested in this review.
+
+![Little M compares two evidence chains for the same question and locates a broken link](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png)
+
+## How does the randomized candidate pool work?
+
+Testing every proposed change independently can duplicate expensive model and grading runs. NovaHarness instead varies which candidates are enabled within shared task evaluations and estimates their effects from these comparisons.
+
+The implementation handles mutually exclusive changes and prerequisites. Changes to the same top-level definition cannot simply be enabled together. Our synthetic checks also confirmed that an unconstrained four-run block enables each candidate twice and disables it twice.
+
+This design helps separate task difficulty from a candidate's effect. It still needs identifiable comparisons: a candidate that is always enabled cannot provide an on-versus-off estimate. The code marks that effect as non-estimable; a large numeric statistic alone should not override that flag.
+
+![Little M assigns candidate switch combinations to repeated questions, preserving on/off comparisons](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-02.png)
+
+Passing an early pool threshold is not final merge approval. Candidates need validation on held-out tasks, which tests whether an apparent improvement survives beyond the samples used to select it.
+
+![Little M carries a promising candidate from the evaluation pool to a separate held-out validation gate](../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-03.png)
+
+## What do the reported improvements mean?
+
+These are author-reported results, not measurements reproduced by Mycelium Protocol. The paper evaluates FrontierFinance, FinFIRST and Hedge-Bench with GLM-5.3-Flash and DeepSeek-V4.1-Flash. Each model/benchmark combination evolves separately from the Pi starting harness; this is not evidence that one evolved configuration transfers universally.
+
+| Author-reported result | Scope |
+|---|---|
+| 13.4% average relative gain over Self-Harness | The three GLM-5.3-Flash benchmark comparisons, not a 13.4-point gain or investment return |
+| FrontierFinance GLM Mean@3: 45.49 to 55.69 | A 10.20-point increase over the starting harness on a 0–100 scale |
+| Fixed eight-candidate experiment: 11.95 to 4.52 hours | 62.2% less wall time in that specific comparison |
+| Same experiment: 2,600 to 1,868 graded runs | 28.2% fewer graded runs, not necessarily the same reduction in every expense |
+
+Mean@3 averages three scores per task and then averages across tasks. The other backbone has separate results; the quoted 13.4% should remain attached to its GLM comparison.
+
+The idealized O(K)-to-O(1) amortization claim assumes parallel evaluation resources and a particular statistical design. Inference, grading, sandbox execution and held-out validation still consume resources. The eight-candidate figures should also remain separate from other ablation experiments in the paper.
+
+## What did we actually test locally?
+
+We imported three unmodified upstream modules, `factorial_eval.py`, `factorial_fit.py` and `minibatch/pool.py`, on macOS ARM64 with Python 3.12.15 and NumPy 2.5.3. All ten checks in our own synthetic component script passed. This was not the upstream full test suite.
+
+Coverage included balanced free-candidate scheduling, schedule preservation when adding a candidate, exclusivity, dependencies and edit-conflict grouping. Synthetic regression recovered preset effects of +2 and −1, while an always-on candidate was marked non-estimable. Other cases checked capacity-versus-harness failure treatment, early level1 status and an inconclusive outcome at the budget limit.
+
+Those effects use artificial data units. They are not observed financial benchmark gains. No paid model, NashNova tool, E2B execution, gated dataset, complete RSI run, held-out benchmark, investment task or sandbox security audit was performed. The script and results are retained in this article's research archive for checking the narrow claims above.
+
+## What remains necessary for reproduction?
+
+The repository contains two distinct layers. The evolved `novaharness/` financial harness calls NashNova-hosted tools whose server implementations are not included. It needs the relevant token. The generic `src/rsi/` framework can evolve a custom starting harness and benchmark without those financial tools, but still needs model, sandbox and judge configuration.
+
+The documented environment includes Linux, Python 3.12, Node.js 20 or later and bubblewrap. The example setup also needs an OpenAI-compatible model endpoint and E2B credentials. Our Mac component checks do not establish native macOS support for the complete system.
+
+FrontierFinance requires manual acceptance of dataset access terms. The 101 bundled test IDs are not the full questions and rubrics. The official three-rollout test entry point incurs inference and grading calls; we did not run it or accept dataset terms on the user's behalf.
+
+No code license was found at the pinned revision or in repository metadata. Public readability should not be presented as MIT licensing or assumed commercial permission. The paper carries CC BY-NC-ND 4.0. This article is independent analysis, not a full translation, and its own license does not relicense third-party materials.
+
+## FAQ
+
+### Does NovaHarness train model weights?
+
+Its improvement loop changes the harness, including tools, prompts and control flow. Model weight training is not the improvement step studied here.
+
+### Can the downloaded repository run the full financial agent by itself?
+
+Additional model and sandbox services are required. The evolved financial harness also uses NashNova server tools not implemented in the repository, and FrontierFinance requires separate data access.
+
+### Do ten passing checks reproduce the paper's gains?
+
+No. They cover synthetic scheduling, statistics and candidate-status behavior. They do not reproduce the models, financial tasks, full evolution loop or held-out evaluation.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party code, papers and images retain their own licensing conditions.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+I’ll use two document-charms on matching chains for the broken evidence link, four folded question boats for the balanced switch assignments, and a seedling carried to a closed inspection gate for held-out validation.
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+exec
+/bin/zsh -lc 'file /Users/jason/.codex/generated_images/01a25383-a95c-7b72-b551-8b343970e056/*.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a25383-a95c-7b72-b551-8b343970e056/exec-06cfa56f-39f3-4262-9625-9beb76f851a0.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a25383-a95c-7b72-b551-8b343970e056/exec-895b2b68-efce-495b-b6e9-26ba01daad3b.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a25383-a95c-7b72-b551-8b343970e056/exec-f88cb587-65c2-40b0-95d1-c49f59a5add8.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+
+exec
+/bin/zsh -lc 'ls -ld assets/novaharness-financial-agent-rsi-randomized-pool-review-illustrations src/assets/images' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ls: assets/novaharness-financial-agent-rsi-randomized-pool-review-illustrations: No such file or directory
+drwxr-xr-x@ 2199 jason  staff  70368 Dec  8 09:32 src/assets/images
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'for img in /Users/jason/.codex/generated_images/01a25383-a95c-7b72-b551-8b343970e056/*.png; do magick "$img" -crop 1672x150+0+0 +repage -format '"'%[min] %[max] %[mean]\\n' info:; done" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+65021 65535 65291.1
+65021 65535 65305.6
+65021 65535 65318.2
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+I checked the four boats. Each candidate lamp is on twice and off twice. The generator returned 1672 × 941 PNGs, so I’ll preserve those originals and trim a few margin pixels from the article copies for exact 16:9 framing.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'set -eu
+slug=novaharness-financial-agent-rsi-randomized-pool-review
+archive="assets/$slug-illustrations"
+render=/Users/jason/.codex/generated_images/01a25383-a95c-7b72-b551-8b343970e056
+scratch=$(mktemp -d /private/tmp/novaharness-figures.XXXXXXXX)
+mkdir -p "$archive"
+preserve_and_prepare() {
+  local raw="$render/exec-$1.png"
+  local original="$archive/$2.png"
+  cp -n "$raw" "$original"
+  cmp "$raw" "$original"
+  magick "$original" -gravity center -crop 1664x936+0+0 +repage -fuzz 1.2% -fill white -opaque white -strip "PNG24:$scratch/$3.png"
+}
+preserve_and_prepare 06cfa56f-39f3-4262-9625-9beb76f851a0 01-evidence-chains 01
+preserve_and_prepare f88cb587-65c2-40b0-95d1-c49f59a5add8 02-balanced-switches 02
+preserve_and_prepare 895b2b68-efce-495b-b6e9-26ba01daad3b 03-held-out-gate 03
+for idx in 01 02 03; do
+  dest="src/assets/images/$slug-fig-$idx.png"
+  cp -n "$scratch/$idx.png" "$dest"
+  cmp "$scratch/$idx.png" "$dest"
+  magick "$dest" -format '"'%f %wx%h' info:
+  magick \""'$dest" -crop 1664x140+0+0 +repage -format '"' | top margin white: %[fx:minima==1]\\n' info:
+done" in /Users/jason/Dev/mycelium/blog
+ succeeded in 405ms:
+novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png 1664x936| top margin white: 1
+novaharness-financial-agent-rsi-randomized-pool-review-fig-02.png 1664x936| top margin white: 1
+novaharness-financial-agent-rsi-randomized-pool-review-fig-03.png 1664x936| top margin white: 1
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated three Little M illustrations and preserved the [original PNGs](/Users/jason/Dev/mycelium/blog/assets/novaharness-financial-agent-rsi-randomized-pool-review-illustrations/). Each article copy is **1664 × 936**, exactly 16:9, with a pure white background.
+
+1. Little M compares two evidence chains for the same question and pinpoints the broken calendar link. [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png)
+2. Four question boats carry different switch combinations. Each candidate is on twice and off twice. [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-02.png)
+3. Little M carries a promising seedling to the closed held-out validation gate. Approval is pending. [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-03.png)
+hook: Stop
+hook: Stop Completed
+tokens used
+38,149
+Generated three Little M illustrations and preserved the [original PNGs](/Users/jason/Dev/mycelium/blog/assets/novaharness-financial-agent-rsi-randomized-pool-review-illustrations/). Each article copy is **1664 × 936**, exactly 16:9, with a pure white background.
+
+1. Little M compares two evidence chains for the same question and pinpoints the broken calendar link. [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-01.png)
+2. Four question boats carry different switch combinations. Each candidate is on twice and off twice. [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-02.png)
+3. Little M carries a promising seedling to the closed held-out validation gate. Approval is pending. [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/novaharness-financial-agent-rsi-randomized-pool-review-fig-03.png)

@@ -1,0 +1,78 @@
+{
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "revision": "e6772395876aa2b9385d70ccaa7a5b85c3284109",
+  "passed": 10,
+  "checks": [
+    {
+      "name": "unconstrained quad balances every candidate two-on/two-off",
+      "passed": true
+    },
+    {
+      "name": "adding candidate preserves existing free-candidate schedules",
+      "passed": true
+    },
+    {
+      "name": "mutually exclusive candidates never both active",
+      "passed": true
+    },
+    {
+      "name": "dependent candidate only active with requirement",
+      "passed": true
+    },
+    {
+      "name": "edits to same top-level definition grouped apart from independent edit",
+      "passed": true
+    },
+    {
+      "name": "joint fit recovers known synthetic effects with task offsets",
+      "passed": true
+    },
+    {
+      "name": "always-on confounded effect marked non-estimable",
+      "passed": true
+    },
+    {
+      "name": "failed harness and capacity failures counted differently",
+      "passed": true
+    },
+    {
+      "name": "strong pool candidate reaches level1, not final admission",
+      "passed": true
+    },
+    {
+      "name": "unfitted candidate ends inconclusive at maximum rows",
+      "passed": true
+    }
+  ],
+  "syntheticRecoveredEffects": {
+    "a": {
+      "effect": 2.0,
+      "se": 0.0681994,
+      "z": 29.33,
+      "runs_on": 24
+    },
+    "b": {
+      "effect": -1.0,
+      "se": 0.0681994,
+      "z": -14.66,
+      "runs_on": 24
+    }
+  },
+  "nonEstimableResult": {
+    "a": {
+      "effect": 0.575,
+      "se": 0.0228,
+      "z": 25.2,
+      "runs_on": 8,
+      "estimable": false
+    }
+  },
+  "sourceHashes": {
+    "src/rsi/factorial_eval.py": "81f6e100ac49e812735332e39b8c79bb390cae34e6cad6fb202afa088c3d4147",
+    "src/rsi/factorial_fit.py": "107d959ea115456a203a8842a8b9102c243badfb5e17efd9668737b0afa7da9f",
+    "src/rsi/minibatch/pool.py": "46e1d3d173142d0f2ff3ccf429bec079e3fc9fbf366a67dfb6c784be1091a488"
+  },
+  "limits": "Synthetic local components only; no LLM, data API, E2B, gated dataset, complete RSI, heldout validation, performance or investment-return study."
+}
