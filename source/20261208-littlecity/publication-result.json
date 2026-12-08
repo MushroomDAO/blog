@@ -4,11 +4,12 @@
   "mediaId": "",
   "archivedMediaId": "",
   "wechatStatus": "failed",
-  "wechatError": "40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。",
+  "wechatError": "40164：本次远程查询确认出口IP 223.206.210.108 仍不在公众号白名单；此前M2实际尝试未创建草稿，自动重试保持暂停。",
   "kbStatus": "verified",
   "semanticStatus": "verified",
-  "checkedAt": "2026-12-08T15:20:02.065805+00:00",
+  "checkedAt": "2026-12-08T16:21:40.189281+00:00",
   "banner": "../../assets/images/littlecity-browser-city-builder-threejs-mobile-review-banner.jpg",
   "deployment": "0db70abf",
-  "automaticWechatRetryPaused": true
+  "automaticWechatRetryPaused": true,
+  "existingBlogReused": true
 }
