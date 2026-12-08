@@ -1,0 +1,50 @@
+{
+  "revision": "cf335c765cabcd1f3d57ed5d850af28b28617ab9",
+  "checkedAt": "2026-12-08T13:52:42.166864+00:00",
+  "python": "3.12.15",
+  "node": "v26.10.0",
+  "passed": 10,
+  "checks": [
+    {
+      "name": "pinned upstream fingerprint omlx/utils/video.py",
+      "passed": true
+    },
+    {
+      "name": "pinned upstream fingerprint omlx/engine/vlm.py",
+      "passed": true
+    },
+    {
+      "name": "patched fingerprint omlx/utils/video.py",
+      "passed": true
+    },
+    {
+      "name": "patched fingerprint omlx/engine/vlm.py",
+      "passed": true
+    },
+    {
+      "name": "isolated configuration opt-in False",
+      "passed": true
+    },
+    {
+      "name": "isolated configuration opt-in True",
+      "passed": true
+    },
+    {
+      "name": "existing stage rejected before mutation",
+      "passed": true
+    },
+    {
+      "name": "missing checkpoint rejected without new stage",
+      "passed": true
+    },
+    {
+      "name": "wrong Qwen Code core rejected without output",
+      "passed": true
+    },
+    {
+      "name": "non-loopback native entry rejected before engine import",
+      "passed": true
+    }
+  ],
+  "limits": "Original profile check separately passed. No weights, app install, inference, video semantics, native UI, M5 Max benchmark, full private stage or actual Qwen recovery fixture. Original implementations unchanged."
+}

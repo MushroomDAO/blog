@@ -1,0 +1,1196 @@
+Reading additional input from stdin...
+2026-12-08T13:55:59.994962Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T13:55:59.994996Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T13:55:59.995001Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-08T13:55:59.995004Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a255f0-9562-7a13-80ca-b951da553be5
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/qwen4-m5max-local-agent-fixed-budget-recovery-review.md and required skill references. Generate exactly three separate 16:9 pure-white original hand-drawn Little M illustrations using image_generation, not code drawing. Little M red cap white spots cream stem black outline, active role, no big title, minimal text. Anchors 01 bounded continuation: Little M transfers one unfinished ribbon of work across three equal-sized cups, cups stay same size and stop after third, not unlimited budget. 02 replay guard: Little M pauses a second parcel with different label but same contents and compares to existing receipt, show read-only magnifier, no automatic duplicate delivery. 03 cache distinction: Little M immediately retrieves a freshly stored long scroll, but other intervening scrolls can displace it from a small cache shelf; recent reuse is not guaranteed long-term reuse. Invent distinct sparse visual metaphors, not flowchart/PPT. Do not create banner or edit markdown/git. Preserve originals in assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/. Mandatory final step copy each PNG into src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-01.png, -fig-02.png, -fig-03.png. Finish with saved paths.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll read the article and the `mycelium-mushroom-illustrations` references, then generate each illustration separately and check it against its anchor before copying the PNGs.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/qwen4-m5max-local-agent-fixed-budget-recovery-review.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Qwen4本地Agent：固定预算续写与工具去重"
+titleEn: "Qwen4 Local Agent: Fixed-Budget Recovery and Replay Guards"
+description: "Qwen4 M5 Max Local Agent为指定oMLX与Qwen Code提供原生视频和定额续写补丁，围绕本地Agent的中断恢复与重复工具操作组织部署。本文核对源码，完成配置与十项组件检查，区分作者吞吐、缓存和交付统计的不同口径，并说明模型权重、官方应用、代码执行授权及完整实机验证仍需单独准备。"
+descriptionEn: "Qwen4 M5 Max Local Agent patches native video and fixed-budget recovery. We check pinned sources, isolated guards, cache claims and deployment prerequisites."
+wechatTitle: "Qwen4本地Agent：续写怎样避免重复操作"
+wechatDigest: "原配置检查与十项隔离检查通过；分清定额续写、工具回执和作者的M5 Max测量。"
+pubDate: "2026-12-08"
+updatedDate: "2026-12-08"
+category: "Tech-News"
+tags: ["Qwen4", "oMLX", "Qwen Code", "本地部署", "AI编程", "开源"]
+heroImage: "../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-banner.jpg"
+---
+
+> **一句话结论**：Qwen4 M5 Max Local Agent是固定版本的本地部署补丁预览，重点是原生视频、输出用尽后的有限续写，以及续写期间识别已执行工具；它没有打包模型或官方应用，也没有提供跨进程“恰好执行一次”的保证。
+
+## 完整仓库地址与项目定位是什么？
+
+素材里的空格把 `Local-Agent` 拆开，自动提取出的短地址返回404。补全为作者实际仓库后，Jina Reader与GitHub正文均可读取：
+
+https://github.com/t64c6d7mc5-debug/Qwen4-M5Max-Local-Agent
+
+本次核对固定提交 `cf335c765cabcd1f3d57ed5d850af28b28617ab9`，日期为2026年12月8日。根许可证是Apache-2.0；第三方组件仍保留各自条款。仓库明确标注v0.1.0-alpha，生产评估状态为PARTIAL。
+
+它把oMLX 0.8.5、Qwen Code 0.29.4和固定版本的 `Qwen4-35B-A3B-oQ8e-mtp` 组织成一套可隔离部署的配置与补丁。模型实现和量化来自上游；本仓库的工作集中在接入、恢复和部署约束，不能把项目名称理解成新训练的模型。
+
+作者指定的参考设备为M5 Max、40核GPU、64 GB统一内存。以下涉及速度、缓存与长时间工作的数字均来自作者报告，本次没有在这台设备上复测。
+
+## 固定16,384输出预算，为什么还需要续写补丁？
+
+配置把单次请求的输出预算设为16,384 tokens，同时开启 `xhigh` 与 `preserve_thinking`。一次复杂任务可能在思考阶段就接近预算上限，服务端返回 `finish_reason=length`；客户端若没有合适的恢复路径，已经完成一半的任务仍会停在那里。
+
+这份补丁尝试复用客户端已有的续写机制：保持每次请求的固定预算，保留用于接续的思考内容，并在工具执行或上下文压缩之后继续处理任务。它不是把单次输出额度偷偷调大，也不是无限执行。源码中自动续写尝试有上限，耗尽后会明确报错并保留部分进度，等待后续处理。
+
+输入配置为189,440 tokens，输出16,384是另一项单次预算。客户端可能在服务端输入上限之前压缩上下文。因此，不能由两个配置值推导出“全程保留全部原文”或任意长度任务都能一次完成。
+
+![小M用同样大小的三只杯子接续一卷未完成的工作，杯子不变大，自动接续次数有边界](../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-01.png)
+
+## 换了工具调用ID，怎样避免把同一件事做两遍？
+
+恢复过程中的另一个难点，是模型重新提出已经执行过的操作。比如文件已经追加成功，但后续生成被截断；续写又给出一次相同追加，只是工具调用ID变了。如果客户端只按ID去重，就可能再次写入。
+
+补丁在同一次进入恢复流程的交互中，读取可识别的工具动作指纹和既有回执。新ID若对应相同动作参数，涉及副作用的工具会在执行前被暂停，并返回明确的信息：操作没有执行，应先只读核对实际状态。正常审批路径仍保留。
+
+这比在提示词里泛泛要求“不要重复”更具体，但保护范围也很明确：参数改变、不同命令产生同样效果、回执缺失，以及跨进程的新ID重放，都不能据此获得恰好一次执行保证。真正需要再次操作时，还应先确认状态与理由。
+
+![小M拦下换了标签但内容相同的第二份包裹，拿已有回执先核对状态](../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-02.png)
+
+仓库提供 `tests/recovery_fixture.py`：让真实暂存客户端连接本地确定性接口，模拟工具调用、输出截断、新ID重放和完成响应，并要求最终只有一次文件追加。这是公开的复现入口；本机缺少匹配的官方客户端包，因此本次没有运行它，也不把源码中写着的断言当成已通过的结果。
+
+## 原生视频补丁解决哪一层问题？
+
+oMLX补丁修改两个Python文件，把 `qwen4_moe` 接入原生视频路径，并沿用参考处理器的采样规则与源帧位置。它还把解码帧、处理帧及相关中间缓冲纳入内存预估，在余量不足时拒绝请求。
+
+这属于媒体接入与资源估算工作。作者报告，原先被HTTP 400拒绝的MP4请求在补丁后能够处理，并对少量单图、多图和视频问题做了语义检查。本次只验证了补丁能按锁定源码应用、产物哈希一致，没有运行视频推理或复核时间理解能力。
+
+同一次API请求混合图片和视频仍不支持，会返回400。“分别支持图像和视频”不能写成“任意多模态混合输入均可用”。
+
+## 121.6 tok/s与99.9977%，分别代表什么？
+
+这里最容易误读的，是把不同时间、不同工作负载的数字放进同一条性能故事。作者技术报告对口径有明确说明：
+
+| 作者披露的数据 | 对应范围 |
+|---|---|
+| 平均生成121.6 tok/s | 本地修改之前的存档API基线，不是补丁带来的提速 |
+| 128K生成103.5 tok/s、256K预填充2,991 tok/s | 分开的历史负载；256K记录不代表当前生产接口接受256K输入 |
+| 170K立即重放命中99.9977% | 紧接着重复相同长前缀，分母为实际序列化token的可复用前缀 |
+| 八次混合负载可复用前缀观察合计74.9982% | 中间插入其他工作后的样本，不是与上一行等价的长期表现 |
+| CLI累计工作60.12分钟 | 总经过时间73.61分钟中的CLI工作时间，不能写成同一请求连续生成60分钟 |
+| 126/126业务结果正确、119/126严格文件契约通过 | 七份结果缺少外层dispatch字段；业务判断正确不等于交付格式全对 |
+
+作者明确指出，长期缓存复用仍未达到其99%目标，部分未命中与缓存接近配额相一致，但并未定位完整状态。一次热缓存重放好看，并不足以证明多任务切换后仍能维持同样命中率。
+
+![小M刚放回的长卷可立即取用，穿插许多别的卷轴后，原卷所在的缓存位置可能已被腾出](../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-03.png)
+
+旧27B方案的上下文、输出预算、推理模式和权重不同，因此不是受控的Qwen3.8与Qwen4速度或质量对比。技术报告也没有把证据不足的峰值当作已测结果。本文不据这些数字推荐购买某款硬件。
+
+作者技术报告：https://github.com/t64c6d7mc5-debug/Qwen4-M5Max-Local-Agent/blob/cf335c765cabcd1f3d57ed5d850af28b28617ab9/docs/TECHNICAL_REPORT.md
+
+## 本机验证覆盖到哪里？
+
+Mycelium Protocol在隔离克隆中运行了原始 `tests/test_profile.py`，检查配置、回环端点、审批默认值、脚本语法和补丁指纹，结果通过。另用Python 3.12.15、Node.js 26.10.0完成十项隔离组件检查，均通过：
+
+- 从锁定的上游oMLX提交下载两个源码文件，分别核对原始哈希；以零模糊匹配应用补丁，再分别核对产物哈希，四项一致。
+- 在临时目录生成默认与显式代码执行授权配置，两种模式都保持回环地址、私有密钥与文件权限；默认不信任模型代码，启用后才改变该项设置。
+- 已有暂存目录被拒绝且原文件不变；缺少模型目录时拒绝继续，未生成新的暂存目录。
+- 错误Qwen Code核心版本被拒绝，未写出补丁产物；原生启动入口对非回环地址直接拒绝，尚未导入推理引擎。
+
+这里的十项是我们自写脚本对原实现的隔离检查，不是十项模型能力测试。上游配置检查也只是一个独立脚本，不能包装成完整端到端测试套件。
+
+本次没有安装oMLX应用、下载模型权重、生成回答、执行真实客户端恢复fixture、操作原生监控UI，或复现作者的M5 Max吞吐与长时稳定性。补丁哈希一致说明版本与变更可复核，不能代替推理质量或生产可靠性证明。
+
+## 部署时还要准备什么？
+
+这不是一个包含权重和二进制文件的整包。安装指南要求独立取得指定oMLX Mac应用、匹配的Qwen Code macOS包和固定Hugging Face模型版本。不同分发渠道的客户端核心哈希可能不同，不能绕过检查直接套补丁。
+
+暂存脚本复制私有运行时与配置，链接既有模型目录，为本地服务生成私有密钥，并固定到 `127.0.0.1:18085`。模型的12个配置与代码文件会核对指纹，其中包括四个Python入口；这不等于重新验证全部模型分片。代码执行授权是显式选项，具体处理器可能需要它，使用者仍应先审阅来源。
+
+官方应用原来的会话与文件不会被该流程自动接管。停止现有实例、切到私有配置、验证后切回原配置，均由操作者控制；不要把作者曾做过的原生监控与恢复实验，理解成这个公开启动器已全自动处理所有进程。
+
+还需准备缓存磁盘空间，指南说明SSD缓存可增长到55 GiB。作者报告的49.89 GiB进程峰值与1.18 GiB系统Swap增量，是参考运行中的观察，不是本机实测或所有设备的最低配置保证。
+
+安装与回滚说明：https://github.com/t64c6d7mc5-debug/Qwen4-M5Max-Local-Agent/blob/cf335c765cabcd1f3d57ed5d850af28b28617ab9/docs/INSTALL.md
+
+## 常见问题
+
+### 下载这个仓库就能运行完整Qwen4模型吗？
+
+不能。仓库包含配置、补丁和暂存工具；指定模型权重、官方应用及匹配客户端包需要单独取得。完整运行还取决于模型代码授权、内存和缓存空间。
+
+### 续写会自动提高16,384-token预算吗？
+
+该专用路径保持每次请求16,384的固定输出预算，使用有次数限制的接续机制；预算耗尽或恢复失败时仍可能需要人工处理。
+
+### 工具去重能保证所有任务只执行一次吗？
+
+不能。保护依赖同一次恢复交互中可识别的动作参数与已有回执；跨进程、改参数或语义相同的不同命令仍可能产生重复效果。
+
+---
+
+> © 2026 作者：Mycelium Protocol。本文原创分析采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可，允许署名分享与改编。转载须保留作者与原文链接，不得移除署名后冒充原创。第三方代码、模型与资料保留各自许可。
+
+<!--EN-->
+
+> **TL;DR**: Qwen4 M5 Max Local Agent is a pinned deployment preview for native video, bounded fixed-budget continuation and receipt-based replay checks. It bundles neither weights nor official applications, and its replay guard is scoped to one recovery interaction.
+
+## What is this repository?
+
+A space in the supplied name split `Local-Agent`, leaving a partial URL that returned 404. The complete repository was successfully read through Jina Reader and GitHub:
+
+https://github.com/t64c6d7mc5-debug/Qwen4-M5Max-Local-Agent
+
+This review pins `cf335c765cabcd1f3d57ed5d850af28b28617ab9`, checked on December 8, 2026. The root license is Apache-2.0; third-party components retain their own terms. The project labels itself v0.1.0-alpha with a PARTIAL production evaluation.
+
+It combines deployment configuration and narrow patches for oMLX 0.8.5, Qwen Code 0.29.4 and a pinned `Qwen4-35B-A3B-oQ8e-mtp` checkpoint. Upstream provides the model implementation and quantization. This repository does not present a newly trained model.
+
+The author's designated reference machine is an M5 Max with 40 GPU cores and 64 GB unified memory. All throughput, cache and long-run figures below are author-reported, not reproduced on that machine in this review.
+
+## Why continue after a fixed output budget?
+
+The dedicated profile uses a 16,384-token per-request output budget with `xhigh` and `preserve_thinking`. Complex work can consume much of that budget before a visible answer, resulting in `finish_reason=length`.
+
+The patch reuses continuation while preserving that fixed budget and the relevant reasoning content. It can continue around tool execution or compaction, but automatic attempts are bounded. Exhaustion still reports an error with partial progress retained. This is not an unlimited output window.
+
+The declared input limit is 189,440 tokens. Qwen Code may compact earlier. Neither number guarantees that the complete original conversation remains available throughout an arbitrarily long task.
+
+![Little M uses equal-sized cups to continue unfinished work without enlarging the per-request budget](../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-01.png)
+
+## What if a repeated tool call has a new ID?
+
+A tool may have successfully appended a file before generation is interrupted. A continuation can request the same append under a different provider ID. ID-only deduplication would miss that repeated effect.
+
+Within the interaction that entered recovery, the patch compares recognizable action fingerprints with retained receipts. A matching side-effecting action is paused before dispatch and receives an explicit response that it was not executed and actual state should be checked read-only. Normal approvals remain in place.
+
+Changed arguments, different commands with equivalent effects, missing receipts and cross-process new IDs remain outside an exactly-once guarantee. A deliberate repeat requires checking its necessity and current state.
+
+![Little M pauses a second parcel with a new label and checks the receipt for its matching contents](../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-02.png)
+
+The public `tests/recovery_fixture.py` uses an actual staged client against a deterministic loopback endpoint. It simulates a tool call, a length stop and a new-ID replay, and expects one actual append. We did not have the matching official client bundle and did not run that fixture. Its assertions are a reproduction entry point, not a passing result from this review.
+
+## What changes in native video handling?
+
+Two oMLX Python files register `qwen4_moe` for the native video path, retain reference sampling and source frame positions, and account for decoded/processed-frame memory before execution.
+
+The author reports that original MP4 requests rejected with HTTP 400 worked after the patch, with a small set of semantic checks. We verified pinned patch application and output hashes, not video inference or temporal understanding. A single request mixing images and video remains unsupported and returns 400.
+
+## How should the reported numbers be read?
+
+| Author-reported figure | Meaning |
+|---|---|
+| 121.6 tok/s mean generation | An archived API baseline before local changes, not a patch speedup |
+| 103.5 tok/s at 128K; 2,991 tok/s prefill at 256K | Separate historical workloads, not the current endpoint's input allowance |
+| 99.9977% immediate 170K replay | Reuse of the actual serialized common token prefix immediately afterward |
+| 74.9982% over eight mixed-workload reusable-prefix observations | A different aggregate after intervening work, not equivalent long-term behavior |
+| 60.12 minutes of CLI work | Within 73.61 minutes elapsed, not one continuously generating request |
+| 126/126 correct business results; 119/126 strict file contracts | Seven outputs omitted an outer dispatch field despite correct selection and sorting |
+
+The author says long-term reuse remains below the 99% goal. Cache eviction is consistent with observations near quota, but the exact missing state was not identified. Immediate warm reuse does not establish the same result across later workloads.
+
+![Little M can immediately retrieve a fresh scroll, while intervening work can displace its cached place](../../assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-03.png)
+
+The earlier 27B setup differs in weights, context, output and reasoning settings. It is not a controlled Qwen3.8-versus-Qwen4 speed or quality ranking. We derive no hardware purchase recommendation from these figures.
+
+Technical report: https://github.com/t64c6d7mc5-debug/Qwen4-M5Max-Local-Agent/blob/cf335c765cabcd1f3d57ed5d850af28b28617ab9/docs/TECHNICAL_REPORT.md
+
+## What did we verify locally?
+
+The unmodified upstream `tests/test_profile.py` passed, checking configuration, loopback endpoint, approval defaults, syntax and patch fingerprints. Ten additional isolated component checks passed with Python 3.12.15 and Node.js 26.10.0:
+
+- Two actual pinned upstream oMLX files matched their input hashes; the patch applied with zero fuzz and both resulting hashes matched: four checks.
+- Default and explicit code-opt-in configuration retained loopback, private credentials and file permissions: two checks.
+- Existing stage contents remained untouched on rejection; a missing checkpoint prevented a new stage: two checks.
+- A wrong Qwen Code core was rejected without output, and a non-loopback native entry was rejected before engine import: two checks.
+
+These are our own component checks around unmodified implementation, not model ability tests or a complete upstream suite. No application install, weights, inference, actual-client recovery fixture, native UI, M5 Max throughput or long-run stability experiment was performed. Matching hashes establish reproducible source changes, not production reliability.
+
+## What does deployment still require?
+
+Install the specified oMLX Mac application, matching Qwen Code macOS bundle and pinned Hugging Face checkpoint separately. Other distributions may have different core hashes. The repository contains no weights, upstream application or credentials.
+
+Staging makes private runtime/configuration copies, links the existing checkpoint, generates a private API key and uses `127.0.0.1:18085`. It checks twelve checkpoint configuration/code files, including four Python entry files; this is separate from verifying every weight shard. Checkpoint-code trust defaults off and requires explicit opt-in when needed by the processor.
+
+The public launcher leaves stopping an existing app, changing its profile and returning to the original profile under operator control. It does not automatically take over running sessions. The guide reserves cache storage that can grow to 55 GiB. The author's 49.89 GiB process peak and 1.18 GiB system Swap increase are observations from its reference run, not measurements here or universal memory requirements.
+
+Installation and rollback: https://github.com/t64c6d7mc5-debug/Qwen4-M5Max-Local-Agent/blob/cf335c765cabcd1f3d57ed5d850af28b28617ab9/docs/INSTALL.md
+
+## FAQ
+
+### Does downloading the repository provide a complete running model?
+
+No. It supplies configuration, patches and staging tools. Weights, the official application and matching client bundle are separate prerequisites, as are suitable resources and any required code opt-in.
+
+### Does continuation raise the 16,384-token output budget?
+
+The dedicated recovery path keeps that per-request limit and has bounded continuation attempts. Exhaustion or failures can still require intervention.
+
+### Does replay protection guarantee exactly-once execution everywhere?
+
+No. It relies on recognizable arguments and receipts within one recovery interaction. Changed arguments, equivalent commands and cross-process retries can still repeat effects.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Third-party code, models and materials retain their own licenses.
+
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'pwd; ls -ld assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations src/assets/images /mnt/data /Users/jason/.codex/generated_images' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+/Users/jason/Dev/mycelium/blog
+ls: /mnt/data: No such file or directory
+ls: assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations: No such file or directory
+drwxr-xr-x@   72 jason  staff   2304 Dec  8 09:39 /Users/jason/.codex/generated_images
+drwxr-xr-x@ 2203 jason  staff  70496 Dec  8 20:53 src/assets/images
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden --no-ignore assets src/assets/images -g '*qwen4-m5max-local-agent-fixed-budget-recovery-review*' -g '"'!node_modules'"' " in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The article’s three anchors are clear. I’ll use a ribbon caught at the third cup, a parcel held back while Little M checks a receipt, and a shallow scroll shelf with room for an older roll to fall out. I’ll use the `imagegen` skill for generation and file handling.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'file /Users/jason/.codex/generated_images/01a255f0-9562-7a13-80ca-b951da553be5/*.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a255f0-9562-7a13-80ca-b951da553be5/exec-12df6235-8b66-4e53-9075-5344efeb79a7.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a255f0-9562-7a13-80ca-b951da553be5/exec-b03460e3-93bc-4b36-92c5-6b64de73f1b2.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/Users/jason/.codex/generated_images/01a255f0-9562-7a13-80ca-b951da553be5/exec-f9e6ac5e-b13a-4a8c-910c-9dae51e9597c.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+
+hook: PostToolUse
+exec
+/bin/zsh -lc "ls -ld assets src/assets/images; rg --files assets -g '0*-*' | head -15" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+drwxr-xr-x@   76 jason  staff   2432 Dec  8 09:40 assets
+drwxr-xr-x@ 2203 jason  staff  70496 Dec  8 20:53 src/assets/images
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/02-essential-learning-route.png
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/01-separate-rulers.png
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/03-reproducible-lab-notebook.png
+assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/03-live-tree-static-export.png
+assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/02-season-updates-separate-detail-layer.png
+assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/01-seeded-tree-variations.png
+assets/alphasift-auditable-stock-screening-agent-guide-illustrations/02-capped-model-blended-score.png
+assets/alphasift-auditable-stock-screening-agent-guide-illustrations/03-dated-entry-ledgers.png
+assets/alphasift-auditable-stock-screening-agent-guide-illustrations/01-screen-review-research.png
+assets/hardwarebridge-ai-cores3-agent-hardware-loop-review-illustrations/03-pending-observation.png
+assets/hardwarebridge-ai-cores3-agent-hardware-loop-review-illustrations/02-version-receipt.png
+assets/hardwarebridge-ai-cores3-agent-hardware-loop-review-illustrations/01-host-bridge-target.png
+assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/03-workspace-access-model-path.png
+assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/01-role-tool-jobs.png
+assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/02-evidence-before-acceptance.png
+
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "command -v magick; command -v convert; python3 -c 'from PIL import Image; print(Image.__version__)'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 52ms:
+/opt/homebrew/bin/magick
+/opt/homebrew/bin/convert
+12.3.0
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from PIL import Image
+from collections import Counter
+from pathlib import Path
+for f in sorted(Path('/Users/jason/.codex/generated_images/01a255f0-9562-7a13-80ca-b951da553be5').glob('*.png')):
+    im=Image.open(f)
+    print(f.name, Counter(im.crop((0,0,100,90)).getdata()).most_common(15))
+    print(im.crop((0,0,1672,20)).getextrema())
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 74ms:
+<stdin>:6: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+exec-12df6235-8b66-4e53-9075-5344efeb79a7.png [((254, 254, 254), 4645), ((255, 255, 255), 2096), ((255, 254, 255), 637), ((253, 253, 253), 436), ((254, 253, 254), 283), ((254, 254, 255), 199), ((254, 255, 254), 198), ((255, 255, 254), 130), ((253, 253, 254), 56), ((253, 254, 253), 53), ((255, 254, 254), 30), ((254, 255, 255), 29), ((255, 253, 255), 28), ((253, 254, 254), 10), ((253, 253, 255), 10)]
+((253, 255), (253, 255), (253, 255))
+exec-b03460e3-93bc-4b36-92c5-6b64de73f1b2.png [((254, 254, 254), 5530), ((253, 253, 253), 1584), ((255, 255, 255), 1030), ((254, 254, 255), 131), ((254, 253, 254), 128), ((255, 254, 254), 95), ((255, 254, 255), 94), ((253, 253, 254), 77), ((254, 253, 253), 74), ((253, 254, 254), 49), ((254, 254, 253), 46), ((254, 255, 255), 44), ((255, 255, 254), 42), ((254, 255, 254), 33), ((253, 254, 253), 23)]
+((253, 255), (253, 255), (253, 255))
+exec-f9e6ac5e-b13a-4a8c-910c-9dae51e9597c.png [((254, 254, 254), 4787), ((253, 253, 253), 933), ((255, 255, 255), 883), ((255, 254, 254), 553), ((254, 253, 253), 478), ((254, 253, 254), 303), ((255, 254, 255), 256), ((254, 254, 255), 177), ((254, 255, 255), 129), ((253, 253, 254), 116), ((253, 254, 254), 115), ((254, 255, 254), 69), ((255, 255, 254), 57), ((254, 254, 253), 44), ((253, 254, 253), 42)]
+((253, 255), (253, 255), (253, 255))
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+All three images show the intended actions. The generator returned 1672 × 941 PNGs with faint off-white variation. I’ll preserve those originals and prepare the blog copies at exactly 1664 × 936 with a pure-white background.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'set -e
+slug=qwen4-m5max-local-agent-fixed-budget-recovery-review
+artdir="assets/$slug-illustrations"
+generation_dir=/Users/jason/.codex/generated_images/01a255f0-9562-7a13-80ca-b951da553be5
+stage_dir=$(mktemp -d /private/tmp/little-m-exports.XXXXXXXX)
+mkdir -p "$artdir"
+cp -n "$generation_dir/exec-f9e6ac5e-b13a-4a8c-910c-9dae51e9597c.png" "$artdir/01-bounded-continuation.png"
+cp -n "$generation_dir/exec-b03460e3-93bc-4b36-92c5-6b64de73f1b2.png" "$artdir/02-replay-guard.png"
+cp -n "$generation_dir/exec-12df6235-8b66-4e53-9075-5344efeb79a7.png" "$artdir/03-cache-reuse.png"
+for original in "$artdir"/*.png; do
+  name=${original:t}
+  export_name="$slug-fig-${name%%-*}.png"
+  magick "$original" -gravity center -crop 1664x936+0+0 +repage -fuzz 1.4% -fill white -opaque white +fuzz -depth 8 "PNG24:$stage_dir/$export_name"
+done
+echo "$stage_dir"' in /Users/jason/Dev/mycelium/blog
+ succeeded in 480ms:
+/private/tmp/little-m-exports.laDSidrm
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from PIL import Image, ImageChops
+from pathlib import Path
+from hashlib import sha256
+root=Path('/Users/jason/.codex/generated_images/01a255f0-9562-7a13-80ca-b951da553be5')
+slug='qwen4-m5max-local-agent-fixed-budget-recovery-review'
+originals=sorted(Path(f'assets/{slug}-illustrations').glob('*.png'))
+exports=sorted(Path('/private/tmp/little-m-exports.laDSidrm').glob('*.png'))
+assert len(originals)==len(exports)==3
+assert {sha256(p.read_bytes()).digest() for p in root.glob('*.png')}=={sha256(p.read_bytes()).digest() for p in originals}
+for i, p in enumerate(exports,1):
+    assert p.name==f'{slug}-fig-{i:02}.png'
+    with Image.open(p) as im:
+        assert im.format=='PNG' and im.size==(1664,936)
+        w,h=im.size
+        for box in [(0,0,w,24),(0,h-24,w,h),(0,0,24,h),(w-24,0,w,h)]:
+            assert im.crop(box).getextrema()==((255,255),)*3
+        print(p.name, '16:9, pure white margins')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 33ms:
+qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-01.png 16:9, pure white margins
+qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-02.png 16:9, pure white margins
+qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-03.png 16:9, pure white margins
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'set -e
+for png in /private/tmp/little-m-exports.laDSidrm/*.png; do
+  dest="src/assets/images/${png:t}"
+  cp -n "$png" "$dest"
+  cmp "$png" "$dest"
+  echo "$dest"
+done' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-01.png
+src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-02.png
+src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-03.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated three separate Little M illustrations and preserved the original PNGs. Each blog copy is verified at **1664 × 936 (16:9)** with pure-white margins.
+
+| Illustration | Original PNG | Blog PNG |
+|---|---|---|
+| 01 · One unfinished ribbon stops at the third equal-sized cup | [01-bounded-continuation.png](/Users/jason/Dev/mycelium/blog/assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/01-bounded-continuation.png) | [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-01.png) |
+| 02 · Little M holds parcel B while checking its contents against parcel A’s receipt | [02-replay-guard.png](/Users/jason/Dev/mycelium/blog/assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/02-replay-guard.png) | [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-02.png) |
+| 03 · A freshly stored scroll is within reach until other rolls crowd it off the shelf | [03-cache-reuse.png](/Users/jason/Dev/mycelium/blog/assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/03-cache-reuse.png) | [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-03.png) |
+hook: Stop
+hook: Stop Completed
+tokens used
+40,818
+Generated three separate Little M illustrations and preserved the original PNGs. Each blog copy is verified at **1664 × 936 (16:9)** with pure-white margins.
+
+| Illustration | Original PNG | Blog PNG |
+|---|---|---|
+| 01 · One unfinished ribbon stops at the third equal-sized cup | [01-bounded-continuation.png](/Users/jason/Dev/mycelium/blog/assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/01-bounded-continuation.png) | [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-01.png) |
+| 02 · Little M holds parcel B while checking its contents against parcel A’s receipt | [02-replay-guard.png](/Users/jason/Dev/mycelium/blog/assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/02-replay-guard.png) | [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-02.png) |
+| 03 · A freshly stored scroll is within reach until other rolls crowd it off the shelf | [03-cache-reuse.png](/Users/jason/Dev/mycelium/blog/assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/03-cache-reuse.png) | [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/qwen4-m5max-local-agent-fixed-budget-recovery-review-fig-03.png) |
