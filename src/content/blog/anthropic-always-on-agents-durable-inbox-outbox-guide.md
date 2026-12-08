@@ -10,6 +10,7 @@ updatedDate: "2026-12-08"
 category: "Tech-News"
 tags: ["Anthropic", "AI Agent", "agent skills", "SQLite", "持久化工作流", "Claude Managed Agents"]
 heroImage: "../../assets/images/anthropic-always-on-agents-durable-inbox-outbox-guide-banner.jpg"
+lastPublishedAt: "2026-12-08T14:40:20Z"
 ---
 
 > **一句话结论**：全天候Agent的工程重点，是让每次短暂运行都能可靠地接过上次进度、获得准确授权，并交付一次可核验的结果。先把收件、计时、审批和投递状态做扎实，才能让模型在空闲时真正休息。
