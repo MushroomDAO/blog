@@ -10,6 +10,7 @@ updatedDate: "2026-12-08"
 category: "Tech-News"
 tags: ["HardwareBridge AI", "ESP32-S3", "MCP", "AI编程", "开源"]
 heroImage: "../../assets/images/hardwarebridge-ai-cores3-agent-hardware-loop-review-banner.jpg"
+lastPublishedAt: "2026-12-08T01:23:41Z"
 ---
 
 > **一句话结论**：HardwareBridge AI用CoreS3把开发电脑上的Agent接到兼容目标硬件，尝试形成“构建、批准、部署、观察回执”的闭环；当前是源码预览，主机测试不能替代真实板卡与目标系统验证。
