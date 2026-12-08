@@ -10,6 +10,7 @@ updatedDate: "2026-12-08"
 category: "Tech-News"
 tags: ["NovaHarness", "金融Agent", "AI编程", "agent skills", "随机实验"]
 heroImage: "../../assets/images/novaharness-financial-agent-rsi-randomized-pool-review-banner.jpg"
+lastPublishedAt: "2026-12-08T02:40:42Z"
 ---
 
 > **一句话结论**：NovaHarness尝试让金融Agent修改自己的工具、提示词与执行流程，再用随机评估和留出任务筛选改动；它公开了研究代码，但完整复现仍依赖模型服务、云沙箱及部分未公开的金融工具。
