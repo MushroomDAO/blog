@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "anthropic-always-on-agents-durable-inbox-outbox-guide",
+    "query": "全天候 Agent 收件箱 发件箱 定时器",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "anthropic-always-on-agents-durable-inbox-outbox-guide",
+          "title": "全天候Agent工程指南：从唤醒到可靠交付",
+          "url": "/blog/anthropic-always-on-agents-durable-inbox-outbox-guide/",
+          "language": "zh",
+          "excerpt": "全天候Agent工程指南：从唤醒到可靠交付 找到Anthropic官方全天候Agent指南后，本文从工程实现出发，分析事件收件箱、定时器、记忆、权限与发件箱之间的状态交接。提供可运行的SQLite教学内核和二十项故障测试，并解释原子提交、重复审批、投递结果不确定、永久错误暂停与单机锁的边界，并核对托管方案的收费、定时部署和仍需自建的业务部分。 Anthropic AI Agent agent skills SQLite 持久化工作流 Claude Managed Agents 找到的原文是哪篇？ 先算清楚：睡着不烧token，等于免费吗？ 一条事件怎样穿",
+          "score": 0.6971113
+        },
+        {
+          "article_id": "agent-island-claude-code-codex-status-companion-mac-windows",
+          "title": "按头安利：Agent Island —— 发完一轮去生活，该你了它会叫你",
+          "url": "/blog/agent-island-claude-code-codex-status-companion-mac-windows/",
+          "language": "zh",
+          "excerpt": "按头安利：Agent Island —— 发完一轮去生活，该你了它会叫你 Agent Island 是一个住在 MacBook 刘海里（或 Windows 顶栏）的 AI Agent 状态伴侣：实时监控 Claude Code 和 Codex 两个工具的配额、费用、重置倒计时，转完一轮就叫你，配额重置后自动续命——Mac + Windows 双平台，纯原生无 Electron，MIT 开源。 Claude Code 开发工具 macOS 效率工具 它解决的那个真实问题 它住在哪 四件核心事 1. 实时状态，一眼知道 Agent 在不在干活 2. 「该你了",
+          "score": 0.59559023
+        },
+        {
+          "article_id": "ai-intel-workbench-daily-dashboard-guide",
+          "title": "我用 AI Agent 给自己搭了个每日情报看板，现在开源了",
+          "url": "/blog/ai-intel-workbench-daily-dashboard-guide/",
+          "language": "zh",
+          "excerpt": "我用 AI Agent 给自己搭了个每日情报看板，现在开源了 ai-intel-workbench 是一个本地优先的 AI 每日情报工作台：Agent 每天自动调研 5 个维度（大厂动态、KOL 观点、前沿论文、热门开源、AI×金融），沉淀成可视化 HTML 看板，可选推送到飞书/Lark 机器人，支持 Claude Code 和 Codex。本文手把手教普通人 10 分钟跑起来，以及如何越用越好用。 AI工具 开源 情报工作台 Claude Code 每日digest Agent自动化 飞书 看板 这是什么？用一句话说 为什么你需要它？ 五个维度，Ag",
+          "score": 0.5685869
+        },
+        {
+          "article_id": "cloudflare-computer-agent-runtime-isolate-container",
+          "title": "@cloudflare/computer：给每个 Agent 一台自己的电脑",
+          "url": "/blog/cloudflare-computer-agent-runtime-isolate-container/",
+          "language": "zh",
+          "excerpt": "@cloudflare/computer：给每个 Agent 一台自己的电脑 Cloudflare 在 Agents Week 发布 @cloudflare/computer：让 Agent 在同一个虚拟文件系统里动态切换 Isolate（快、廉价）和 Container（完整 Linux），把 Durable Object 的水平无限扩展和容器的垂直能力合二为一。早期预览已开源，给 AI 编程/任务 Agent 提供新的计算基础。 CloudflareAgents Agent架构 Cloudflare Workers 容器 Isolate AI基础设施",
+          "score": 0.56653523
+        },
+        {
+          "article_id": "praisonai-five-layer-agent-stack-managed-agents",
+          "title": "PraisonAI：把 Agent 拆成五层，每层只回答一个问题——出了问题你知道该看哪一层",
+          "url": "/blog/praisonai-five-layer-agent-stack-managed-agents/",
+          "language": "zh",
+          "excerpt": "PraisonAI：把 Agent 拆成五层，每层只回答一个问题——出了问题你知道该看哪一层 PraisonAI 是一个开源多智能体框架，以 Prompt、Context、Harness、Loop、Graph 五层组织任务、工具和执行。本文复核官方仓库，解释五行示例与全天自主运行的区别，梳理预算刹车、沙箱边界、任务调度和上线验收，并说明模型调用由本机发起不等于推理离线。沿用原链接，未进行模型性能或全天运行实测。 AI Agent Agent 框架 Python MCP 多智能体 沙箱执行 开源 RAG 一句话结论 五层分别在问什么 60 秒跑起第一个 A",
+          "score": 0.56480855
+        },
+        {
+          "article_id": "smolvm-ai-agent-sandbox-vm-firecracker-browser-claude-codex",
+          "title": "SmolVM：给 AI Agent 配一台一次性虚拟机，毫秒级启动、硬件级隔离",
+          "url": "/blog/smolvm-ai-agent-sandbox-vm-firecracker-browser-claude-codex/",
+          "language": "zh",
+          "excerpt": "SmolVM：给 AI Agent 配一台一次性虚拟机，毫秒级启动、硬件级隔离 SmolVM 是开源的 AI Agent 沙箱基础设施，统一封装 Firecracker、QEMU、libkrun 三种 VMM，让 Agent 在 ~500ms 内获得一台独立虚拟机。支持硬件级隔离、网络出口白名单、浏览器沙箱（CDP + VNC）、主机目录挂载、快照、以及一键启动预装 Claude Code / Codex / Pi 的编程 Agent 环境。785 Star，Apache 2.0。 开源 AI Agent 沙箱 虚拟机 Firecracker Claud",
+          "score": 0.5509292
+        },
+        {
+          "article_id": "livekit-agents-full-duplex-ai-voice-video-call",
+          "title": "自己动手搭全双工 AI 语音通话：LiveKit Agents + 阿里云 STT + Cartesia TTS",
+          "url": "/blog/livekit-agents-full-duplex-ai-voice-video-call/",
+          "language": "zh",
+          "excerpt": "自己动手搭全双工 AI 语音通话：LiveKit Agents + 阿里云 STT + Cartesia TTS 用 LiveKit Agents 搭一路全双工 AI 语音/视频通话：用户说话 → 流式 STT（阿里云） → 大模型推理 → 流式 TTS（Cartesia）→ 播放。支持打断、抢先生成、摄像头/屏幕共享；两端都有免费额度，本文给出完整代码路径和架构讲解。 LiveKit 语音AI 全双工 STT TTS Python 实时通话 全双工和半双工有什么区别 整体架构 环境准备 1. 安装依赖 2. 申请免费额度 核心代码：全双工语音 Agen",
+          "score": 0.5503283
+        },
+        {
+          "article_id": "hitchhikers-guide-agentic-ai-book",
+          "title": "《Agentic AI 漫游指南》：最完整的 Agent 全栈工程书，MCP/A2A/RAG 全覆盖",
+          "url": "/blog/hitchhikers-guide-agentic-ai-book/",
+          "language": "zh",
+          "excerpt": "《Agentic AI 漫游指南》：最完整的 Agent 全栈工程书，MCP/A2A/RAG 全覆盖 Haggai Roitman 在 arXiv 发布《Agentic AI 漫游指南》（arXiv:2606.24937），这是一本覆盖 LLM 基础、RLHF/GRPO 对齐、RAG 记忆系统、MCP/A2A 多 Agent 协议到生产部署的完整工程参考书。核心论点：构建优秀 Agent 系统，需要理解每一层管线，不能只懂一层。 Agentic AI MCP RAG 多智能体 强化学习 Agent设计模式 工程指南 开源 论文信息 这本书是什么 四大章节",
+          "score": 0.5503077
+        },
+        {
+          "article_id": "loopx-loop-engineering-state-kernel-long-running-agents",
+          "title": "LoopX：长任务 Agent 的本地状态内核，目标/门控/待办/证据/配额全管",
+          "url": "/blog/loopx-loop-engineering-state-kernel-long-running-agents/",
+          "language": "zh",
+          "excerpt": "LoopX：长任务 Agent 的本地状态内核，目标/门控/待办/证据/配额全管 LoopX 是一个轻量状态内核和本地控制平面，让 Codex、Claude Code、Cursor 等 Agent 跑长任务时有持久的目标、门控、可执行待办、证据日志和可验证交接。不替换你的 Agent 运行时，只管它跑多轮任务时不跑偏。Python 3.11+，无额外运行时依赖，MIT，已有 200+ 小时跑通的真实轨迹。 AI Agent 长任务 状态管理 Agent控制平面 Claude Code Codex 开源工具 Mycelium 核心问题 架构：状态内核在 A",
+          "score": 0.54839975
+        },
+        {
+          "article_id": "herdr-coding-agent-runtime-persistent-terminal-multiplexer-rust",
+          "title": "Herdr：用牧羊人的方式管理你的 AI Agent 群",
+          "url": "/blog/herdr-coding-agent-runtime-persistent-terminal-multiplexer-rust/",
+          "language": "zh",
+          "excerpt": "Herdr：用牧羊人的方式管理你的 AI Agent 群 herdrdev/herdr，26.5k stars，Apache 2.0，Rust。一个专为多 AI Agent 时代设计的终端持久化运行时：关盖子、断网络、重启机器——Agent 继续跑，session 继续在，随时从任何终端或 SSH 重连。每个 pane 实时标注 working/blocked/idle 状态，Agent 卡住需要人介入时主动告知。单 Rust 二进制，无 Electron，支持 Claude Code/Codex/Cursor/opencode/Grok，有插件市场。 ",
+          "score": 0.54468095
+        }
+      ]
+    }
+  }
+]

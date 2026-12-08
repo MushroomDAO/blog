@@ -1711,3 +1711,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-08 — Qwen4 M5 Max Local Agent部署补丁
 - https://blog.mushroom.cv/blog/qwen4-m5max-local-agent-fixed-budget-recovery-review/；原配置检查与10项隔离组件检查通过，oMLX锁定源码和补丁产物哈希一致。无模型/应用/真实恢复fixture或性能复现。121.6tok/s为作者修改前基线，同次恢复回执去重不保证跨进程恰好一次。公众号failed：40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。 Blog/KB/索引独立完成，保留凭证待白名单修复。
+
+## 2026-12-08 — Anthropic全天候Agent工程指导
+- https://blog.mushroom.cv/blog/anthropic-always-on-agents-durable-inbox-outbox-guide/；核实William Hu 11月13日原文，独立评论与SQLite教学代码，20项本地故障测试通过；无模型/托管服务/真实通知测试。明确空闲无推理不等于服务免费，定时器原子提交、审批恢复、不确定投递核对。公众号failed：40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。 Blog/KB/索引独立完成，保留凭证待白名单修复。

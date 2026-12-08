@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=anthropic-always-on-agents-durable-inbox-outbox-guide
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「全天候Agent：从唤醒到可靠交付」(17 字)
+  ✓ frontmatter OK (tags=6, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.258 seconds
+  ✓ route built: /blog/anthropic-always-on-agents-durable-inbox-outbox-guide/
+[3/5] committing article to git…
+[main 1f716687] feat(blog): publish anthropic-always-on-agents-durable-inbox-outbox-guide
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   90232120..1f716687  main -> main
+  ✓ 已进 origin/main @ 1f716687
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1086 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 1f716687
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://24f46088.blog-mushroom.pages.dev
+✅ 部署完成 @ 1f716687
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/anthropic-always-on-agents-durable-inbox-outbox-guide/ → 200
+[4.7] updating semantic search index for anthropic-always-on-agents-durable-inbox-outbox-guide…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/anthropic-always-on-agents-durable-inbox-outbox-guide/
