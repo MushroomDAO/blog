@@ -1705,3 +1705,6 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ### 2026-12-08 — HardwareBridge恢复任务复核
 复用 https://blog.mushroom.cv/blog/hardwarebridge-ai-cores3-agent-hardware-loop-review/，未重复写稿、生成图片或部署。线上文章和索引回读通过。公众号远程查询及M2本次实际尝试仍40164（223.206.210.108），无media_id，自动重试保持暂停。
+
+### 2026-12-08 — NovaHarness恢复任务复核
+复用 https://blog.mushroom.cv/blog/novaharness-financial-agent-rsi-randomized-pool-review/，未重复写稿、生成图片或部署。线上文章和索引回读通过。公众号远程查询及M2本次实际尝试仍40164（223.206.210.108），无media_id，自动重试保持暂停。
