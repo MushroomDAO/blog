@@ -10,6 +10,7 @@ updatedDate: "2026-12-08"
 category: "Tech-News"
 tags: ["Little City", "three.js", "TypeScript", "浏览器游戏", "开源"]
 heroImage: "../../assets/images/littlecity-browser-city-builder-threejs-mobile-review-banner.jpg"
+lastPublishedAt: "2026-12-08T15:14:33Z"
 ---
 
 > **一句话结论**：Little City把“放几块积木”变成一座有居民、船只和日常活动的手绘小镇；免费浏览器入口和MIT源码都已核实，本地桌面与触屏模拟检查通过，但不代表所有真实手机或大型城镇都已验证。
