@@ -14,3 +14,7 @@ CheckedAt 2026-12-09T13:10:34.880039+00:00
 ## Local smoke completed
 
 Native Apple Silicon build of commit24029b7d2c623d146787175b11e796810cbe82f4 using installedRust1.98.0, release/noPGO (not pinned1.98.1 official distribution). Owned Clang-O1-fno-inline ARM64MachO with function symbol/noDWARF and full-strip copy. CLI found calc_fee/caller main/string user; function decompilation complete and exact-address stripped decompile successful. Whole toy-image sweep exported4complete/0failed but globalpartial due unresolved successors; discovery/reference query statusespartial. Recompiled generated one-function C on8inputs, all equal; not general proof. MCPstdio22compact tools, import-root rejection tested on ownedoutsidefile, serverrestart sameartifactID cachedtrue. No realLLM, Ghidra speedcomparison, HTTP, debugger, realfirmware/app or fullcargo test suite. Evidence and portable MCPdriver inresearch/.
+
+## Publication
+
+Blog https://blog.mushroom.cv/blog/zword-rust-mcp-decompiler-ghidra-benchmark-boundaries/, deployment3cfc3fb5/maina7dd964e. List4/carousel1/fiveimages/sixFAQ verified;1084priorinputs/routespreserved,total1085. OneM2callfailed40164IP223.206.210.108,noID,retrypaused. Two semanticvectorsacceptedbutreadbackpending;indexprocessedupto2026-12-09T10:24:37.010Z. FinalKBnote:project_zword-rust-mcp-decompiler-ghidra-benchmark-boundaries.md.

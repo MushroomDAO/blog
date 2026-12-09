@@ -1771,3 +1771,11 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 双语稿shaigexp-receipt-printer-payment-interaction-analysis，FLUX12120封面+3小M图，SEO100；部署228ec6be，公开标题/list3/carousel1/5图片/6FAQ验证；1083旧输入及路由保留，总1084。
 - 一次M2实际调用token40164IP223.206.210.108，空mediaId且暂停自动重试。Blog成功独立汇报；后续复用当前稿与4图，只补缺失公众号。
 - 两个语义向量已接受，但当前读回未生效；服务端processedUpToDatetime停在03:09UTC，早于本次10:24UTC写入。保留pending，不能虚报索引已验证或重复upsert。
+
+## 2026-12-09 · Zword：先对齐交付口径，再讨论替代Ghidra
+
+- 来源sai2fast/zword@24029b7d2c623d146787175b11e796810cbe82f4，0.2.0/Apache-2.0。查重里的旧文章Zword命中是buzzword子串，只有原始KB素材而无文章/M2；未把原始KB误当已发布。
+- 固定源码本机Rust1.98.0/release/noPGO构建；自编ClangARM64MachO及strip版，CLI函数/引用/字符串/已知地址去符号反编译、单函数8输入回编译一致；MCPstdio22工具、目录外拒绝、重启相同工件缓存通过。无liveLLM/真实固件应用/HTTP/调试器/Ghidra比较/全套cargo测试。4complete/0failed但全局partial，已在双语文章区分函数与索引状态。
+- 61s对39min是历史3a7c67b8/8样本/单核；34063函数18s是另一32CPU环境。complete+partial均计入反编译，各工具分母不同；当前evidence-status明确unranked，不能宣传为当前发行全面排名。
+- 最终slug zword-rust-mcp-decompiler-ghidra-benchmark-boundaries。FLUX12122封面+3小M图，12121机检通过但人工发现疑似乱码后弃用。SEO100；部署3cfc3fb5/maina7dd964e，标题/list4/carousel1/5图片/6FAQ验证，1084旧输入和路由全保留，总1085。
+- 一次M2调用因token40164IP223.206.210.108失败，未创建草稿，空mediaId并暂停自动重试。KB最终项目笔记实际ChromaDB读回验证；双语2向量upsert已接受但读回待传播，服务端进度10:24UTC早于13:21本次写入，不虚报语义已验证。后续复用Blog/4图只补缺失公众号与索引只读验证。
