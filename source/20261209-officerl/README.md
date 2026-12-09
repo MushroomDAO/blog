@@ -9,3 +9,9 @@ Clone and checkout the pinned commit, create Python 3.12 venv, install research/
 Initial existing-environment attempt failed with missing dependencies; private job retains original log. Isolated dependencies fixed collection, not source logic. No Docker, actual LibreOffice recalculation, Office GUI rendering, model inference, RL training, external benchmark or performance reproduction. Full Parquets not downloaded or audited row-by-row. HF viewer size API and dataset card independently list 525 training and 96 validation rows. Registered executable rules counted from upstream engine: Word233/Excel204/PPT238.
 
 Banner is a conceptual generated office workbench (FLUX.2 Klein seed12118), not an OfficeRL screenshot. Three Little M body figures are explanatory illustrations.
+
+## Restored task check on December 9
+
+Reused the original publication and matched images. Fresh remote query still returned40164IP223.206.210.108; prior actual M2 access-token failure retained, no new M2 invocation or draft creation. Public article, list rank2/carousel3, five image responses, current semantic IDs/search and KB fulltext rechecked. No redeploy, rewrite, image generation or semantic upsert.
+
+`verify-integrity.py` remains the initial-deploy preservation check; other article content can legitimately change later. Its historical other-input comparison detects the subsequently authorized Sophonv2 update. For read-only task restorations, use `verify-current.py`, which checks this article's frozen body/images and six live FAQ entries; other-input changes are informational. The original initial-deployment proof remains dated. No unrelated article was reverted.

@@ -1746,3 +1746,9 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - Blog部署b3ebbe83，公开新标题/5图片/8FAQ verified；1083总文章路由与1082其他文章输入保留。列表51按旧pubDate、轮播1按本次实质更新，不伪改初发日期。
 - 当前远程查询40164IP223.206.210.108，草稿/已发布状态无法核验。只把旧media_id存archivedMediaId、wechatStatus=recorded；当前mediaId空，旧凭证属Nov22内容，本次v2未同步公众号，无新M2调用/新草稿，避免可能已发布内容重复创建。
 - 新版双语向量和公开搜索于2026-12-09T03:13:58.984886+00:00回读验证；KB实际ChromaDB读回包含当前Blog、语义标记和recorded旧凭证状态，不把Nov22远程成功当成本次远程核验。
+
+## 2026-12-09 · OfficeRL恢复任务只读核验
+
+- 复用原slug、双语稿、FLUX12118封面、3小M图、初次部署39a8cdec及KB；公开标题/列表2/轮播3/5图片响应/6FAQ、正文与4图hash均复核，语义向量与公开搜索只读回查成功，无重建/部署/索引upsert。
+- 新远程查询仍40164IP223.206.210.108，保留原M2实际失败凭证和空mediaId，暂停自动重试，不重复创建。KB状态回写当前失败原因并实际ChromaDB读回。
+- 初次部署全站输入hash属于当时快照，不拿来阻止后来已授权的Sophonv2实质更新；本次只验证OfficeRL自身，原历史保全证明保留，不回滚其他文章。
