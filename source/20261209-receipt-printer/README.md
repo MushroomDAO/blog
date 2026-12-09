@@ -24,3 +24,9 @@ Restore audit: original workflow task has KB confirmation and no publication res
 ## Original found: December 9 continuation
 
 Confirmed original: https://x.com/shaigexp/status/2130274085947215929 , posted December 8, 2026 12:11 UTC. FXTwitter primary tweet metadata and the downloaded 29.5-second video agree: Marlow Coffee checkout card, total $24.80, paper emerges upward, monochrome coffee photo, line items and barcode, then a detached rotating receipt. The public thread includes the author explaining Paper for draft UI then Claude. No source repository link is present in the inspected tweet/thread, and no author-linked repository has been established. Article proceeds as an observed interaction analysis and proposed engineering guidance, not a teardown of unavailable original code. The independently owned aqkprogrammer repository is optional comparable source only, never attributed to Shaig.
+
+## Publication result
+
+Bilingual article published at https://blog.mushroom.cv/blog/shaigexp-receipt-printer-payment-interaction-analysis/ . Deployment 228ec6be from origin/main 55df1902. Public title, list rank 3, carousel rank 1, five image URLs and six FAQ entities verified. All 1083 prior article inputs and routes preserved, total articles1084. Four final images visually reviewed and body/image hashes frozen. Geo lint100, WeChat lintpass. One actual M2 invocation failed getting access_token with40164 IP223.206.210.108; no draft created, retry paused. No original repository or license claimed.
+
+Semantic: one upsert accepted two language vectors. Readback pending; index info processedUpToDatetime2026-12-09T03:09:08.606Z predates this10:24UTC write by hours. This external propagation gap is saved, not treated as verified or retried by duplicate upserts.

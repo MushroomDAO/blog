@@ -1764,3 +1764,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 网页精确词、公开X/Jina、Framer作品、GitHub检索/UI目录和镜像均查过；本机Twitter CLI无可用登录，X搜索/媒体页要求登录，镜像503/451/DNS/停服，syndication429。不是文章或微信白名单失败，缺的是原帖到源码的可核实关联。
 - 独立候选aqkprogrammer/receipt-printer有MIT源码与静态演示，但没有Shaig归属证据；dqnamo与Shorya示例也分别有其他作者，不换名冒充。已向用户异步询问时间或原帖/转发链接。
 - 原素材botKB已确认，检索记录MemPalace已写入并实际ChromaDB回读。没有文章/封面/部署/语义向量/公众号草稿，不填虚假slug/URL/media_id；保留任务needs-source-clarification，未标记skipped或放弃，待来源继续。
+
+## 2026-12-09 · Shaig 小票机：找到原帖并发布分析
+
+- 任务9bb06d7f原卡点已突破：公开媒体时间线本次可读，定位 https://x.com/shaigexp/status/2130274085947215929 ，下载核验29.5秒演示、作者Paper起草再Claude的回复。不能仅按receipt关键词搜：原帖配文没有该词。作者源码仍未找到，文章明确未知，不将aqkprogrammer等相似仓库冒充。
+- 双语稿shaigexp-receipt-printer-payment-interaction-analysis，FLUX12120封面+3小M图，SEO100；部署228ec6be，公开标题/list3/carousel1/5图片/6FAQ验证；1083旧输入及路由保留，总1084。
+- 一次M2实际调用token40164IP223.206.210.108，空mediaId且暂停自动重试。Blog成功独立汇报；后续复用当前稿与4图，只补缺失公众号。
+- 两个语义向量已接受，但当前读回未生效；服务端processedUpToDatetime停在03:09UTC，早于本次10:24UTC写入。保留pending，不能虚报索引已验证或重复upsert。
