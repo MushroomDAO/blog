@@ -10,6 +10,7 @@ updatedDate: "2026-12-09"
 category: "Tech-News"
 tags: ["Rust", "mcp", "claude code", "逆向工程", "反编译", "Zword"]
 heroImage: "../../assets/images/zword-rust-mcp-decompiler-ghidra-benchmark-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-09T13:19:42Z"
 ---
 
 > **一句话结论**：Zword 把二进制分析做成了供 Agent 查询的本地 CLI 与 MCP 服务，值得从小样本试用；但历史基准的“快”和“零失败”有明确口径，不能据此推断当前版本能完整替代 Ghidra。
