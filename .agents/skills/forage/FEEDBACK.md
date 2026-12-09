@@ -1752,3 +1752,8 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 复用原slug、双语稿、FLUX12118封面、3小M图、初次部署39a8cdec及KB；公开标题/列表2/轮播3/5图片响应/6FAQ、正文与4图hash均复核，语义向量与公开搜索只读回查成功，无重建/部署/索引upsert。
 - 新远程查询仍40164IP223.206.210.108，保留原M2实际失败凭证和空mediaId，暂停自动重试，不重复创建。KB状态回写当前失败原因并实际ChromaDB读回。
 - 初次部署全站输入hash属于当时快照，不拿来阻止后来已授权的Sophonv2实质更新；本次只验证OfficeRL自身，原历史保全证明保留，不回滚其他文章。
+
+## 2026-12-09 · Cohere Transcribe2恢复任务只读核验
+
+- 复用既有文章、4图、8配置历史样例证据、部署f60dc1cf与KB；当前页面/列表1/轮播2/5图片响应/6FAQ、正文和配图hash、双语向量及站内搜索复核正常。没有重新跑模型、写稿、部署、生成图或upsert索引。
+- 远程查询仍40164IP223.206.210.108；本地无草稿凭证，任务目录发布结果只命中原任务，保留先前M2实际token失败记录、空mediaId与暂停状态，不盲目再次创建。最新状态写入原任务和KB并实际ChromaDB回读。

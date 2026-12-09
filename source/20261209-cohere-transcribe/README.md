@@ -15,3 +15,9 @@ Run `python research/run-nano-smoke.py --model-dir /path/to/model` then `python 
 English10.02s+Mandarin25.02s bundled clips, each verbatim/clean × explicit/automaticlanguage:8 configurations, all nonempty with ordered in-range alignment segments. ASR MPSfloat32 with CPUfallbackenabled, alignment may use CPU; no speed benchmark. Transcripts differ in number formatting; Mandarin proper name differs from reference. Fixtures are read speech, not evidence of filler-removal quality. No phones, sub4s prompts, silence, code-switching, long-form/streaming, fullWER/CER, human timestamp-accuracy measurement or2B inference. No upstream implementation/weight edits.
 
 Banner FLUX.2 Klein seed12119 is conceptual audio equipment, not screenshot or a claim of a Cohere appliance; three original LittleM explanatory figures.
+
+## Restored task check
+
+Existing article, banner, three body figures, model-smoke evidence and original deployment f60dc1cf reused. Public page/list1/carousel2, five image responses, six FAQ, unchanged frozen body/images, current semantic IDs/search and KB fulltext rechecked. No model inference, article rewrite, redeploy, image generation, semantic upsert or new M2 invocation. Fresh remote token query still40164IP223.206.210.108; prior actual M2 failure retained and retries paused. No local receipt or later compensating job result was found.
+
+Use `verify-current.py` for read-only restorations. Initial `verify-integrity.py` preserves the original-deployment check; later authorized edits to other articles, such as Sophonv2, are informational during this article-specific retry rather than grounds to revert them.
