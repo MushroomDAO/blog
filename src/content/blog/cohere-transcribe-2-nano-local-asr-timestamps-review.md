@@ -10,6 +10,7 @@ updatedDate: "2026-12-09"
 category: "Tech-News"
 tags: ["Cohere", "语音识别", "本地AI", "语音模型", "开源"]
 heroImage: "../../assets/images/cohere-transcribe-2-nano-local-asr-timestamps-review-banner.jpg"
+lastPublishedAt: "2026-12-09T02:50:45Z"
 ---
 
 > **一句话结论**：Transcribe 2把词级时间戳、自动语言检测和两种转录模式放进同一套开放权重模型；450M的Nano值得作为本地转录候选，但实际中文表现、字幕断句和交互延迟需要各自验收。
