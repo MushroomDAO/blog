@@ -10,6 +10,7 @@ updatedDate: "2026-12-09"
 category: "Tech-News"
 tags: ["OfficeRL", "强化学习", "AI编程", "办公自动化", "开源"]
 heroImage: "../../assets/images/officerl-office-editing-verified-rules-dataset-review-banner.jpg"
+lastPublishedAt: "2026-12-09T02:26:40Z"
 ---
 
 > **一句话结论**：OfficeRL值得关注的地方，是把办公智能体的训练目标落实到可检查的Office文件；本地原始评分测试通过，但规则覆盖、文件保真和实际渲染仍须分别验证，不能把它直接当成成熟办公助手。
