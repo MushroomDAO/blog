@@ -1717,3 +1717,13 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 ## 2026-12-08 — Little City手绘城市沙盒
 - https://blog.mushroom.cv/blog/littlecity-browser-city-builder-threejs-mobile-review/；MIT/免费浏览器入口核实，原单元2772通过6跳过、选定浏览器32通过1跳过，类型/lint/构建通过；无真实手机/全E2E/LC_FULL/性能保证。强调规则生成、撤销与本地存档/导出区分。原README封面复用，4图已保存。审计3告警保留未改依赖。公众号failed：40164：出口IP 223.206.210.108 不在公众号白名单；本次M2获取access_token失败，未创建草稿，自动重试暂停。 Blog/KB/索引独立完成。
+
+## 2026-12-09 · OfficeRL：奖励必须落到交付文件
+
+- 原素材任务 `1a08e682-eb9b-4b63-9c52-c07f105b0907`；核对OfficeRL代码与OfficeRL-500数据卡，精确查重仅命中机器人原始KB，未发现旧文章或M2凭证，远程查重40164单独保留。
+- 选题价值：任务初始文件、修改约束和评分证据一起分发；规则奖励仍需检查内容保留、反模仿与公式重算，结构正确不能替代视觉/语义验收。
+- 数量分开：525训练任务、96验证任务、675目录规则；数据卡称发布完全合成，不能与Common Crawl处理路线混为一谈。代码Apache2、数据CCBY4、模型与基座条款分别说明。
+- 固定8dc1e478，隔离Python3.12原始评分测试3300通过、8582子测试通过、6重复ZIP样本警告；初始缺测试依赖失败保留。不声称跑过模型、Docker、LibreOffice真实重算、RL或外部评测。
+- 双语Blog `https://blog.mushroom.cv/blog/officerl-office-editing-verified-rules-dataset-review/` 部署39a8cdec，列表/轮播首位、5个图片响应、6 FAQ；1081旧文章输入和路由保留。FLUX概念封面与三张小M图已人工查看，SEO/GEO100。
+- M2实际一次在access_token阶段40164（223.206.210.108）失败，无草稿ID，自动重试暂停；Blog与KB继续，失败凭证持久化，避免重复创建。
+- 语义索引仅upsert一次，异步传播后两条向量及公开搜索于2026-12-09T02:32:21.435406+00:00回读成功；KB实际ChromaDB读回包含当前Blog链接、语义时间戳和40164失败状态，发布记录完整回写。

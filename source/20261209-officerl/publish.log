@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=officerl-office-editing-verified-rules-dataset-review
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「OfficeRL：办公智能体如何交付合格文件」(22 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.330 seconds
+  ✓ route built: /blog/officerl-office-editing-verified-rules-dataset-review/
+[3/5] committing article to git…
+[main 40b63a3c] feat(blog): publish officerl-office-editing-verified-rules-dataset-review
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   f2fd85e3..40b63a3c  main -> main
+  ✓ 已进 origin/main @ 40b63a3c
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1088 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 40b63a3c
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://39a8cdec.blog-mushroom.pages.dev
+✅ 部署完成 @ 40b63a3c
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/officerl-office-editing-verified-rules-dataset-review/ → 200
+[4.7] updating semantic search index for officerl-office-editing-verified-rules-dataset-review…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/officerl-office-editing-verified-rules-dataset-review/
