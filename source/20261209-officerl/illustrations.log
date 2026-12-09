@@ -1,0 +1,1260 @@
+Reading additional input from stdin...
+2026-12-09T02:22:54.552080Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-09T02:22:54.552103Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-09T02:22:54.552108Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-09T02:22:54.552111Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2589c-663d-7712-8df0-3fa82757c39a
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/officerl-office-editing-verified-rules-dataset-review.md and the skill reference images. Generate exactly three separate pure-white 16:9 sparse hand-drawn Little M illustrations at the three existing image anchors: 1 file delivery inspected instead of verbal promise, 2 seed-document edit and evidence loop, 3 requested modification plus preservation with room for human visual review. Little M has red cap white spots and cream stem with black outline as reference, orange connecting marks. Minimal or no text, no numeric charts. Use image generation tool. Preserve originals under assets/officerl-office-editing-verified-rules-dataset-review-illustrations and copy to src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-01.png, fig-02.png, fig-03.png (full slug prefix for each). Do not edit article, banner, Git or unrelated files. Finish all copies before exiting.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill, check the article’s three anchors against the visual references, then generate and verify each PNG before copying it into place.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/officerl-office-editing-verified-rules-dataset-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "OfficeRL：让办公智能体交付可验证的文件"
+titleEn: "OfficeRL: Verifiable Office Editing, Beyond the Demo"
+description: "OfficeRL把办公文档修改拆成可执行规则、任务合成和强化学习训练。本文核对百度开源仓库与OfficeRL-500数据卡，澄清525条训练任务、96条验证任务与675条规则的区别，记录3300项评分测试和8582个子测试通过，分析文件保真、奖励漏洞、许可与部署边界，说明为何测试通过不等于完整训练复现。"
+descriptionEn: "OfficeRL combines document tasks, verifiable rules and RL training. We check its dataset, run scorer tests, and explain preservation, licensing and limits."
+wechatTitle: "OfficeRL：办公智能体如何交付合格文件"
+wechatDigest: "核对525条训练任务与675条规则，实跑评分测试，分析文件保真、奖励漏洞与复现边界。"
+pubDate: "2026-12-09"
+updatedDate: "2026-12-09"
+category: "Tech-News"
+tags: ["OfficeRL", "强化学习", "AI编程", "办公自动化", "开源"]
+heroImage: "../../assets/images/officerl-office-editing-verified-rules-dataset-review-banner.jpg"
+---
+
+> **一句话结论**：OfficeRL值得关注的地方，是把办公智能体的训练目标落实到可检查的Office文件；本地原始评分测试通过，但规则覆盖、文件保真和实际渲染仍须分别验证，不能把它直接当成成熟办公助手。
+
+## OfficeRL是什么：先定义交付，再训练智能体
+
+让AI“把这张表修好”，最容易得到的是一段完成说明。真正需要交付的，却是仍然能打开、原有内容未被破坏、指定修改确实生效的文件。
+
+百度前沿研究团队开源的OfficeRL围绕这个差距组织了一套环境：Word、Excel、PowerPoint编辑任务，确定性评分器，经过验证的任务合成，以及多轮强化学习配方。它不是安装后即可接管桌面的Office插件，也不能仅凭运行评分器就获得一个训练完成的助手。
+
+仓库：https://github.com/baidu-frontier-research/OfficeRL
+
+数据：https://huggingface.co/datasets/baidu-frontier-research/OfficeRL-500
+
+模型：https://huggingface.co/baidu-frontier-research/OfficeRL-9B
+
+本文核对日期为2026年12月9日，代码固定在`8dc1e478dd5a534ed2a5b961a8d3711a993d67c5`。公开数据卡、模型卡和仓库分别提供不同层次的证据；下文把作者报告与本地运行结果分开。
+
+![小M把办公文件交给检查台，交付结果由文件证据判断，而不是口头完成说明](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-01.png)
+
+## 名称是OfficeRL-500，训练集实际有525条
+
+Hugging Face数据查看器的规模接口与数据卡一致：训练集525条，验证集96条，合计621条。本文核对了公开元数据，没有下载并逐条审计约504MB的两个Parquet文件。
+
+| 对象 | 数量 | 应如何理解 |
+| --- | ---: | --- |
+| 训练任务 | 525 | Excel、Word、PPT各175条 |
+| 验证任务 | 96 | 三种应用各32条 |
+| 可执行规则目录 | 675 | Word233、Excel204、PPT238，不是任务数 |
+| 训练任务使用的不同规则 | 493 | 数据卡统计，不等于覆盖全部规则 |
+
+任务还区分1、2、4、6个修改目标。训练集共有1275个目标，验证集312个目标，均为数据卡统计。一个文件上的多个目标，也不应该被拆成互相独立的完整任务来宣传规模。
+
+每条记录不只是一句指令。它包括对话提示、任务元数据、初始Office文件的base64内容，以及`officerl_rules_task_json`评分配置。这样的组织让“从什么文件开始、要求改什么、如何判断”可以一起分发。
+
+另一个容易混淆的点是来源：任务合成代码既支持完全合成，也提供Common Crawl真实文档处理路线。作者明确说明，这次发布的数据是完全合成的，并非把抓到的真实办公文件重新打包公开。这是数据卡的来源声明，不代表本文完成了全部样本的隐私审计。
+
+## 675条规则解决什么，又没有解决什么？
+
+Office文件通常是OOXML压缩包：文字、样式、工作表、幻灯片和关系文件分散在内部XML结构里。OfficeRL把具体要求转换成可以执行的规则，再按任务分组计分。
+
+这比只问另一个模型“做得好不好”更容易复查。对于单元格内容、标题文本或特定样式，规则可以指出文件中的实际证据。评分配置还支持组合条件，满足一个局部条件不代表整个目标组已经完成。
+
+但确定性并不自动等于正确。选择器找错对象、把新增的模仿对象当成原对象、读取缓存公式值，都可能让模型得到不该得到的奖励。仓库因此还提供内容保留、XML及内容类型、包结构、反模仿和LibreOffice公式重算等整文件检查。
+
+![小M沿着初始文件、修改任务和检查结果走一圈，保留原文件作为比较依据](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-02.png)
+
+举个工程上的例子：要求把指定单元格改成目标内容，除了检查新值，还要确认别的工作表没有被删掉。要求保留原标题并调整格式，也不能让智能体用一份看起来相似的新文档替换原文件。这些是理解检查目的的示例，并非本文新增的一组真实办公实测。
+
+我的判断是，最有价值的复用单元是“任务约束加初始文件加检查证据”。规则目录可以帮助团队把验收条件写清楚，但视觉阅读体验、语义是否得体、图表是否误导，还需要渲染检查或人工抽查。结构正确与用户满意是相关却不同的目标。
+
+## 本地实测：3300项通过，不等于全链路复现
+
+本次在独立Python 3.12.15虚拟环境中安装测试依赖，保持上游源码不变，执行原始测试目录：
+
+```bash
+python -m pytest tests/officerl_rules -q \
+  --junitxml=scorer-pytest.xml
+```
+
+结果是3300项测试通过，另有8582个子测试通过，6条警告。子测试是单个测试内部的参数化检查，不能与主测试相加，包装成更多独立测试。警告来自重复ZIP条目的测试样本。
+
+第一次直接使用已有环境运行失败，原因是缺少文档与校验测试依赖；后续改用隔离环境补齐依赖，并切换到能收集函数式测试的pytest。原失败日志保留，没有通过修改源码隐藏问题。
+
+这组结果验证的是当前提交在该环境下的评分组件行为。它没有验证完整Docker镜像、LibreOffice实际重算、Office桌面渲染、模型推理、强化学习训练或外部基准。部分测试使用固定样本或替身，更不能将它写成675条规则在所有真实文件上都可靠。
+
+可复查的测试输出与研究快照：https://github.com/jasontang666/mycelium-blog/tree/main/source/20261209-officerl
+
+## 如何开始，才能避免一上来就掉进训练工程？
+
+建议先选自己业务里一个有明确验收条件的文件任务。保存初始文件、最终文件和评分配置，同时准备一个“表面符合要求但破坏其他内容”的负样本。确认评分器能区分这两种结果后，再扩大任务范围。
+
+第二步再核验官方沙箱。README给出的镜像使用`linux/amd64`，包含LibreOffice 26.2.4.2：
+
+```bash
+docker build --platform linux/amd64 \
+  -t officerl-sandbox:v1-lo26.2.4.2 examples/office_rl
+docker run --rm --platform linux/amd64 \
+  officerl-sandbox:v1-lo26.2.4.2 verify-office-image
+```
+
+这是上游入口，本次没有执行。Apple Silicon上跑通Python测试，不等于确认整个amd64容器及训练栈都已原生适配Mac。
+
+最后才考虑训练。仓库整合`uni_agent`与`verl`，提供DPPO-TV多轮训练配置；模型卡说明OfficeRL-9B基于Qwen3.5-9B训练。模型权重、训练资源、任务数据和外部评测依赖需要另外准备。
+
+作者模型卡报告，SpreadsheetBench Verified从基座9B的42.0%提高到60.8%，相差18.8个百分点；WordEval从13.1%提高到19.8%。这些是作者在其评测协议下的结果，本次没有复现。提升也不表示办公编辑已经可靠到无需验收，例如19.8%的指标本身仍提示很大的能力缺口。
+
+![小M同时检查目标修改与未被破坏的原内容，旁边留出人工阅读和渲染复核的位置](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-03.png)
+
+## 许可和采用判断
+
+仓库代码采用Apache 2.0；OfficeRL-500数据卡为CC BY 4.0。模型卡列出Apache 2.0，同时须遵循Qwen3.5-9B基座的适用条款。PersonaHub、外部基准和其他随附资源仍应分别检查，不应把整个研究栈归为一种许可。
+
+OfficeRL适合希望研究文件编辑奖励、构建办公智能体验收集、或开展可验证任务训练的团队。若只是需要日常改几份文档，先写少量可复查的验收条件，往往比立即搭建完整RL系统更有收益。
+
+它提供了一个很好的工程起点：将“成功”从助手的叙述转到交付物的证据。不过，奖励系统本身也要接受审计；一旦规则有漏洞，强化学习可能把漏洞利用得更熟练。
+
+## 常见问题
+
+### OfficeRL-500是不是恰好500个任务？
+
+不是。当前数据卡和查看器元数据列出525条训练任务与96条验证任务。675是代码中的规则目录数量，不能混用。
+
+### 能否下载仓库后直接获得办公助手？
+
+不能。仓库包含评分、任务合成和训练环境；模型权重及运行依赖需要单独准备。本文只运行了评分组件测试。
+
+### 规则通过就代表文件可以交付吗？
+
+不一定。还要检查原内容保留、公式重算与文件结构，并根据业务需要做视觉渲染和人工抽查；没有写进规则的要求不会自动得到保证。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: OfficeRL turns office editing into tasks with verifiable file outputs. Its scorer tests pass locally, but this does not reproduce model training, LibreOffice recalculation or real-world document quality.
+
+## What OfficeRL actually provides
+
+Baidu's OfficeRL combines Word, Excel and PowerPoint tasks, deterministic OOXML scoring, verified task synthesis and a multi-turn reinforcement-learning recipe. It is research infrastructure rather than a ready-to-install desktop assistant.
+
+Repository: https://github.com/baidu-frontier-research/OfficeRL
+
+Dataset: https://huggingface.co/datasets/baidu-frontier-research/OfficeRL-500
+
+Model: https://huggingface.co/baidu-frontier-research/OfficeRL-9B
+
+This review fixes code revision `8dc1e478dd5a534ed2a5b961a8d3711a993d67c5`, checked on December 9, 2026. Author-reported benchmarks are distinguished from our component checks.
+
+![Little M delivers an Office file to an evidence-based checking desk](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-01.png)
+
+## Dataset size and rule coverage are different quantities
+
+The dataset card and Hugging Face viewer size endpoint report 525 training tasks and 96 validation tasks. Each application contributes 175 training and 32 validation tasks. We checked metadata, rather than downloading and auditing every row of the roughly 504 MB Parquet release.
+
+The executable registry contains 675 rules: 233 for Word, 204 for Excel and 238 for PPT. According to the card, training tasks use 493 distinct rules, so the release should not be presented as complete coverage of the catalog.
+
+Tasks contain one, two, four or six goals. The card counts 1,275 training goals and 312 validation goals. Rows package prompts, metadata, base64 seed documents and `officerl_rules_task_json` scoring configuration together.
+
+Although the synthesis pipeline includes a Common Crawl document route, the authors state that the released dataset is fully synthetic. This provenance statement is not our independent privacy audit of all samples.
+
+## Deterministic rewards still need scrutiny
+
+OOXML files are packages of XML parts, styles, relationships and document contents. Executable rules make many edits inspectable without asking another model for an overall impression. Grouped conditions also mean that satisfying one local condition may not complete a goal.
+
+The failure modes remain important: wrong selectors, imitation objects and stale formula caches can all produce misleading rewards. OfficeRL therefore includes whole-file checks for content preservation, XML and content types, package structure, anti-imitation and headless LibreOffice recalculation.
+
+![Little M follows a loop from seed document and requested edit to inspectable evidence](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-02.png)
+
+For example, a target cell can contain the expected value while another sheet has been deleted. That is an engineering illustration of why preservation matters, not an additional real-document experiment performed here.
+
+The reusable idea is to distribute the starting file, requested changes and acceptance evidence together. Structural correctness still differs from readable layout, appropriate meaning and trustworthy charts. Rendering checks and human sampling remain useful for requirements outside the rule set.
+
+## What we ran locally
+
+In an isolated Python 3.12.15 environment, with upstream source unchanged, we ran:
+
+```bash
+python -m pytest tests/officerl_rules -q \
+  --junitxml=scorer-pytest.xml
+```
+
+The original suite reported 3,300 passed tests, 8,582 passed subtests and six warnings from duplicate ZIP-entry fixtures. Subtests are nested checks and should not be added to the main count as independent tests.
+
+An initial attempt failed because the existing environment lacked test dependencies. We preserved that log, installed dependencies in a separate environment, and used pytest to collect function-style tests as well. No upstream source was changed to obtain a pass.
+
+This verifies scorer-component behavior under this environment. It does not verify Docker, actual LibreOffice recalculation, desktop rendering, model inference, RL training or external benchmarks. Fixtures and mocks also limit what these results establish about arbitrary real files.
+
+Research snapshot and logs: https://github.com/jasontang666/mycelium-blog/tree/main/source/20261209-officerl
+
+## A practical adoption path
+
+Start with one business task whose acceptance conditions can be stated precisely. Preserve the seed, result and scoring configuration. Include a negative example that satisfies the visible edit while damaging unrelated content. Establish that the checker separates these outcomes before expanding coverage.
+
+Next inspect the official `linux/amd64` sandbox and its `verify-office-image` entry point, using the build commands in the Chinese section and upstream README. We did not execute that container. Passing Python tests on Apple Silicon does not establish native compatibility of the full training stack.
+
+Only then consider the `uni_agent` and vendored `verl` integration and DPPO-TV training configuration. The authors train OfficeRL-9B from Qwen3.5-9B; weights, compute, data and external evaluation dependencies are separate requirements.
+
+The model card reports SpreadsheetBench Verified improving from 42.0% for the 9B base model to 60.8%, an increase of 18.8 percentage points. WordEval rises from 13.1% to 19.8%. These are author-reported results, not our reproduction or evidence that manual acceptance is unnecessary.
+
+![Little M checks both the requested change and preserved content, leaving room for visual review](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-03.png)
+
+## Licensing and judgment
+
+Code is Apache 2.0; the dataset card specifies CC BY 4.0. The model card lists Apache 2.0 alongside applicable Qwen3.5-9B base terms. PersonaHub, benchmarks and other resources require their own license review.
+
+OfficeRL is useful for teams building document-editing acceptance tests or studying verifiable rewards. For ordinary document work, a small set of inspectable checks may deliver value before a full RL deployment does. The reward system must also be audited: training can make exploitation of a flawed checker more effective.
+
+## FAQ
+
+### Does OfficeRL-500 contain exactly 500 tasks?
+
+No. Current metadata lists 525 training and 96 validation tasks. The 675-rule registry is a separate count.
+
+### Is cloning the repository enough to get an office assistant?
+
+No. It supplies scoring, synthesis and training infrastructure. Model weights and runtime dependencies must be prepared separately.
+
+### Is passing the rules sufficient for delivery?
+
+Not always. Preservation, recalculation and package checks matter, while visual and semantic requirements may still need rendering and human review.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'rg --files --hidden -L /Users/jason/.codex/skills/mycelium-mushroom-illustrations' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/agents/openai.yaml
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md
+
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden assets src/assets/images -g '*officerl-office-editing-verified-rules-dataset-review*' -g '"'!node_modules'"'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/officerl-office-editing-verified-rules-dataset-review-banner.jpg
+
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -ld assets/officerl-office-editing-verified-rules-dataset-review-illustrations src/assets/images assets' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ls: assets/officerl-office-editing-verified-rules-dataset-review-illustrations: No such file or directory
+drwxr-xr-x@   79 jason  staff   2528 Dec  8 22:13 assets
+drwxr-xr-x@ 2215 jason  staff  70880 Dec  9 09:17 src/assets/images
+
+exec
+/bin/zsh -lc 'ls -la /Users/jason/.codex/skills/mycelium-mushroom-illustrations/' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+total 16
+drwxr-xr-x@  5 jason  staff   160 Sep 10 09:51 .
+drwxr-xr-x@ 72 jason  staff  2304 Dec  6 12:05 ..
+-rw-r--r--@  1 jason  staff  4728 Sep 10 09:51 SKILL.md
+drwxr-xr-x@  3 jason  staff    96 Sep 10 09:51 agents
+drwxr-xr-x@  7 jason  staff   224 Sep 10 09:51 references
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc "rg --files -L --hidden --no-ignore /Users/jason/.codex/skills/mycelium-mushroom-illustrations .agents/skills | rg '(mushroom-illustrations|/examples/).*[.](png|webp|jpe?g)"'$'"'" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -a /Users/jason/Dev/mycelium' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'ls -a /Users/jason/.claude/skills' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+.
+..
+CometENS
+Cos72
+MyVote
+blog
+blog-memory
+mushroom.cv
+
+ succeeded in 0ms:
+.
+..
+.trash
+banner-creator
+mycelium-avatar-illustrations
+mycelium-baobao-cat-illustrations
+mycelium-mushroom-illustrations
+synced
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "mdfind 'kMDItemFSName == \"mycelium-mushroom-illustrations\"cd'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "rg --files --hidden -g '"'!node_modules'"' -g '"'!.git'"' -g '"'!dist'"' -g '"'!*.lock'"' | rg -i 'mushroom-ip|red.cap|little-m|xiao-m|illustrations/0[123]-' | head -100" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/02-essential-learning-route.png
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/01-separate-rulers.png
+assets/minimind-64m-llm-training-from-scratch-guide-illustrations/03-reproducible-lab-notebook.png
+assets/linger-polystrata-local-moe-agent-engineering-guide-illustrations/02-first-token-and-generation.png
+assets/linger-polystrata-local-moe-agent-engineering-guide-illustrations/03-interaction-and-endpoint-checks.png
+assets/linger-polystrata-local-moe-agent-engineering-guide-illustrations/01-parallel-experts.png
+assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/03-live-tree-static-export.png
+assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/02-season-updates-separate-detail-layer.png
+assets/treejs-procedural-forest-webgpu-baked-export-guide-illustrations/01-seeded-tree-variations.png
+assets/alphasift-auditable-stock-screening-agent-guide-illustrations/02-capped-model-blended-score.png
+assets/alphasift-auditable-stock-screening-agent-guide-illustrations/03-dated-entry-ledgers.png
+assets/alphasift-auditable-stock-screening-agent-guide-illustrations/01-screen-review-research.png
+assets/sellbird-ai-sales-agent-self-hosting-guide-illustrations/02-model-execution-boundary-original.png
+assets/sellbird-ai-sales-agent-self-hosting-guide-illustrations/01-evidence-to-draft-original.png
+assets/sellbird-ai-sales-agent-self-hosting-guide-illustrations/03-approval-send-gate-original.png
+assets/openvino-inference-deployment-device-boundaries-guide-illustrations/02-actual-device-inventory.png
+assets/openvino-inference-deployment-device-boundaries-guide-illustrations/01-distinct-workstations.png
+assets/openvino-inference-deployment-device-boundaries-guide-illustrations/03-separate-validation.png
+assets/hardwarebridge-ai-cores3-agent-hardware-loop-review-illustrations/03-pending-observation.png
+assets/hardwarebridge-ai-cores3-agent-hardware-loop-review-illustrations/02-version-receipt.png
+assets/hardwarebridge-ai-cores3-agent-hardware-loop-review-illustrations/01-host-bridge-target.png
+assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/03-workspace-access-model-path.png
+assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/01-role-tool-jobs.png
+assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/02-evidence-before-acceptance.png
+assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/01-bounded-continuation.png
+assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/03-cache-reuse.png
+assets/qwen4-m5max-local-agent-fixed-budget-recovery-review-illustrations/02-replay-guard.png
+assets/harness-adapters-in-loop-rl-tool-governance-illustrations/03-conditional-efficiency.png
+assets/harness-adapters-in-loop-rl-tool-governance-illustrations/02-verifier-negative-controls.png
+assets/harness-adapters-in-loop-rl-tool-governance-illustrations/01-real-harness-training.png
+assets/geohunter-generative-search-source-independence-illustrations/03-evidence-clustering.png
+assets/geohunter-generative-search-source-independence-illustrations/01-source-independence.png
+assets/geohunter-generative-search-source-independence-illustrations/02-attribution-sieves.png
+assets/sms-forwarding-esp32-ml307-local-notification-guide-illustrations/03-decoding-versus-hardware.png
+assets/sms-forwarding-esp32-ml307-local-notification-guide-illustrations/02-device-computer-profiles.png
+assets/sms-forwarding-esp32-ml307-local-notification-guide-illustrations/01-cellular-wifi-handoff.png
+assets/ag-ui-1-0-update-illustrations/02-terminal-receipt-routing.png
+assets/ag-ui-1-0-update-illustrations/01-schema-and-event-order.png
+assets/ag-ui-1-0-update-illustrations/03-protocol-boundaries.png
+assets/knowledge-compiler-okf-local-memory-offline-boundaries-illustrations/03-local-host-network-boundary.png
+assets/knowledge-compiler-okf-local-memory-offline-boundaries-illustrations/02-history-renewed-verification.png
+assets/knowledge-compiler-okf-local-memory-offline-boundaries-illustrations/01-extraction-agent-understanding.png
+assets/learngraph-evidence-driven-learning-state-review-illustrations/02-reading-is-not-mastery.png
+assets/learngraph-evidence-driven-learning-state-review-illustrations/03-milestones-and-review.png
+assets/learngraph-evidence-driven-learning-state-review-illustrations/01-exercise-evidence-loop.png
+assets/paperswithcode-open-research-catalog-engineering-illustrations/01-evidence-links.png
+assets/singvl-s1-4b-multimodal-decision-model-guide-illustrations/03-independent-execution-gate.png
+assets/singvl-s1-4b-multimodal-decision-model-guide-illustrations/01-typed-decision-receptacles.png
+assets/singvl-s1-4b-multimodal-decision-model-guide-illustrations/02-closed-candidates-can-be-wrong.png
+assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/03-separated-backups-exceptions.png
+assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/02-signed-envelope-deduplication.png
+assets/perpay-alipay-static-code-reconciliation-boundaries-illustrations/01-order-slots-evidence.png
+assets/trust-pyramid-agent-quality-gates-evidence-guide-illustrations/02-trusted-baseline-ruler.png
+assets/trust-pyramid-agent-quality-gates-evidence-guide-illustrations/01-mistakes-to-executable-checks.png
+assets/trust-pyramid-agent-quality-gates-evidence-guide-illustrations/03-fixtures-and-production-acceptance.png
+assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/02-paper-harbor-stage.png
+assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/01-hinged-paper-cottage.png
+assets/papercraft-agent-skill-popup-worlds-browser-export-illustrations/03-fixed-time-capture.png
+assets/codex-gamestudio-skill-game-production-quality-gates-illustrations/03-debug-handoff.png
+assets/codex-gamestudio-skill-game-production-quality-gates-illustrations/01-professional-hats.png
+assets/codex-gamestudio-skill-game-production-quality-gates-illustrations/02-playtest-evidence.png
+assets/aura-streaming-avatar-causal-distillation-guide-illustrations/03-sync-and-cancellation.png
+assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/01-wake-for-a-batch.png
+assets/aura-streaming-avatar-causal-distillation-guide-illustrations/02-two-stage-learning.png
+assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/03-reconcile-the-receipt.png
+assets/aura-streaming-avatar-causal-distillation-guide-illustrations/01-chunked-causal-output.png
+assets/anthropic-always-on-agents-durable-inbox-outbox-guide-illustrations/02-match-the-approval-seal.png
+assets/glm-asr-nano-2512-whisper-dialect-local-guide-illustrations/02-recording-conditions.png
+assets/glm-asr-nano-2512-whisper-dialect-local-guide-illustrations/03-acceptance-before-delivery.png
+assets/glm-asr-nano-2512-whisper-dialect-local-guide-illustrations/01-separate-budgets.png
+assets/rust-anything-record-replay-rust-migration-guide-illustrations/01-record-implement-replay.png
+assets/rust-anything-record-replay-rust-migration-guide-illustrations/02-batch-data-residency.png
+assets/rust-anything-record-replay-rust-migration-guide-illustrations/03-coverage-release-checks.png
+assets/agent-sprite-stacking-four-view-voxel-guide-illustrations/01-aligned-views-horizontal-slices.png
+assets/agent-sprite-stacking-four-view-voxel-guide-illustrations/03-three-acceptance-stages.png
+assets/agent-sprite-stacking-four-view-voxel-guide-illustrations/02-silhouettes-hidden-cavity.png
+.agents/codex-skills/mycelium-mushroom-illustrations/references/mushroom-ip.md
+assets/littlecity-browser-city-builder-threejs-mobile-review-illustrations/02-folding-town.png
+assets/littlecity-browser-city-builder-threejs-mobile-review-illustrations/03-portable-backup.png
+assets/littlecity-browser-city-builder-threejs-mobile-review-illustrations/01-neighboring-blocks.png
+assets/organizing-intelligence-ai-jobs-wages-coordination-illustrations/02-temporary-coordination-wage.png
+assets/organizing-intelligence-ai-jobs-wages-coordination-illustrations/03-quality-and-scaling-rulers.png
+assets/organizing-intelligence-ai-jobs-wages-coordination-illustrations/01-complementary-capabilities-bridge.png
+assets/raea-native-gpu-react-video-game-engine-guide-illustrations/01-authored-scene-native-outputs.png
+assets/raea-native-gpu-react-video-game-engine-guide-illustrations/02-sampled-evidence-specific-fixes.png
+assets/raea-native-gpu-react-video-game-engine-guide-illustrations/03-reproducibility-checks-license.png
+assets/forma-agent-3d-modeling-wasm-mcp-cad-boundaries-illustrations/02-facets-surfaces-holes.png
+assets/forma-agent-3d-modeling-wasm-mcp-cad-boundaries-illustrations/01-script-check-preview-export.png
+assets/forma-agent-3d-modeling-wasm-mcp-cad-boundaries-illustrations/03-checkpoint-rollback.png
+assets/gpuworks-gpu-pooling-sharing-network-boundaries-guide-illustrations/03-three-network-boundaries.png
+assets/gpuworks-gpu-pooling-sharing-network-boundaries-guide-illustrations/01-control-plane-and-model-resources.png
+assets/gpuworks-gpu-pooling-sharing-network-boundaries-guide-illustrations/02-memory-quotas-and-taking-turns.png
+assets/brief2mp4-agent-motion-graphics-verification-guide-illustrations/03-original-brief-evidence.png
+assets/brief2mp4-agent-motion-graphics-verification-guide-illustrations/01-checkable-spec.png
+assets/brief2mp4-agent-motion-graphics-verification-guide-illustrations/02-format-versus-meaning.png
+assets/simulab-claude-interactive-lab-model-validation-guide-illustrations/03-model-observation-gap.png
+assets/simulab-claude-interactive-lab-model-validation-guide-illustrations/01-adjustable-input-checkable-result.png
+assets/simulab-claude-interactive-lab-model-validation-guide-illustrations/02-shared-model-signal.png
+assets/clover-diffusion-llm-sft-engineering-guide-illustrations/03-separate-metrics-hardware.png
+assets/clover-diffusion-llm-sft-engineering-guide-illustrations/02-supervision-token-roles.png
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -a /Users/jason/Dev' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+.
+..
+.env
+Brood
+Upstream
+aastar
+auraai
+dsh-login-link.sh
+dsr-reviews
+hyphae-tmux.sh
+iDoris
+jhfnetboy
+mycelium
+relay-test
+stop-the-world
+tools
+worktrees
+zuchiangmai
+
+exec
+/bin/zsh -lc 'ls -a /Users/jason/.codex/generated_images | tail -6' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+01a24e9a-0712-7d93-a1b6-4188b097f530
+01a2533d-0b54-7860-9ac0-0de21f54e37a
+01a25383-a95c-7b72-b551-8b343970e056
+01a255f0-9562-7a13-80ca-b951da553be5
+01a25615-b04f-7040-a6d0-1f74a1abba77
+01a25635-b55e-7561-adbe-4200ed29cd84
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'rg --files -L --no-ignore --hidden .agents/codex-skills/mycelium-mushroom-illustrations /Users/jason/.claude/skills/mycelium-mushroom-illustrations' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.claude/skills/mycelium-mushroom-illustrations/SKILL.md
+.agents/codex-skills/mycelium-mushroom-illustrations/SKILL.md
+.agents/codex-skills/mycelium-mushroom-illustrations/references/style-dna.md
+.agents/codex-skills/mycelium-mushroom-illustrations/references/prompt-template.md
+.agents/codex-skills/mycelium-mushroom-illustrations/references/mushroom-ip.md
+.agents/codex-skills/mycelium-mushroom-illustrations/references/qa-checklist.md
+.agents/codex-skills/mycelium-mushroom-illustrations/references/composition-patterns.md
+.agents/codex-skills/mycelium-mushroom-illustrations/agents/openai.yaml
+/Users/jason/.claude/skills/mycelium-mushroom-illustrations/agents/openai.yaml
+/Users/jason/.claude/skills/mycelium-mushroom-illustrations/references/composition-patterns.md
+/Users/jason/.claude/skills/mycelium-mushroom-illustrations/references/style-dna.md
+/Users/jason/.claude/skills/mycelium-mushroom-illustrations/references/prompt-template.md
+/Users/jason/.claude/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md
+/Users/jason/.claude/skills/mycelium-mushroom-illustrations/references/qa-checklist.md
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'sips -g pixelWidth -g pixelHeight assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/02-evidence-before-acceptance.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "rg --files -L --hidden --no-ignore /Users/jason/Dev /Users/jason/Documents /Users/jason/Downloads /Users/jason/.agents -g '"'!node_modules'"' -g '"'!.git'"' -g '"'!venv'"' -g '"'!site-packages'"' -g '"'!target'"' -g '"'!build'"' -g '"'!dist'"' -g '*.{png,jpg,webp,jpeg}' 2>/dev/null | rg -i 'mushroom.illustrations/|mycelium.*examples/|小M.{0,8}(参考|形象)|mushroom-ip|little-m-reference' | head -80" in /Users/jason/Dev/mycelium/blog
+ succeeded in 58ms:
+/Users/jason/Dev/mycelium/blog/assets/loopforge-coding-agent-delivery-sop-workbench-guide-illustrations/02-evidence-before-acceptance.png
+  pixelWidth: 1672
+  pixelHeight: 941
+
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 132ms:
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/59_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/116_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/82_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/62_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/44_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/109_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/38_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/114_1.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/80_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/60_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/46_1.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/86_1.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/112_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/40_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/66_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/99_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/79_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/84_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/110_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/42_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/64_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/64_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/42_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/110_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/84_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/79_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/99_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/66_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/40_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/112_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/86_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/46_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/60_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/80_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/114_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/38_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/109_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/44_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/62_1.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/82_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/116_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/59_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/59_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/82_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/116_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/44_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/62_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/109_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/38_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/80_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/114_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/46_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/60_1.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/112_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/86_2.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/66_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/40_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/99_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/79_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/110_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/84_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/64_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/42_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/42_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/64_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/84_1.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/110_7.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/79_1.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/99_4.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/40_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/66_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/86_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/112_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/60_0.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/46_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/114_3.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/80_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/38_5.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/109_6.png
+/Users/jason/Dev/mycelium/blog/radar/scratch/nemodiar/src/ggml/examples/yolo/data/labels/62_2.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files -L --hidden --no-ignore /Users/jason/Dev /Users/jason/Documents /Users/jason/Downloads /Users/jason/.agents -g '"'!node_modules'"' -g '"'!.git'"' -g '"'!venv'"' -g '"'!site-packages'"' -g '"'!target'"' -g '"'!build'"' -g '"'!dist'"' -g '*.{png,jpg,webp,jpeg}' 2>/dev/null | rg -i 'mushroom.illustrations/|/mycelium["'^/]*/assets/examples/|小M.{0,8}(参考|形象)|mushroom-ip|little-m-reference'"' | head -40" in /Users/jason/Dev/mycelium/blog
+ succeeded in 159ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg -n -i 'reference images|assets/examples|参考图' .agents/codex-skills/mycelium-mushroom-illustrations" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+.agents/codex-skills/mycelium-mushroom-illustrations/SKILL.md:25:- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+.agents/codex-skills/mycelium-mushroom-illustrations/references/qa-checklist.md:31:- 和 `assets/examples/` 里的旧案例构图过于相似。
+.agents/codex-skills/mycelium-mushroom-illustrations/references/composition-patterns.md:77:不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden --no-ignore /Users/jason/Dev /Users/jason/Documents /Users/jason/Downloads /Users/jason/.codex/skills /Users/jason/.claude/skills -g '"'!node_modules'"' -g '"'!.git'"' -g '"'!venv'"' -g '"'!site-packages'"' -g '"'!target'"' -g '"'!build'"' -g '"'!dist'"' -g '*.{zip,skill,tar,gz,webp,png,jpeg,jpg}' 2>/dev/null | rg -i '(mushroom|mycelium|蘑菇|小M)["'^/]*(skill|illustrations|参考|reference)[''^/]*[.](zip|skill|gz|tar|png|jpg|webp)$'"' | head -60" in /Users/jason/Dev/mycelium/blog
+ succeeded in 131ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+I found all three anchors in both language sections. The installed skill has written character and style references, but its example-image folder is missing. I used two existing Little M illustrations from the repository to check the character’s proportions and colors.
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'ls -d assets/officerl-office-editing-verified-rules-dataset-review-illustrations src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-*.png(N)' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ls: assets/officerl-office-editing-verified-rules-dataset-review-illustrations: No such file or directory
+
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'sips -g pixelWidth -g pixelHeight -g format /Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a/*.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a/exec-37b9ac63-2d6f-44e5-8bc0-709612af26d6.png
+  pixelWidth: 1672
+  pixelHeight: 941
+  format: png
+/Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a/exec-6889c5dc-aed6-4473-aa5c-60c8a0807058.png
+  pixelWidth: 1672
+  pixelHeight: 941
+  format: png
+/Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a/exec-c3b523b3-51af-4b1e-85d3-e924e1f976da.png
+  pixelWidth: 1672
+  pixelHeight: 941
+  format: png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mkdir -p assets/officerl-office-editing-verified-rules-dataset-review-illustrations' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp -n /Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a/exec-c3b523b3-51af-4b1e-85d3-e924e1f976da.png assets/officerl-office-editing-verified-rules-dataset-review-illustrations/02-seed-edit-evidence-loop.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'cp -n /Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a/exec-37b9ac63-2d6f-44e5-8bc0-709612af26d6.png assets/officerl-office-editing-verified-rules-dataset-review-illustrations/03-preservation-and-visual-review.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cp -n /Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a/exec-6889c5dc-aed6-4473-aa5c-60c8a0807058.png assets/officerl-office-editing-verified-rules-dataset-review-illustrations/01-delivered-file-inspection.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick assets/officerl-office-editing-verified-rules-dataset-review-illustrations/02-seed-edit-evidence-loop.png -crop 1672x220+0+0 +repage -depth 8 -format '%[minima] %[maxima] %[pixel:p{40,100}] %[fx:mean] %k' info:" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick assets/officerl-office-editing-verified-rules-dataset-review-illustrations/03-preservation-and-visual-review.png -crop 1672x220+0+0 +repage -depth 8 -format '%[minima] %[maxima] %[pixel:p{40,100}] %[fx:mean] %k' info:" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+65021 65535 srgb(254,254,254) 0.996179 23
+ succeeded in 0ms:
+65021 65535 srgb(254,254,254) 0.996316 24
+exec
+/bin/zsh -lc "magick assets/officerl-office-editing-verified-rules-dataset-review-illustrations/01-delivered-file-inspection.png -crop 1672x220+0+0 +repage -depth 8 -format '%[minima] %[maxima] %[pixel:p{40,100}] %[fx:mean] %k' info:" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+65021 65535 srgb(254,254,254) 0.996201 23
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+codex
+All three originals are saved. The generator returned 1672 × 941 PNGs with faint variation in the white background. I’ll trim a few margin pixels and normalize the background on the article copies to give them an exact 16:9 canvas and pure white margins.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick assets/officerl-office-editing-verified-rules-dataset-review-illustrations/01-delivered-file-inspection.png -crop 1664x936+4+2 +repage -fuzz 1.7% -fill white -opaque white -depth 8 PNG24:src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-01.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick assets/officerl-office-editing-verified-rules-dataset-review-illustrations/02-seed-edit-evidence-loop.png -crop 1664x936+4+2 +repage -fuzz 1.7% -fill white -opaque white -depth 8 PNG24:src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-02.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick assets/officerl-office-editing-verified-rules-dataset-review-illustrations/03-preservation-and-visual-review.png -crop 1664x936+4+2 +repage -fuzz 1.7% -fill white -opaque white -depth 8 PNG24:src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 28ms:
+hook: PostToolUse
+ succeeded in 32ms:
+ succeeded in 30ms:
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import hashlib, re, subprocess
+slug = 'officerl-office-editing-verified-rules-dataset-review'
+article = Path('src/content/blog', slug + '.md')
+originals = sorted(Path('assets', slug + '-illustrations').glob('*.png'))
+raw_dir = Path('/Users/jason/.codex/generated_images/01a2589c-663d-7712-8df0-3fa82757c39a')
+digest = lambda p: hashlib.sha256(p.read_bytes()).digest()
+assert len(originals) == 3 and {digest(p) for p in originals} == {digest(p) for p in raw_dir.glob('*.png')}
+bodies = article.read_text().split('<"'!--EN-->'"')
+assert len(bodies) == 2
+for idx in range(1,4):
+    name = f'{slug}-fig-{idx:02}.png'
+    ref = '../../assets/images/' + name
+    assert all(body.count('](' + ref + ')') == 1 for body in bodies)
+    p = (article.parent / ref).resolve(strict=True)
+    def inspect(*args):
+        return subprocess.check_output(['magick', str(p), *args, 'info:'], text=True).strip()
+    size = inspect('-format', '%m %wx%h')
+    assert size == 'PNG 1664x936', size
+    for strip in ('1664x220+0+0', '1664x12+0+924', '16x936+0+0', '16x936+1648+0'):
+        assert inspect('-crop',strip,'+repage','-format','%[fx:minima]') == '1'
+    print(name, size, 'white margins verified, resolves from both language sections')
+print('All three archived originals match the generator PNGs byte for byte.')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 215ms:
+officerl-office-editing-verified-rules-dataset-review-fig-01.png PNG 1664x936 white margins verified, resolves from both language sections
+officerl-office-editing-verified-rules-dataset-review-fig-02.png PNG 1664x936 white margins verified, resolves from both language sections
+officerl-office-editing-verified-rules-dataset-review-fig-03.png PNG 1664x936 white margins verified, resolves from both language sections
+All three archived originals match the generator PNGs byte for byte.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated three text-free Little M illustrations and verified that each 1664 × 936 PNG has pure-white margins and resolves at its existing anchor in both language sections.
+
+1. [Delivered file inspection](/Users/jason/Dev/mycelium/blog/src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-01.png) — Little M slides the edited file under a magnifier as an empty speech bubble drifts away.
+2. [Seed document and evidence loop](/Users/jason/Dev/mycelium/blog/src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-02.png) — an orange arrow connects evidence of the edit back to the clipped original.
+3. [Preservation and human review](/Users/jason/Dev/mycelium/blog/src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-03.png) — Little M compares the changed heading and preserved content, with a separate proof and reading glasses ready for review.
+
+The [three archived originals](/Users/jason/Dev/mycelium/blog/assets/officerl-office-editing-verified-rules-dataset-review-illustrations) match the generator outputs byte for byte. The skill’s example-image folder was absent, so I used its written references and two existing repository illustrations for visual calibration.
+hook: Stop
+hook: Stop Completed
+tokens used
+73,977
+Generated three text-free Little M illustrations and verified that each 1664 × 936 PNG has pure-white margins and resolves at its existing anchor in both language sections.
+
+1. [Delivered file inspection](/Users/jason/Dev/mycelium/blog/src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-01.png) — Little M slides the edited file under a magnifier as an empty speech bubble drifts away.
+2. [Seed document and evidence loop](/Users/jason/Dev/mycelium/blog/src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-02.png) — an orange arrow connects evidence of the edit back to the clipped original.
+3. [Preservation and human review](/Users/jason/Dev/mycelium/blog/src/assets/images/officerl-office-editing-verified-rules-dataset-review-fig-03.png) — Little M compares the changed heading and preserved content, with a separate proof and reading glasses ready for review.
+
+The [three archived originals](/Users/jason/Dev/mycelium/blog/assets/officerl-office-editing-verified-rules-dataset-review-illustrations) match the generator outputs byte for byte. The skill’s example-image folder was absent, so I used its written references and two existing repository illustrations for visual calibration.
