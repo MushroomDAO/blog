@@ -1,0 +1,512 @@
+[
+  {
+    "type": "directory",
+    "oid": "231051aee3646616961ff0e8cb3bf29228ff7c43",
+    "size": 0,
+    "path": "alignment_tokenizer"
+  },
+  {
+    "type": "directory",
+    "oid": "433c842fcdf957e5536bfe147c5155120088253b",
+    "size": 0,
+    "path": "assets"
+  },
+  {
+    "type": "directory",
+    "oid": "7c054c5bd9c78ce1a34a788f7f1ad3e9e2c68432",
+    "size": 0,
+    "path": "tests"
+  },
+  {
+    "type": "directory",
+    "oid": "725ed790b9dd3afea86b04b8f4cd038618141f5b",
+    "size": 0,
+    "path": "tests/audio"
+  },
+  {
+    "type": "file",
+    "oid": "c32c94141c4bc7ffe55bd4eb90584f1a9fdfb939",
+    "size": 3857,
+    "path": ".gitattributes"
+  },
+  {
+    "type": "file",
+    "oid": "7905aa40635c5d8a5d24dfe7a2e0c9d23165857d",
+    "size": 33581,
+    "path": "README.md"
+  },
+  {
+    "type": "file",
+    "oid": "6945f556ff731cf5188098aaefa083aac70f6ad3",
+    "size": 1639617,
+    "path": "alignment_tokenizer/tokenizer.json"
+  },
+  {
+    "type": "file",
+    "oid": "01ee1ee7e4ef6e812a7b5cc8e14b72a440db3a8e",
+    "size": 269,
+    "path": "alignment_tokenizer/tokenizer_config.json"
+  },
+  {
+    "type": "file",
+    "oid": "57e06944906ca63e0756dd76f4ae0403f85c5523",
+    "size": 380600,
+    "lfs": {
+      "oid": "8b9f249237cb33387fa02a29a4ef81450002f855333eebd96cdebc1921cafacb",
+      "size": 380600,
+      "pointerSize": 131
+    },
+    "xetHash": "fa7fefac052f167d7a520b8db15e1db4347ac39355033309771a7b54d470752c",
+    "path": "assets/human_eval.png"
+  },
+  {
+    "type": "file",
+    "oid": "cadc24d977f65e8ca5285e94f28a827d6ead9215",
+    "size": 99807,
+    "path": "assets/lid_length.png"
+  },
+  {
+    "type": "file",
+    "oid": "133413101808fc3cc28b64e4fb9cf9a2dda6f677",
+    "size": 291404,
+    "lfs": {
+      "oid": "a2562f00398c06ffd2cf2adf0e2310eeba69ac936c30e56abe83bd24298f7193",
+      "size": 291404,
+      "pointerSize": 131
+    },
+    "xetHash": "b3cd56dac0ca37a9b0d870a20172acfcaa8154dac05aa388cfb2da443eadca60",
+    "path": "assets/pareto.png"
+  },
+  {
+    "type": "file",
+    "oid": "14f3be6cb55cbfb61be465a3a190a90ea8501edd",
+    "size": 643642,
+    "lfs": {
+      "oid": "f6a3a80cb7969b7eb91d3591090cc426bca8c1fd80282ef1cb7f1773c5297912",
+      "size": 643642,
+      "pointerSize": 131
+    },
+    "xetHash": "53278f1c1aaf8804c4331ae07d392cb00ad88d29de9e371e1f953f6c0cf31eeb",
+    "path": "assets/summary.png"
+  },
+  {
+    "type": "file",
+    "oid": "6d4e649eab80b7e010a809461c3ff99938f7ec33",
+    "size": 269809,
+    "lfs": {
+      "oid": "3a1c3024f8b30da95eee373532409e8ca0232be3796df2780277f25fbd9b11c1",
+      "size": 269809,
+      "pointerSize": 131
+    },
+    "xetHash": "334b7096c391a5fbf48c638de6123aaf17ff05e1b9f6428206c5930bf6e89b65",
+    "path": "assets/vllm_rtfx.png"
+  },
+  {
+    "type": "file",
+    "oid": "b0fb6e41154d035db76b0950b88a1be13495c64a",
+    "size": 1921,
+    "path": "chat_template.jinja"
+  },
+  {
+    "type": "file",
+    "oid": "ed1cfecb6d0c82285e3c34eff01438c7fd34f3f2",
+    "size": 1936,
+    "path": "config.json"
+  },
+  {
+    "type": "file",
+    "oid": "b9767902728d9e425a6e8ee8ca048d9ae8b4b3b9",
+    "size": 18552,
+    "lfs": {
+      "oid": "c9241910132bba4a35efcb6ec7e179f65612d5d4264157b91808810d5b32979e",
+      "size": 18552,
+      "pointerSize": 130
+    },
+    "xetHash": "869ac55bcbc2c0b06c473d0e6165e409c396c65d66ee52b8281b54fdbe369881",
+    "path": "fp8_scales.safetensors"
+  },
+  {
+    "type": "file",
+    "oid": "42c2b9b1b90418714b53765425d19b6ebef69ede",
+    "size": 250,
+    "path": "generation_config.json"
+  },
+  {
+    "type": "file",
+    "oid": "f60c7569b430fa2245638709536113f39520ff8e",
+    "size": 912147414,
+    "lfs": {
+      "oid": "4b59b6cec716eb988ac7e2e519293d42c5ddd6c615f58914849508f6d2bedc14",
+      "size": 912147414,
+      "pointerSize": 134
+    },
+    "xetHash": "7864ac568c710b9d93095103d3142d98b4127106a643d7636230181cc96db982",
+    "path": "model.safetensors"
+  },
+  {
+    "type": "file",
+    "oid": "4a1748576c0244f653a3ca291a5f387b19f66460",
+    "size": 1187,
+    "path": "processor_config.json"
+  },
+  {
+    "type": "file",
+    "oid": "33344ee8224d3570e8cb99f7325e278a89139929",
+    "size": 4086,
+    "path": "special_tokens_map.json"
+  },
+  {
+    "type": "file",
+    "oid": "7a6e38ce2512a8dbd01cb18fdf3953ccc14928df",
+    "size": 320684,
+    "lfs": {
+      "oid": "d5c8303190eba255f28bbcd7f2dcf2b952972975ab57e1ee4accd0a41e2bb3d7",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "1ae77c587cf354442a4091429d3f77606ef423c41f3007a6ed41340df96a0048",
+    "path": "tests/audio/ar_eg-1672__row_000408.wav"
+  },
+  {
+    "type": "file",
+    "oid": "3b2a95ee202c41769f6140451284eaff8ae3d24b",
+    "size": 789804,
+    "lfs": {
+      "oid": "c1ecf6ba3b0b2fff7742a256dd5a4e8e7e5562c49f159b003845ba71cfa0d4ba",
+      "size": 789804,
+      "pointerSize": 131
+    },
+    "xetHash": "e9f59bfc955e671eaf6cd42e052243075638314d80b110e88f8285728b51bb35",
+    "path": "tests/audio/ar_eg-1795__row_000336.wav"
+  },
+  {
+    "type": "file",
+    "oid": "125f6ec82498828a8daedd17d6ccf48d125fe319",
+    "size": 800684,
+    "lfs": {
+      "oid": "ca730da966181d835e944d0bff60492a44ef476acb65445f1e4fa4baa21b5399",
+      "size": 800684,
+      "pointerSize": 131
+    },
+    "xetHash": "203b83bb86406f4250c29b000233979738a69d170c41cbbb0528d6aaeee938ff",
+    "path": "tests/audio/cmn_hans_cn-1759__row_000709.wav"
+  },
+  {
+    "type": "file",
+    "oid": "3dd6d7c0e58de673e4189cb507cf2edbfc3aa681",
+    "size": 320044,
+    "lfs": {
+      "oid": "094b126d2768b1e7fa3d4c60cdb7b80befec5a5db99db3778c4fb4941178d2b1",
+      "size": 320044,
+      "pointerSize": 131
+    },
+    "xetHash": "541b5677c8984fb57c9fe695fc61737f70d6859bab39300ba414d9cfa5d0da0b",
+    "path": "tests/audio/cmn_hans_cn-1972__row_000562.wav"
+  },
+  {
+    "type": "file",
+    "oid": "5eac5bcee4a3f66143422008128ab04ac2db56e1",
+    "size": 320684,
+    "lfs": {
+      "oid": "ed737ddb7c2da00db9d7a5ba56dc83294387d7652900b87d02812ba5770fda1c",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "33b80ee2e5c6f7a28802f53c8f4a88f98a3fa298d5ec07dc38e8804e805a2c27",
+    "path": "tests/audio/de_de-1756__row_000453.wav"
+  },
+  {
+    "type": "file",
+    "oid": "27987438adad87e02c5a1a3395463b647f2c363c",
+    "size": 804524,
+    "lfs": {
+      "oid": "f53d0f3bb1cbf32cabe82d52607bf6b9091d0d0d6429ef6ac5f3beee673e55be",
+      "size": 804524,
+      "pointerSize": 131
+    },
+    "xetHash": "c54705208a14d8176e8058d67dc59901e34a15fc251ee5e1a54064453a8c3b74",
+    "path": "tests/audio/de_de-1919__row_000298.wav"
+  },
+  {
+    "type": "file",
+    "oid": "cf593a03ecf46b3069ceb630ff38dcdcb5696751",
+    "size": 806444,
+    "lfs": {
+      "oid": "c5e10441508bf52b3254a33bfa6ba56c09ea91035e8c7ff242afd5f1112ba53d",
+      "size": 806444,
+      "pointerSize": 131
+    },
+    "xetHash": "28c659230d2318b9c715df389ba29f1acc58269871a714ae8b0464a47e7a91d3",
+    "path": "tests/audio/el_gr-1716__row_000235.wav"
+  },
+  {
+    "type": "file",
+    "oid": "439de705096e050e2e17312d71af55244babbad3",
+    "size": 320684,
+    "lfs": {
+      "oid": "68f350a61e5d8d5c5160203c99626f3901030c8ced19153843e44ff1667b3596",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "85b1de946af4a663dae761adb3f54bdd2d9faa45d21c4ddbc4bed1a94850248b",
+    "path": "tests/audio/el_gr-1752__row_000511.wav"
+  },
+  {
+    "type": "file",
+    "oid": "ab97acc0eae0b82ecb89b216da5bedda9adcaa37",
+    "size": 320684,
+    "lfs": {
+      "oid": "5463a41f2bee3e2283d053153f07f411d9c81f6c80528781a53027400e180afb",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "a803cce2540d96dce20be9fd4721728e35c31cf9a7a0caf2ff9dfa372bfd4252",
+    "path": "tests/audio/en_us-1671__row_000110.wav"
+  },
+  {
+    "type": "file",
+    "oid": "b2597cbc2ae0df6ef9a53735e4557f57f85d12ce",
+    "size": 821804,
+    "lfs": {
+      "oid": "f9dbd1282c3e26246abb4b1e90c617fbfb2505561081b5acc872a2d698aa2039",
+      "size": 821804,
+      "pointerSize": 131
+    },
+    "xetHash": "0e13d17d42e0c752d3db45818518c06ae0abd684d90254190cd79b8dd8302de7",
+    "path": "tests/audio/en_us-1852__row_000300.wav"
+  },
+  {
+    "type": "file",
+    "oid": "e497dad4e200e249004513f839b7e785ec5b53e8",
+    "size": 320684,
+    "lfs": {
+      "oid": "33eb8b3e3a0dc9c150a60e172b424efe92775544a4db7297991d606f7bea673c",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "ca33d5cf331707f36324e6becf8cebdb4d1fab0b89bf8b5fa8002226ccf81591",
+    "path": "tests/audio/es_419-1664__row_000265.wav"
+  },
+  {
+    "type": "file",
+    "oid": "6249df420196f9f1118662f75df0b94bfbfc4efd",
+    "size": 798764,
+    "lfs": {
+      "oid": "9ca157655ce559f7cef553ab3367a4755cefb81a5d38a142c55f405dcb5d4988",
+      "size": 798764,
+      "pointerSize": 131
+    },
+    "xetHash": "41ac1dc34c1574d0d2d3540307fe96b69ac888887301f8240e9d41a57cf514de",
+    "path": "tests/audio/es_419-1729__row_000047.wav"
+  },
+  {
+    "type": "file",
+    "oid": "e666354fd21e8c1cdd4d297cd8b27e67c5219a68",
+    "size": 758444,
+    "lfs": {
+      "oid": "40a78fa80117196abcb6c616557381669826918ac567e995bead43f839f1dbf5",
+      "size": 758444,
+      "pointerSize": 131
+    },
+    "xetHash": "8faec08ace4dcc5f15869904de4fa9a1915af62bbc1e46295cde5e97b5f86377",
+    "path": "tests/audio/fr_fr-1735__row_000425.wav"
+  },
+  {
+    "type": "file",
+    "oid": "77914a736242d04fd1bd95f55a1fcb63faf41c09",
+    "size": 318764,
+    "lfs": {
+      "oid": "a12825e8fbf4db24341261f27f69e08d1497e1baa191c61442609d5cb5bb8d49",
+      "size": 318764,
+      "pointerSize": 131
+    },
+    "xetHash": "a0d080c5367ddb6f36ec25ef792f13619ca201469f912722e6523dad02125d6e",
+    "path": "tests/audio/fr_fr-1765__row_000184.wav"
+  },
+  {
+    "type": "file",
+    "oid": "609eeb0d95c6d8cac0c936e8d5dec9b6e897f012",
+    "size": 320684,
+    "lfs": {
+      "oid": "5b4a623644498ce40795c8c2fc92567db90d31f5a2c66e4af5254967860931dc",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "9bdab4db1c84d98be106f2d1f082b562d812614f9c78ed46d20605a592e46606",
+    "path": "tests/audio/it_it-1694__row_000233.wav"
+  },
+  {
+    "type": "file",
+    "oid": "805ac63077295948ad0791afb5b96edbf5cba337",
+    "size": 800684,
+    "lfs": {
+      "oid": "6ed7a9e0401047d5d326fffca6d015f60eceefb730a6c090f8b800d729778567",
+      "size": 800684,
+      "pointerSize": 131
+    },
+    "xetHash": "5d8b55a71a764fa727c5fbe3fe4383d13960a90012c1f45a81b248722cc4b77d",
+    "path": "tests/audio/it_it-1842__row_000443.wav"
+  },
+  {
+    "type": "file",
+    "oid": "f70fb72eafd4e466b2b288a71f4161a278cec6a3",
+    "size": 320684,
+    "lfs": {
+      "oid": "9c8102a292195b484d915d52adc708843777a27ed89f948431b396e401310004",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "a05b4fd6bc1d25c673edb3bdcfd2e44a523b7816e1c1ee6f860890630eaed394",
+    "path": "tests/audio/ja_jp-1744__row_000641.wav"
+  },
+  {
+    "type": "file",
+    "oid": "55e83778132e1caa2896cfd8d9c645ab81c2835c",
+    "size": 791084,
+    "lfs": {
+      "oid": "cba6f10f122de2081e967752131890497163706d162bd60c55156b5094ebe995",
+      "size": 791084,
+      "pointerSize": 131
+    },
+    "xetHash": "4f0d1700225994735757c836128a815779745021492ca42b454b4830f0eed5a0",
+    "path": "tests/audio/ja_jp-1961__row_000592.wav"
+  },
+  {
+    "type": "file",
+    "oid": "f83e3fa2eccc2f890ff687e2e5797e2765cd491c",
+    "size": 825644,
+    "lfs": {
+      "oid": "4a5d8cf7075f74f90019db1e1dee20ab26febc8b9dc810beb8f632f74f1743ae",
+      "size": 825644,
+      "pointerSize": 131
+    },
+    "xetHash": "e58247c6724cf2d8a07c9ab0a18c246be593645c21b74f4c0e2c07038d58f91a",
+    "path": "tests/audio/ko_kr-1670__row_000138.wav"
+  },
+  {
+    "type": "file",
+    "oid": "f1e322f94ecbc7e578d965aab72499c7856d9ac3",
+    "size": 320684,
+    "lfs": {
+      "oid": "e149b09d617316cbb525e2579bacb94e186ff732e54915af7fb42b64d22fed1e",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "4ecfa238fa10ead1131892b1e412fbec7bd31dfde971d636c08a72f3bd92fd72",
+    "path": "tests/audio/ko_kr-1679__row_000071.wav"
+  },
+  {
+    "type": "file",
+    "oid": "71efd62c006c1524a17855a885832bda1c48db1b",
+    "size": 320684,
+    "lfs": {
+      "oid": "444c6125074df854274e6254b3ca7316ba735e8c536e4f90704bbe07c4e4b627",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "0a092102525ec033e4c57903d94a23d840b56f30a75b8ed48c7fb18ec20a9c0a",
+    "path": "tests/audio/nl_nl-1689__row_000342.wav"
+  },
+  {
+    "type": "file",
+    "oid": "d0b968544090300e4442a23b3e2ae1cf59f243ab",
+    "size": 758444,
+    "lfs": {
+      "oid": "1c456de392a230d1e45aad9c8a3ae0d82295919aa55826f0d15f69d6b62f4816",
+      "size": 758444,
+      "pointerSize": 131
+    },
+    "xetHash": "b27dd25be0cccca720ea03917c7c8a3d08b627ca4d1d80c413de97950b9298bb",
+    "path": "tests/audio/nl_nl-1937__row_000351.wav"
+  },
+  {
+    "type": "file",
+    "oid": "c9c561ab25343f8033efb2bba06483229bd02717",
+    "size": 783404,
+    "lfs": {
+      "oid": "8015f056f4ed1df7f2338f4aa33f397d473519890e35c62f78860c9d1bc6b305",
+      "size": 783404,
+      "pointerSize": 131
+    },
+    "xetHash": "d7037baa02851bd721d49e5202b9cf6dbf9cbf6e00c8293af28bf003ee27cc05",
+    "path": "tests/audio/pl_pl-1735__row_000378.wav"
+  },
+  {
+    "type": "file",
+    "oid": "f2a9ac36805fa319c70d83c8da7e0921d6910f27",
+    "size": 320684,
+    "lfs": {
+      "oid": "7af1ffe28348316d1b165ddce304893f5d5e0949268fe68e8c2765f9c64bf0b2",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "b58cf2f520f0066ef1d17911b27064fe38a564787dd84984c77afa70230526e2",
+    "path": "tests/audio/pl_pl-1769__row_000040.wav"
+  },
+  {
+    "type": "file",
+    "oid": "27288c2b697e6cb5948af6bf7b31595101acbadc",
+    "size": 320684,
+    "lfs": {
+      "oid": "e687695e38543f8c1f1bba354498164f2fcb0c502bca7e2957734165429e64d0",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "f5a1340db22efcff3d1b54e104caaedabb4955286d4c84bf1fb29fca142c8d86",
+    "path": "tests/audio/pt_br-1797__row_000323.wav"
+  },
+  {
+    "type": "file",
+    "oid": "22ced6837127383b3a50fe687827e03406b9dc00",
+    "size": 800684,
+    "lfs": {
+      "oid": "4db489a5d2f440faf6e6c86b5f0adc6ed706e7e3395a13b5ed29c261976a26e2",
+      "size": 800684,
+      "pointerSize": 131
+    },
+    "xetHash": "59d51f17f698aa7b23d933327dc30bdcbb71730085a789df6f0d4bae0b21a378",
+    "path": "tests/audio/pt_br-1829__row_000739.wav"
+  },
+  {
+    "type": "file",
+    "oid": "38cf9fe6635e2a19e5748d04dc0f2702304a2328",
+    "size": 320684,
+    "lfs": {
+      "oid": "c53a5d0f12047eb53704301be76da3fd7b89c85cabdf099d1dd042567d337d06",
+      "size": 320684,
+      "pointerSize": 131
+    },
+    "xetHash": "72ff748442087ed72e28e131c9735156488c0092d2f51647bc073256e8f54808",
+    "path": "tests/audio/vi_vn-1675__row_000005.wav"
+  },
+  {
+    "type": "file",
+    "oid": "87f948b1834c36059dfa3ce81bedac2bc11cd833",
+    "size": 802604,
+    "lfs": {
+      "oid": "677b0818440f745e31470cd769e1547921772959aa6de6ff4f8549d88ad41380",
+      "size": 802604,
+      "pointerSize": 131
+    },
+    "xetHash": "7b4ae9d9a6c78a165fb9638e4b710ac3632e0b93caaaedbbd3ccb0e552956094",
+    "path": "tests/audio/vi_vn-1813__row_000347.wav"
+  },
+  {
+    "type": "file",
+    "oid": "640bcb858b3702bb240dea15bcc75f291d52e4e5",
+    "size": 427175,
+    "path": "tests/samples.json"
+  },
+  {
+    "type": "file",
+    "oid": "16371a71ddd4380f565fff11ee3faed9a746fc43",
+    "size": 1816684,
+    "path": "tokenizer.json"
+  },
+  {
+    "type": "file",
+    "oid": "fe9d73ee297dc8a7f1e8eb8b41d5c123ddfcc838",
+    "size": 4238,
+    "path": "tokenizer_config.json"
+  }
+]
