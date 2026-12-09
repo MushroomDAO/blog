@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/tmp/zword-review-target/release/zword",
+    "find-function",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/samples/fixture",
+    "calc_fee",
+    "--store",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/cli-store"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"binary_id\":\"54e01b1b3e615e0137d7f0934e46afe98e48c7bcd3dcb9bce16f285d5d0892c7\",\"detail\":\"brief\",\"inferred\":[\"decompilable\",\"pointee.kind\",\"pointee.to\"],\"match\":\"exact\",\"matches\":[{\"address\":\"0x100000460\",\"confidence\":\"runtime_table\",\"decompilable\":true,\"kind\":\"function\",\"name\":\"_calc_fee\",\"named_by\":[\"symbol\"],\"section\":\"__TEXT,__text\"}],\"next\":\"Pass the address or name of a row with decompilable true to decompile, xrefs, callers, or callees.\",\"partial\":[\"function_index\"],\"partial_reasons\":{\"function_index\":{\"reasons\":[{\"reason\":\"warning\",\"warning\":\"control flow has unresolved successors\"}],\"state\":\"incomplete\"}},\"status\":\"partial\",\"total\":1}\n",
+  "stderr": ""
+}

@@ -1,0 +1,49 @@
+{
+  "compileCommand": [
+    "clang",
+    "-O1",
+    "-fno-inline",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/samples/fixture.c",
+    "-o",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/samples/fixture"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "nativeOutputs": [
+    {
+      "input": 0,
+      "output": "zword-review:0"
+    },
+    {
+      "input": 1,
+      "output": "zword-review:3"
+    },
+    {
+      "input": 9,
+      "output": "zword-review:27"
+    },
+    {
+      "input": 10,
+      "output": "zword-review:37"
+    },
+    {
+      "input": 12,
+      "output": "zword-review:43"
+    },
+    {
+      "input": 100,
+      "output": "zword-review:307"
+    }
+  ],
+  "inputs": {
+    "fixture": "54e01b1b3e615e0137d7f0934e46afe98e48c7bcd3dcb9bce16f285d5d0892c7",
+    "fixture-stripped": "b677f0a0f5fa0707740e8b1ca6436e382e51fe9e50e94f1cd0301df536d2c540",
+    "fixture.c": "804e40454ecc068a2896fa3eb69146558275ccdcd87197b6f17e008846240acc"
+  },
+  "scope": "Own C program; native expected outputs only, not decompiled-code execution equivalence.",
+  "stripCommand": [
+    "strip",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/samples/fixture-stripped"
+  ],
+  "strippedSymbols": "0000000100000000 T __mh_execute_header\n                 U _printf\n                 U _strtoul\n",
+  "debugInfo": "No -g: symbol-bearing executable has function symbols but no deliberately generated DWARF."
+}

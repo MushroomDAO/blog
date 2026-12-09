@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/tmp/zword-review-target/release/zword",
+    "find-string",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/samples/fixture",
+    "zword-review:",
+    "--store",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/cli-store"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"binary_id\":\"54e01b1b3e615e0137d7f0934e46afe98e48c7bcd3dcb9bce16f285d5d0892c7\",\"detail\":\"brief\",\"inferred\":[\"strings.functions\"],\"partial\":[\"reference_index\"],\"partial_reasons\":{\"reference_index\":{\"reasons\":[{\"reason\":\"function_index_partial\"}],\"state\":\"incomplete\"}},\"status\":\"partial\",\"strings\":[{\"address\":\"0x1000004dc\",\"functions\":[{\"address\":\"0x100000474\",\"confidence\":\"image_entry\",\"end\":\"0x1000004c4\",\"extent\":\"next_start\",\"name\":\"_main\",\"sites\":[\"0x1000004ac\"]}],\"references_total\":1,\"text\":\"zword-review:%u\\n\"},{\"address\":\"0x1000004dc\",\"evidence\":\"reference_anchored\",\"extent\":\"terminator\",\"functions\":[{\"address\":\"0x100000474\",\"confidence\":\"image_entry\",\"end\":\"0x1000004c4\",\"extent\":\"next_start\",\"name\":\"_main\",\"sites\":[\"0x1000004ac\"]}],\"inside_longer_run\":true,\"references_total\":1,\"text\":\"zword-review:%u\\n\"}],\"total\":2}\n",
+  "stderr": ""
+}

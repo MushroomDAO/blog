@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/tmp/zword-review-target/release/zword",
+    "sweep-export",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/samples/fixture",
+    "--output",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/sweep.tsv",
+    "--store",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/cli-store"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"binary_id\":\"54e01b1b3e615e0137d7f0934e46afe98e48c7bcd3dcb9bce16f285d5d0892c7\",\"candidate_count\":4,\"export_ms\":10,\"exported\":4,\"prepare\":{\"binary_id\":\"54e01b1b3e615e0137d7f0934e46afe98e48c7bcd3dcb9bce16f285d5d0892c7\",\"candidate_count\":4,\"complete\":0,\"complete_under_assumptions\":0,\"complete_zero_assumptions\":0,\"decoded_bytes\":124,\"decoded_instructions\":31,\"discovery_limits\":{\"max_candidates\":1048576,\"max_instructions\":134217728,\"max_scan_bytes\":536870912},\"discovery_scope\":\"macho_instruction_sections\",\"discovery_status\":\"partial\",\"discovery_warnings\":[\"control flow has unresolved successors\"],\"failed\":0,\"function_limits\":{\"max_blocks\":2048,\"max_instructions\":8192},\"large_pe_x64_function_limits\":{\"max_blocks\":2048,\"max_instructions\":16384},\"partial\":0,\"pending\":4,\"scanned_bytes\":0,\"status\":\"pending\",\"sweep_id\":\"81c0115f7c24533e0415eabb82a6e86da07b6c827494ca0641570eda5da769b4\",\"unexplored_bytes\":0,\"unexplored_range_count\":0,\"unsupported\":0},\"prepare_ms\":16,\"prepared_pending\":4,\"sweep\":{\"abandoned_workers\":0,\"deadline_expired\":0,\"elapsed_ms\":27,\"panicked\":0,\"progress\":{\"binary_id\":\"54e01b1b3e615e0137d7f0934e46afe98e48c7bcd3dcb9bce16f285d5d0892c7\",\"candidate_count\":4,\"complete\":4,\"decoded_bytes\":124,\"decoded_instructions\":31,\"discovery_limits\":{\"max_candidates\":1048576,\"max_instructions\":134217728,\"max_scan_bytes\":536870912},\"discovery_scope\":\"macho_instruction_sections\",\"discovery_status\":\"partial\",\"discovery_warnings\":[\"control flow has unresolved successors\"],\"failed\":0,\"function_limits\":{\"max_blocks\":2048,\"max_instructions\":8192},\"large_pe_x64_function_limits\":{\"max_blocks\":2048,\"max_instructions\":16384},\"partial\":0,\"pending\":0,\"processed_this_call\":4,\"scanned_bytes\":0,\"status\":\"partial\",\"sweep_id\":\"81c0115f7c24533e0415eabb82a6e86da07b6c827494ca0641570eda5da769b4\",\"unexplored_bytes\":0,\"unexplored_range_count\":0,\"unsupported\":0},\"published\":4,\"retries_exhausted\":0,\"stop_reason\":\"finished\",\"transient_retries\":0,\"workers\":9},\"sweep_id\":\"81c0115f7c24533e0415eabb82a6e86da07b6c827494ca0641570eda5da769b4\",\"sweep_ms\":27}\n",
+  "stderr": "{\"candidate_count\":4,\"elapsed_ms\":27,\"event\":\"sweep_progress\",\"in_flight\":0,\"pending\":0,\"published\":4}\n{\"candidate_count\":4,\"elapsed_ms\":27,\"event\":\"sweep_progress\",\"in_flight\":0,\"pending\":0,\"published\":4}\n"
+}

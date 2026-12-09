@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/tmp/zword-review-target/release/zword",
+    "callers",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/samples/fixture",
+    "calc_fee",
+    "--store",
+    "/Users/jason/.heinu1-bot/jobs/5161031c-6542-4200-b284-e859d16b585c/smoke/cli-store"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"binary_id\":\"54e01b1b3e615e0137d7f0934e46afe98e48c7bcd3dcb9bce16f285d5d0892c7\",\"callers\":[{\"address\":\"0x100000474\",\"call_sites\":[\"0x1000004a0\"],\"name\":\"_main\",\"via\":\"call\"}],\"detail\":\"brief\",\"inferred\":[\"callers\"],\"partial\":[\"reference_index\"],\"partial_reasons\":{\"reference_index\":{\"reasons\":[{\"reason\":\"function_index_partial\"}],\"state\":\"incomplete\"}},\"status\":\"partial\",\"subject\":{\"function\":{\"address\":\"0x100000460\",\"name\":\"_calc_fee\"}},\"total\":1}\n",
+  "stderr": ""
+}

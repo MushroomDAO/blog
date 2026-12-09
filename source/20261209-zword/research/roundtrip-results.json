@@ -1,0 +1,53 @@
+{
+  "scope": "One owned function, eight finite integer inputs; no proof for all inputs or other functions.",
+  "cases": [
+    {
+      "input": 0,
+      "original": 0,
+      "recompiled": 0,
+      "equal": true
+    },
+    {
+      "input": 1,
+      "original": 3,
+      "recompiled": 3,
+      "equal": true
+    },
+    {
+      "input": 9,
+      "original": 27,
+      "recompiled": 27,
+      "equal": true
+    },
+    {
+      "input": 10,
+      "original": 37,
+      "recompiled": 37,
+      "equal": true
+    },
+    {
+      "input": 12,
+      "original": 43,
+      "recompiled": 43,
+      "equal": true
+    },
+    {
+      "input": 100,
+      "original": 307,
+      "recompiled": 307,
+      "equal": true
+    },
+    {
+      "input": 1431655765,
+      "original": 6,
+      "recompiled": 6,
+      "equal": true
+    },
+    {
+      "input": 4294967295,
+      "original": 4,
+      "recompiled": 4,
+      "equal": true
+    }
+  ]
+}
