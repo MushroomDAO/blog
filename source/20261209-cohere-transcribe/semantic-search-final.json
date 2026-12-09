@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "cohere-transcribe-2-nano-local-asr-timestamps-review",
+    "query": "Cohere Transcribe 2 Nano 语音识别 时间戳",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "cohere-transcribe-2-nano-local-asr-timestamps-review",
+          "title": "Cohere Transcribe 2：小模型转录与时间戳实测",
+          "url": "/blog/cohere-transcribe-2-nano-local-asr-timestamps-review/",
+          "language": "zh",
+          "excerpt": "Cohere Transcribe 2：小模型转录与时间戳实测 Cohere发布2B的Transcribe 2与450M的Nano，均以Apache 2.0开放权重，覆盖14种语言。本文核对模型卡与部署入口，尝试中英文转录、自动语言检测及时间戳，区分逐字稿与清理稿、批量吞吐与单次延迟，分析中文字幕、会议记录和隐私部署的选型边界，不把榜单或手机定位当成本机实测。 Cohere 语音识别 本地AI 语音模型 开源 两个模型解决什么问题？ 14种语言，不等于每种场景都有同样表现 时间戳与两种文本，改变的是后续工作流 本地检查：结果与范围 本地接入，从一个文件开",
+          "score": 0.79656154
+        },
+        {
+          "article_id": "meta-muse-voice-transcribe-realtime-asr-diarization-msl",
+          "title": "Meta Muse Voice Transcribe：MSL 首款实时音频感知模型，单模型做 ASR + 说话人分离 + 端点检测",
+          "url": "/blog/meta-muse-voice-transcribe-realtime-asr-diarization-msl/",
+          "language": "zh",
+          "excerpt": "Meta Muse Voice Transcribe：MSL 首款实时音频感知模型，单模型做 ASR + 说话人分离 + 端点检测 Meta Superintelligence Labs 发布 Muse Voice Transcribe，首款实时音频感知模型，单模型集成流式 ASR、20+ 说话人分离和端点检测，支持多语言无缝切换，通过 RL 训练的自适应延迟机制登顶 Artificial Analysis 流式语音识别和公开说话人分离排行榜。 AI ASR Meta 语音识别 说话人分离 实时 MSL 这个模型解决了什么问题 核心特性 关键技术：自适应",
+          "score": 0.5680356
+        },
+        {
+          "article_id": "rumble-2-flash-small-asr-phone-call-benchmarks",
+          "title": "Rumble-2-Flash：0.5B语音识别接近30B，边界在哪？",
+          "url": "/blog/rumble-2-flash-small-asr-phone-call-benchmarks/",
+          "language": "zh",
+          "excerpt": "Rumble-2-Flash：0.5B语音识别接近30B，边界在哪？ Rumble-2-Flash 是 Reson8 开源的 0.5B 多语言语音识别模型。本文核对 Apache 2.0 权重、Qwen3-ASR 架构、同策略蒸馏与电话测试，解释两款模型错误率差异、H200 满批吞吐和实时延迟的区别，记录模型卡与配置的语言数量不一致，并给出输出控制、接入和业务验收建议。性能均为官方报告。 ASR Reson8 Rumble-2-Flash 语音识别 开源模型 开源仓库在哪里，开放到了哪一层？ 电话识别真的追平 30B 了吗？ 7000 倍实时率，能保证通",
+          "score": 0.5552354
+        },
+        {
+          "article_id": "x2streaming-asr-append-only",
+          "title": "X2Streaming-ASR：不回退的流式识别，32ms该怎么看",
+          "url": "/blog/x2streaming-asr-append-only/",
+          "language": "zh",
+          "excerpt": "X2Streaming-ASR：不回退的流式识别，32ms该怎么看 X2Streaming-ASR 把流式识别拆成何时提交与提交什么，以可学习的等待策略输出不可回退的文字。本文核对官方仓库、模型卡与论文第四版，拆解80毫秒决策节拍、字符级强化学习、平均与尾延迟，说明32毫秒为何不是端到端速度，并提供部署起步、语言配置和关闭离线复核的方法，讨论语音Agent接入时的稳定性与执行边界。 X2Streaming-ASR 语音识别 流式ASR 语音Agent 开源模型 X2Streaming-ASR 改的是“何时交卷” 论文的三阶段训练，仓库只提供推理 32毫秒",
+          "score": 0.55124813
+        },
+        {
+          "article_id": "nemotron-3-diarization-8-speaker-streaming-mac-test",
+          "title": "Nemotron 3 Diarization 实测：NVIDIA 1 亿参数说话人分离模型，最多 8 人、可商用，Mac 上要自己编译",
+          "url": "/blog/nemotron-3-diarization-8-speaker-streaming-mac-test/",
+          "language": "zh",
+          "excerpt": "Nemotron 3 Diarization 实测：NVIDIA 1 亿参数说话人分离模型，最多 8 人、可商用，Mac 上要自己编译 Nemotron 3 Diarization 是 NVIDIA 2026-09-23 发布的 1 亿参数说话人分离模型，最多 8 人、流式延迟可低至 0.32 秒、OpenMDW-1.1 许可可商用。模型卡自报 DIHARD III DER 从 19.09% 降到 12.73%。我们在 16GB M4 Mac mini 上实测：官方安装脚本装的 v0.1.0 运行时加载失败，需从源码编译；编译后 10 分钟音频 CPU ",
+          "score": 0.54866797
+        },
+        {
+          "article_id": "knowhere-2-document-parsing-agentic-rag",
+          "title": "Knowhere 2.0: Dual-Track Document Parsing + Hierarchy-Native Memory for Structure-Aware RAG",
+          "url": "/blog/knowhere-2-document-parsing-agentic-rag/",
+          "language": "en",
+          "excerpt": "Knowhere 2.0: Dual-Track Document Parsing + Hierarchy-Native Memory for Structure-Aware RAG Knowhere by Ontos-AI — 3.5k stars, open-sourced 2026-05-07. Version 2.0 (September 2026) introduces dual-track parsing: Vision Page + Text Track converge into a hierarchy-native memory sch",
+          "score": 0.5405849
+        },
+        {
+          "article_id": "moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota",
+          "title": "moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota",
+          "url": "/blog/moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota/",
+          "language": "en",
+          "excerpt": "moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota OpenMOSS open-source MOSS-Transcribe-Diarize 0.9B (1.5K stars) — SOTA end-to-end audio understanding model that jointly handles long-form multi-speaker transcription, speaker diarization, precise timestamps, an",
+          "score": 0.54050374
+        },
+        {
+          "article_id": "sophon-realtime-full-duplex-local-voice-guide",
+          "title": "Sophon-Realtime：边听边说之外，先看清三条语音路线",
+          "url": "/blog/sophon-realtime-full-duplex-local-voice-guide/",
+          "language": "zh",
+          "excerpt": "Sophon-Realtime：边听边说之外，先看清三条语音路线 Sophon-Realtime 将持续听音、轮次判断和表达型语音输出组合起来，提供 Tag、Flash、E2E 三条路线及 4B、Mac 变体。本文核对官方代码、模型卡与许可证，解释首音延迟、音色克隆和小内存测试的条件，并运行二十项音频控制测试，区分真实本地能力、作者性能报告与尚未验证的设备限制，给出部署前的验收建议。 Sophon-Realtime 全双工语音 本地AI 语音克隆 Sophon 的全双工，和普通语音助手差在哪？ Tag、Flash、E2E，究竟该选哪个？ 4B 和 Mac",
+          "score": 0.538605
+        },
+        {
+          "article_id": "glm-asr-nano-2512-whisper-dialect-local-guide",
+          "title": "GLM-ASR-Nano-2512：识别轻声与粤语，先看清评测和部署边界",
+          "url": "/blog/glm-asr-nano-2512-whisper-dialect-local-guide/",
+          "language": "zh",
+          "excerpt": "GLM-ASR-Nano-2512：识别轻声与粤语，先看清评测和部署边界 GLM-ASR-Nano-2512 面向普通话、英语与粤语转写，官方强调低音量鲁棒性。本文核对智谱模型卡、代码、权重元数据和五项基准，解释 1.5B 与 HF 2B 标签、约 4.52GB 权重及 4.10 平均错误率的口径，并用本地样本检查推理链路，区分耳语、降低增益、离线文件与实时字幕的实际需求。 GLM-ASR 语音识别 本地AI 粤语 模型评测 1.5B、2B 和文件体积，究竟分别是什么？ 4.10 的成绩，能说明它全面超过 Whisper 吗？ 低音量、耳语和方言，是同一",
+          "score": 0.53521997
+        },
+        {
+          "article_id": "minicpmo-booking-desk-realtime-voice-appointment-agent",
+          "title": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认",
+          "url": "/blog/minicpmo-booking-desk-realtime-voice-appointment-agent/",
+          "language": "zh",
+          "excerpt": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认 AlessandroBonomo28/Minicpm-o-booking-desk，Python，MiniCPM-o 4.5 驱动的实时语音预约台 Demo。三通道架构：音频（VAD+Whisper）+ 视觉（每秒刷新的操作员屏幕帧）+ 控制 token（force_speak/force_listen）。状态机全权控制 DB 写入，模型输出不直接碰数据库；Judge LLM 核查模型口播内容防幻觉确认。实测 4 分 13 秒，2 次预约",
+          "score": 0.5318183
+        }
+      ]
+    }
+  }
+]

@@ -1727,3 +1727,12 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 双语Blog `https://blog.mushroom.cv/blog/officerl-office-editing-verified-rules-dataset-review/` 部署39a8cdec，列表/轮播首位、5个图片响应、6 FAQ；1081旧文章输入和路由保留。FLUX概念封面与三张小M图已人工查看，SEO/GEO100。
 - M2实际一次在access_token阶段40164（223.206.210.108）失败，无草稿ID，自动重试暂停；Blog与KB继续，失败凭证持久化，避免重复创建。
 - 语义索引仅upsert一次，异步传播后两条向量及公开搜索于2026-12-09T02:32:21.435406+00:00回读成功；KB实际ChromaDB读回包含当前Blog链接、语义时间戳和40164失败状态，发布记录完整回写。
+
+## 2026-12-09 · Cohere Transcribe 2：把识别、对齐和交互等待分开验收
+
+- 素材任务 `ee0f3cb1-b3a6-44c5-976f-8339cf9b79e9`；官方12月7日公告及两个HF模型卡核实2B/450M、14语言、Apache2。初始查重泛匹配Apache/Cohere/Transcribe与原始KB；补查精确模型URL和Transcribe2后无旧文章/M2凭证，继续原始写作而非误判已发布。
+- Nano固定5c711e69110b7a9759876fe2e1ad4d831ab7bdc8，912147414B权重SHA256匹配上游LFS；2B只核对模型卡，没有下载推理。两段FLEURS EN10.02s/ZH25.02s ×逐字/清理 ×已知/自动语言，共8配置返回非空文字和有序、时长内的对齐段。中文人名误识别，数字格式随配置变化，不能宣称无需校对或把变化全归因clean。
+- 本地M4、Python3.12.15、Torch/torchaudio2.11.0、Transformers5.28dev提交a1cb35ed；现有5.16.1不识别架构，隔离安装解决缺音频依赖与配套版本。use_kernels=False，MPSfloat32允许CPU回退；未改上游代码/权重或原ML环境。不测手机、静音、短<4秒、口头语清理质量、混语、流式、完整WER/CER、人工时间戳精度或GPU吞吐。
+- 独立分析：词级时间戳不等于说话人分离，10ms分辨率不等于边界误差保证；逐字稿应保留原音频可回查，清理稿是派生结果。H200离线RTFx与H100128并发服务吞吐均不能替代单次Mac/手机交互延迟。
+- 双语Blog `https://blog.mushroom.cv/blog/cohere-transcribe-2-nano-local-asr-timestamps-review/`，部署f60dc1cf，列表/轮播首位、5图片响应、6FAQ；1082旧文章输入与路由保留。FLUX12119音频设备概念封面+3小M图人工查看，SEO/GEO100。M2实际一次获取token40164（223.206.210.108）失败，没有media_id，自动重试暂停，不阻断Blog/KB。
+- 两条语义向量和站内搜索于2026-12-09T02:53:37.056763+00:00回读验证；KB实际ChromaDB读回包含当前Blog链接、语义时间戳与40164失败状态，账本回写原任务。
