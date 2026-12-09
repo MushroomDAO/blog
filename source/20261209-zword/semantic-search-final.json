@@ -1,1 +1,91 @@
-[]
+[
+  {
+    "slug": "zword-rust-mcp-decompiler-ghidra-benchmark-boundaries",
+    "query": "Zword Rust MCP 反编译 Ghidra",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "zword-rust-mcp-decompiler-ghidra-benchmark-boundaries",
+          "title": "Zword：让Agent读二进制，速度之外还要看什么？",
+          "url": "/blog/zword-rust-mcp-decompiler-ghidra-benchmark-boundaries/",
+          "language": "zh",
+          "excerpt": "Zword：让Agent读二进制，速度之外还要看什么？ Zword 是用 Rust 编写、原生提供 MCP 的逆向分析工具。本文核对官方源码、历史速度基准与当前证据状态，并检查本地 ARM64 小程序，说明函数定位、伪代码与引用能提供什么，以及为何不能仅凭速度宣布替代 Ghidra。 Rust mcp claude code 逆向工程 反编译 Zword Zword 是什么？ 为什么不能把速度图直接读成替代结论？ 本地检查：先用自己知道答案的小程序 怎样让 Claude Code 用它分析一个程序？ 它与 Ghidra 更适合怎样分工？ 常见问题 Zwo",
+          "score": 0.6858671
+        },
+        {
+          "article_id": "mdya-rust-local-markdown-search-chinese-test-871-docs",
+          "title": "mdya Tested: 871 Chinese Notes Indexed in 8 Minutes — but Semantic Search Fails on Chinese",
+          "url": "/blog/mdya-rust-local-markdown-search-chinese-test-871-docs/",
+          "language": "en",
+          "excerpt": "mdya Tested: 871 Chinese Notes Indexed in 8 Minutes — but Semantic Search Fails on Chinese mdya is a Rust local Markdown search primitive — BM25, on-device vectors, MCP, single binary. I tested it on my own 871 Chinese notes (10MB): 8m01s to index, 176MB on disk, 30ms BM25 querie",
+          "score": 0.5400052
+        },
+        {
+          "article_id": "rust-anything-record-replay-rust-migration-guide",
+          "title": "rust-anything：用录制回放给Rust重写划边界",
+          "url": "/blog/rust-anything-record-replay-rust-migration-guide/",
+          "language": "zh",
+          "excerpt": "rust-anything：用录制回放给Rust重写划边界 rust-anything把原程序的行为录成可回放用例，给Rust迁移生成桥接、差异检查与验收流程。本文拆解它为何不是自动翻译器，为什么逐函数移植可能更慢，怎样处理UTF-16、异常和动态输出，并给出从小型CLI开始的工程路径、影子运行与回退边界，以及本地测试范围，帮助团队判断哪些代码值得迁移、哪些应保留。 Rust 代码迁移 MCP 差分测试 开发工具 它为什么不是“把项目一键翻译成 Rust”？ 工程链路：录制、桥接、回放，再决定是否切换 为什么已经迁移到 Rust，反而可能更慢？ 如何从一",
+          "score": 0.51441795
+        },
+        {
+          "article_id": "obscura-rust-headless-browser-ai-agent-web-scraping-mcp",
+          "title": "Obscura：用 Rust 重写无头浏览器，内存从 200MB 降到 30MB，登顶 GitHub Trending",
+          "url": "/blog/obscura-rust-headless-browser-ai-agent-web-scraping-mcp/",
+          "language": "zh",
+          "excerpt": "Obscura：用 Rust 重写无头浏览器，内存从 200MB 降到 30MB，登顶 GitHub Trending Obscura 是专为 AI Agent 和网页自动化打造的轻量级 Rust 无头浏览器。无需 Node.js 和 Chrome，通过 V8 执行 JavaScript，兼容 Puppeteer/Playwright/MCP，内存仅 30MB（Chrome 的 1/7），页面加载 85ms，启动即时。2.7万+ Stars 登顶 GitHub Trending，并直接启发了 Cloudflare Kitesurf 的原型。 Rust 浏",
+          "score": 0.51232266
+        },
+        {
+          "article_id": "free-google-trends-mcp-studio-guide",
+          "title": "免费 Google Trends MCP：小工作室的日常趋势雷达，和收费 MCP 这样搭配最省钱",
+          "url": "/blog/free-google-trends-mcp-studio-guide/",
+          "language": "zh",
+          "excerpt": "免费 Google Trends MCP：小工作室的日常趋势雷达，和收费 MCP 这样搭配最省钱 purahmanian/google-trends-mcp 是一个 MIT 开源、无需 API Key、纯 npx 一行装的 Google Trends MCP，直接吐官方 0–100 数据。它数据源只有 Google，但正因为『官方真值 + 免费无限量（悠着点用）+ 地域下钻』，恰好能当日常主力雷达，把收费的多源 MCP 省着用在关键验证上。本文给小工作室/小公司一套双 MCP 搭配的低成本趋势捕捉流水线，从发现到写分析文章到发布。 MCP Google ",
+          "score": 0.4964937
+        },
+        {
+          "article_id": "adk-rust-zavora-ai-rust-agent-framework-43-crates-modular",
+          "title": "ADK-Rust：43 个 crate 拆开来用，社区复刻的 Rust Agent 运行时",
+          "url": "/blog/adk-rust-zavora-ai-rust-agent-framework-43-crates-modular/",
+          "language": "zh",
+          "excerpt": "ADK-Rust：43 个 crate 拆开来用，社区复刻的 Rust Agent 运行时 zavora-ai 社区维护的 ADK-Rust v2.2.0——不是 Google 官方项目，但把 Agent 运行时拆成 43 个可独立发布的 crate，按需引用。Type-safe、全异步、568 μs agent loop 开销，支持 Gemini/OpenAI/Anthropic/Ollama，含 graph 工作流、durable resume、realtime 语音、adk-skill 解析。本文做一次工程拆解。 rust agent-runtim",
+          "score": 0.49603933
+        },
+        {
+          "article_id": "mcp-rag-server-local-rag-claude-code-blueprint",
+          "title": "mcp-rag-server: A Minimal MCP + Local RAG Blueprint for Claude Code",
+          "url": "/blog/mcp-rag-server-local-rag-claude-code-blueprint/",
+          "language": "en",
+          "excerpt": "mcp-rag-server: A Minimal MCP + Local RAG Blueprint for Claude Code MMC1410001/mcp-rag-server is a 0-star, MIT-licensed minimal MCP + RAG server: local all-MiniLM-L6-v2 embeddings, persistent ChromaDB, five MCP tools. We read all of the code and ran it on a Mac mini: 39/39 tests ",
+          "score": 0.48865828
+        },
+        {
+          "article_id": "webclaw-rust-web-scraper-llm-guide",
+          "title": "Webclaw 开发者使用指南：用 Rust 爬虫给 AI 喂干净的 Markdown",
+          "url": "/blog/webclaw-rust-web-scraper-llm-guide/",
+          "language": "zh",
+          "excerpt": "Webclaw 开发者使用指南：用 Rust 爬虫给 AI 喂干净的 Markdown Webclaw 是一款 Rust 编写的本地优先网页内容提取工具，MCP 一键接入 Claude/Cursor，自动去噪输出 LLM 专用 Markdown，支持单页抓取、全站爬虫、批量爬取、页面对比、品牌元素提取，AGPL-3.0 开源，1500+ Stars。 网页抓取 MCP Claude Code Rust RAG LLM工具 开源工具 AI Agent 为什么网页内容对 LLM 来说这么\"脏\"？ 快速安装 方式一：MCP 客户端一键配置（推荐） 方式二：Ho",
+          "score": 0.48781487
+        },
+        {
+          "article_id": "gepa-reflective-prompt-evolution-vs-reinforcement-learning",
+          "title": "GEPA：让 LLM 阅读自己的执行轨迹进化 Prompt，比 GRPO 少用 35x rollout 却赢 20%",
+          "url": "/blog/gepa-reflective-prompt-evolution-vs-reinforcement-learning/",
+          "language": "zh",
+          "excerpt": "GEPA：让 LLM 阅读自己的执行轨迹进化 Prompt，比 GRPO 少用 35x rollout 却赢 20% 来自 UC Berkeley、Stanford、MIT、Databricks 的 ICLR 2026 口头报告论文：GEPA 让 LLM 通过阅读自己的执行轨迹，自动反思、进化并合并 prompt 经验，在 HotpotQA 等任务上比 GRPO 平均高 10%，比 MIPROv2 高 12%，同时只需不到 3% 的 rollout 数量。 GEPA Prompt优化 强化学习 LLM GRPO 进化算法 AI Agent ICLR 20",
+          "score": 0.4865307
+        },
+        {
+          "article_id": "tare-lossless-context-compression-cache-correct-output-aware",
+          "title": "tare：压缩输入而不是改输出的省 token 方案，无损为默认，还专门绕开前缀缓存",
+          "url": "/blog/tare-lossless-context-compression-cache-correct-output-aware/",
+          "language": "zh",
+          "excerpt": "tare：压缩输入而不是改输出的省 token 方案，无损为默认，还专门绕开前缀缓存 Rust 写的 LLM 上下文压缩工具，MIT，proxy / CLI / MCP / 库四种形态。三条别家没有的约束：无损为默认（有损手段必须显式开启）、cache-correct（识别前缀缓存断点，只压动态后缀，不让一个改动的字节作废 10 倍缓存折扣）、output-aware（压过头模型会用更啰嗦的输出补偿，它监测输出 token 尖峰并自动降低压缩力度）。实测 43.8–73.3%，语料和复现脚本都提交在仓库里。9 个 crates、228 个测试。 上下文压",
+          "score": 0.48386496
+        }
+      ]
+    }
+  }
+]

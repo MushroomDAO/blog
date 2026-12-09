@@ -1786,3 +1786,9 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 仓库HEAD仍8dc1e478，README与旧快照相同；只补双语论文链接与Table4a观察：96验证任务上完整性清零19.5%base→1.0%step32；turncap1.0%step16→27.1%step32，明确不同起点及作者报告。原3300/8582测试不重复跑、不声称RL复现；FLUX12118和3小M图原字节复用。
 - 部署b3dc89eb/main2617be0e，新论文段落及URL、标题/list2/carousel1/5图片/6FAQ均线上验证。1085文章路由总数不变，1084其他输入未改。旧body/semantic证据归档再更新当前基线，防后续重试错把旧正文向量当新稿。
 - 一次新M2调用仍token40164IP223.206.210.108，未创建草稿，空mediaId并暂停。两个新版向量及两个旧chunk删除已接受、读回待传播；KB实际ChromaDB读回含当前论文/Blog/失败和pending状态。原任务与新任务目录都回写最新凭证，不另写重复文章。
+
+## 2026-12-09 · Zword恢复任务只读核验
+
+- 复用原slug、双语稿、FLUX12122+3小M图、原小样本证据与部署3cfc3fb5。当前标题/list4/carousel2/5图片/6FAQ、正文和4图hash复核，无改稿、重跑CLI/模型测试、生图、部署或索引upsert。OfficeRL后续授权论文更新保持不动，历史全站输入快照不用于回滚其他文章。
+- 原待传播的两个语义向量现已get_by_ids与公开搜索验证，当前semanticStatus=verified；KB更新同一项目笔记并实际ChromaDB读回。
+- 远程查询仍40164IP223.206.210.108，本地与任务表未找到后续成功草稿凭证；保留此前实际M2token失败、不重复M2创建，空mediaId/暂停状态。

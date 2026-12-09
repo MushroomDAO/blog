@@ -18,3 +18,7 @@ Native Apple Silicon build of commit24029b7d2c623d146787175b11e796810cbe82f4 usi
 ## Publication
 
 Blog https://blog.mushroom.cv/blog/zword-rust-mcp-decompiler-ghidra-benchmark-boundaries/, deployment3cfc3fb5/maina7dd964e. List4/carousel1/fiveimages/sixFAQ verified;1084priorinputs/routespreserved,total1085. OneM2callfailed40164IP223.206.210.108,noID,retrypaused. Two semanticvectorsacceptedbutreadbackpending;indexprocessedupto2026-12-09T10:24:37.010Z. FinalKBnote:project_zword-rust-mcp-decompiler-ghidra-benchmark-boundaries.md.
+
+## Read-only restored-task check 2026-12-09T14:26:17.888952+00:00
+
+Existing article/deployment3cfc3fb5 reused. Current body/fourimages/sixFAQ/publictitle/list4/carousel2/fiveimageresponses verified. Prior pending semantic write now verified by2currentIDs andpublicsearch. No build/modeltests/images/deployment/upsert/M2create repeated. Remote ledger query40164IP223.206.210.108, previousactualM2 failure retained, nodraftreceipt, retrypaused. Later OfficeRL paper update is authorized and untouched.

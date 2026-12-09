@@ -4,15 +4,18 @@
   "mediaId": "",
   "archivedMediaId": "",
   "wechatStatus": "failed",
-  "wechatError": "40164：本次 M2 获取 access_token 失败，出口 IP 223.206.210.108 不在公众号白名单，未创建草稿；自动重试暂停。",
+  "wechatError": "40164：本次远程查询确认出口 IP 223.206.210.108 仍不在公众号白名单；此前 M2 获取 access_token 失败，未创建草稿，自动重试保持暂停。",
   "kbStatus": "verified",
-  "semanticStatus": "propagation-pending",
-  "checkedAt": "2026-12-09T13:22:55.327157+00:00",
+  "semanticStatus": "verified",
+  "checkedAt": "2026-12-09T14:26:47.672289+00:00",
   "deployment": "3cfc3fb5",
   "automaticWechatRetryPaused": true,
   "banner": "../../assets/images/zword-rust-mcp-decompiler-ghidra-benchmark-boundaries-banner.jpg",
   "sourceCommit": "24029b7d2c623d146787175b11e796810cbe82f4",
   "localSmokeStatus": "verified",
   "benchmarkStatus": "historical-reported-current-source-unranked",
-  "kbVerifiedAt": "2026-12-09T13:22:55.327157+00:00"
+  "kbVerifiedAt": "2026-12-09T14:26:47.672289+00:00",
+  "semanticVerifiedAt": "2026-12-09T14:25:24.321777+00:00",
+  "existingBlogReused": true,
+  "noNewM2Invocation": true
 }
