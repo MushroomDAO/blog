@@ -23,6 +23,8 @@ lastPublishedAt: "2026-12-09T02:26:40Z"
 
 仓库：https://github.com/baidu-frontier-research/OfficeRL
 
+论文：https://arxiv.org/abs/2612.13448
+
 数据：https://huggingface.co/datasets/baidu-frontier-research/OfficeRL-500
 
 模型：https://huggingface.co/baidu-frontier-research/OfficeRL-9B
@@ -100,6 +102,12 @@ docker run --rm --platform linux/amd64 \
 
 ![小M同时检查目标修改与未被破坏的原内容，旁边留出人工阅读和渲染复核的位置](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-03.png)
 
+## 论文补充：文件更合格，交互也可能更长
+
+2026年12月9日补充核对论文表4(a)：在96个验证任务上，作者报告完整性检查清零的回合占比，从基座的19.5%降至训练step32的1.0%；但step16到step32，触及轮次上限的比例从1.0%升至27.1%。这些是论文结果，本次未复现训练或评测。
+
+这提醒我们，把文件交付得更可靠与缩短处理过程，是两个需要同时观察的目标。业务试验除了检查最终文件，也应记录完成率与交互成本，避免只用一个平均得分判断能否上线。上述原始评分测试保留为此前结果，没有因补充论文而重新运行。
+
 ## 许可和采用判断
 
 仓库代码采用Apache 2.0；OfficeRL-500数据卡为CC BY 4.0。模型卡列出Apache 2.0，同时须遵循Qwen3.5-9B基座的适用条款。PersonaHub、外部基准和其他随附资源仍应分别检查，不应把整个研究栈归为一种许可。
@@ -135,6 +143,8 @@ OfficeRL适合希望研究文件编辑奖励、构建办公智能体验收集、
 Baidu's OfficeRL combines Word, Excel and PowerPoint tasks, deterministic OOXML scoring, verified task synthesis and a multi-turn reinforcement-learning recipe. It is research infrastructure rather than a ready-to-install desktop assistant.
 
 Repository: https://github.com/baidu-frontier-research/OfficeRL
+
+Paper: https://arxiv.org/abs/2612.13448
 
 Dataset: https://huggingface.co/datasets/baidu-frontier-research/OfficeRL-500
 
@@ -194,6 +204,12 @@ Only then consider the `uni_agent` and vendored `verl` integration and DPPO-TV t
 The model card reports SpreadsheetBench Verified improving from 42.0% for the 9B base model to 60.8%, an increase of 18.8 percentage points. WordEval rises from 13.1% to 19.8%. These are author-reported results, not our reproduction or evidence that manual acceptance is unnecessary.
 
 ![Little M checks both the requested change and preserved content, leaving room for visual review](../../assets/images/officerl-office-editing-verified-rules-dataset-review-fig-03.png)
+
+## Paper update: better files can require longer interactions
+
+Our December 9 review of Table 4(a) found an important tradeoff. Across 96 validation tasks, the authors report integrity-zeroed episodes falling from 19.5% for the base model to 1.0% at training step 32. Between steps 16 and 32, however, the turn-cap rate rises from 1.0% to 27.1%. We did not reproduce these training or evaluation results.
+
+Reliable delivery and shorter interactions deserve separate measurement. A business trial should track completion and interaction cost alongside file checks. The earlier scorer-test results remain historical; we did not rerun them merely to add this paper source.
 
 ## Licensing and judgment
 
