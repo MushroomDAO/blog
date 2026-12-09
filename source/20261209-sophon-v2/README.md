@@ -1,0 +1,7 @@
+# Sophon v2 dated update to existing article
+
+Job e5650c57-dfd9-4226-9396-fcc391805f31; same slug sophon-realtime-full-duplex-local-voice-guide. Initial article and created WeChat credential from Nov22 verified against local/source receipts. Current remote40164IP223.206.210.108 prevents drafts/publishedquery. Retain credential only as archived/recorded; no new M2 invocation or draft creation, no blind update. Blog v2 content updated independently; old draft credential belongs to Nov22 content.
+
+Fixed804e13a7851ccb4643dbcb8228f61cced44fcb4d, upstreamApache2texts/LICENSE/NOTICE andmodelcards retained with original licenses, ownanalysisCCBY4. Official paraling chart downloaded from docs/assets/v2/paraling_en.png at this commit. It states author-self-measured,1035sameitems/11publicdatasets; currentcomparators40.9GPTaudio1.5/35.6GPTRealtime2.1/50.2previousDuplexJevv1.3, noGemini3.8Live. Old48.6fromNov22 is not sameprotocolassumed. CoreaudioinputnotASRcascade; optionalLivegateway usesQwen3ASR0.6B forinputtranscripts. Apache2license doesnotgrant voice rights or erase MIT/thirdparty notices.
+
+No new inference,29Bweightdownload,latencybenchmark or v2unit-test claim. Original20purePythoncontroltests are Nov22evidence preserved in source/20261122-sophon. Existing4imagefiles unchanged, reviewedagain, reusable audiotheme. OriginalpubDate retained, meaningfulv2addition updatedDateDec9, no duplicateURL. LegacyMacstatements explicitly dated;8FAQentities expected after normalizingEnglishFAQheading.
