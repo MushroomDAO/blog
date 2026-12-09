@@ -10,6 +10,7 @@ updatedDate: "2026-12-09"
 category: "Tech-News"
 tags: ["交互设计", "前端开发", "claude", "ai编程", "拟物设计", "Shaig"]
 heroImage: "../../assets/images/shaigexp-receipt-printer-payment-interaction-analysis-banner.jpg"
+lastPublishedAt: "2026-12-09T10:23:08Z"
 ---
 
 > **一句话结论**：Shaig 的小票机把付款后的确认变成一件可观看、可拿走的数字物品。原帖和演示已核验；下面的实现方案是我们的工程建议，作者的源码、许可证与真实支付接入情况仍未核实。
