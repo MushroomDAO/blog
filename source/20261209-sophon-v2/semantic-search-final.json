@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "sophon-realtime-full-duplex-local-voice-guide",
+    "query": "Sophon Realtime v2 51.5 副语言 ASR",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "sophon-realtime-full-duplex-local-voice-guide",
+          "title": "Sophon-Realtime v2：51.5分与部署边界",
+          "url": "/blog/sophon-realtime-full-duplex-local-voice-guide/",
+          "language": "zh",
+          "excerpt": "Sophon-Realtime v2：51.5分与部署边界 Sophon-Realtime v2-29B把直接音频理解与并行思考、语音输出结合。本文在原部署指南补核作者51.5分、11个公开数据集和1035题的评测条件，区分核心路径不经ASR与Live网关转写，说明Apache许可及不同版本的硬件边界，保留旧版二十项音频控制测试的日期，不将其冒充v2实测。 Sophon-Realtime 全双工语音 本地AI 语音克隆 12月9日补充：v2的51.5分应怎样读？ 核心不经ASR，为什么网关里仍会有ASR？ Sophon 的全双工，和普通语音助手差在哪？ ",
+          "score": 0.7258595
+        },
+        {
+          "article_id": "rumble-2-flash-small-asr-phone-call-benchmarks",
+          "title": "Rumble-2-Flash: Small ASR, Phone Calls and Batch Speed",
+          "url": "/blog/rumble-2-flash-small-asr-phone-call-benchmarks/",
+          "language": "en",
+          "excerpt": "Rumble-2-Flash: Small ASR, Phone Calls and Batch Speed Review Rumble-2-Flash open ASR weights, phone-call accuracy, H200 batch throughput, distillation, output controls and practical deployment checks for engineers. ASR Reson8 Rumble-2-Flash 语音识别 开源模型 Where are the official artif",
+          "score": 0.5772114
+        },
+        {
+          "article_id": "audio8-asr-01b-on-device-speech-recognition",
+          "title": "Audio8-ASR-0.1B：0.1B 参数，LibriSpeech 2.70 WER，iPhone 本地跑只占 200MB",
+          "url": "/blog/audio8-asr-01b-on-device-speech-recognition/",
+          "language": "zh",
+          "excerpt": "Audio8-ASR-0.1B：0.1B 参数，LibriSpeech 2.70 WER，iPhone 本地跑只占 200MB Audio8-ASR-0.1B 是一个端到端参数量 0.324B、语言模型核心仅 0.1B 的自回归 ASR 模型，LibriSpeech test-clean WER 2.70%，Open ASR Leaderboard 七集平均 WER 7.03%。三条部署路径：Transformers（Python 服务端）、ONNX Runtime（跨平台 HTTP API）、iOS ANE（iPhone 本地，峰值内存约 200MB）",
+          "score": 0.57316965
+        },
+        {
+          "article_id": "qwen3-asr-small-business-bilingual-voice-ai-local-deploy",
+          "title": "Qwen3-ASR：小企业搭建本地双语语音 AI 客服的完整指南",
+          "url": "/blog/qwen3-asr-small-business-bilingual-voice-ai-local-deploy/",
+          "language": "zh",
+          "excerpt": "Qwen3-ASR：小企业搭建本地双语语音 AI 客服的完整指南 Qwen3-ASR 是阿里云开源的多语言语音识别模型（0.6B/1.7B），支持52种语言和22种中国方言。本文评估它是否能帮助小企业搭建本地双语语音 AI 系统，详解硬件要求、成本和完整部署路径。 AI ASR 语音识别 Qwen3 双语 本地部署 AI客服 open-source Qwen3-ASR 是什么 硬件要求：最低能跑起来 成本对比：本地 vs 云 API 本地部署（一次性投入） 云 API（按需付费） 双语语音 AI 的完整架构 快速部署：15分钟跑起来 第一步：安装 第二步",
+          "score": 0.5702145
+        },
+        {
+          "article_id": "conversationalvoice-averalabs-full-duplex-training-data-pipeline",
+          "title": "ConversationalVoice：把真实双人录音变成全双工训练数据的端到端流水线",
+          "url": "/blog/conversationalvoice-averalabs-full-duplex-training-data-pipeline/",
+          "language": "zh",
+          "excerpt": "ConversationalVoice：把真实双人录音变成全双工训练数据的端到端流水线 avera-labs/ConversationalVoice，51 stars，BSL 1.1 许可证（非生产免费，生产环境商用需授权，4年后转 MIT）。AveraLabs 出品，配套 arXiv 2609.08147 论文。一条 9 阶段 Celery 流水线，将真实双人录音自动转成全双工语音模型训练数据，每段对话产出三类数据：分离 / 重建 / 扩写。内部使用 DialogueSidon（说话人分离）、Qwen3-ASR（转写）、Qwen3-TTS（语音合成）。",
+          "score": 0.5667986
+        },
+        {
+          "article_id": "microsoft-vibevoice-tts-asr-longform-speech-ai-community-fork",
+          "title": "微软 VibeVoice：54K stars 前沿语音 AI，官方仓库因深度伪造顾虑下架，社区 fork 接棒",
+          "url": "/blog/microsoft-vibevoice-tts-asr-longform-speech-ai-community-fork/",
+          "language": "zh",
+          "excerpt": "微软 VibeVoice：54K stars 前沿语音 AI，官方仓库因深度伪造顾虑下架，社区 fork 接棒 microsoft/VibeVoice，54K stars，MIT，Python。7.5Hz 连续语音 tokenizer + LLM + 扩散头，单次推理 90 分钟 TTS、60 分钟 ASR，4 路说话人。2025-09 官方因深度伪造顾虑主动下架，社区 fork vibevoice-community/VibeVoice 接棒维护，已加 LoRA 微调和 HF Transformers 集成。工程指导：模型选型、API 服务化、BitN",
+          "score": 0.5646739
+        },
+        {
+          "article_id": "x2streaming-asr-append-only",
+          "title": "X2Streaming-ASR: Append-Only Speech and Latency Limits",
+          "url": "/blog/x2streaming-asr-append-only/",
+          "language": "en",
+          "excerpt": "X2Streaming-ASR: Append-Only Speech and Latency Limits Examine X2Streaming-ASR's append-only speech, adaptive commits, reported latency, CUDA setup and the limits of using stable text in real-time voice agents. X2Streaming-ASR 语音识别 流式ASR 语音Agent 开源模型 X2Streaming-ASR learns when t",
+          "score": 0.56224114
+        },
+        {
+          "article_id": "cohere-transcribe-2-nano-local-asr-timestamps-review",
+          "title": "Cohere Transcribe 2：小模型转录与时间戳实测",
+          "url": "/blog/cohere-transcribe-2-nano-local-asr-timestamps-review/",
+          "language": "zh",
+          "excerpt": "Cohere Transcribe 2：小模型转录与时间戳实测 Cohere发布2B的Transcribe 2与450M的Nano，均以Apache 2.0开放权重，覆盖14种语言。本文核对模型卡与部署入口，尝试中英文转录、自动语言检测及时间戳，区分逐字稿与清理稿、批量吞吐与单次延迟，分析中文字幕、会议记录和隐私部署的选型边界，不把榜单或手机定位当成本机实测。 Cohere 语音识别 本地AI 语音模型 开源 两个模型解决什么问题？ 14种语言，不等于每种场景都有同样表现 时间戳与两种文本，改变的是后续工作流 本地检查：结果与范围 本地接入，从一个文件开",
+          "score": 0.5497841
+        },
+        {
+          "article_id": "phonon-2-parakeet-2bit-qat-mac-asr-test",
+          "title": "Phonon-2 实测：164MB 的 2.1 比特 Parakeet，英文听写够用，中文完全用不了",
+          "url": "/blog/phonon-2-parakeet-2bit-qat-mac-asr-test/",
+          "language": "zh",
+          "excerpt": "Phonon-2 实测：164MB 的 2.1 比特 Parakeet，英文听写够用，中文完全用不了 Phonon-2 是 Fermion Research 把 NVIDIA Parakeet TDT 0.6B v3 量化感知训练到约 2.1 比特（五值）的英文 ASR，下载 164MB，官方自跑 Open ASR 七集平均 WER 5.21%（原版 4.96%）。我们在 16GB M4 Mac mini 上实测：解码约 100 倍实时，53 秒英文朗读归一化后 163 词错 1 个，但峰值内存 3.8GB 起步，中文输出成乱码拼音。 Phonon-2 ",
+          "score": 0.5446702
+        },
+        {
+          "article_id": "glm-asr-nano-2512-whisper-dialect-local-guide",
+          "title": "GLM-ASR-Nano-2512：识别轻声与粤语，先看清评测和部署边界",
+          "url": "/blog/glm-asr-nano-2512-whisper-dialect-local-guide/",
+          "language": "zh",
+          "excerpt": "GLM-ASR-Nano-2512：识别轻声与粤语，先看清评测和部署边界 GLM-ASR-Nano-2512 面向普通话、英语与粤语转写，官方强调低音量鲁棒性。本文核对智谱模型卡、代码、权重元数据和五项基准，解释 1.5B 与 HF 2B 标签、约 4.52GB 权重及 4.10 平均错误率的口径，并用本地样本检查推理链路，区分耳语、降低增益、离线文件与实时字幕的实际需求。 GLM-ASR 语音识别 本地AI 粤语 模型评测 1.5B、2B 和文件体积，究竟分别是什么？ 4.10 的成绩，能说明它全面超过 Whisper 吗？ 低音量、耳语和方言，是同一",
+          "score": 0.54449683
+        }
+      ]
+    }
+  }
+]

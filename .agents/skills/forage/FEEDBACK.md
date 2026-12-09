@@ -1736,3 +1736,13 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 独立分析：词级时间戳不等于说话人分离，10ms分辨率不等于边界误差保证；逐字稿应保留原音频可回查，清理稿是派生结果。H200离线RTFx与H100128并发服务吞吐均不能替代单次Mac/手机交互延迟。
 - 双语Blog `https://blog.mushroom.cv/blog/cohere-transcribe-2-nano-local-asr-timestamps-review/`，部署f60dc1cf，列表/轮播首位、5图片响应、6FAQ；1082旧文章输入与路由保留。FLUX12119音频设备概念封面+3小M图人工查看，SEO/GEO100。M2实际一次获取token40164（223.206.210.108）失败，没有media_id，自动重试暂停，不阻断Blog/KB。
 - 两条语义向量和站内搜索于2026-12-09T02:53:37.056763+00:00回读验证；KB实际ChromaDB读回包含当前Blog链接、语义时间戳与40164失败状态，账本回写原任务。
+
+## 2026-12-09 · Sophon v2补核：复用旧稿，拆开核心音频与兼容网关
+
+- 素材e5650c57-dfd9-4226-9396-fcc391805f31命中Nov22原文和成功M2凭证，沿用slug `sophon-realtime-full-duplex-local-voice-guide`，不是新建文章。新增v2中英核验，保留pubDateNov22，实质更新updatedDateDec9，原4张合格配图字节不变。
+- 固定官方代码804e13a7851ccb4643dbcb8228f61cced44fcb4d；v2听觉DuplexJevv2.0的51.5为作者11公开数据集/1035题/同提示评分自测，当前图比较GPTaudio1.540.9、GPTRealtime2.135.6与前代v1.3听觉50.2；没有Gemini3.8Live，未沿用素材未经核验的同批比较，也不将旧快照48.6拼成进步幅度。
+- 核心音频直接输入不经ASR文字级联，但可选Live网关为协议转写使用Qwen3ASR0.6B、另加约2GB；不能说整个系统完全没有ASR。根/模型卡Apache2仍须保留NOTICE内第三方与MIT Silero说明，声音授权另行处理。
+- 本次只补资料/模型卡/官方图与许可，不下载29B、不做新推理或延迟实测。原20音频控制测试保留Nov22日期；旧Mac功能限制明确历史范围，不套用v2包。8FAQ，SEO100，封面重验通过。
+- Blog部署b3ebbe83，公开新标题/5图片/8FAQ verified；1083总文章路由与1082其他文章输入保留。列表51按旧pubDate、轮播1按本次实质更新，不伪改初发日期。
+- 当前远程查询40164IP223.206.210.108，草稿/已发布状态无法核验。只把旧media_id存archivedMediaId、wechatStatus=recorded；当前mediaId空，旧凭证属Nov22内容，本次v2未同步公众号，无新M2调用/新草稿，避免可能已发布内容重复创建。
+- 新版双语向量和公开搜索于2026-12-09T03:13:58.984886+00:00回读验证；KB实际ChromaDB读回包含当前Blog、语义标记和recorded旧凭证状态，不把Nov22远程成功当成本次远程核验。
