@@ -1,0 +1,16 @@
+# Receipt printer UI: source attribution unresolved
+
+Task 9bb06d7f-3a6a-49c3-b576-ca8d6b75b4da. User describes X @shaigexp payment-widget receipt printing/tear-off/dot-matrix/photo effects. This description is user-provided, not an observed or verified original demo.
+
+## Confirmed discovery
+
+- Designer website https://shaigexp.com/ and X profile https://x.com/shaigexp found. Public Jina profile snapshot contains recent Squint/invite-modal posts, not the requested receipt post.
+- Same-handle GitHub https://github.com/shaigexp has zero public repositories at check time. This alone does not establish identity or prove no project exists under a different account. One public gist is unrelated Fora llms.txt.
+- Local twitter CLI exists, but status returns not_authenticated/no cookies. Public X search and media page redirect to login. Public mirrors: teapawt503, xcancel451, poastDNSunavailable; nitter.net is a shutdown notice, not a search result. Syndication timeline429. No attempt to post/message/follow, no credential changes.
+- Similar independently verified repository https://github.com/aqkprogrammer/receipt-printer (MIT, static HTML/CSS/JS checkout demo), demo https://receipt-printer-tau.vercel.app . NO evidence tying it to @shaigexp.
+- Similar dqnamo component indexed at https://componenthunt.dev/dqnamo/receipt-printer and https://xiry.app/resources/receipt-printer ; attributed there to JP/dqnamo, not Shaig.
+- UI catalogue Danil0v3s/ui-catalogue at37206dff4fe7dead2f636f74d2c4ec12f41b7272 lists two other Shaig designs. Receipt-printer item01M50M3GBWHZ663YNEMB2B9M06 belongs to Shorya, source https://x.com/Shorya_codes/status/1994758183894815171 . FXTwitter returns 'Printer interaction / my best work yet', not a quote or link to Shaig. Therefore also not accepted as the requested original.
+
+## Current state
+
+Original post, matching source repository and author-to-repository link unresolved. A time/original/repost URL clarification was requested asynchronously. No new article, banner, Blog deploy, semantic vector or WeChat draft created. Keep task for continuation on source evidence; do not call this skipped/abandoned or fabricate a successful publication. Raw material already in bot KB; curated research record added to MemPalace. Full fetched website/X/mirror captures remain private in the job directory; do not redistribute them as our article.

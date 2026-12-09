@@ -1757,3 +1757,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 - 复用既有文章、4图、8配置历史样例证据、部署f60dc1cf与KB；当前页面/列表1/轮播2/5图片响应/6FAQ、正文和配图hash、双语向量及站内搜索复核正常。没有重新跑模型、写稿、部署、生成图或upsert索引。
 - 远程查询仍40164IP223.206.210.108；本地无草稿凭证，任务目录发布结果只命中原任务，保留先前M2实际token失败记录、空mediaId与暂停状态，不盲目再次创建。最新状态写入原任务和KB并实际ChromaDB回读。
+
+## 2026-12-09 · Shaig小票机交互：来源归属未解，不将相似仓库冒充原作
+
+- 素材任务9bb06d7f-3a6a-49c3-b576-ca8d6b75b4da要求找X@shaigexp小票机付款交互原帖及其源码。已定位官网/账号，同名GitHub0公开仓库但不能据此证明本人没有其他账号；公开gist为无关Fora说明。
+- 网页精确词、公开X/Jina、Framer作品、GitHub检索/UI目录和镜像均查过；本机Twitter CLI无可用登录，X搜索/媒体页要求登录，镜像503/451/DNS/停服，syndication429。不是文章或微信白名单失败，缺的是原帖到源码的可核实关联。
+- 独立候选aqkprogrammer/receipt-printer有MIT源码与静态演示，但没有Shaig归属证据；dqnamo与Shorya示例也分别有其他作者，不换名冒充。已向用户异步询问时间或原帖/转发链接。
+- 原素材botKB已确认，检索记录MemPalace已写入并实际ChromaDB回读。没有文章/封面/部署/语义向量/公众号草稿，不填虚假slug/URL/media_id；保留任务needs-source-clarification，未标记skipped或放弃，待来源继续。
