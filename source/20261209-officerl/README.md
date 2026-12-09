@@ -15,3 +15,7 @@ Banner is a conceptual generated office workbench (FLUX.2 Klein seed12118), not 
 Reused the original publication and matched images. Fresh remote query still returned40164IP223.206.210.108; prior actual M2 access-token failure retained, no new M2 invocation or draft creation. Public article, list rank2/carousel3, five image responses, current semantic IDs/search and KB fulltext rechecked. No redeploy, rewrite, image generation or semantic upsert.
 
 `verify-integrity.py` remains the initial-deploy preservation check; other article content can legitimately change later. Its historical other-input comparison detects the subsequently authorized Sophonv2 update. For read-only task restorations, use `verify-current.py`, which checks this article's frozen body/images and six live FAQ entries; other-input changes are informational. The original initial-deployment proof remains dated. No unrelated article was reverted.
+
+## Paper-source update 2026-12-09T13:35:48.708201+00:00
+
+Same canonicalarticle updatedwith https://arxiv.org/abs/2612.13448 ; see ../20261209-officerl-paper for12downloadedsourcefiguremanifest, paperTable4verification andnewdeploymentb3dc89eb. No originaltests rerun orimages regenerated. Currentbodyfreeze/newsemanticplan updated; historicalfirstdeploymentproofs remain dated. LatestM2oneattemptfailed40164IP223.206.210.108,nodraft. Currentsemanticversionacceptedbutpropagationpending; previousverifiedstatus belongedtopriorbody.

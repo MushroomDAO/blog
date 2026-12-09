@@ -1779,3 +1779,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 61s对39min是历史3a7c67b8/8样本/单核；34063函数18s是另一32CPU环境。complete+partial均计入反编译，各工具分母不同；当前evidence-status明确unranked，不能宣传为当前发行全面排名。
 - 最终slug zword-rust-mcp-decompiler-ghidra-benchmark-boundaries。FLUX12122封面+3小M图，12121机检通过但人工发现疑似乱码后弃用。SEO100；部署3cfc3fb5/maina7dd964e，标题/list4/carousel1/5图片/6FAQ验证，1084旧输入和路由全保留，总1085。
 - 一次M2调用因token40164IP223.206.210.108失败，未创建草稿，空mediaId并暂停自动重试。KB最终项目笔记实际ChromaDB读回验证；双语2向量upsert已接受但读回待传播，服务端进度10:24UTC早于13:21本次写入，不虚报语义已验证。后续复用Blog/4图只补缺失公众号与索引只读验证。
+
+## 2026-12-09 · OfficeRL论文链接补充：复用原稿
+
+- 新任务1eb176ba-3648-47dd-9eaa-cc703dc2b184的断行链接修正为arxiv.org/abs/2612.13448和baidu-frontier-research/OfficeRL，论文直接链接同仓库，复用officerl-office-editing-verified-rules-dataset-review。agent-reach skill/command不可用，Jina论文成功、GitHub403后官方rawREADME回退；PDF/HTML核读。12原始图(9SVG/3PNG)下载media并校验hash，manifest留在source/20261209-officerl-paper/research。
+- 仓库HEAD仍8dc1e478，README与旧快照相同；只补双语论文链接与Table4a观察：96验证任务上完整性清零19.5%base→1.0%step32；turncap1.0%step16→27.1%step32，明确不同起点及作者报告。原3300/8582测试不重复跑、不声称RL复现；FLUX12118和3小M图原字节复用。
+- 部署b3dc89eb/main2617be0e，新论文段落及URL、标题/list2/carousel1/5图片/6FAQ均线上验证。1085文章路由总数不变，1084其他输入未改。旧body/semantic证据归档再更新当前基线，防后续重试错把旧正文向量当新稿。
+- 一次新M2调用仍token40164IP223.206.210.108，未创建草稿，空mediaId并暂停。两个新版向量及两个旧chunk删除已接受、读回待传播；KB实际ChromaDB读回含当前论文/Blog/失败和pending状态。原任务与新任务目录都回写最新凭证，不另写重复文章。
