@@ -1792,3 +1792,9 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 复用原slug、双语稿、FLUX12122+3小M图、原小样本证据与部署3cfc3fb5。当前标题/list4/carousel2/5图片/6FAQ、正文和4图hash复核，无改稿、重跑CLI/模型测试、生图、部署或索引upsert。OfficeRL后续授权论文更新保持不动，历史全站输入快照不用于回滚其他文章。
 - 原待传播的两个语义向量现已get_by_ids与公开搜索验证，当前semanticStatus=verified；KB更新同一项目笔记并实际ChromaDB读回。
 - 远程查询仍40164IP223.206.210.108，本地与任务表未找到后续成功草稿凭证；保留此前实际M2token失败、不重复M2创建，空mediaId/暂停状态。
+
+## 2026-12-09 · OfficeRL论文任务恢复：语义传播已完成
+
+- 原slug/部署b3dc89eb/论文补充正文/4图/12下载原图全部复用；公开论文链接、中英新增段落、title/list2/carousel1/5图片/6FAQ、正文与图hash复核。无重复抓取、下载、测试、改稿、生图、部署或upsert。
+- 论文新版双语向量和公开搜索现已验证，semanticStatus由pending更新verified；KB同一项目笔记写回并实际ChromaDB读回。
+- 新远程查询仍40164IP223.206.210.108；任务表与本地未见后续成功草稿凭证，保留此前实际M2token失败、空mediaId与暂停状态，不重复创建。原OfficeRL任务和论文任务两个目录均同步当前结果。

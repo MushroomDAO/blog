@@ -11,3 +11,7 @@ Reused FLUX12118 and3LittleMimages byte-identically; original3300tests/8582subte
 ## Verified updated publication
 
 Deploymentb3dc89eb/maina2617be0e; currentpapersections andarxivlink publicverified, list2/carousel1/fiveimages/sixFAQ,1085routesretained and1084otherinputsunchanged. OneM2failed40164IP223.206.210.108,nodraft. Two newvectors/two olddeletionsaccepted; readbackpending, indexprogress2026-12-09T13:21:02.228Z. Same canonicalprojectmemory updated,12mediafilesmanifest retained.
+
+## Read-only restoration 2026-12-09T14:40:10.822574+00:00
+
+Reused updated article/deploymentb3dc89eb, all4articleimages and12downloadedpaperimages. Currentpaperlink/CN/ENsections/title/list2/carousel1/fiveimageURLs/sixFAQ/frozenbody verified. Bothlatestlanguagevectors andpublicsemanticsearch now VERIFIED, no repeatedupsert. No sourcefetch, downloads, tests, imagegeneration, build/deploy orM2creation repeated. Currentremotequery40164IP223.206.210.108; priorM2failure andnodraft retained, retrypaused. KBcanonicalnoteupdated andactualDBreadbackdone.
