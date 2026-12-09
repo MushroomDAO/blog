@@ -7,7 +7,7 @@ wechatTitle: "Sophon：边听边说的部署边界"
 wechatDigest: "核对三条语音路线与Mac限制，用二十项测试看清本地部署条件。"
 pubDate: "2026-11-22"
 updatedDate: "2026-12-09"
-lastPublishedAt: "2026-11-22T15:45:41.301326+00:00"
+lastPublishedAt: "2026-12-09T03:07:04Z"
 category: "Tech-News"
 tags: ["Sophon-Realtime", "全双工语音", "本地AI", "语音克隆"]
 heroImage: "../../assets/images/sophon-realtime-full-duplex-local-voice-guide-banner.jpg"
