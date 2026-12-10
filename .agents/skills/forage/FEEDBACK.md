@@ -1818,3 +1818,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - M4/RustCargo1.98.1编译CLI(no-default-features)，5项真实CLI行为检查符合预期；未跑完整Lean证明、Linux沙箱或性能基准，不把文档正反例当实测。FLUX12123+3张小M原图，双语SEO100。
 - Blog部署e90f1358，list1/carousel1/4图/6FAQ验证，1085旧路由与稿件保留。公众号token已可用；新草稿仅创建一次，远程get核对字段/对应封面/正文规范化等价/3图HTTP200。已群发接口48001仍无权限，保留真实缺口。
 - KB同一项目笔记持久化；语义2向量写入受理、等待读回传播，不重复upsert。
+
+## 2026-12-10 · 白名单修复：公众号失败任务批量补齐
+
+- 明确收到用户“全部失败重试”指令。9条失败任务合并为8篇，Cohere两个素材与OfficeRL两个任务分别复用原slug；仅补公众号，无改稿、生图、测试、部署或索引upsert。
+- HardwareBridge、NovaHarness、Qwen4本地Agent、LittleCity、OfficeRL、Cohere Nano/MLX、小票机、Zword共8份草稿各创建一次，全部远程get验证正文规范化等价、标题/作者/摘要/原文链接/封面/评论设置及3图HTTP200。token失效仅刷新后读回原稿，不重复创建。
+- KB八个原项目笔记实际读回成功；发布账本、M2凭证、原任务目录同步。SQLite9条failed均补偿complete，当前running交bot收尾。小票机待传播向量现已验证；其余成功索引复用。
+- freepublish接口仍48001；53条recorded旧凭证保留，未重建可能已发布内容。详细批次证据source/20261210-wechat-backfill。

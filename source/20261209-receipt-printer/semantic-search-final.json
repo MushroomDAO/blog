@@ -1,1 +1,91 @@
-[]
+[
+  {
+    "slug": "shaigexp-receipt-printer-payment-interaction-analysis",
+    "query": "Shaig receipt printer 小票机 付款 交互设计",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "shaigexp-receipt-printer-payment-interaction-analysis",
+          "title": "Shaig 的小票机付款控件：多一步，为什么更好玩？",
+          "url": "/blog/shaigexp-receipt-printer-payment-interaction-analysis/",
+          "language": "zh",
+          "excerpt": "Shaig 的小票机付款控件：多一步，为什么更好玩？ Shaig 把付款卡片做成了会出纸、可撕下的小票机。我们核验了原帖与视频，分析这段交互的情绪价值、可参考的状态设计，以及真实付款与动画必须分开的工程边界；作者源码尚未找到。 交互设计 前端开发 claude ai编程 拟物设计 Shaig 原帖找到了，源码还没有 多出来的步骤，究竟给了什么？ 如果实现它，应该怎样拆状态？ 撕纸好玩，但不能成为拿到收据的门槛 想看源码，可以从哪里继续？ 常见问题 Shaig 的小票机付款控件在哪里看？ 它的开源仓库和许可证是什么？ 这段演示能证明接入了真实支付吗？",
+          "score": 0.7526811
+        },
+        {
+          "article_id": "newsletter-subscription-system-listmonk-flyio-ses",
+          "title": "两天，一个人，给博客搭完一套邮件订阅系统——月成本不到 2 美元，不用给平台交订阅税，读者数据全在自己手里",
+          "url": "/blog/newsletter-subscription-system-listmonk-flyio-ses/",
+          "language": "zh",
+          "excerpt": "两天，一个人，给博客搭完一套邮件订阅系统——月成本不到 2 美元，不用给平台交订阅税，读者数据全在自己手里 用 listmonk + Fly.io + AWS SES + GitHub Actions，给这个博客（blog.mushroom.cv 本身就跑在这套系统上）搭了一套完全自建、完全开源的邮件订阅系统，真实账单每月一块多美元。中间有一次「以为要套 iframe」的纠结，和好几个只有真跑一遍才会暴露的真实 bug——包括三个不同厂商的 AI 审查模型独立抓出的同一个隐藏 bug。代码全部开源在 GitHub。 newsletter listmonk",
+          "score": 0.5276443
+        },
+        {
+          "article_id": "chift-financial-connector-layer-sme-ai-funding",
+          "title": "Chift 融资 1050 万欧元：中小企业金融 AI 的瓶颈可能是连接器，不是再造一个财务 Agent",
+          "url": "/blog/chift-financial-connector-layer-sme-ai-funding/",
+          "language": "zh",
+          "excerpt": "Chift 融资 1050 万欧元：中小企业金融 AI 的瓶颈可能是连接器，不是再造一个财务 Agent 欧洲金融连接创业公司 Chift 完成 1050 万欧元 A 轮融资，官网自称打通 150+ 连接器，多家媒体报道称覆盖 50,000+ 家企业；但连接系统数（120+ 还是 150+）、覆盖国家数（13 个还是 27 个）说法在不同一手源之间互相打架。更值得记的是：它的 MCP 服务器和 AI 字段映射已经上线，融资真正要建的是「自动配置集成」这一层。 Chift 金融连接器 SME AI Model Context Protocol 开放银行 财",
+          "score": 0.5275474
+        },
+        {
+          "article_id": "video-production-buddy-zhiying-ai-pipeline-guide",
+          "title": "Video Production Buddy / 织影: Staged AI Video Production With Approval Gates at Every Step",
+          "url": "/blog/video-production-buddy-zhiying-ai-pipeline-guide/",
+          "language": "en",
+          "excerpt": "Video Production Buddy / 织影: Staged AI Video Production With Approval Gates at Every Step Video Production Buddy / 织影 (video-production-buddy/video-production-buddy, AGPLv3, Python) is a staged, governed AI video production system. Unlike one-shot generators, it uses YAML pipelin",
+          "score": 0.5174258
+        },
+        {
+          "article_id": "minicpmo-booking-desk-realtime-voice-appointment-agent",
+          "title": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认",
+          "url": "/blog/minicpmo-booking-desk-realtime-voice-appointment-agent/",
+          "language": "zh",
+          "excerpt": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认 AlessandroBonomo28/Minicpm-o-booking-desk，Python，MiniCPM-o 4.5 驱动的实时语音预约台 Demo。三通道架构：音频（VAD+Whisper）+ 视觉（每秒刷新的操作员屏幕帧）+ 控制 token（force_speak/force_listen）。状态机全权控制 DB 写入，模型输出不直接碰数据库；Judge LLM 核查模型口播内容防幻觉确认。实测 4 分 13 秒，2 次预约",
+          "score": 0.5131889
+        },
+        {
+          "article_id": "sphere-sdk-autonomous-agent-economy-infrastructure",
+          "title": "Sphere SDK：给 AI Agent 发身份、钱包和直接结算能力，Agent 经济底层基础设施来了",
+          "url": "/blog/sphere-sdk-autonomous-agent-economy-infrastructure/",
+          "language": "zh",
+          "excerpt": "Sphere SDK：给 AI Agent 发身份、钱包和直接结算能力，Agent 经济底层基础设施来了 unicity-sphere/sphere-sdk 是一套给自主经济 Agent 发密码学身份、Bearer Token 钱包和 P2P 结算能力的 TypeScript SDK。Bearer Token 作为可携带密码学对象在 Agent 间直接流转，只有承诺上链；Nostr 加密通信；v0.8.0 包含 178 个 PR、914 个单元测试全绿。 AI Agent Agent经济 Sphere SDK 区块链 去中心化 TypeScript No",
+          "score": 0.50934803
+        },
+        {
+          "article_id": "higgs-realtime-duplex-open-weights-pricing-engineering",
+          "title": "Higgs Realtime Duplex: Weights, Pricing, and Engineering",
+          "url": "/blog/higgs-realtime-duplex-open-weights-pricing-engineering/",
+          "language": "en",
+          "excerpt": "Higgs Realtime Duplex: Weights, Pricing, and Engineering Investigate Higgs Realtime Duplex weights, API access and pricing, with implementation paths, speech components, Mika, WorldForge, and local code checks. Higgs 全双工 语音Agent Boson AI Mika WorldForge Is this Mu Li’s model? Whi",
+          "score": 0.5065479
+        },
+        {
+          "article_id": "huggingface-speech-to-speech-local-voice-agent-robot-pipeline",
+          "title": "HuggingFace Speech-to-Speech：一行安装本地语音助手，延迟低到像真人，驱动数千台机器人",
+          "url": "/blog/huggingface-speech-to-speech-local-voice-agent-robot-pipeline/",
+          "language": "zh",
+          "excerpt": "HuggingFace Speech-to-Speech：一行安装本地语音助手，延迟低到像真人，驱动数千台机器人 huggingface/speech-to-speech 是一个低延迟、全模块化的本地语音 Agent 流水线（VAD → STT → LLM → TTS），兼容 OpenAI Realtime API。10.6K stars，Apache 2.0，`pip install speech-to-speech` 一行启动。已在数千台 Reachy Mini 机器人的对话后端中跑生产。每个组件均可替换，Apple Silicon 原生支持。 语音",
+          "score": 0.5060875
+        },
+        {
+          "article_id": "huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local",
+          "title": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道",
+          "url": "/blog/huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local/",
+          "language": "zh",
+          "excerpt": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道 huggingface/speech-to-speech，12,080 stars，Apache-2.0，Python。低延迟、完全模块化的语音 Agent 管道：VAD → STT → LLM → TTS，通过 OpenAI Realtime 兼容的 WebSocket API 暴露。每个组件可独立替换，LLM 槽位支持 OpenAI 兼容协议——可以指向云端提供商、HF Inference Providers，或者本地 vLLM/llama.cpp，",
+          "score": 0.5036397
+        },
+        {
+          "article_id": "sellbird-ai-sales-agent-self-hosting-guide",
+          "title": "Sellbird：把销售外联做成可审批的Agent流水线",
+          "url": "/blog/sellbird-ai-sales-agent-self-hosting-guide/",
+          "language": "zh",
+          "excerpt": "Sellbird：把销售外联做成可审批的Agent流水线 Sellbird是原Harvey更名后的开源销售外联平台，串联企业发现、购买信号、联系人核验、邮件起草与回复处理。本文核对AGPL许可、Python与SQLite架构、Claude和Codex运行条件、人工审批与自动模式的差异，并用模拟邮箱测试发件控制，解释自托管不等于离线、订阅不等于零成本，以及工程师应借鉴的边界。 Sellbird AI Agent 销售自动化 自托管 Python 它适合解决什么问题？ 技术上，它怎样把任务串起来？ 为什么不能直接说“订阅内免费、随便跑”？ 默认审批与自动模式",
+          "score": 0.5035512
+        }
+      ]
+    }
+  }
+]
