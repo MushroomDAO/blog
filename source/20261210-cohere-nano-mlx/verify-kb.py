@@ -9,6 +9,6 @@ texts=[x[0] for x in c.execute('select string_value from embedding_metadata wher
 if not texts:
  texts=[x[0] for x in c.execute('select string_value from embedding_fulltext_search where rowid in ('+','.join('?' for _ in ids)+')',ids)]
 s='\n'.join(texts)
-for x in ['a672c2ff33b580749bd81473b4526a1a0b021e9f','8ccbdd35','40164','223.206.210.108','0.03%','cohere-transcribe-2-nano-local-asr-timestamps-review/','2026-12-10T00:20:07.069380+00:00']:assert x in s,x
+for x in ['a672c2ff33b580749bd81473b4526a1a0b021e9f','8ccbdd35','40164','223.206.210.108','0.03%','cohere-transcribe-2-nano-local-asr-timestamps-review/',json.loads((r/'publication-result.json').read_text())['checkedAt']]:assert x in s,x
 x={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rowsRead':len(texts),'sourceFile':p,'modelRevisionFound':True,'deploymentFound':'8ccbdd35','wechatFailureFound':True,'canonicalUrlFound':True,'currentUpdateMarkerFound':True}
 (r/'kb-readback.json').write_text(json.dumps(x,indent=2));print(json.dumps(x))

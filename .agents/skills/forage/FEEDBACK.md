@@ -1805,3 +1805,9 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 模型卡56份输出来自28段音频×2模式；0.03%是相对Transformers输出的字符差异，不是人工真值CER。113倍/0.7GB不扩写为实测一小时32秒或8GB Air办公并行。无性能基准复现。
 - 部署8ccbdd35，线上原链接、list1/carousel1、4图与6FAQ验证；1085路由保留、1084其他稿件输入未改。KB同一项目笔记实际ChromaDB读回。
 - 新中英文语义向量受理、旧2向量删除；get_by_ids暂未返回新向量，索引水位仍2026-12-09T13:32:50.924Z，记传播待验证，不反复upsert。M2本次最终稿实际尝试一次，40164出口223.206.210.108，未创建草稿/空mediaId/自动重试暂停。原Cohere任务与本次MLX任务目录同步结果。
+
+## 2026-12-10 · Cohere MLX恢复：索引传播已验证
+
+- 原稿、slug、部署8ccbdd35、4图和6项MLX功能检查证据复用；线上title/list1/carousel1、图片、正文与图hash、6FAQ复核通过，无重复写作、测试、生图、部署或upsert。
+- 两个新版语义向量已get_by_ids读回，公开搜索命中原文章，semanticStatus更新verified。KB同一项目笔记同步并实际读回。
+- 新公众号查询仍40164IP223.206.210.108；任务表与本地无成功草稿凭证，保留此前实际M2失败与暂停，不重复创建。原Cohere与MLX两个任务目录同步当前结果。

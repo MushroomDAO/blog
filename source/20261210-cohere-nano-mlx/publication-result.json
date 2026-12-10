@@ -4,10 +4,10 @@
   "mediaId": "",
   "archivedMediaId": "",
   "wechatStatus": "failed",
-  "wechatError": "40164：本次MLX更新后实际M2获取access_token失败，出口IP 223.206.210.108 不在公众号白名单，未创建草稿；自动重试暂停。",
+  "wechatError": "40164：本次远程查询确认出口IP 223.206.210.108 仍不在公众号白名单；此前实际M2获取access_token失败，未创建草稿，自动重试保持暂停。",
   "kbStatus": "verified",
-  "semanticStatus": "propagation-pending",
-  "checkedAt": "2026-12-10T00:20:07.069380+00:00",
+  "semanticStatus": "verified",
+  "checkedAt": "2026-12-10T01:22:57.186102+00:00",
   "banner": "../../assets/images/cohere-transcribe-2-nano-local-asr-timestamps-review-banner.jpg",
   "deployment": "8ccbdd35",
   "automaticWechatRetryPaused": true,
@@ -15,5 +15,5 @@
   "articleUpdatedForMLX": true,
   "newMLXFunctionalCases": 6,
   "oldPyTorchTestsRerun": false,
-  "semanticError": "Vectorize accepted new vectors but get_by_ids has not returned them; processedUpToDatetime remains 2026-12-09T13:32:50.924Z, older than the Dec10 update."
+  "noNewM2Invocation": true
 }
