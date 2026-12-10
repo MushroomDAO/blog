@@ -1,19 +1,90 @@
 ---
-title: "Cohere Transcribe 2：小模型转录与时间戳实测"
-titleEn: "Cohere Transcribe 2 Nano: Local ASR and Timestamp Checks"
-description: "Cohere发布2B的Transcribe 2与450M的Nano，均以Apache 2.0开放权重，覆盖14种语言。本文核对模型卡与部署入口，尝试中英文转录、自动语言检测及时间戳，区分逐字稿与清理稿、批量吞吐与单次延迟，分析中文字幕、会议记录和隐私部署的选型边界，不把榜单或手机定位当成本机实测。"
-descriptionEn: "Cohere Transcribe 2 and Nano add word timestamps and clean transcripts. We test Nano locally and explain language coverage, throughput claims and limits."
-wechatTitle: "Transcribe 2 Nano：本地转录与时间戳"
-wechatDigest: "核对14语言与Apache许可，尝试Nano本地转录，分清时间戳、自动语言检测和部署边界。"
+title: "Cohere Transcribe 2：MLX量化与时间戳实测"
+titleEn: "Cohere Transcribe 2 Nano: MLX 8-bit and Timestamps"
+description: "Cohere Transcribe 2 Nano的MLX 8-bit社区包约0.56GB。本文核对113倍实时、0.7GB内存与0.03%字符差异的统计口径，在Apple M4上完成中英文六种配置功能检查，给出固定版本接入方式，并区分量化一致性、真实识别质量和8GB Mac部署边界。"
+descriptionEn: "Test Cohere Nano MLX 8-bit on Apple M4: six timestamp checks, pinned setup, and what the 113x speed, 0.7 GB memory and 0.03% agreement claims actually mean."
+wechatTitle: "Nano MLX实测：0.03%到底是什么"
+wechatDigest: "中英文六种配置检查通过；拆解113倍实时、0.7GB内存与0.03%字符差异，分清一致性和准确率。"
 pubDate: "2026-12-09"
-updatedDate: "2026-12-09"
+updatedDate: "2026-12-10"
 category: "Tech-News"
-tags: ["Cohere", "语音识别", "本地AI", "语音模型", "开源"]
+tags: ["Cohere", "语音识别", "本地AI", "语音模型", "开源", "MLX"]
 heroImage: "../../assets/images/cohere-transcribe-2-nano-local-asr-timestamps-review-banner.jpg"
 lastPublishedAt: "2026-12-09T02:50:45Z"
 ---
 
-> **一句话结论**：Transcribe 2把词级时间戳、自动语言检测和两种转录模式放进同一套开放权重模型；450M的Nano值得作为本地转录候选，但实际中文表现、字幕断句和交互延迟需要各自验收。
+> **一句话结论**：Nano的MLX 8-bit社区包降低了Mac本地转录门槛，中英文六种配置功能检查通过；但0.03%是相对参考实现的字符差异，113倍实时与0.7GB内存也不能直接当作8GB Air的一小时录音实测。
+
+## 12月10日更新：MLX 8-bit把本地部署门槛降到了哪里？
+
+这次新增的不是Cohere官方重新发布的Nano，而是`mlx-community/cohere-transcribe-2.0-nano-8bit`社区转换包，适配Apple Silicon上的MLX。模型卡标注Apache 2.0，基于原来的450M Nano；运行库mlx-audio采用MIT许可，两者需要分别保留许可证。
+
+模型卡：https://huggingface.co/mlx-community/cohere-transcribe-2.0-nano-8bit
+
+本文固定权重提交`a672c2ff33b580749bd81473b4526a1a0b021e9f`。量化采用8-bit affine、group size 64；两个词级时间戳输出头仍保留float32。因此，“8-bit模型”不意味着每个张量都被压成8位。
+
+| 模型卡数字 | 可以怎样理解 | 不能直接推出什么 |
+| --- | --- | --- |
+| 约0.56 GB文件 | 下载和存储负担较低 | 整套Python环境也只有0.56 GB |
+| 峰值内存约0.7 GB | 社区报告的运行资源指标 | 进程RSS、系统总内存以及8GB Air办公并行均已验收 |
+| M4 Pro、启用词级时间戳、113倍实时 | 特定机器上的转录速度报告 | 任何Mac或任意一小时录音都能32秒完成 |
+| 54/56文本完全一致 | 与参考实现的输出一致性较好 | 对真实录音的识别准确率达到99.97% |
+
+模型卡没有完整交代上述速度测试的音频长度、冷启动范围和内存计量口径。`3600÷113≈31.9秒`只是按该倍率线性换算，不是本文跑过一小时录音后的结果。8GB Mac值得尝试，但能否边开办公软件边后台转写，要连同应用内存、交换空间与并发任务一起验证。
+
+### 0.03%不是对人工标注的识别错误率
+
+这组比较用的是28段FLEURS音频，每种语言两段，各跑clean和verbatim两种文本模式，形成56份输出；不是56段独立录音。
+
+8-bit MLX与Transformers参考输出有54/56份完全一致，模型卡报告的平均字符差异率为0.03%。未量化BF16 MLX与Transformers的比较也有54/56份一致；直接比较8-bit与BF16 MLX，同样是54/56份一致。这几组对照不应混为同一个实验。
+
+关键在于参考对象：它衡量的是转换前后实现的输出差异，不是对人工转录的WER／CER。假如原模型把一个人名听错，两种实现都写错也会被计为“一致”。词时间差也只针对词语匹配的部分统计，不能当作所有边界对人工标注的误差。
+
+这仍然是有用的转换质量证据。我的判断是：它降低了“换后端会不会改输出”的担忧，却没有消除“自己的会议录音能否准确识别”的问题。部署前应该分别验收实现一致性、真实识别质量、字幕时间轴与资源占用。
+
+### Mac接入：固定版本，先跑一个文件
+
+本次在独立Python环境安装mlx-audio源码提交`c69a7fcefa35b98f1fe891edddfc124e02afeb91`，没有替换日常环境。安装和模型下载需要联网；准备齐本地文件后，可以对本地音频推理。
+
+```bash
+python3.12 -m venv .venv-asr
+source .venv-asr/bin/activate
+python -m pip install --upgrade pip
+python -m pip install 'mlx-audio[stt] @ git+https://github.com/Blaizzy/mlx-audio.git@c69a7fcefa35b98f1fe891edddfc124e02afeb91'
+```
+
+```python
+from huggingface_hub import snapshot_download
+from mlx_audio.stt import load
+
+path = snapshot_download(
+    "mlx-community/cohere-transcribe-2.0-nano-8bit",
+    revision="a672c2ff33b580749bd81473b4526a1a0b021e9f",
+)
+model = load(path)
+result = model.generate(
+    "audio.wav", language="zh", transcript_mode="verbatim",
+    word_timestamps=True,
+)
+print(result.text)
+for segment in result.segments:
+    for word in segment.get("words", []):
+        print(word["start"], word["end"], word["word"])
+```
+
+MLX接口用`language="auto"`选择自动语言，不能照搬Transformers的`None`配置而不核对接口。超过35秒的音频会按较安静的位置切块，并把词时间戳映射回整段音频；分块文件处理不等于流式麦克风服务。该实现采用贪心、自回归解码，模型卡明确列出尚无批处理、beam search和独立强制对齐入口，不能因为上游具备某个接口就默认转换包也具备。
+
+MLX实现：https://github.com/Blaizzy/mlx-audio/tree/c69a7fcefa35b98f1fe891edddfc124e02afeb91/mlx_audio/stt/models/cohere_asr_v2
+
+### 本次MLX功能检查：两段音频、六种配置
+
+12月10日，在Apple M4上用MLX 0.32.5、mlx-audio 0.6.10运行同一组英语10.02秒、中文25.02秒FLEURS音频。每段测试显式语言的verbatim和clean，以及自动语言的clean，共6种配置，全部启用词级时间戳。6份输出均非空，时间戳起止及顺序检查通过。
+
+英语三份输出一致；中文仍把参考人名写成`Mala Ballasbah-Lamanian`，自动语言与显式语言还出现“29岁”和“二十九岁”的格式差异。此前12月9日的PyTorch检查保留在下文，属于不同后端的历史功能证据，未把其float32结果冒充BF16对照。
+
+本次没有运行完整28段对照、人工WER／CER评分、一小时录音、8GB Air办公并行或113倍实时复现。机器同时有其他负载；这里仅报告功能检查，不给速度排名，也不把MLX分配器计数当作整机峰值内存。
+
+新增复核脚本、版本与原始输出：https://github.com/MushroomDAO/blog/tree/main/source/20261210-cohere-nano-mlx
 
 ## 两个模型解决什么问题？
 
@@ -58,7 +129,7 @@ https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
 
 自动语言检测也有接口区别：官方HTTP接口使用`language=auto`，Transformers处理器示例使用`language=None`。模型卡建议，对不足4秒且已知语言的短音频，显式指定语言。自动模式不会额外返回一个可直接当作检测报告的语言标签。
 
-## 本地检查：结果与范围
+## 12月9日PyTorch检查：结果与范围
 
 本次实际下载Nano权重，在Apple M4、Python 3.12.15、Torch／torchaudio 2.11.0和Transformers 5.28.0.dev0中运行。Transformers固定提交为`a1cb35ed6e4f49ff107f37a796857be3d49a94cc`。识别设为MPS、float32，允许不支持的MPS操作回退CPU；因此也不宣称这是纯GPU路径的速度测试。
 
@@ -135,7 +206,55 @@ Apache 2.0降低了自行集成的许可门槛；分发时仍须遵循许可证�
 
 <!--EN-->
 
-> **TL;DR**: Cohere Transcribe 2 and its 450M Nano sibling combine transcription, timing and transcript modes. Nano is worth testing locally, while language quality, subtitle formatting and interaction latency need separate acceptance checks.
+> **TL;DR**: The community Nano MLX 8-bit package passed six local transcription and timing checks on an M4. Its reported 0.03% character difference measures agreement with a reference implementation, while 113× speed and 0.7 GB memory do not establish one-hour or 8 GB Air results.
+
+## December 10 update: the community MLX 8-bit package
+
+`mlx-community/cohere-transcribe-2.0-nano-8bit` is a community conversion of the existing 450M Nano for Apple Silicon, rather than a separate official Cohere release. The weights use Apache 2.0; mlx-audio uses MIT. Keep their license notices separately.
+
+Card: https://huggingface.co/mlx-community/cohere-transcribe-2.0-nano-8bit
+
+We pinned weights at `a672c2ff33b580749bd81473b4526a1a0b021e9f`. Quantization is 8-bit affine with group size 64, while the two word-timing heads remain float32. “8-bit” does not describe every tensor.
+
+The card reports about 0.56 GB of model files, 0.7 GB peak memory and 113× real time on an M4 Pro with word timestamps enabled. It does not fully specify workload duration, cold-start scope or the memory measurement method. These figures do not establish complete environment size, process RSS, or comfortable office-app concurrency on an 8 GB Air. Dividing 3,600 by 113 gives approximately 31.9 seconds; that is an extrapolation, not our measured transcription time for a one-hour recording.
+
+### The 0.03% figure measures implementation agreement
+
+The comparison uses 28 FLEURS clips, two per language, each decoded in clean and verbatim modes: 56 outputs, not 56 independent recordings. Quantized MLX matches 54/56 Transformers reference transcripts exactly, with a reported mean character difference of 0.03%. Unconverted BF16 MLX also matches 54/56 reference transcripts. A separate direct 8-bit-versus-BF16 MLX comparison likewise reports 54/56 matches; these are distinct comparisons.
+
+The reference is another implementation's output, not human ground truth. Two implementations can reproduce the same wrong name and still agree perfectly. Timing differences are calculated where words match, not against human-labeled boundaries for every word. This supports conversion fidelity, but does not establish a 0.03% recognition error rate on real meetings. Evaluate transcription quality, timing, implementation agreement and memory separately.
+
+### Reproducible Mac setup
+
+We installed mlx-audio revision `c69a7fcefa35b98f1fe891edddfc124e02afeb91` in a separate Python environment. The Chinese section provides the pinned installation and model download commands; download dependencies and weights before expecting local-file inference to work offline. The core call is:
+
+```python
+from mlx_audio.stt import load
+
+model = load("/path/to/pinned-local-model")
+result = model.generate(
+    "audio.wav", language="en", transcript_mode="verbatim",
+    word_timestamps=True,
+)
+print(result.text)
+for segment in result.segments:
+    for word in segment.get("words", []):
+        print(word["start"], word["end"], word["word"])
+```
+
+For MLX, automatic language selection uses `language="auto"`. Quiet-boundary splitting above 35 seconds maps word times back to the original file; this is not a streaming microphone service. The card lists greedy sequential decoding and no batching, beam search or standalone forced-alignment API. Do not assume all upstream interfaces exist in the conversion.
+
+Pinned implementation: https://github.com/Blaizzy/mlx-audio/tree/c69a7fcefa35b98f1fe891edddfc124e02afeb91/mlx_audio/stt/models/cohere_asr_v2
+
+### Our MLX functional check
+
+On December 10, an Apple M4 with MLX 0.32.5 and mlx-audio 0.6.10 processed the same English 10.02-second and Mandarin 25.02-second clips. Each ran explicit-language verbatim, explicit-language clean and automatic-language clean, all with word timestamps: six configurations. All produced nonempty text and passed timestamp ordering and bounds checks.
+
+The three English outputs matched one another. Mandarin still rendered the reference name as `Mala Ballasbah-Lamanian`, while automatic versus explicit language produced number-format differences. The December 9 PyTorch checks below remain dated historical evidence; their float32 outputs are not presented as a BF16 comparison.
+
+We did not reproduce the full 28-clip comparison, human-scored WER/CER, a one-hour recording, 8 GB Air multitasking or 113× real time. Other workloads were active. This is a functional check, without a speed ranking; MLX allocator counters are not whole-system peak memory.
+
+Scripts, versions and raw outputs: https://github.com/MushroomDAO/blog/tree/main/source/20261210-cohere-nano-mlx
 
 ## What was released?
 
@@ -167,7 +286,7 @@ Verbatim mode preserves disfluencies, while clean mode aims to remove them. Clea
 
 For automatic language selection, the HTTP API uses `language=auto`; the Transformers example uses `None`. The card recommends specifying a known language for clips shorter than four seconds. Automatic mode does not add a language label to its output.
 
-## Our local check
+## December 9 PyTorch check
 
 We ran Nano on an Apple M4 with Python 3.12.15, paired Torch/torchaudio 2.11.0 and Transformers 5.28.0.dev0 at revision `a1cb35ed6e4f49ff107f37a796857be3d49a94cc`. Recognition used float32 MPS with CPU fallback enabled, not a claimed pure-GPU speed benchmark.
 
