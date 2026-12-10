@@ -1798,3 +1798,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 原slug/部署b3dc89eb/论文补充正文/4图/12下载原图全部复用；公开论文链接、中英新增段落、title/list2/carousel1/5图片/6FAQ、正文与图hash复核。无重复抓取、下载、测试、改稿、生图、部署或upsert。
 - 论文新版双语向量和公开搜索现已验证，semanticStatus由pending更新verified；KB同一项目笔记写回并实际ChromaDB读回。
 - 新远程查询仍40164IP223.206.210.108；任务表与本地未见后续成功草稿凭证，保留此前实际M2token失败、空mediaId与暂停状态，不重复创建。原OfficeRL任务和论文任务两个目录均同步当前结果。
+
+## 2026-12-10 · Cohere Nano MLX补充：一致性不等于识别准确率
+
+- 原Cohere文章更新，复用slug、pubDate、匹配封面与3张小M图，未新建重复路由。社区8bit转换包固定a672c2f，mlx-audio固定c69a7fc；M4完成2段中英文×3配置的6项功能检查，词时间戳顺序与范围通过，中文专名仍误识别。原PyTorch8项证据保留为12月9日历史结果，无重跑、无BF16等价宣称。
+- 模型卡56份输出来自28段音频×2模式；0.03%是相对Transformers输出的字符差异，不是人工真值CER。113倍/0.7GB不扩写为实测一小时32秒或8GB Air办公并行。无性能基准复现。
+- 部署8ccbdd35，线上原链接、list1/carousel1、4图与6FAQ验证；1085路由保留、1084其他稿件输入未改。KB同一项目笔记实际ChromaDB读回。
+- 新中英文语义向量受理、旧2向量删除；get_by_ids暂未返回新向量，索引水位仍2026-12-09T13:32:50.924Z，记传播待验证，不反复upsert。M2本次最终稿实际尝试一次，40164出口223.206.210.108，未创建草稿/空mediaId/自动重试暂停。原Cohere任务与本次MLX任务目录同步结果。
