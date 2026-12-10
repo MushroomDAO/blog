@@ -10,6 +10,7 @@ updatedDate: "2026-12-10"
 category: "Tech-News"
 tags: ["Rust", "Lean", "形式化验证", "开源", "AI编程"]
 heroImage: "../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-banner.jpg"
+lastPublishedAt: "2026-12-10T07:15:44Z"
 ---
 
 > **一句话结论**：Google Anneal把Rust程序、行为规格和Lean 4证明连成可检查的证据链；它值得工程团队试验，但当前alpha的范围、假设和可信计算基必须随收据一起审阅，不能把一次通过扩写成整个项目安全。
