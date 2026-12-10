@@ -1,0 +1,771 @@
+Reading additional input from stdin...
+2026-12-10T07:12:57.671352Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:12:57.671391Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:12:57.671396Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:12:57.671400Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a25ecc-4d28-7e30-835f-f7e8fae5db32
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/anneal-rust-lean4-formal-verification-alpha-guide.md and generate exactly three separate 16:9 pure-white hand-drawn body illustrations using image generation. Read skill references for current Little M red cap white spots/cream stem/black outlines character. Anchors: 1 program/specification/proof must fit same object, 2 scoped receipt cannot certify entire machine, 3 independent specification review and counterexample prevent self-grading. Minimal text, no headings, original metaphors. Do not edit article, git, or banner. Copy generated PNGs in this same turn to src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png through -03.png. Compress each under 90KB using magick colors64/resize if needed. Report paths. No publishing or other mutations.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use `mycelium-mushroom-illustrations` for the three article anchors, then check each PNG’s composition, 16:9 dimensions, and file size.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat src/content/blog/anneal-rust-lean4-formal-verification-alpha-guide.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+ succeeded in 0ms:
+---
+title: "Google Anneal：Rust形式化验证与收据边界"
+titleEn: "Google Anneal: Rust Proofs, Lean 4 and Verification Receipts"
+description: "Google开源的Anneal用Lean 4核对Rust程序、规格与证明，并输出带范围和假设的验证收据。本文解析MIR捕获、可信计算基与alpha支持边界，在Mac上编译CLI并检查脚手架和拒绝路径，给出Linux尝试流程，说明为何工具通过不等于任意unsafe代码已获生产安全保证。"
+descriptionEn: "Explore Google Anneal's Rust and Lean 4 workflow, verification receipts and alpha limits, with five Mac CLI checks and a scoped Linux proof setup guide."
+wechatTitle: "Google Anneal：Rust证明能保证什么"
+wechatDigest: "核对程序、规格与证明，解读验证收据；Mac五项CLI检查通过，完整证明与生产保证仍需区分。"
+pubDate: "2026-12-10"
+updatedDate: "2026-12-10"
+category: "Tech-News"
+tags: ["Rust", "Lean", "形式化验证", "开源", "AI编程"]
+heroImage: "../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-banner.jpg"
+---
+
+> **一句话结论**：Google Anneal把Rust程序、行为规格和Lean 4证明连成可检查的证据链；它值得工程团队试验，但当前alpha的范围、假设和可信计算基必须随收据一起审阅，不能把一次通过扩写成整个项目安全。
+
+## Anneal验证的究竟是什么？
+
+在Google官方组织下，Anneal把Rust形式化验证做成了`cargo anneal`工作流。它要求提供三样东西：程序、对预期行为的规格，以及程序符合规格的证明。输出不是一个脱离上下文的绿勾，而是记录验证范围、编译配置和假设的收据。
+
+官方仓库：https://github.com/google/anneal
+
+本文核对日期为2026年12月10日，固定源码提交`7acf5be056d4de20515abd4a33f3eaa4a890d057`。项目采用`BSD-2-Clause OR Apache-2.0 OR MIT`三选一许可；内置第三方组件保留各自许可，不能把整个目录都笼统称作单一Apache许可。
+
+Rust的类型和借用检查处理了一大类内存安全问题，但编译成功不等于业务逻辑符合要求。比如“返回金额不超过余额”涉及功能契约；`unsafe`接口还要求调用者满足类型签名表达不了的条件。这些是形式化规格试图补充的部分。
+
+测试运行一些输入，证明则试图覆盖定理所描述范围内的全部合法输入。区别在于量词，不在于“证明比测试更高级”这种口号。若规格忘了重要约束，工具可以证明一个与需求不相干的结论；若前提不可满足，漂亮的结论也可能没有实际意义。
+
+![小M把程序零件、规格量规和证明线索放到一起检查，三个输入必须对应同一个对象](../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png)
+
+## 为什么用了Lean，仍然需要审计？
+
+Anneal在编译器中间表示MIR上建立验证。捕获层连接固定版本的`rustc`，把程序和相关编译信息带入Lean数据；规格与证明模块进入审查和检查流程，最终产生收据。
+
+Lean内核负责检查证明项是否证明了所陈述的定理。它并不自动保证定理描述了实际编译的程序，也不替人判断规格是否符合产品需求。因此，Anneal的可信计算基可以分成四块来看：
+
+| 环节 | 需要信任或核对什么 |
+| --- | --- |
+| 编译器到MIR的捕获 | 程序、目标布局和编译选项被如实记录 |
+| 规格与边界审计 | 不受信任证明代码不能偷换待证命题或绕过检查 |
+| 调度与收据完整性 | 范围、输入摘要、工具与放宽条件被一致绑定 |
+| Rust MIR语义模型 | 模型中的执行含义与真实Rust行为足够一致 |
+
+官方把寻找证明与检查证明分开，也针对` sorry`占位证明、自定义公理、编译覆盖等绕过方式设置边界检查。但“有这些防线”不等于它们已经完成独立审计。
+
+可信性说明：https://github.com/google/anneal/blob/7acf5be056d4de20515abd4a33f3eaa4a890d057/docs/how-anneal-earns-trust.md
+
+我认为最有价值的设计，是把自动化证明过程从必须全盘信任的范围中拿开，同时把仍需人看的规格和审计日志摆到桌面上。AI可以协助写证明，却不该同时悄悄决定“什么算正确”。
+
+## 当前alpha能做什么，不能许诺什么？
+
+官方alpha指南自述为Stage 0、`0.2.0-alpha`阶段；此次源码中`cargo-anneal`包版本仍标为`0.0.0-dev`，不是稳定版安装承诺。指南明确写出可信计算基尚未完成独立审计。
+
+默认Profile v1面向`x86_64-unknown-linux-gnu`上的小型、无指针标量子集，支持选定函数／单态化单元，以及符合依赖等限制的单个crate。不能据此推导任意依赖树、异步服务或真实系统中的所有`unsafe`都已覆盖。
+
+实验性Profile v2扩展到借用切片、数组和原始指针等方向，但其支持与拒绝条件复杂，指针别名模型及语义对应证明的保障也不能与默认标量profile画等号。选型时应按固定提交的支持表逐项核对，而非只看README里的长期目标。
+
+Linux上，Lean elaboration等阶段默认使用系统沙箱。Rust编译过程仍在这个Lean沙箱之外执行；`build.rs`和过程宏的运行环境也不能忽略。关闭隔离或接受其他放宽选项，会改变收据的保证条件，不应成为自动化遇到失败后的默认“修复”。
+
+Alpha指南：https://github.com/google/anneal/blob/7acf5be056d4de20515abd4a33f3eaa4a890d057/docs/alpha.md
+
+## 本地检查：Mac能构建CLI，不等于跑完证明
+
+这次在Apple M4／macOS上，用Rust与Cargo 1.98.1编译固定提交的CLI：
+
+```bash
+cargo build --locked -p cargo-anneal --no-default-features
+```
+
+五项行为检查按预期完成：技能列表能打印；`init --standalone`生成`lib.rs`、`Spec.lean`、`Proof.lean`和`request.json`；第二次初始化同一目录被拒绝且原文件摘要不变；缺字段的假收据被`inspect`拒绝；未配置固定工具的验证请求被拒绝。
+
+最后一项明确返回缺少`--capture`、`--sysroot`和`--lean`。这是关闭`setup`功能后必须提供的工具参数，不是证明失败，更不是我们已经检验了Linux沙箱。本文没有安装完整固定工具链、执行Lean证明或运行性能基准。
+
+脚本和原始输出：https://github.com/MushroomDAO/blog/tree/main/source/20261210-anneal
+
+这组检查只证明本机CLI的构建、脚手架和若干拒绝路径可运行。它不会让一个Mac上的CLI成功启动，变成“任意Mac项目已经形式化验证”。
+
+## 在Linux上，从最小正反例开始
+
+若要进一步试验，先使用符合官方要求的x86-64 Linux环境，并固定源码提交。以下为官方流程改写的运行步骤，本文未执行完整证明：
+
+```bash
+git clone https://github.com/google/anneal.git
+cd anneal
+git checkout 7acf5be056d4de20515abd4a33f3eaa4a890d057
+mkdir -p target
+nix build .#omnibus-archive --max-jobs 1 --cores 2 \
+  --out-link target/omnibus-link
+export XDG_CACHE_HOME="$(mktemp -d)"
+cargo run --locked -p cargo-anneal -- setup \
+  --local-archive target/omnibus-link
+cargo run --locked -p cargo-anneal -- verify \
+  --request trusted/cargo-anneal/assets/scalar/request.json \
+  --receipt-out /tmp/anneal-scalar-receipt.json
+```
+
+保留同一个安装缓存供setup与verify使用。示例只验证`zero()`返回零，范围是选定单元；不应把生成的`[SCOPED]`当成整个crate的`[OK]`。
+
+接着复制示例目录，在保留规格和证明的情况下，把函数改成返回一，再运行验证。官方预期这时失败。正反例成对验收，才能确认流程确实约束着目标行为；这项反例验证也是接入自己项目之前值得做的检查，本文没有把文档预期写成本地实测。
+
+对真实函数，先独立写下输入前提、输出关系、允许的panic／错误路径、溢出行为与验证范围，再让代理协助翻译规格或构造证明。需求评审与证明生成分开，能减少“实现和测试一起犯同一个错”的风险。
+
+![小M把验证收据展开，对照一个小零件与整套机器的边界，局部通过不能替整机背书](../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png)
+
+## 收据应如何进入代码审查？
+
+收据不仅要存起来，还要随改动比较。至少核对目标函数或crate范围、编译配置、输入摘要、规格模块、假设与放宽选项，以及是否带有taint或规格警告。CI不能只根据进程退出码，把所有输出都归成同一种成功。
+
+`cargo anneal inspect`可离线检查Receipt Schema v3的一致性，并支持收据比较和保留工件的摘要检查。它不会对来自陌生人的收据做密码学身份认证，所以“能解析”也不等于“可信来源已经确认”。当前alpha还涉及需显式接受的不稳定语义特性；不要为了让门禁全绿而无条件接受全部放宽项。
+
+我的建议是从一个边界清楚、与业务损失直接相关的小函数开始：先明确什么没有证明，再记录证明了什么。把收据和输入版本一起保留，将范围缩水、假设增加和隔离放宽列为人工评审事项。暂时不应让Anneal的alpha结果独自承担生产发布门禁；常规测试、模糊测试与代码审查仍有各自的作用。
+
+![小M让实现和规格走两条独立检查路径，再用反例对照，防止自己出题自己判满分](../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png)
+
+## 常见问题
+
+### Anneal能自动证明任意Rust项目安全吗？
+
+不能。它需要规格和证明，当前alpha只支持受限范围，并依赖工具链、语义模型、审计边界和明确假设。
+
+### 在Mac上编译成功，是否代表完整验证可用？
+
+不代表。本文仅完成CLI和拒绝路径检查，官方默认验证流程以x86-64 Linux及固定工具链为基准。
+
+### Lean接受证明后，还需要人审什么？
+
+仍需审查规格是否表达真实需求、验证范围与编译配置，以及可信计算基日志和收据中的假设、警告及放宽条件。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Google Anneal connects Rust programs, specifications and Lean 4 proofs through inspectable verification receipts. Its alpha scope, assumptions and trusted components matter as much as a successful result; a scoped proof is not a whole-project safety guarantee.
+
+## What Anneal adds to Rust
+
+Anneal lives in Google's official GitHub organization. Its workflow takes a program, a specification of intended behavior and a proof that the program satisfies that specification. The receipt records what was checked and under which conditions.
+
+Repository: https://github.com/google/anneal
+
+We reviewed revision `7acf5be056d4de20515abd4a33f3eaa4a890d057` on December 10, 2026. The project offers a choice of BSD-2-Clause, Apache-2.0 or MIT; bundled third-party components retain their own licenses.
+
+Rust's type and borrow checks address many memory-safety problems, but successful compilation does not establish a business contract such as a correct balance calculation. Unsafe interfaces can impose requirements not expressed by their types. Formal specifications make such requirements explicit.
+
+Tests exercise particular inputs. A proof aims to cover all valid inputs in its stated domain. That domain is crucial: a weak or unsatisfiable specification can make a result irrelevant to the actual requirement.
+
+![Little M fits program parts, a specification gauge and proof evidence to the same object](../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png)
+
+## Lean checks a theorem, not product intent
+
+Anneal captures MIR from a pinned Rust compiler, records compilation context, and checks specifications and proofs through Lean. A kernel-accepted proof establishes the stated theorem; it does not by itself establish that the theorem describes the shipped program or the user's actual requirement.
+
+Its trust chain includes compiler-to-MIR capture, boundary/specification auditing, orchestration and receipt integrity, and the mechanized MIR semantics. Controls against proof placeholders, custom axioms and other escape routes help protect this boundary; they are not equivalent to a completed independent audit.
+
+Trust design: https://github.com/google/anneal/blob/7acf5be056d4de20515abd4a33f3eaa4a890d057/docs/how-anneal-earns-trust.md
+
+The useful architectural move is separating proof search from proof checking. An AI can help find a proof without being allowed to silently redefine the theorem. Human review of the specification and audit surface remains necessary.
+
+## Alpha boundaries
+
+The guide describes Stage 0 and `0.2.0-alpha`; the checked source package identifies itself as `0.0.0-dev`. Treat it as rapidly changing source, not a stable-release promise. The trusted computing base has not completed an independent audit.
+
+Default Profile v1 covers a restricted pointer-free scalar subset on `x86_64-unknown-linux-gnu`, with selected-unit or constrained single-crate scope. Experimental Profile v2 expands toward slices, arrays and pointers, but its aliasing and semantic-correspondence assurances are not interchangeable with the default scalar profile. Check the pinned support/refusal table for each target construct.
+
+Linux containment protects Lean elaboration and related phases. Rust compilation, including relevant build-script or procedural-macro execution, remains outside that Lean sandbox. Relaxing containment changes the assurance conditions and should not be an agent's routine workaround for failure.
+
+Guide: https://github.com/google/anneal/blob/7acf5be056d4de20515abd4a33f3eaa4a890d057/docs/alpha.md
+
+## Five Mac CLI checks, no completed proof
+
+On Apple M4/macOS with Rust and Cargo 1.98.1, we built the CLI using `cargo build --locked -p cargo-anneal --no-default-features`. Five behavior checks met their expected outcomes: list bundled skills, initialize a standalone starter, refuse reinitialization without changing its files, reject an incomplete receipt, and refuse verification without the required tool paths.
+
+The starter contained `lib.rs`, `Spec.lean`, `Proof.lean` and `request.json`. The last check reported missing `--capture`, `--sysroot` and `--lean`, as required by a build without setup support. It was not a failed theorem or a test of Linux sandboxing. We did not install the complete pinned toolchain, execute a Lean proof or benchmark verification speed.
+
+Evidence: https://github.com/MushroomDAO/blog/tree/main/source/20261210-anneal
+
+## Start with a tiny positive and negative case
+
+The Chinese section provides pinned Linux/Nix setup commands adapted from the official guide. These are instructions for further work, not a claim that we ran the complete proof. Keep the same installation cache between setup and verification.
+
+The starter checks that `zero()` returns zero. Selected-unit success is displayed as `[SCOPED]`, not a whole-crate `[OK]`. Copy the fixture, change the function to return one while keeping the original specification and proof, then rerun it. The guide expects rejection; we have not presented that documented expectation as our own proof execution.
+
+For your own function, independently review input preconditions, output relations, allowed errors or panics, overflow behavior and scope before asking an agent to author proof code. Otherwise implementation and specification can share the same misconception.
+
+![Little M compares the receipt's small verified part against the boundary of a whole machine](../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png)
+
+## Make receipts reviewable
+
+Review scope, compilation settings, input digests, specification modules, assumptions, taint and warnings alongside the proof. Exit status alone does not communicate every assurance distinction.
+
+`cargo anneal inspect` validates Receipt Schema v3 consistency offline and can compare receipts or retained artifact hashes. It does not cryptographically authenticate a stranger's receipt. Current alpha semantics also require explicit acceptance of relevant unstable features; accepting every relaxation just to get a green gate defeats the review.
+
+Start with a small function whose failure matters, preserve input revisions and receipts, and flag narrower scope, added assumptions or reduced isolation for human review. Alpha results should not be the sole production release gate. Tests, fuzzing and code review still address complementary questions.
+
+![Little M checks implementation and specification on separate paths and challenges both with a counterexample](../../assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png)
+
+## FAQ
+
+### Can Anneal automatically prove any Rust project safe?
+
+No. It needs specifications and proofs, supports restricted alpha scopes, and depends on the toolchain, semantics, trusted boundaries and stated assumptions.
+
+### Does a successful Mac CLI build establish full verification support?
+
+No. Our checks covered CLI behavior; the documented default proof workflow targets x86-64 Linux with pinned tools.
+
+### What still needs human review after Lean accepts a proof?
+
+The specification's meaning, verified scope, compilation configuration, trusted-component audit surface, assumptions, warnings and relaxation flags.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'anneal-rust-lean4-formal-verification-alpha-guide*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The three illustrations are generated. The receipt is tied to a single gear, and the counterexample’s triangle extends beyond the reviewer’s circular template. I’ll now compress the PNGs and verify the saved files.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a25ecc-4d28-7e30-835f-f7e8fae5db32/exec-94772979-4fac-4d14-a1d5-3d1da7298bdf.png' -alpha off -resize '1440x810"'!'"' -fuzz '3%' -fill white -opaque white +dither -colors 64 -fuzz '1.5%' -fill white -opaque white -strip -define png:compression-level=9 'PNG8:src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 198ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a25ecc-4d28-7e30-835f-f7e8fae5db32/exec-896688d2-f473-4b4a-b42a-bfeb942bda4e.png' -alpha off -resize '1440x810"'!'"' -fuzz '3%' -fill white -opaque white +dither -colors 64 -fuzz '1.5%' -fill white -opaque white -strip -define png:compression-level=9 'PNG8:src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 166ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a25ecc-4d28-7e30-835f-f7e8fae5db32/exec-9aa78c24-5e4b-4f50-8cb6-47ea05dfea8f.png' -alpha off -resize '1440x810"'!'"' -fuzz '3%' -fill white -opaque white +dither -colors 64 -fuzz '1.5%' -fill white -opaque white -strip -define png:compression-level=9 'PNG8:src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 167ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "stat -f '%N %z bytes' src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-0[123].png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png 54577 bytes
+src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png 60650 bytes
+src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png 55371 bytes
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %b %k colors  background corners: %[pixel:p{0,0}] %[pixel:p{1439,0}] %[pixel:p{0,809}] %[pixel:p{1439,809}]\\n' src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-0[123].png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 501ms:
+anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png 1440x810 54577B 64 colors  background corners: srgb(255,255,255) srgb(255,255,255) srgb(255,255,255) srgb(255,255,255)
+anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png 1440x810 60650B 63 colors  background corners: srgb(255,255,255) srgb(255,255,255) srgb(255,255,255) srgb(255,255,255)
+anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png 1440x810 55371B 64 colors  background corners: srgb(255,255,255) srgb(255,255,255) srgb(255,255,255) srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Saved all three Little M illustrations in `src/assets/images/`. Each PNG is **1440 × 810 (16:9)** with a pure-white background and is under 90 KB.
+
+| File | Illustration | Size |
+|---|---|---:|
+| [anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png) | Little M aligns the program, specification, and proof on one pin. | 54.6 KB |
+| [anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png) | A receipt tied to one gear shows exactly which part was verified. | 60.7 KB |
+| [anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png) | Little M checks a triangular output against an independent circular specification. | 55.4 KB |
+hook: Stop
+hook: Stop Completed
+tokens used
+32,727
+Saved all three Little M illustrations in `src/assets/images/`. Each PNG is **1440 × 810 (16:9)** with a pure-white background and is under 90 KB.
+
+| File | Illustration | Size |
+|---|---|---:|
+| [anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-01.png) | Little M aligns the program, specification, and proof on one pin. | 54.6 KB |
+| [anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-02.png) | A receipt tied to one gear shows exactly which part was verified. | 60.7 KB |
+| [anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/anneal-rust-lean4-formal-verification-alpha-guide-fig-03.png) | Little M checks a triangular output against an independent circular specification. | 55.4 KB |

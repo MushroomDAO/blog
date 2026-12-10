@@ -1811,3 +1811,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 原稿、slug、部署8ccbdd35、4图和6项MLX功能检查证据复用；线上title/list1/carousel1、图片、正文与图hash、6FAQ复核通过，无重复写作、测试、生图、部署或upsert。
 - 两个新版语义向量已get_by_ids读回，公开搜索命中原文章，semanticStatus更新verified。KB同一项目笔记同步并实际读回。
 - 新公众号查询仍40164IP223.206.210.108；任务表与本地无成功草稿凭证，保留此前实际M2失败与暂停，不重复创建。原Cohere与MLX两个任务目录同步当前结果。
+
+## 2026-12-10 · Google Anneal：形式化验证的收据边界
+
+- 官方google/anneal固定7acf5be，误命中CosineAnnealingWarmRestarts排除，新建唯一slug。解释程序/规格/证明、MIR捕获和四块TCB、alpha默认Profilev1与实验v2保障差异，三选一许可。
+- M4/RustCargo1.98.1编译CLI(no-default-features)，5项真实CLI行为检查符合预期；未跑完整Lean证明、Linux沙箱或性能基准，不把文档正反例当实测。FLUX12123+3张小M原图，双语SEO100。
+- Blog部署e90f1358，list1/carousel1/4图/6FAQ验证，1085旧路由与稿件保留。公众号token已可用；新草稿仅创建一次，远程get核对字段/对应封面/正文规范化等价/3图HTTP200。已群发接口48001仍无权限，保留真实缺口。
+- KB同一项目笔记持久化；语义2向量写入受理、等待读回传播，不重复upsert。
