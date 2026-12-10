@@ -1,0 +1,47 @@
+Scaffold starter Spec.lean and Proof.lean proof files
+
+Usage: cargo anneal init [OPTIONS]
+
+Options:
+      --color <WHEN>
+          Control ANSI color output on human-formatted streams
+
+          Possible values:
+          - auto:   Emit ANSI SGR escapes on human streams only when the target stream is an interactive terminal (honoring `CARGO_TERM_COLOR`, non-empty `NO_COLOR`, `TERM=dumb`, and `CLICOLOR_FORCE` / `FORCE_COLOR`)
+          - always: Always emit ANSI SGR escapes on human-formatted streams (never in JSON)
+          - never:  Never emit ANSI SGR escapes
+          
+          [default: auto]
+
+      --manifest-path <MANIFEST_PATH>
+          Package Cargo.toml to attach starter proof files to (defaults to ./Cargo.toml)
+
+      --proof-dir <PROOF_DIR>
+          Output directory for Spec.lean and Proof.lean (defaults to <crate>/proof, or . with --standalone)
+
+  -q, --quiet
+          Reduce human output to verdicts and mandatory security caveats
+
+      --select <SELECT>
+          Optional function path to note in the generated --select command
+
+  -v, --verbose
+          Show expanded details (untruncated lists, timing, and phase progress; `inspect` keeps 12-char digests unless `--full-digests` is passed)
+
+      --standalone
+          Create a self-contained runnable example (lib.rs, request.json, Spec.lean, Proof.lean)
+
+  -Z, --anneal-unstable <FEATURE>
+          Enable an opt-in Anneal unstable feature (repeatable; pass `-Z help` to list registered features)
+
+      --profile <PROFILE>
+          Starter Spec.lean MIR profile (v2: references, raw pointers, slices)
+
+          Possible values:
+          - v1: Profile v1 scalar MIR (`Trusted.MirSemantics.Specs`)
+          - v2: Profile v2 references, raw pointers, and slices (`SpecsV2`)
+          
+          [default: v1]
+
+  -h, --help
+          Print help (see a summary with '-h')

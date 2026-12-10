@@ -1,0 +1,39 @@
+Formally verify Rust programs in Lean 4
+
+Usage: cargo anneal [OPTIONS] [COMMAND]
+
+Commands:
+  init        Scaffold starter Spec.lean and Proof.lean proof files
+  skill       Print the bundled agent skill or a named companion skill
+  verify      Capture a configured compilation and check its authored source proof
+  inspect     Offline inspection and comparison of Receipt Schema v3 JSON envelopes
+  shard-plan  Compute, write, or check a static-DAG `anneal-shards.json` plan
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+      --color <WHEN>
+          Control ANSI color output on human-formatted streams
+
+          Possible values:
+          - auto:   Emit ANSI SGR escapes on human streams only when the target stream is an interactive terminal (honoring `CARGO_TERM_COLOR`, non-empty `NO_COLOR`, `TERM=dumb`, and `CLICOLOR_FORCE` / `FORCE_COLOR`)
+          - always: Always emit ANSI SGR escapes on human-formatted streams (never in JSON)
+          - never:  Never emit ANSI SGR escapes
+          
+          [default: auto]
+
+  -q, --quiet
+          Reduce human output to verdicts and mandatory security caveats
+
+  -v, --verbose
+          Show expanded details (untruncated lists, timing, and phase progress; `inspect` keeps 12-char digests unless `--full-digests` is passed)
+
+  -Z, --anneal-unstable <FEATURE>
+          Enable an opt-in Anneal unstable feature (repeatable; pass `-Z help` to list registered features)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Also accepts direct invocation as cargo-anneal <COMMAND>.

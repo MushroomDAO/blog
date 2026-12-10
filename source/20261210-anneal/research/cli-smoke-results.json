@@ -1,0 +1,70 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "commit": "7acf5be056d4de20515abd4a33f3eaa4a890d057",
+  "cases": [
+    {
+      "name": "skill-list",
+      "args": [
+        "skill",
+        "list"
+      ],
+      "exitCode": 0,
+      "expectedSuccess": true,
+      "output": "Bundled skills (print one with `cargo anneal skill <TOPIC>`):\n  cargo-anneal    Verify Rust code with Anneal\n  spec-authoring  Author and audit Anneal specifications\n  proof-scaling   Scale Anneal Lean proofs\n  boundary-audit  Audit the boundary between an Anneal proof and the shipped crate\n"
+    },
+    {
+      "name": "init-standalone",
+      "args": [
+        "init",
+        "--standalone",
+        "--proof-dir",
+        "/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof"
+      ],
+      "exitCode": 0,
+      "expectedSuccess": true,
+      "output": "Initialized standalone Anneal example:\n  /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof/lib.rs\n  /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof/request.json\n  /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof/Spec.lean\n  /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof/Proof.lean\n\nNext step:\n  cargo anneal verify --request /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof/request.json\n"
+    },
+    {
+      "name": "init-existing-refused",
+      "args": [
+        "init",
+        "--standalone",
+        "--proof-dir",
+        "/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof"
+      ],
+      "exitCode": 1,
+      "expectedSuccess": false,
+      "output": "error: refusing to overwrite existing file /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof/lib.rs\n"
+    },
+    {
+      "name": "invalid-receipt-refused",
+      "args": [
+        "inspect",
+        "/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/invalid-receipt.json"
+      ],
+      "exitCode": 2,
+      "expectedSuccess": false,
+      "output": "error: missing required field `/status`\n"
+    },
+    {
+      "name": "verify-without-pinned-tools",
+      "args": [
+        "verify",
+        "--request",
+        "/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/anneal-cli-smoke-sxpw4w4b/proof/request.json"
+      ],
+      "exitCode": 2,
+      "expectedSuccess": false,
+      "output": "error: missing --capture, --sysroot, --lean; explicit --capture, --sysroot, and --lean tool paths are required when built without the `setup` feature\n\nUsage: cargo anneal verify [OPTIONS]\n       cargo anneal verify [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\n"
+    }
+  ],
+  "starterFiles": [
+    "Proof.lean",
+    "Spec.lean",
+    "lib.rs",
+    "request.json"
+  ],
+  "existingFilesPreserved": true,
+  "fullLeanVerification": false,
+  "claim": "CLI build/scaffolding/refusal checks only, not formal proof or performance benchmark"
+}

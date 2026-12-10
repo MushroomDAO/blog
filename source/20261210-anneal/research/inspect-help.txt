@@ -1,0 +1,106 @@
+Offline inspection and comparison of Receipt Schema v3 JSON envelopes
+
+Usage: cargo anneal inspect [OPTIONS] [RECEIPT]
+
+Arguments:
+  [RECEIPT]
+          Path to Receipt Schema v3 JSON file, or `-` to read stdin
+
+Options:
+      --color <WHEN>
+          Control ANSI color output on human-formatted streams
+
+          Possible values:
+          - auto:   Emit ANSI SGR escapes on human streams only when the target stream is an interactive terminal (honoring `CARGO_TERM_COLOR`, non-empty `NO_COLOR`, `TERM=dumb`, and `CLICOLOR_FORCE` / `FORCE_COLOR`)
+          - always: Always emit ANSI SGR escapes on human-formatted streams (never in JSON)
+          - never:  Never emit ANSI SGR escapes
+          
+          [default: auto]
+
+      --diff <BASE> <HEAD>
+          Compare two Receipt Schema v3 JSON files (`<BASE> <HEAD>`)
+
+      --format <FORMAT>
+          Output format (`human`, `ledger`, `markdown`, or `json`)
+          
+          [default: human]
+          [possible values: human, ledger, markdown, json]
+
+  -q, --quiet
+          Reduce human output to verdicts and mandatory security caveats
+
+  -v, --verbose
+          Show expanded details (untruncated lists, timing, and phase progress; `inspect` keeps 12-char digests unless `--full-digests` is passed)
+
+      --verify-artifacts <DIR>
+          Verify retained artifacts directory against recorded receipt digests
+
+      --require-exact-artifacts
+          Require retained evidence files to be complete with zero missing paths
+
+  -Z, --anneal-unstable <FEATURE>
+          Enable an opt-in Anneal unstable feature (repeatable; pass `-Z help` to list registered features)
+
+      --unknown-fields <UNKNOWN_FIELDS>
+          Policy for unrecognized JSON fields (`warn` fails default validation with `exit 1` unless `--passive` is set; `deny` fails with `exit 2`)
+          
+          [default: warn]
+          [possible values: warn, deny]
+
+      --compare-ledger <FILE>
+          Fail (`exit 1`) if rendered deterministic ledger differs from `FILE`
+
+      --output <FILE>
+          Atomically write output to `FILE` instead of stdout
+
+      --full-digests
+          Print full 64-character SHA-256 digests instead of 12-char prefixes
+
+      --section <SECTION>
+          Restrict human output to specific sections
+          
+          [possible values: summary, assurance, digests, closures, census, warnings, assumptions, timing, unknown-fields]
+
+      --passive
+          Passive viewer mode: disable terminal probes and ignore single-receipt status/taint gates as well as warn-mode unrecognized-field policy gates in both single-receipt and `--diff` modes (structural invariant violations, artifact mismatches, and `--compare-ledger` diffs still exit `1`)
+
+      --check
+          Enforce passing, untainted, recognized verification checks (enabled by default; retained for compatibility; pass `--passive` to opt out)
+
+      --require-untainted
+          Exit `1` unless `taint_reasons` is empty
+
+      --require-crate-scope
+          Exit `1` unless whole-crate verification scope was used without `scope.excluded_traits`
+
+      --require-containment
+          Exit `1` unless elaboration ran under OS sandbox containment
+
+      --require-kernel-replay <N>
+          Exit `1` unless at least `N` replay kernels passed (`N >= 2` requires `audit.auditMode == "ndjson_comparator"` with recorded kernel digests)
+
+      --allowed-axioms <AXIOM>
+          Comma-separated axiom names permitted in `audit.axioms`
+
+      --allowed-unstable-features <FEATURE>
+          Comma-separated unstable features a tainted receipt may allow and observe. Admits the `unmodeled_unstable_features` taint and no other
+
+      --allow-anneal-unstable <FEATURE>
+          Opt-in Anneal unstable feature IDs (`-Z <id>`) admitted for this audit (comma-separated or repeatable; default empty)
+
+      --forbid-incomplete-unstable-features
+          Exit `1` if the receipt enables any unstable feature that `rustc` marks incomplete
+
+      --no-regressions
+          Exit `1` on any Tier A assurance regression between `--diff` receipts
+
+      --require-unchanged-specs
+          Treat specification changes in `--diff` as Tier A regressions and exit `1` when any Tier A regression is detected
+
+      --max-receipt-bytes <BYTES>
+          Maximum receipt JSON size in bytes (`64 MiB` by default, up to `1 GiB`)
+          
+          [default: 67108864]
+
+  -h, --help
+          Print help (see a summary with '-h')
