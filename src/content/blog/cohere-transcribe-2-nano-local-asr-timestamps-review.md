@@ -10,7 +10,7 @@ updatedDate: "2026-12-10"
 category: "Tech-News"
 tags: ["Cohere", "语音识别", "本地AI", "语音模型", "开源", "MLX"]
 heroImage: "../../assets/images/cohere-transcribe-2-nano-local-asr-timestamps-review-banner.jpg"
-lastPublishedAt: "2026-12-09T02:50:45Z"
+lastPublishedAt: "2026-12-10T00:18:17Z"
 ---
 
 > **一句话结论**：Nano的MLX 8-bit社区包降低了Mac本地转录门槛，中英文六种配置功能检查通过；但0.03%是相对参考实现的字符差异，113倍实时与0.7GB内存也不能直接当作8GB Air的一小时录音实测。
