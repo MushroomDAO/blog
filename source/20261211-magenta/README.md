@@ -7,3 +7,5 @@ Research snapshots and checkpoint hashes in research/. Three actual basic_rnn CP
 Exact source URL and Magenta dedup found raw bot KB only; published WeChat list denied 48001 but remote drafts readable. No previous article/draft/M2 receipt matched. New matching FLUX banner verified; three Little M body illustrations generated and verified. Raw bot KB reused, curated project note stored before writing.
 
 Published deployment c6bed0dd. Public article/list rank1/carousel rank1/five image variants HTTP200 and six FAQ entities verified. All1087 prior article inputs and routes preserved. Remote WeChat draft verified title/author/digest/source/comment flags/cover/body plus three CDN images. KB database current-note readback passed. Semantic upsert accepted2vectors; refer semantic-status.json for propagation state. No mass-send.
+
+Both current zh/en vectors read back and public semantic search verified 2026-12-11T03:53:10.344278+00:00.
