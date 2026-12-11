@@ -10,6 +10,7 @@ updatedDate: "2026-12-11"
 category: "Tech-News"
 tags: ["AI", "Open Source", "MCP", "Video", "Database"]
 heroImage: "../../assets/images/clothodb-video-session-timeline-mcp-local-review-banner.jpg"
+lastPublishedAt: "2026-12-11T05:13:48Z"
 ---
 
 > **一句话结论**：ClothoDB 把持续追加的视频、人工标注与模型描述放在同一条时间线上，价值在于让检索结果回到原片；当前版本适合本机单用户原型，不能把候选时间段当作逐帧验证的答案。
