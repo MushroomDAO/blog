@@ -5,3 +5,5 @@ Official website and repo text fetched using authorized Jina fallback (agent-rea
 Browser script requires Playwright, or MIRUI_PLAYWRIGHT_PATH pointing to an installed package. Initial execution used /tmp/littlecity-20261208/node_modules/playwright; package version is recorded in verification-summary.json. The later script change only makes that dependency location configurable. Original browser evidence was generated before publication, not inferred from source.
 
 Published: https://blog.mushroom.cv/blog/mirui-rust-ecs-no-std-ui-dynamic-modules-review/ (deployment799e5647). WeChat draft remotely verified against canonical final HTML after observed platform rewriting, all3body imagesHTTP200. Both language vectors accepted; current readback status in semantic-status.json. Rawsource images and browser screenshots are stored locally under botmedia/privatejob, with hashes and scope documented.
+
+Final semantic status: VERIFIED at 2026-12-11T01:26:32.708018+00:00. Both current language IDs read back and public search verified. No second upsert was issued. All publication channels are verified.

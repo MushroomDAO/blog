@@ -1830,4 +1830,4 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 
 - 官网+README用授权Jina后端抓取，agent-reach本机不存在；精确URL+Mirui查重仅原始KB命中，新建唯一slug。固定7c8a92f/0.61.0 MIT，区分ECS保留树、Q24.8、no_std+alloc、默认日志引std及VM稳态零分配边界。
 - Rust1.97.0/M4：RISC-V no-default核心库检查通过；默认lib2910pass/2ignored；no-default libtest编译失败保留，未修改上游。仓库无Cargo.lock，首次--locked失败，后归档解析锁。Chromium四预设radio选中与Canvas/390宽度观察通过；误用button选择器的失败与修正保留。无实机、帧率、功耗或完整热更实测宣称。
-- 采用作者Iris原始SVG示意图作banner，非板卡实拍，另3小M原图；双语SEO100。部署799e5647，list1/carousel1/4图/6FAQ核验，1086旧文章保留。公众号新草稿单次创建、远程字段/封面/规范化正文/3图HTTP200验证。KB同一项目笔记写入并实际读回；语义2向量受理后等传播，不重复upsert。
+- 采用作者Iris原始SVG示意图作banner，非板卡实拍，另3小M原图；双语SEO100。部署799e5647，list1/carousel1/4图/6FAQ核验，1086旧文章保留。公众号新草稿单次创建、远程字段/封面/规范化正文/3图HTTP200验证。KB同一项目笔记写入并实际读回；语义2向量已get_by_ids读回且公开搜索验证，不重复upsert。
