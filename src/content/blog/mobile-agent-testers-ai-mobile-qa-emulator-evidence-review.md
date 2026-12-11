@@ -10,6 +10,7 @@ updatedDate: "2026-12-11"
 category: "Tech-News"
 tags: ["AI", "Open Source", "Testing", "Mobile", "Claude Code"]
 heroImage: "../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-banner.jpg"
+lastPublishedAt: "2026-12-11T09:28:20Z"
 ---
 
 > **一句话结论**：mobile-agent-testers 把手机模拟环境、人物任务和 Claude Code 组合成探索式测试；20 是一轮可选的环境任务数，报告仍需复现，不能当成 20 台实体手机同时完成的验收证明。
