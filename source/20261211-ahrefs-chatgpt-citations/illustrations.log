@@ -1,0 +1,805 @@
+Reading additional input from stdin...
+2026-12-11T15:14:33.689995Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T15:14:33.690027Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T15:14:33.690033Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T15:14:33.690036Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a265ab-9316-7cc3-ac2a-7cbb8a8fe73b
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/ahrefs-chatgpt-citations-data-reading-guide.md and create exactly three separate 16:9 white-background Little M hand-drawn body illustrations. Little M has a red cap with white spots, cream stalk, black outline and dot eyes; participates in core action. Fig01: discovery and selection are separate, Little M searches shelves then picks an answer-bearing evidence card; minimal labels 找到/选中. Fig02: readable answer on desk vs small optional tools BLUF/schema/llms.txt; tools are not a guarantee, no dense text, Little M prioritizes answer. Fig03: Little M compares observations over several days and an unchanged control page; no single-day victory claim. No banner. Use image generation for each, no collage. Copy generated images in this same turn to src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png, -fig-02.png, -fig-03.png. Do not modify article or other files. Compress each under90KB with magick strip/colors/resize as needed. Report actual paths.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the `mycelium-mushroom-illustrations` skill, read the article, and generate each figure separately. I’ll check the artwork, dimensions, and file sizes before delivering the three PNGs.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'which magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+exec
+/bin/zsh -lc 'cat src/content/blog/ahrefs-chatgpt-citations-data-reading-guide.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "想被ChatGPT引用？读Ahrefs研究后的判断与行动"
+titleEn: "Ahrefs on ChatGPT Citations: Data, Limits and Next Steps"
+description: "读Ahrefs的ChatGPT引用研究，区分被发现、被引用与品牌提及，核对直接回答、标题相关性、BLUF、内容新鲜度、schema及llms.txt的证据边界，再给出适合普通网站的检查顺序。文中保留研究样本与限定条件，所有数据均标注出处，不把相关性写成因果，也不把发布后的单次引用当作优化成功。"
+descriptionEn: "A reading of Ahrefs' ChatGPT citation research: discovery, answer quality, freshness and evidence limits, with a practical plan for testing website improvements."
+wechatTitle: "想被ChatGPT引用？先读懂Ahrefs的数据"
+wechatDigest: "保留原文核心判断，区分引用研究的证据与网站可以实际执行的改进。"
+pubDate: "2026-12-11"
+updatedDate: "2026-12-11"
+category: "Tech-News"
+tags: ["SEO", "GEO", "AI Research", "ChatGPT", "Ahrefs"]
+heroImage: "../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-banner.jpg"
+---
+
+> **一句话结论**：Ahrefs这篇文章最有用的地方，是让网站把“能否进入候选来源”和“候选中是否提供了更好的答案”分开检查；我的建议是先修访问与内容，再用持续观测判断效果。
+
+找到的原文是 Louise Linehan 于2026年12月8日在 Ahrefs 发表的《How to Get Cited by ChatGPT (Based on Our Data)》：[1]。下文是保留核心判断的读后感，另回查它引用的研究，不是全文翻译。
+
+## 原文最值得保留的是什么？
+
+它先区分发现与引用，再讨论可访问的正文、准确回答、相关标题、事实更新、品牌自己的说明页；BLUF为读者服务，schema与llms.txt不是引用保证，效果需要反复观察。在约760个回答、约3000个页面中，已引用与跳过页面含直接答案的比例为54%与22%；最佳答案页面被引71%，同列表平均48%。这都是样本观察，不是网站改写后的承诺。[1]
+
+我读完最强烈的感受是：很多所谓“让AI喜欢你”的技巧，应该先接受一个更朴素的问题——页面能否让一个带着具体问题来的读者，在一段话里获得可以核对的答案？但这种直觉必须经过测量，不能只靠写作习惯替它背书。
+
+![小M先为文档找入口，再从候选文档里挑选能回答问题的证据](../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png)
+
+## 第一关：页面能读到，和页面值得引用，是两件事
+
+OpenAI官方文档分别说明 OAI-SearchBot、GPTBot 与 ChatGPT-User 的用途：搜索发现、潜在训练数据收集，以及用户触发的访问。[2] 对网站运营者来说，这意味着不能把“允许搜索”与“允许训练”当成一个配置项，更不能只看到一次用户访问，就认定搜索系统已稳定收录。
+
+我会先保存一次普通HTTP响应，检查主标题、答案段落和重要事实是否已经存在于返回的HTML中；再检查robots规则与CDN/WAF拦截记录。浏览器里看起来正常，只说明浏览器能完成渲染，不说明另一条抓取路径得到相同正文。
+
+这里有三个容易混淆的证据层级：服务器收到请求，只证明发生访问；一次搜索找到了URL，只证明那次检索返回了它；最终答案出现可点击来源，才是那次回答中的引用。把三者分栏记录，比追求一个“AI收录分数”更便于定位问题。
+
+我也不会用伪造User-Agent的本地请求证明真正的OpenAI爬虫已经来过。它只能测试网站面对某个请求头时的行为；真实访问还要结合官方IP信息、服务器日志和时间范围核验。
+
+## 第二关：标题说明问题，正文交付证据
+
+Ahrefs另一项覆盖140万提示的研究，比较了检索数据与问题之间的语义相关性，观察到被引用页面的标题更贴近问题及扩展查询。[3] OpenAI也说明搜索可能把用户的问题改写成多个查询。[4] 我的理解是：标题负责让读者知道这里能解决什么，正文必须兑现这个承诺。
+
+以一个本地转写工具为例，“重新定义语音工作流”几乎不提供判断线索；“8GB Mac能否离线转写中文会议？”至少界定了设备、任务和隐私要求。这是本文自拟示例，不是Ahrefs实验材料。
+
+对应正文应包含测试的芯片与内存、模型版本、录音时长、是否联网、失败样本，以及结果适用的边界。如果没有实测，就清楚写作者报告了什么、自己尚未测什么。不要为了匹配搜索词，在页面里制造并不存在的测试结果。
+
+品牌页面也有相似机会。Ahrefs回顾的4000提示研究中，品牌问题的回答有83%引用品牌官网，70%将其列为第一来源。[5] 这个观察适用于“关于某品牌的事实问题”，不能直接外推成“官网能赢所有行业推荐”。
+
+我的行动顺序因此很具体：先补价格、兼容性、退款、数据处理与集成限制等自己最有资格回答的事实。一个产品介绍页若回避这些问题，即使排版很漂亮，也把解释权留给了第三方。
+
+## 三个常见捷径，应该怎样重新排序？
+
+### BLUF值得保留，但理由要说对
+
+Ahrefs的BLUF独立研究，在相关页面中比较开篇直接回答的比例：ChatGPT引用与跳过两组都是42%；这项跨平台分析涉及1900个问题。[6] “许多引用位于文章前部”和“把答案搬到前部就提高入选率”，不是同一个命题。
+
+我仍会把结论放在开头，因为它降低阅读成本，也方便读者决定是否继续。这是编辑选择。若要声称它提高引用率，还需要另外的证据。尤其是已进入候选的页面比较，不能单独回答BLUF是否帮助进入候选。
+
+### schema按真实实体填写，不把百分比当承诺
+
+Ahrefs跟踪1885个新增JSON-LD的页面，并匹配4000个对照页面；匹配双重差分分析中，ChatGPT引用变化估计为+2.2%，统计上不能与零区分。[7]
+
+我的解读是：研究没有证明一个可靠的短期引用增益，也没有证明任何场景下永远无效。产品、作者、日期等结构化信息仍应与可见正文一致；不能为了填满schema，给页面添加用户看不到或无法证实的评价、功能与资质。
+
+### llms.txt先查使用量，再决定投入
+
+另一项研究覆盖137210个站点，其中约38000个有有效llms.txt；在2026年5月，97%的这些文件没有请求。[8] 分母是研究中已存在的文件，结论不能改写成“97%的所有网站都被AI忽视”。
+
+我的取舍是：若文档用户确实通过编程助手消费它，低成本维护可能合理；如果正文还藏在客户端脚本后面，就应先修正文。文件能被读取，也不等于它影响了最终引用。
+
+![小M把可读取的答案放在桌面，把BLUF、schema和llms.txt作为各有用途的小工具](../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png)
+
+## 怎样读这些数字，才不会把研究用反？
+
+首先保留条件概率的方向。前文54%与22%描述的是“已经被引用或被跳过的页面里，有多少含直接答案”，不是“写了直接答案的页面，有多少会被引用”。32个百分点的差值可以算出来，单靠这两个比例却算不出某个站点改写后的成功率。本文只复算了这类算术，没有重跑ChatGPT引用实验。
+
+其次区分研究设计。观察到标题、日期或答案质量存在关联，不足以排除页面主题、网站资源与品牌知名度等共同影响。匹配对照比单纯相关更接近效果评估，但仍需要检查对照选择、趋势和观察窗口。
+
+最后核对时间与任务。Ahrefs分析约1700万引用的独立研究里，ChatGPT引用URL的发布时间平均比有机Google结果新458天。[9] 这不是“每隔458天更新一次”的规则，也不能把只改日期当作内容更新。我的建议是给事实变化留下记录：哪条价格、哪个版本、哪项限制发生了变化，证据是什么。
+
+来源同样有商业背景：Ahrefs提供引用监测与站点审计产品，原文中的产品操作有助于理解它怎样取得数据，但不意味着必须购买相同工具才可以验证一个页面。公开方法与自己的日志、页面快照、重复观测，都值得保留。
+
+## 一套普通网站可以执行的观测计划
+
+下面是我的建议，不是原文已经验证有效的固定周期实验。先选一小组重要页面和对应问题，例如10个页面、20个问题；这个数量只是控制工作量，不能据此宣称有统计代表性。
+
+| 检查阶段 | 保存什么 | 暂时不能下什么结论 |
+|---|---|---|
+| HTTP与正文 | 状态码、返回HTML、答案段、robots与拦截记录 | 不能据此认定已收录或会被引 |
+| 检索与候选 | 实际查询、返回URL、运行时间与账户环境 | 找到不等于最终采用 |
+| 最终答案 | 问题、模型/模式、是否搜索、完整引用URL | 一次命中不等于稳定表现 |
+| 改版对照 | 改了什么、何时改、未改页面、持续结果 | 一次回升不证明改版造成提升 |
+
+如果条件允许，先连续记录一周基线，再一次改一个主要因素，随后持续观察数周。把品牌事实问题、一般知识问题和比较推荐问题分别看；如果某些回答根本没有搜索，也应单独记录，不能全部算成内容质量失败。
+
+为什么不能看一次结果就下结论？Ahrefs对五个工具约37500条引用跟踪20天，在ChatGPT子样本里有59%的引用次日消失。[10] 这不意味着对应网页被删除，也不意味着随后一次返回就是优化奏效。
+
+我会同时看“过去七天出现过几天”“哪些问题一直没有覆盖”和“真实点击是否带来有价值的访问”。对于低频问题，即使一个月也可能不足以判定效果，应报告不确定，而不是用漂亮百分比补齐故事。
+
+![小M在多日记录纸上比较改动前后与未改页面，没有用单日出现的引用宣布成功](../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png)
+
+## 常见问题
+
+### 这篇读后感提供了提高引用率的保证吗？
+
+没有。这里保留研究的观察边界，并提出可执行的检查顺序；没有完成本站改版前后的ChatGPT引用效果实验。
+
+### 应该立即删除schema或llms.txt吗？
+
+我的建议是按用途和维护成本决定。不要因为没有确定的引用收益就删除仍在服务真实用户的资料，也不要让它们挤占修复正文与事实的优先级。
+
+### 发布文章或修好访问问题，就能认定成功了吗？
+
+发布与可访问是交付检查，引用是另一项外部结果。本文只验证文章及其资源的发布状态；实际引用需要另行持续观测。
+
+## 原文与回查资料
+
+1. Louise Linehan，How to Get Cited by ChatGPT (Based on Our Data)，2026-12-08：https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/
+2. OpenAI爬虫用途与访问规则：https://developers.openai.com/api/docs/bots
+3. Ahrefs，Why ChatGPT Cites One Page Over Another：https://ahrefs.com/blog/why-chatgpt-cites-pages/
+4. OpenAI，ChatGPT Search：https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt
+5. Ahrefs，Where Does ChatGPT Get Its Information?：https://ahrefs.com/blog/where-does-chatgpt-get-its-information/
+6. Ahrefs，BLUF研究与写作方法：https://ahrefs.com/blog/bluf/
+7. Ahrefs，Schema与引用变化研究：https://ahrefs.com/blog/schema-ai-citations/
+8. Ahrefs，llms.txt访问研究：https://ahrefs.com/blog/llmstxt-study/
+9. Ahrefs，约1700万引用的新鲜度研究：https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/
+10. Ahrefs，引用稳定性研究：https://ahrefs.com/blog/how-stable-are-ai-citations/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Treat discovery and citation selection as separate problems. My recommendation after reading Ahrefs is to fix access and answer quality first, then measure repeated outcomes instead of promising citation gains from formatting.
+
+## What should we retain from the original?
+
+Louise Linehan's December 8 Ahrefs guide [1] separates discovery from selection: readable answers, relevant titles, current facts, official brand information, and repeated measurement. BLUF serves readers; schema and llms.txt are not guarantees. Its roughly760-answer/3000-page comparison found direct answers on54% of cited versus22% of skipped pages; best-answer pages were cited71% versus a48% list average. These are observations, not promised treatment effects.
+
+This is a commentary with checks of the underlying studies, not a translation. My central question for a publisher is practical: can someone with a specific problem find a passage that answers it, and independently check the supporting facts?
+
+![Little M separates finding a document from choosing evidence that answers the question](../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png)
+
+## Can the page be read before its answer is evaluated?
+
+OpenAI documents separate purposes for OAI-SearchBot, GPTBot and ChatGPT-User: search discovery, potential training-data collection and user-triggered visits [2]. Search access and training permissions should therefore be considered separately. A user-triggered fetch is not evidence of persistent search inclusion.
+
+I would save a normal HTTP response, check whether the heading and answer exist in its HTML, then inspect robots rules and CDN/WAF events. A working browser view proves that browser's rendering path works; it does not prove a crawler received the same content.
+
+Keep three records separate: a server request, a returned search result and a citation in the final answer. Each supports a different claim. Changing a local request's User-Agent can test response behavior, but cannot establish that an authentic OpenAI crawler visited; use logs and official IP information for that check.
+
+## A useful title makes a promise the page must keep
+
+Ahrefs' separate1.4-million-prompt study associated citations with titles that were semantically closer to questions and expanded searches [3]. OpenAI also describes rewriting questions into targeted searches [4]. My reading is simple: describe the actual problem in the title and supply the promised evidence in the body.
+
+Consider an invented example: “Can an8GB Mac transcribe a Chinese meeting offline?” communicates hardware, task and privacy requirements. “Reinventing voice workflows” does not. The answer should identify model and hardware versions, recording length, connectivity, failures and limitations. If no test was performed, distinguish the author's report from your own verification.
+
+Brand facts deserve particular attention. A4000-prompt study discussed by Ahrefs found official brand sites cited in83% of answers to brand questions, and cited first in70% [5]. That is not a claim about winning every category recommendation. I would prioritize clear pages for pricing, compatibility, refunds, data handling and integration limits before publishing another vague positioning page.
+
+## How should BLUF, schema and llms.txt be prioritized?
+
+Ahrefs' independent BLUF analysis covered1900 questions across platforms. Among relevant pages,42% of both ChatGPT's cited and skipped groups answered immediately [6]. Citation placement near the top is a different measurement from whether moving an answer upward improves selection.
+
+I still prefer an answer-first opening because it saves readers time. That editorial benefit does not establish a citation effect. Comparisons confined to already-discovered pages also leave the discovery effect unresolved.
+
+The schema study followed1885 pages adding JSON-LD and matched4000 controls. Its matched difference-in-differences estimate for ChatGPT was+2.2%, statistically indistinguishable from zero [7]. That neither establishes a dependable short-term gain nor proves universal ineffectiveness. My recommendation is accurate markup that agrees with visible facts, without invented reviews or qualifications.
+
+The llms.txt study covered137210 sites, approximately38000 with valid files;97% of those files received no requests during May2026 [8]. The denominator matters: this does not mean97% of all websites were ignored by AI. I would inspect actual usage before investing, particularly when the file serves coding-assistant users. A fetch still does not prove influence on citations.
+
+![Little M places a readable answer first while treating BLUF, schema and llms.txt as tools with different jobs](../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png)
+
+## Read the evidence without reversing its meaning
+
+The original direct-answer percentages describe P(answer present | cited or skipped), not P(cited | answer present). Their32-percentage-point difference is arithmetic; it cannot determine a site's improvement after editing. We recomputed aggregate arithmetic only, without running a ChatGPT citation experiment.
+
+Also separate association from intervention. Topic, publishing resources and brand recognition may affect both page characteristics and citation outcomes. Matching controls is stronger than an unadjusted correlation, but still requires attention to group selection, trends and observation windows.
+
+A separate analysis of approximately17million citations found ChatGPT's cited URLs were published458days more recently on average than organic Google results [9]. That is not an update interval. My recommendation is to document changed facts and their evidence, rather than merely replacing a date.
+
+Ahrefs sells monitoring and auditing products. Its product walkthroughs clarify its workflow, but using those products is not a prerequisite for checking a page. Keep methods, raw responses, logs and repeated observations wherever practical.
+
+## A workable observation plan
+
+The following is my proposal, not a proven experimental schedule from the source. Start with a manageable set, perhaps10pages and20questions. Those counts control workload; they do not make a representative sample.
+
+| Stage | Save | What it cannot establish alone |
+|---|---|---|
+| HTTP and content | Response, answer HTML, robots and blocking events | Index inclusion or citations |
+| Retrieval | Actual query, returned URL, time and account environment | Final selection |
+| Answer | Question, model/mode, search use, full citation URLs | Stable performance |
+| Editing comparison | Exact change, timing, unchanged pages, repeated outcomes | Causation from one comeback |
+
+If feasible, record a week of baseline observations, change one main factor and observe for several more weeks. Separate brand facts, general knowledge and comparisons. Record answers that never searched as a separate category, rather than treating every absence as a content failure.
+
+Ahrefs followed approximately37500 citations across five tools for20days;59% in its ChatGPT sample disappeared the next day [10]. A missing citation need not mean a deleted page, and a returning citation need not validate an edit.
+
+I would track days cited within a rolling week, recurring coverage gaps and useful referral visits. Low-volume topics may remain inconclusive even after a month. Report that uncertainty rather than supplying a persuasive-looking percentage.
+
+![Little M compares repeated observations and unchanged pages instead of declaring success from a single citation](../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png)
+
+## FAQ
+
+### Does this commentary guarantee more citations?
+
+No. It distinguishes evidence from proposed actions. We have not tested a before-and-after citation effect on this website.
+
+### Should schema or llms.txt be deleted immediately?
+
+My recommendation is to consider their actual users and maintenance cost. An uncertain citation payoff alone is not a reason to remove useful documentation, or to prioritize it ahead of readable, accurate answers.
+
+### Does successful publication prove the optimization worked?
+
+No. Publication and accessibility are delivery checks. ChatGPT citations are a separate external outcome requiring continued observation.
+
+## Original and supporting sources
+
+1. Original, Louise Linehan, December8,2026: https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/
+2. OpenAI crawlers: https://developers.openai.com/api/docs/bots
+3. Title and query relevance: https://ahrefs.com/blog/why-chatgpt-cites-pages/
+4. ChatGPT Search: https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt
+5. Brand questions: https://ahrefs.com/blog/where-does-chatgpt-get-its-information/
+6. BLUF: https://ahrefs.com/blog/bluf/
+7. Schema: https://ahrefs.com/blog/schema-ai-citations/
+8. llms.txt: https://ahrefs.com/blog/llmstxt-study/
+9. Freshness: https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/
+10. Stability: https://ahrefs.com/blog/how-stable-are-ai-citations/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'ahrefs-chatgpt-citations-data-reading-guide*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-banner.jpg
+
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/ahrefs-little-m.XXXXXXXX' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/private/tmp/ahrefs-little-m.PhqUQ02E
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The first figure’s evidence card contains an unrelated sentence. I’ll replace it with simple ink strokes so 找到 and 选中 are the only words, then compress and verify all three files.
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a265ab-9316-7cc3-ac2a-7cbb8a8fe73b/exec-9483c48e-36b1-436a-9124-d9d1e8e792ae.png' -background white -alpha remove -alpha off -resize 1280x720 -gravity center -extent 1280x720 -fuzz 2.5% -fill white -opaque white +dither -colors 32 -fuzz 1.5% -fill white -opaque white -strip -define png:compression-level=9 'PNG8:/private/tmp/ahrefs-little-m.PhqUQ02E/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png'" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a265ab-9316-7cc3-ac2a-7cbb8a8fe73b/exec-4b2ed78a-6899-4a8d-ad77-ed51d06b4d0a.png' -background white -alpha remove -alpha off -resize 1280x720 -gravity center -extent 1280x720 -fuzz 2.5% -fill white -opaque white +dither -colors 32 -fuzz 1.5% -fill white -opaque white -strip -define png:compression-level=9 'PNG8:/private/tmp/ahrefs-little-m.PhqUQ02E/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png'" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a265ab-9316-7cc3-ac2a-7cbb8a8fe73b/exec-d1761b47-736a-4b4b-9d61-7cd9c3bedec0.png' -background white -alpha remove -alpha off -resize 1280x720 -gravity center -extent 1280x720 -fuzz 2.5% -fill white -opaque white +dither -colors 32 -fuzz 1.5% -fill white -opaque white -strip -define png:compression-level=9 'PNG8:/private/tmp/ahrefs-little-m.PhqUQ02E/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 151ms:
+hook: PostToolUse
+ succeeded in 154ms:
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 177ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %B bytes %[pixel:p{0,0}]\\n' /private/tmp/ahrefs-little-m.PhqUQ02E/*.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+ahrefs-chatgpt-citations-data-reading-guide-fig-01.png 1280x720 58175 bytes srgb(255,255,255)
+ahrefs-chatgpt-citations-data-reading-guide-fig-02.png 1280x720 37917 bytes srgb(255,255,255)
+ahrefs-chatgpt-citations-data-reading-guide-fig-03.png 1280x720 44381 bytes srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp '/private/tmp/ahrefs-little-m.PhqUQ02E/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png' '/private/tmp/ahrefs-little-m.PhqUQ02E/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png' '/private/tmp/ahrefs-little-m.PhqUQ02E/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png' src/assets/images/" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%i | %m %wx%h | %B bytes\\n' src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png | PNG 1280x720 | 58175 bytes
+src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png | PNG 1280x720 | 37917 bytes
+src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png | PNG 1280x720 | 44381 bytes
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Created three separate Little M body illustrations. Each PNG has a white background and measures **1280 × 720 (16:9)**. Only these three files were added to the repository.
+
+| File | Illustration | Verified size |
+|---|---|---:|
+| [src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png) | Little M searches the shelves（找到）, then selects an evidence card（选中）. | 58,175 bytes |
+| [src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png) | Little M underlines the answer while BLUF, schema, and llms.txt sit in a small tool tray. | 37,917 bytes |
+| [src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png) | Little M compares five days of observations for an edited page and an unchanged control. | 44,381 bytes |
+hook: Stop
+hook: Stop Completed
+tokens used
+36,406
+Created three separate Little M body illustrations. Each PNG has a white background and measures **1280 × 720 (16:9)**. Only these three files were added to the repository.
+
+| File | Illustration | Verified size |
+|---|---|---:|
+| [src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-01.png) | Little M searches the shelves（找到）, then selects an evidence card（选中）. | 58,175 bytes |
+| [src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-02.png) | Little M underlines the answer while BLUF, schema, and llms.txt sit in a small tool tray. | 37,917 bytes |
+| [src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/ahrefs-chatgpt-citations-data-reading-guide-fig-03.png) | Little M compares five days of observations for an edited page and an unchanged control. | 44,381 bytes |

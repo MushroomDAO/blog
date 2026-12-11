@@ -1,5 +1,5 @@
 from pathlib import Path
-import urllib.request,re,json,html,datetime,yaml
+import urllib.request,re,json,html,datetime
 BASE='https://blog.mushroom.cv';slugs=['ahrefs-chatgpt-citations-data-reading-guide'];root=Path(__file__).resolve().parents[2]
 def get(u):
  import subprocess,tempfile,email,types
@@ -12,7 +12,7 @@ _,b=get(BASE+'/');home=b.decode();i=home.index('id="carouselContainer"');e=home.
 _,b=get(BASE+'/blog/');links=list(dict.fromkeys(re.findall(r'href=["\'](/blog/[a-z0-9-]+/)["\']',b.decode())))
 out={'orderingNote':'New article must appear in current carousel and first ten blog entries.', 'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'articles':[]}
 for slug in slugs:
- route='/blog/'+slug+'/';r,b=get(BASE+route);s=b.decode();expected=yaml.safe_load((root/'src/content/blog'/f'{slug}.md').read_text().split('---')[1])['title'];actual=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S)[1]);assert r.status==200 and actual==expected, {"status":r.status,"actualTitle":actual,"expectedTitle":expected}
+ route='/blog/'+slug+'/';r,b=get(BASE+route);s=b.decode();expected=json.loads(re.search(r'^title: (.*)$',(root/'src/content/blog'/f'{slug}.md').read_text(),re.M)[1]);actual=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S)[1]);assert r.status==200 and actual==expected, {"status":r.status,"actualTitle":actual,"expectedTitle":expected}
  assert route in slides and route in links and links.index(route)<10 
  images=set(re.findall(r'/_astro/[^"\s<> ,]*'+slug+r'[^"\s<> ,]*',s));assert len(images)>=4
  assets=[]
