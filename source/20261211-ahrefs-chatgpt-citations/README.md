@@ -1,0 +1,3 @@
+# Ahrefs ChatGPT citations reading and commentary
+
+Original LouiseLinehan/Ahrefs2026-12-08, canonicalURL absent all publication ledgers. GenericChatGPT hits unrelated; botrawmaterialKB reused. Curatedsource note mined beforewriting. Primaryresearch source list captured; rawcopyrighted articleHTML privatejob only. Commentary retains two-stage findings and qualifications; no fulltranslation or citation lift experiment. Arithmetic54vs22=32pp,71vs48=23pp, conditional directions preserved. Officialcrawlerdocs checked; matchedDiD2.2%nonsignificant not proofzero. llmstxtdenominator~38Kvalidfiles within137210sites. BLUF42vs42 from1900questionstudy. Original advice distinguished. FLUXarchivebanner gatepassed;3LittleM imagespending.
