@@ -1831,3 +1831,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 官网+README用授权Jina后端抓取，agent-reach本机不存在；精确URL+Mirui查重仅原始KB命中，新建唯一slug。固定7c8a92f/0.61.0 MIT，区分ECS保留树、Q24.8、no_std+alloc、默认日志引std及VM稳态零分配边界。
 - Rust1.97.0/M4：RISC-V no-default核心库检查通过；默认lib2910pass/2ignored；no-default libtest编译失败保留，未修改上游。仓库无Cargo.lock，首次--locked失败，后归档解析锁。Chromium四预设radio选中与Canvas/390宽度观察通过；误用button选择器的失败与修正保留。无实机、帧率、功耗或完整热更实测宣称。
 - 采用作者Iris原始SVG示意图作banner，非板卡实拍，另3小M原图；双语SEO100。部署799e5647，list1/carousel1/4图/6FAQ核验，1086旧文章保留。公众号新草稿单次创建、远程字段/封面/规范化正文/3图HTTP200验证。KB同一项目笔记写入并实际读回；语义2向量已get_by_ids读回且公开搜索验证，不重复upsert。
+
+
+## 2026-12-11 · Magenta：归档工具集要拆清表示与维护边界
+
+- 原tensorflow/magenta转magenta/magenta，固定c15687eb，2026-01-06已归档。精确URL+实体查重仅rawKB命中；发布列表48001但远程草稿可读，无文章/M2重复。区分旋律MIDI、MusicVAE潜在空间、GrooVAE力度/微时序、声音合成及图像风格迁移，不能把品牌集合写成一个全能作曲模型。
+- 新增JS1.23.1/basic_rnn纯CPU真实推理3例：8/8/11音符，32步，JSON合法性复核；完整node/core在Node26因Tone ESM解析失败，窄入口node/music_rnn成功。无旧Python安装、MIDI导出、音频、速度或主观质量实测。保存依赖锁和公开checkpoint单独抓取哈希；随机采样不承诺逐音复现。
+- 对应主题FLUX音乐桌面banner+3小M图，SEO100，部署c6bed0dd；列表与轮播首位、图片、6FAQ以及1087旧文章路由/输入核验。公众号单次创建后远程全字段与规范化正文/3图核验。KB实际数据库回读，语义只upsert一次2语言，传播期间只读检查不重复写入。
