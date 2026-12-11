@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-12-11T03:45:04.639Z",
+  "package": "@magenta/music@1.23.1",
+  "node": "v26.10.0",
+  "backend": "cpu",
+  "primer": {
+    "notes": [
+      {
+        "pitch": 60,
+        "quantizedStartStep": 0,
+        "quantizedEndStep": 4
+      },
+      {
+        "pitch": 64,
+        "quantizedStartStep": 4,
+        "quantizedEndStep": 8
+      },
+      {
+        "pitch": 67,
+        "quantizedStartStep": 8,
+        "quantizedEndStep": 12
+      },
+      {
+        "pitch": 72,
+        "quantizedStartStep": 12,
+        "quantizedEndStep": 16
+      }
+    ],
+    "quantizationInfo": {
+      "stepsPerQuarter": 4
+    },
+    "totalQuantizedSteps": 16,
+    "tempos": [
+      {
+        "time": 0,
+        "qpm": 120
+      }
+    ]
+  },
+  "results": [
+    {
+      "case": 1,
+      "notes": 8,
+      "totalQuantizedSteps": 32,
+      "pitches": [
+        64,
+        67,
+        72,
+        71,
+        67,
+        69,
+        71,
+        72
+      ]
+    },
+    {
+      "case": 2,
+      "notes": 8,
+      "totalQuantizedSteps": 32,
+      "pitches": [
+        71,
+        67,
+        62,
+        59,
+        57,
+        60,
+        64,
+        67
+      ]
+    },
+    {
+      "case": 3,
+      "notes": 11,
+      "totalQuantizedSteps": 32,
+      "pitches": [
+        72,
+        72,
+        67,
+        60,
+        64,
+        67,
+        67,
+        60,
+        60,
+        64,
+        67
+      ]
+    }
+  ],
+  "scope": "JS CPU inference only; no Python install, audio rendering, quality or speed benchmark"
+}

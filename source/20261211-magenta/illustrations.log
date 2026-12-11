@@ -1,0 +1,798 @@
+Reading additional input from stdin...
+2026-12-11T03:46:59.468630Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T03:46:59.468655Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T03:46:59.468659Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T03:46:59.468662Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a26336-18f6-71d0-b5fb-bf5241226f5a
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/magenta-music-ai-archived-repo-midi-workflow-guide.md and generate exactly 3 separate 16:9 white-background hand-drawn Little M illustrations. Little M has a red mushroom cap with white dots, cream stem and black outline. Anchors: 1 musical note fragments need a sound source before audio; 2 drum score versus velocity and microtiming; 3 preserve source motif, pinned model and human edit separately. Few short Chinese handwritten labels, ample whitespace, no titles. Use image generation and copy outputs in this same turn into src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-01.png through fig-03.png. Compress each under 90KB. Do not edit article, banner, source files or git. Do not generate a banner. Preserve originals.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill, read the article, then generate each figure separately and check its dimensions, file size, and artwork.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat src/content/blog/magenta-music-ai-archived-repo-midi-workflow-guide.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+ succeeded in 0ms:
+---
+title: "Magenta 音乐 AI：归档之后，怎样用对这套工具"
+titleEn: "Magenta Music AI: A Practical Guide to the Archived Toolkit"
+description: "Google Magenta 原 Python 仓库已归档，但旋律续写、MusicVAE 与 GrooVAE 仍有研究价值。本文区分 MIDI、鼓点表现力和音色生成，记录三次 MusicRNN 本地推理，并给出可复核的创作工作流与安装边界。"
+descriptionEn: "Explore the archived Magenta toolkit, distinguish MIDI generation from timbre synthesis, and follow three local MusicRNN checks with clear reproduction limits."
+wechatTitle: "Magenta 音乐AI：归档后怎样用"
+wechatDigest: "用三次旋律续写实测，拆清这套音乐研究工具的用途与安装边界。"
+pubDate: "2026-12-11"
+updatedDate: "2026-12-11"
+category: "Tech-News"
+tags: ["AI", "Open Source", "Music", "Machine Learning"]
+heroImage: "../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-banner.jpg"
+---
+
+> **一句话结论**：Magenta 是帮助创作者生成和编辑音乐素材的研究工具集合；原 Python 仓库已归档，今天更适合选定模型、固定环境、输出 MIDI 后交给人继续制作。
+
+Magenta 能帮音乐创作者续写旋律、探索乐句变化，或给规整鼓谱增加力度与微小的节奏偏移。它源于 Google 的音乐与艺术机器学习研究，用户提供的 tensorflow/magenta 已跳转至 magenta/magenta，代码采用 Apache-2.0 许可。
+
+先校正一个会影响使用决策的事实：截至 2026 年 12 月 11 日，这个 Python 仓库已于 2026 年 1 月 6 日归档。README 明确说明项目不再活跃，主要作为研究论文的补充材料，后续工作在独立仓库推进。因此，“工具集覆盖什么”与“今天安装后能直接做什么”，需要分开回答。
+
+## Magenta 到底能生成什么？
+
+把它理解为不同研究路线的工具箱，比把所有能力合成一个“AI 作曲软件”更准确。
+
+| 方向 | 代表模型 | 主要处理对象 | 合适的起点 |
+| --- | --- | --- | --- |
+| 旋律续写 | MelodyRNN / MusicRNN | 离散音符与时值 | 给定短旋律，生成后续候选 |
+| 乐句变化 | MusicVAE | 编码后的音乐片段 | 采样、插值、探索旋律或鼓点变化 |
+| 鼓点生成与表现力 | DrumsRNN / GrooVAE | 鼓谱、力度、微时序 | 生成节奏或让量化鼓谱更有演奏感 |
+| 音色与声音 | NSynth、GANSynth；独立的 DDSP 项目 | 波形、声音表征或合成参数 | 按对应项目的模型和环境处理 |
+| 图像风格迁移 | arbitrary_image_stylization | 图像 | 它是视觉任务，不能据此宣称音乐风格转换 |
+
+这里最容易被忽略的是输出形式。MIDI 记录音高、时长、力度等事件，本身不是已经混音的录音。同一组音符交给不同音源，听感会完全不同。旋律续写成功，也不能推出模型能生成歌声、完成编曲、混音和母带。
+
+![小M把音符片段交给音源，说明生成与声音渲染是两个步骤](../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-01.png)
+
+## “风格”要拆成哪些可操作的变量？
+
+MusicVAE 的价值在于学到音乐片段的潜在空间：可以在两个片段之间插值，或从空间里采样新的片段。这给创作提供的是可编辑的变化，不保证输出具有某位音乐人的完整风格。
+
+GrooVAE 则把鼓谱与演奏表现联系起来。官方介绍区分 Groove 和 Drumify：前者给鼓谱补充力度和微时序，后者从节奏表现生成鼓谱。力度变化、音符稍微提前或延后，会改变律动；它们与换音色、换和声以及把整首录音“变成另一种风格”，属于不同操作。
+
+我的建议是把需求写成可以判断的约束：保留四拍结构、保持底鼓落点、只改军鼓力度，或者在八小节范围内生成三种旋律。比起要求“更有灵魂”，这些条件更容易让创作者筛选，也更容易发现模型到底改变了什么。
+
+![小M调整鼓点的力度和落点，区分鼓谱与演奏表现](../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-02.png)
+
+## 我们实际验证了什么？
+
+本次固定原仓库提交 c15687ebd1c1cc12658cd468c737d3c24c02b918 做源代码核对，再单独使用 @magenta/music 1.23.1 的 MusicRNN 进行推理。运行环境是本机 Node.js 26.10.0，TensorFlow.js 使用纯 JavaScript CPU 后端，没有加载原生 tfjs-node 加速。
+
+输入为 C、E、G、C 四个音符，每个占四个量化步；每四步对应一拍，总长度 16 步。模型选 basic_rnn，续写长度 32 步，temperature 为 0.7。
+
+| 检查 | 实际结果 |
+| --- | --- |
+| 三次独立续写 | 输出分别包含 8、8、11 个音符 |
+| 长度与合法性 | 三段均为 32 步；音符时长为正，音高处于模型配置的 48–83 范围 |
+| 可复核产物 | 保存输入、输出 JSON、运行配置与测试脚本 |
+
+这些结果证明该小模型在这条 JS 路径上可以完成续写。它们没有证明音乐质量、训练数据原创性、长曲结构稳定性，或其他 Magenta 模型的可用性。本次也没有运行旧 Python 环境、做音频渲染或速度基准。
+
+另外，直接加载完整 node/core 入口时，当前 Node 环境出现 Tone 的 ESM 模块解析错误；单独加载 node/music_rnn 可以运行。这个差别说明：缩小依赖范围比把整个工具箱一次装进创作环境更稳妥。不能将一次局部成功包装成“全套兼容现代 Mac”。
+
+## 如何搭一条可复核的 MIDI 创作流程？
+
+先用独立目录固定依赖，再选模型。下面是本次成功的推理核心；首次运行需要下载公开 checkpoint，程序不是离线即用。
+
+```bash
+mkdir magenta-midi-demo
+cd magenta-midi-demo
+npm init -y
+npm install --ignore-scripts @magenta/music@1.23.1
+```
+
+```javascript
+const tf = require('@tensorflow/tfjs');
+const { MusicRNN } = require('@magenta/music/node/music_rnn');
+
+async function generate() {
+  await tf.setBackend('cpu');
+  await tf.ready();
+  const model = new MusicRNN(
+    'https://storage.googleapis.com/magentadata/js/checkpoints/music_rnn/basic_rnn'
+  );
+  await model.initialize();
+  const primer = {
+    notes: [60, 64, 67, 72].map((pitch, i) => ({
+      pitch,
+      quantizedStartStep: i * 4,
+      quantizedEndStep: (i + 1) * 4
+    })),
+    quantizationInfo: { stepsPerQuarter: 4 },
+    totalQuantizedSteps: 16,
+    tempos: [{ time: 0, qpm: 120 }]
+  };
+  const continuation = await model.continueSequence(primer, 32, 0.7);
+  console.log(JSON.stringify(continuation, null, 2));
+  model.dispose();
+}
+generate().catch(console.error);
+```
+
+完整创作链路还需要 MIDI 导出和音源渲染，这两步不在上述测试覆盖范围。将量化步换算为时间时，120 BPM、每拍四步意味着每步 0.125 秒；续写是独立的后续片段，拼接时要把它放在输入的 16 步之后，不能直接覆盖输入。
+
+建议先保留三份文件：原始动机、生成候选、人工修改版。把候选导入 DAW 后，先统一音源比较，再决定保留哪些节奏、音程和重复结构。创作收益通常来自更快获得可筛选的素材，而不是跳过判断。
+
+![小M分别保存源素材、模型版本和人工修改稿，让创作过程可回溯](../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-03.png)
+
+## 归档项目还值得用吗？
+
+对学习音乐机器学习、研究潜在空间、制作短 MIDI 草图的人，Magenta 仍然有价值。它把“生成音乐”拆成明确的表示、模型和可编辑结果，适合拿来理解系统如何工作。
+
+对需要稳定生产环境的人，先看依赖成本。原 Python setup.py 固定 TensorFlow 2.9.1、NumPy 1.21.6、librosa 0.7.2 等旧版本；不应据 README 的历史安装命令推断它在今天的 Python 或 Apple Silicon 上开箱即用。保留旧研究环境时应单独隔离，别先改坏日常工作环境。
+
+如果目标是当前的实时音频或音色工具，应从官网列出的独立项目进入，分别检查模型、硬件和许可。Magenta 品牌下的新工作，不会自动回填到这个归档包。Apache-2.0 代码许可也不能替代对 checkpoint、数据集和外部采样素材条款的核对。
+
+## 常见问题
+
+### Magenta 是免费开源的完整作曲软件吗？
+
+原仓库代码是 Apache-2.0 的研究工具集合，包含多种模型与脚本。它不是承诺完成歌声、编曲、混音和母带的一体化工作站；使用模型权重和外部素材还需核对相应条款。
+
+### 能直接把一首歌变成另一位歌手的风格吗？
+
+不能从工具集名称得出这个结论。MusicVAE 的片段插值、GrooVAE 的鼓点力度与微时序、声音合成以及图像风格迁移，处理的是不同对象，需要分别选择模型和验证。
+
+### 现在应该安装旧 Python 包还是 Magenta.js？
+
+取决于任务。本次仅验证了 Magenta.js 1.23.1 的 basic_rnn CPU 续写。复现旧论文可能需要固定历史 Python 环境；新产品应先评估具体项目的维护状态、依赖与输出需求。
+
+来源与复核：
+
+https://github.com/magenta/magenta
+
+https://github.com/magenta/magenta/tree/c15687ebd1c1cc12658cd468c737d3c24c02b918
+
+https://github.com/magenta/magenta-js
+
+https://magenta.tensorflow.org/music-vae
+
+https://magenta.tensorflow.org/groovae
+
+https://github.com/magenta/ddsp
+
+https://magenta.tensorflow.org/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Magenta is a collection of research tools for generating and editing musical material. Its original Python repository is archived; choose a specific model, pin its environment, and keep a human editing stage after generation.
+
+Magenta helps musicians continue melodies, explore phrase variations, and add expressive timing and velocity to drum scores. It originated in Google's music and art machine-learning research. The supplied tensorflow/magenta URL now redirects to magenta/magenta, whose code is licensed under Apache-2.0.
+
+As checked on December 11, 2026, the original Python repository was archived on January 6, 2026. Its README describes an inactive project retained as a supplement to research papers, with newer work moving to separate repositories. That status matters when deciding whether to install it.
+
+## What does each model actually produce?
+
+| Task | Representative models | What you work with |
+| --- | --- | --- |
+| Melody continuation | MelodyRNN / MusicRNN | Notes and durations following a short primer |
+| Phrase variation | MusicVAE | Sampling and interpolation of encoded musical phrases |
+| Drum generation and expression | DrumsRNN / GrooVAE | Drum events, velocity and microtiming |
+| Timbre and sound | NSynth, GANSynth; separate DDSP project | Audio representations or synthesis parameters |
+| Image style transfer | arbitrary_image_stylization | Images, rather than music |
+
+MIDI is a description of events, not a finished recording. A synthesizer, soundfont or DAW still determines how those notes sound. Successful melody continuation does not demonstrate vocals, arrangement, mixing or mastering.
+
+![Little M hands note material to a sound source, separating generation from rendering](../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-01.png)
+
+## Which kind of “style” do you want to change?
+
+MusicVAE provides a learned latent space for sampling and interpolating musical phrases. It supplies editable variations; it does not promise a complete imitation of an artist's style.
+
+GrooVAE addresses drum expression. Its official description distinguishes Groove, which adds velocity and microtiming to a score, from Drumify, which generates a score from a groove. Moving a hit slightly or changing its strength is different from changing timbre, harmony or the style of an entire recording.
+
+Define an operation the musician can assess: retain the kick pattern, alter snare velocity, or generate three melody alternatives within eight bars. Concrete constraints make both selection and failure easier to understand.
+
+![Little M adjusts drum strength and timing to distinguish score from expression](../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-02.png)
+
+## What did we actually test?
+
+We audited Python repository commit c15687ebd1c1cc12658cd468c737d3c24c02b918, then ran a separate MusicRNN smoke test with @magenta/music 1.23.1. The runtime was Node.js 26.10.0 with the pure JavaScript TensorFlow.js CPU backend, without native tfjs-node acceleration.
+
+The primer contained C, E, G and C, each lasting four quantized steps. Four steps represented one quarter note; the primer occupied 16 steps. We used basic_rnn to request 32 continuation steps at temperature 0.7.
+
+Three calls produced 8, 8 and 11 notes. All outputs covered 32 steps, used positive note lengths, and stayed within the configured pitch range of 48–83. We saved the input, generated JSON, configuration and script.
+
+This establishes small-model continuation on this JS path. It does not establish musical quality, originality, long-form structure, audio performance or compatibility of every Magenta model. We did not install the legacy Python environment, render audio or run a speed benchmark.
+
+Loading the complete node/core entry failed in this Node environment because of a Tone ESM resolution error. Loading node/music_rnn separately succeeded. A working narrow dependency path should not be reported as full modern-platform compatibility.
+
+## How do you build a reproducible workflow?
+
+The JavaScript example in the Chinese section is the tested inference core. Create an isolated npm directory, pin @magenta/music to 1.23.1, use the CPU backend and load MusicRNN directly. The public checkpoint must be downloaded before inference; this is not an offline installation by default.
+
+MIDI export and audio rendering are additional integration steps, outside this test's scope. At 120 BPM and four steps per quarter note, each step lasts 0.125 seconds. The returned continuation is a separate phrase: place it after the primer's 16 steps when combining the two.
+
+Keep the original motif, generated candidates and human-edited version separately. Audition candidates with the same sound source before judging rhythm, intervals and repetition. The useful gain is a wider set of editable choices, supported by deliberate selection.
+
+![Little M preserves the source motif, model version and human edit as separate artifacts](../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-03.png)
+
+## Is an archived toolkit still worth using?
+
+For studying musical representations, latent spaces and short MIDI generation, yes. Magenta makes intermediate decisions visible and editable.
+
+For production integration, assess dependencies first. The original setup.py pins TensorFlow 2.9.1, NumPy 1.21.6 and librosa 0.7.2, among other older packages. Historical installation instructions do not prove compatibility with current Python or Apple Silicon. Isolate a legacy research environment rather than modifying an everyday workstation first.
+
+For newer real-time audio or timbre tools, follow the official site's individual projects and check each one's hardware, maintenance and license requirements. New work under the Magenta umbrella is not automatically a feature of the archived Python package. The repository's Apache-2.0 code license also does not replace checking checkpoint, dataset and sample terms.
+
+## FAQ
+
+### Is Magenta a free, complete composition application?
+
+Its original repository contains Apache-2.0 research code for several models and workflows. It does not promise an integrated vocal, arrangement, mixing and mastering workstation. Check the terms of weights and external material separately.
+
+### Can it convert a song into another performer's style?
+
+That claim cannot be inferred from the toolkit's name. Phrase interpolation, expressive drum timing, sound synthesis and image style transfer operate on different representations and require separate models and validation.
+
+### Should I install the old Python package or Magenta.js?
+
+Choose based on the task. We verified only the Magenta.js 1.23.1 basic_rnn CPU continuation path. Reproducing older papers may require historical Python environments; new products should assess the specific project's dependencies, maintenance and outputs.
+
+Sources:
+
+https://github.com/magenta/magenta
+
+https://github.com/magenta/magenta/tree/c15687ebd1c1cc12658cd468c737d3c24c02b918
+
+https://github.com/magenta/magenta-js
+
+https://magenta.tensorflow.org/music-vae
+
+https://magenta.tensorflow.org/groovae
+
+https://github.com/magenta/ddsp
+
+https://magenta.tensorflow.org/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'which magick pngquant oxipng sips python3' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+/opt/homebrew/bin/magick
+pngquant not found
+oxipng not found
+/usr/bin/sips
+/Users/jason/.pyenv/shims/python3
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden src/assets/images -g 'magenta-music-ai-archived-repo-midi-workflow-guide*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The three illustrations are generated. I’ll compress copies for the article and verify that each PNG has an exact 16:9 canvas and stays below 90,000 bytes.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+base = Path('/Users/jason/.codex/generated_images/01a26336-18f6-71d0-b5fb-bf5241226f5a')
+ids = ['04b901a4-e946-4a55-85b5-54341e1b15bf','aa610982-1327-49dd-b00a-84dbb74fbda0','32bc64ed-da17-41cd-ad71-21e3f031e613']
+slug = 'magenta-music-ai-archived-repo-midi-workflow-guide'
+dest = Path('src/assets/images')
+with TemporaryDirectory() as tmp:
+    files = []
+    for n, uid in enumerate(ids, 1):
+        original = base / f'exec-{uid}.png'
+        out = dest / f'{slug}-fig-{n:02}.png'
+        assert not out.exists(), out
+        sample = Path(tmp) / out.name
+        for colors in (128, 96, 64, 48, 32):
+            subprocess.run(['magick', str(original), '-background','white','-alpha','remove','-alpha','off','-level','0%,98.2%', '-resize','1216x684', '-gravity','center','-extent','1280x720', '+dither','-colors',str(colors),'-fuzz','1%','-fill','white','-opaque','white','-strip','-define','png:compression-level=9',f'PNG8:{sample}'],check=True)
+            if sample.stat().st_size < 90000:
+                break
+        assert sample.stat().st_size < 90000
+        files.append((sample,out))
+    for sample, out in files:
+        with out.open('xb') as destfile:
+            destfile.write(sample.read_bytes())
+        subprocess.run(['magick','identify','-format','%f  %m  %wx%h  %[pixel:p{0,0}]  %b\\n',str(out)],check=True)
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 930ms:
+magenta-music-ai-archived-repo-midi-workflow-guide-fig-01.png  PNG  1280x720  srgb(255,255,255)  56573B
+magenta-music-ai-archived-repo-midi-workflow-guide-fig-02.png  PNG  1280x720  srgb(255,255,255)  65891B
+magenta-music-ai-archived-repo-midi-workflow-guide-fig-03.png  PNG  1280x720  srgb(255,255,255)  87367B
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Saved three **1280 × 720** Little M illustrations at the paths already referenced by the article. Each PNG is under **90 KB**. The full-resolution originals were preserved.
+
+| Illustration | File size |
+|---|---:|
+| [Fig. 01 · Note fragments pass through a sound source to become audio](/Users/jason/Dev/mycelium/blog/src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-01.png) | 56.6 KB |
+| [Fig. 02 · Drum-hit strength and timing against a written score](/Users/jason/Dev/mycelium/blog/src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-02.png) | 65.9 KB |
+| [Fig. 03 · The source motif, pinned model version, and human edit filed separately](/Users/jason/Dev/mycelium/blog/src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-03.png) | 87.4 KB |
+hook: Stop
+hook: Stop Completed
+tokens used
+32,373
+Saved three **1280 × 720** Little M illustrations at the paths already referenced by the article. Each PNG is under **90 KB**. The full-resolution originals were preserved.
+
+| Illustration | File size |
+|---|---:|
+| [Fig. 01 · Note fragments pass through a sound source to become audio](/Users/jason/Dev/mycelium/blog/src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-01.png) | 56.6 KB |
+| [Fig. 02 · Drum-hit strength and timing against a written score](/Users/jason/Dev/mycelium/blog/src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-02.png) | 65.9 KB |
+| [Fig. 03 · The source motif, pinned model version, and human edit filed separately](/Users/jason/Dev/mycelium/blog/src/assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-fig-03.png) | 87.4 KB |

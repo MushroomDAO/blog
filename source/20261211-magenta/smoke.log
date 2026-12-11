@@ -1,0 +1,6 @@
+
+============================
+Hi there 👋. Looks like you are running TensorFlow.js in Node.js. To speed things up dramatically, install our node backend, which binds to TensorFlow C++, by running npm i @tensorflow/tfjs-node, or npm i @tensorflow/tfjs-node-gpu if you have CUDA. Then call require('@tensorflow/tfjs-node'); (-gpu suffix for CUDA) at the start of your program. Visit https://github.com/tensorflow/tfjs-node for more details.
+============================
+ MusicRNN  Initialized model in 0.00234s
+[{"case":1,"notes":8,"totalQuantizedSteps":32,"pitches":[64,67,72,71,67,69,71,72]},{"case":2,"notes":8,"totalQuantizedSteps":32,"pitches":[71,67,62,59,57,60,64,67]},{"case":3,"notes":11,"totalQuantizedSteps":32,"pitches":[72,72,67,60,64,67,67,60,60,64,67]}]
