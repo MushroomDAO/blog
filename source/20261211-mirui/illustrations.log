@@ -1,0 +1,779 @@
+Reading additional input from stdin...
+2026-12-11T01:20:17.716461Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T01:20:17.716490Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T01:20:17.716494Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T01:20:17.716497Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a262af-cb0d-7f83-a90d-077369ed5ffb
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/mirui-rust-ecs-no-std-ui-dynamic-modules-review.md. Generate exactly three separate original 16:9 pure-white hand-drawn Little M illustrations. Read current skill references: red mushroom cap with white spots, cream stem, black outlines, active character, sparse orange/blue annotations. Anchors: 1 same state and component parts composed differently for tiny panel/dial/desktop, 2 validate replacement module before swapping and keep old on failure, 3 shared UI core connects to distinct backend budgets. Minimal Chinese text, no headings, no collage. Do not edit article, banner, git or publication records. Copy PNGs in this same turn to src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png through -03.png and compress each under90KB with magick. Report paths.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill and read the article and its current style references. I’ll generate each anchor as a separate image, then use ImageMagick to compress and verify the three PNGs.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat src/content/blog/mirui-rust-ecs-no-std-ui-dynamic-modules-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+ succeeded in 0ms:
+---
+title: "Mirui：Rust小屏UI、ECS与动态模块的边界"
+titleEn: "Mirui: Rust ECS UI, no_std and Hot-Swappable Modules"
+description: "Mirui以Rust和ECS组织保留式组件树，把定点布局、局部重绘与多种渲染后端连接起来，并支持mircc/mirvm动态模块。本文核对官网和0.61.0源码，记录RISC-V核心库交叉检查、测试失败及浏览器验证，区分no_std、alloc与稳态零分配，分析嵌入式界面的复用和上线边界。"
+descriptionEn: "Review Mirui's Rust ECS UI, fixed-point layout and dynamic modules, with RISC-V checks, browser observations and clear no_std, allocation and testing limits."
+wechatTitle: "Mirui：一棵UI树能跨多少块屏幕"
+wechatDigest: "从定点布局、局部重绘到动态模块，核对Rust小屏UI框架的跨端边界，并记录检查结果与失败。"
+pubDate: "2026-12-11"
+updatedDate: "2026-12-11"
+category: "Tech-News"
+tags: ["Rust", "嵌入式", "UI框架", "WebAssembly", "ECS"]
+heroImage: "../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-banner.jpg"
+---
+
+> **一句话结论**：Mirui把组件树、定点布局和多后端渲染连接起来，适合研究小屏到浏览器的UI复用；真正值得评估的是内存、输入、驱动与模块更新契约，而不是把`no_std`或“一套代码”理解成自动适配所有设备。
+
+## Mirui是什么，为什么从小屏开始看？
+
+Mirui是Rust编写的轻量UI框架。它用ECS组织保留式组件树，提供声明式`ui!`、状态模型与系统调度，把同一套UI描述接到不同平台后端。
+
+官网：https://mirui.rs
+
+仓库：https://github.com/W-Mai/mirui
+
+本文于2026年12月11日核对，固定提交`7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd`，根包版本为0.61.0，根许可证为MIT，版权属于Benign X。官网与README正文已通过Jina Reader归档，源码另行下载核对。
+
+官网Iris演示展示了128×160小屏、圆形表盘、手机和桌面浏览器的不同组合。封面采用作者提供的Iris示意图，它不是我们拍摄的板卡照片。这样的演示有助于理解跨端方向，但不能替代每种设备的驱动、内存和输入测试。
+
+对嵌入式界面来说，一段业务状态通常需要出现在几个差异很大的地方：开发时的桌面窗口、浏览器里的预览，以及最终设备的小屏。能复用组件和状态逻辑，比把一个大屏界面等比缩小更有意义。
+
+## 一棵组件树，哪些部分可以复用？
+
+保留式意味着界面节点和状态会持续存在，系统围绕它们处理布局、输入、绘制和更新；不是每次把最终画面当成一个无结构的像素集合。
+
+Mirui使用Q24.8定点几何，布局和命中测试共享整数坐标体系。Q24.8以8位表示小数部分，分辨率为1/256个逻辑单位；这不是“字体只有8位精度”，也不代表所有绘制和平台操作都不涉及浮点或GPU。
+
+脏区域机制尝试只重绘发生变化的部分。它能减少某些界面变化时的工作量，但实际收益仍取决于变化面积、显示总线、帧缓冲、透明效果和后端实现，本文不据此给出帧率或功耗承诺。
+
+| 层次 | 可以优先复用 | 仍需平台处理 |
+| --- | --- | --- |
+| 状态与组件描述 | 模型、绑定、组件组合 | 生命周期、业务与设备能力 |
+| 布局与输入语义 | 定点布局、命中测试、事件 | 分辨率、缩放、触摸／键盘来源 |
+| 绘制意图 | 通用绘制命令、资源引用 | 软件光栅、GPU、Canvas与驱动 |
+| 产品交付 | 功能结构与部分测试 | 字体、存储、总线、启动和错误恢复 |
+
+Iris的适配也不是只拉伸同一张图。官网公开的布局分支会根据尺寸选择Micro、Dial、Portrait或Landscape组合。我的判断是，值得复用的是“同一份状态如何组成不同界面”，而不是承诺每个像素在所有平台上完全相同。
+
+![小M用同一套组件拼成小屏、表盘和桌面布局，状态共享而摆放方式不同](../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png)
+
+## no_std，为什么仍要关心堆内存？
+
+Mirui核心的定位是`no_std + alloc`。`no_std`表示不依赖Rust标准库，不表示不需要堆；`alloc`中的集合、字符串和资源仍需要分配器以及足够内存。
+
+另一个容易漏看的细节是默认特性：当前根包默认启用`quad-aa`与`log-stderr`，而后者会引入`std`。要面向裸机核心，应显式使用`default-features = false`，不能只看到README中的`no_std`标签就沿用默认配置。
+
+```toml
+[dependencies]
+mirui = { version = "=0.61.0", default-features = false }
+```
+
+这只确定依赖和特性选择。真正的板卡还需要分配器、显示输出、输入来源、时钟和适配的绘制后端。跨平台接口不会自动替应用决定这些资源预算。
+
+对资源紧张的产品，我会先用最坏情况下的节点数、文字长度、字体与纹理体积建立预算，再观察一次交互和一次界面切换的峰值。把“初始化分配”“稳态更新分配”和“装载新模块分配”分开计量，比只问是否零分配更容易做出工程决策。
+
+## .mirx动态界面，不是完整Rust运行时
+
+除了把UI静态编进程序，Mirui还提供动态模块路线：`mircc`把支持的Rust语法子集编译成模块，`mirx`容器打包字节码和资源，`mirvm`在宿主中执行。宿主需要提供相应原生API与资源插件。
+
+动态模块文档：https://github.com/W-Mai/mirui/blob/7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd/docs/dynamic-modules.md
+
+这不能被理解成在小屏上随意执行任何Rust crate。模块依赖的schema和原生API带有指纹，宿主缺少API或接口不兼容时应拒绝装载。指令预算、栈深度、字符串和堆上限等约束，也是框架设计的一部分。
+
+文档描述的热替换流程是先解析、校验，再切换；失败时保留旧模块和界面。状态迁移依赖字段名及兼容类型，并非所有改版都能无条件保留状态。这套机制的价值是降低“更新到一半”的风险，不能省掉应用自己的版本管理和回退验收。
+
+“稳态零分配”是文档对VM特定更新路径的描述，不等于整个应用从启动、资源装载到热替换都不分配。CRC32检查也不能替代发布包的签名和来源认证；设备端允许宿主API做什么，仍应由产品明确限制。
+
+![小M先检查新模块能否放入接口槽，再保留旧模块作为失败时的回退路径](../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png)
+
+## 本次实际检查到了哪一层？
+
+LOCAL_RESULT_PENDING_CN
+
+测试与本地证据：https://github.com/MushroomDAO/blog/tree/main/source/20261211-mirui
+
+本文没有在ESP32、STM32、NuttX设备或真实手机上跑界面，也没有测硬件帧率、显存、功耗、显示总线吞吐或OTA升级可靠性。浏览器演示、交叉编译和实体设备验收是三个不同层次。
+
+## 怎样开始，才能避免跨端配置混在一起？
+
+第一步先选一个后端，跑通一个小界面。桌面SDL路线需要本机SDL依赖；浏览器路线需要WebAssembly工具链；MCU路线则需要板卡显示与输入适配。不要一开始就把所有feature同时打开。
+
+快速开始：https://github.com/W-Mai/mirui/blob/7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd/docs/quickstart.md
+
+```bash
+git clone https://github.com/W-Mai/mirui.git
+cd mirui
+git checkout 7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd
+# 只检查库能否为无标准库目标构建，不是烧录或实机运行
+cargo check -p mirui --no-default-features \
+  --target riscv32imc-unknown-none-elf
+```
+
+第二步把业务模型和组件组合留在共享crate，把后端和设备能力放到各平台入口。先用无窗口帧缓冲测试状态、命中和输出，再上实际显示设备检查触控坐标、字体、刷新和资源释放。
+
+第三步才引入动态模块。为应用列出允许的宿主API、状态迁移条件、资源上限和失败后的行为，尝试不兼容模块与预算耗尽等反例。这样的评估比只看到热更新成功一次更接近上线所需的证据。
+
+![小M把核心界面放在共享盒中，分别接向不同后端，并逐个检查输入与资源预算](../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png)
+
+## 常见问题
+
+### Mirui能在没有标准库的设备上使用吗？
+
+核心提供`no_std + alloc`路线，需关闭默认特性并提供合适的平台适配与分配器；不等于任意MCU开箱即用。
+
+### 动态模块可以运行任意Rust代码吗？
+
+不能。`mircc`支持特定语法和API契约，模块需要匹配宿主schema、原生API与资源限制。
+
+### 同一份UI是否意味着所有平台都已验证？
+
+不是。共享组件和布局可以减少重复工作，平台后端、驱动、触摸、字体和设备资源仍需分别验收。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Mirui connects a retained ECS component tree, fixed-point layout and multiple rendering backends. Evaluate its memory, input, driver and module-update contracts; neither `no_std` nor shared UI code proves that every target is ready to ship.
+
+## What Mirui shares across screens
+
+Mirui is a Rust UI framework with a declarative `ui!` syntax, models, bindings and ordered systems. We reviewed version 0.61.0 at revision `7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd` on December 11, 2026. The root license is MIT, copyright Benign X.
+
+Website: https://mirui.rs
+
+Repository: https://github.com/W-Mai/mirui
+
+The cover adopts the project's Iris illustration, not a photograph of hardware we tested. It shows how the same state and component vocabulary can serve a small panel, dial, phone and desktop browser. Layout adaptation can choose different compositions rather than merely scale a picture.
+
+Retained nodes give systems a structured tree for layout, input and painting. Mirui uses Q24.8 geometry for layout and hit testing: eight fractional bits represent 1/256 of a logical unit. This does not mean all rendering or platform work is integer-only.
+
+Dirty-region redraw can reduce work when only part of a screen changes, but its benefit depends on changed area, framebuffers, effects, display transport and backend implementation. We report no hardware frame-rate or power claim.
+
+![Little M composes the same parts into a small panel, dial and desktop layout](../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png)
+
+## no_std still needs an allocation plan
+
+The core targets `no_std + alloc`. Omitting the standard library does not eliminate heap allocation for collections, strings or resources. The current default features include `quad-aa` and `log-stderr`; the latter enables `std`. Bare-metal consumers must deliberately select `default-features = false` and provide the platform pieces they need.
+
+Pinning the dependency and disabling defaults does not supply an allocator, display driver, input source or clock. Keep business state and compositions in shared code, while target entry points own backend and device capabilities.
+
+For constrained devices, budget worst-case node count, text length, fonts and textures. Measure initialization, steady-state updates and module-loading allocations separately instead of reducing every memory question to a zero-allocation label.
+
+## Dynamic modules have a host contract
+
+`mircc` compiles a supported Rust subset; `.mirx` containers bundle bytecode and assets; `mirvm` executes them through declared host APIs. This is not an arbitrary Rust-crate interpreter.
+
+Module and native API fingerprints must match the host. Execution limits include fuel, call depth and memory-related budgets. The documented hot-swap path validates before switching and preserves the old module on failure; model migration depends on field names and compatible types. It cannot preserve every state across every incompatible redesign.
+
+Documentation: https://github.com/W-Mai/mirui/blob/7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd/docs/dynamic-modules.md
+
+The VM's stated zero-steady-state-allocation behavior is narrower than saying that the entire application never allocates. CRC32 integrity checks also do not authenticate an update publisher. Keep host capabilities, package provenance, migration rules and rollback tests explicit in a product design.
+
+![Little M checks a replacement module against the host slot and keeps the old module available](../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png)
+
+## Our checks and their limits
+
+LOCAL_RESULT_PENDING_EN
+
+Evidence: https://github.com/MushroomDAO/blog/tree/main/source/20261211-mirui
+
+We did not run ESP32, STM32 or NuttX hardware, a physical phone, device frame-rate or power benchmarks, display-bus measurements or OTA reliability tests. Browser behavior, a cross-compilation check and hardware acceptance are separate evidence layers.
+
+## A practical evaluation sequence
+
+Start with one backend and a small screen. Desktop SDL requires local SDL dependencies; browsers require a WebAssembly toolchain; MCU targets need their own display and input integration. Enabling every feature is a poor substitute for choosing a target.
+
+Quickstart: https://github.com/W-Mai/mirui/blob/7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd/docs/quickstart.md
+
+The Chinese section shows the pinned-source command used to check the core library for `riscv32imc-unknown-none-elf`. It checks compilation, not linking a complete firmware image or running on a board.
+
+Next, use headless framebuffers to test state, input and output before inspecting fonts, touch coordinates, refresh and resource release on hardware. Add dynamic modules only after defining host APIs, migration conditions, resource budgets and failure behavior. Incompatible packages and exhausted budgets are useful negative cases; we do not claim to have run those device-level cases here.
+
+![Little M connects a shared UI core to separate backends and checks their input and resource budgets](../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png)
+
+## FAQ
+
+### Does no_std mean every MCU works out of the box?
+
+No. The core uses `alloc`, default features must be selected deliberately, and allocator, display, input and other platform integration still matter.
+
+### Can dynamic modules execute arbitrary Rust code?
+
+No. The compiler supports a defined subset, and modules must meet the host's schema, native API and resource contracts.
+
+### Does a shared component tree prove all platforms are tested?
+
+No. Shared components reduce repeated work, while backend, driver, input, typography and resource behavior need target-specific checks.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'mirui-rust-ecs-no-std-ui-dynamic-modules-review*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-banner.jpg
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'magick -version' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+Version: ImageMagick 7.1.2-32 Q16-HDRI aarch64 68f8d115a:20260926 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI Modules 
+Delegates (built-in): bzlib freetype heic jng jpeg lcms ltdl lzma png tiff webp xml zlib zstd
+Compiler: clang (21.0.0)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The three drawings are ready. I checked that all three screens show the same value, the failed replacement leaves the old module running, and each backend has its own budget control. I’ll now compress the PNGs and verify their dimensions and byte sizes.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import subprocess,tempfile,shutil
+src=Path('/Users/jason/.codex/generated_images/01a262af-cb0d-7f83-a90d-077369ed5ffb')
+ids=['86335e3b-3144-485c-822b-f44853057f36','199cc679-9bbe-4d5d-93bb-e18aba910cee','e1a843ec-8f53-492f-8668-06a220bdda8a']
+dst=Path('src/assets/images')
+with tempfile.TemporaryDirectory() as tmp:
+    for n,source_id in enumerate(ids,1):
+        name=f'mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-{n:02}.png'
+        staged=Path(tmp)/name
+        for colors in (48,32,24,16):
+            subprocess.run(['magick',str(src/f'exec-{source_id}.png'),'-resize','1376x774"'!'"','-background','white','-gravity','center','-extent','1536x864','-fuzz','3%','-fill','white','-opaque','white','+dither','-colors',str(colors),'-fuzz','2%','-fill','white','-opaque','white','-strip','-define','png:compression-level=9','PNG8:'+str(staged)],check=True)
+            if staged.stat().st_size < 90000: break
+        assert staged.stat().st_size < 90000
+        shutil.copyfile(staged,dst/name)
+        print(name,staged.stat().st_size)
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 1050ms:
+mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png 57278
+mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png 65184
+mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png 58895
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %m %wx%h %[pixel:p{768,140}] %b\\n' src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-0[123].png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png PNG 1536x864 srgb(255,255,255) 57278B
+mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png PNG 1536x864 srgb(255,255,255) 65184B
+mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png PNG 1536x864 srgb(255,255,255) 58895B
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+slug='mirui-rust-ecs-no-std-ui-dynamic-modules-review'
+article=Path('src/content/blog')/(slug+'.md')
+text=article.read_text()
+for i in range(1,4):
+    name=f'{slug}-fig-{i:02}.png'
+    refs=re.findall(r'"'!'"\\[["'^'"\\]]*\\]\\((["'^)]*'"'+re.escape(name)+r')\\)',text)
+    assert len(refs)==2 and all((article.parent/ref).is_file() for ref in refs)
+    assert (article.parent/refs[0]).stat().st_size<90000
+print('All six bilingual figure references resolve.')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+All six bilingual figure references resolve.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated three separate Little M illustrations and compressed them with ImageMagick. Each PNG is **1536 × 864 (16:9)**, has a pure-white background, and is under **90 KB**. All three paths resolve from both language sections of the article.
+
+| PNG | Illustration | Size |
+|---|---|---:|
+| [mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png) | Little M arranges the same readout and slider for a tiny panel, dial, and desktop. | 57,278 bytes |
+| [mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png) | A replacement fails the fit check while the old module keeps running. | 65,184 bytes |
+| [mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png) | Little M adjusts separate backend budgets connected to one shared UI core. | 58,895 bytes |
+hook: Stop
+hook: Stop Completed
+tokens used
+33,055
+Generated three separate Little M illustrations and compressed them with ImageMagick. Each PNG is **1536 × 864 (16:9)**, has a pure-white background, and is under **90 KB**. All three paths resolve from both language sections of the article.
+
+| PNG | Illustration | Size |
+|---|---|---:|
+| [mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-01.png) | Little M arranges the same readout and slider for a tiny panel, dial, and desktop. | 57,278 bytes |
+| [mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-02.png) | A replacement fails the fit check while the old module keeps running. | 65,184 bytes |
+| [mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-fig-03.png) | Little M adjusts separate backend budgets connected to one shared UI core. | 58,895 bytes |

@@ -1,0 +1,892 @@
+Title: mirui — no_std UI framework for embedded, desktop, and WebAssembly
+
+URL Source: https://mirui.rs/
+
+Markdown Content:
+[](https://mirui.rs/)[Play](https://mirui.rs/#play)[Demos](https://mirui.rs/#demos)[Live](https://mirui.rs/#live)[How it works](https://mirui.rs/#how)[Targets](https://mirui.rs/#targets)[Get started](https://mirui.rs/#start)[Playground](https://mirui.rs/docs/dev/playground/)[Docs](https://mirui.rs/docs/)
+
+中[GitHub](https://github.com/W-Mai/mirui)
+
+[Play](https://mirui.rs/#play)[Demos](https://mirui.rs/#demos)[Live](https://mirui.rs/#live)[How it works](https://mirui.rs/#how)[Targets](https://mirui.rs/#targets)[Get started](https://mirui.rs/#start)[Playground](https://mirui.rs/docs/dev/playground/)[Docs](https://mirui.rs/docs/)[GitHub](https://github.com/W-Mai/mirui)
+# mirui. Small screens. Big play.
+
+Small screens _._
+One ui! tree, from a 128 × 160 panel to a desktop window.
+
+Small screens _._
+
+**Iris**
+
+MCU Watch Phone Browser
+
+Open in gallery
+
+Iris 128 × 160 · 2.16×Simulate
+
+_MCU_ _mirui.rs/?demo=iris_
+
+**128 × 160**MCU · SPI LCD
+
+iris/state.rs classify(128, 160)
+
+100`pub fn classify(width: Fixed, height: Fixed) -> Self {`
+
+101`let short = width.min(height);`128
+
+102`let long = width.max(height);`160
+
+103`if long * 10 <= short * 12 && long <= Fixed::from_int(480) {`
+
+104`Self::Dial`
+
+105`} else if short < Fixed::from_int(200) {`
+
+106`Self::Micro`
+
+107`} else if height * 10 > width * 13 {`
+
+108`Self::Portrait`
+
+109`} else {`
+
+110`Self::Landscape`
+
+111`}`
+
+112`}`
+
+iris/composition.rs 740–753
+
+740`match ${ model.layout() } {`
+
+741`IrisLayout :: Micro => {`
+
+742`compose_micro (model)`
+
+743`}`
+
+744`IrisLayout :: Dial => {`
+
+745`compose_dial (model)`
+
+746`}`
+
+747`IrisLayout :: Portrait => {`
+
+748`compose_portrait (model)`
+
+749`}`
+
+750`IrisLayout :: Landscape => {`
+
+751`compose_landscape (model)`
+
+752`}`
+
+753`}`
+
+Layout`IrisLayout::Micro`Scale**2.16×**Web Canvas · wasm32 Drag the screen corner to resize. Click a match arm to switch screens.
+
+Big play _._
+Games written with mirui. Play one right here.
+
+Big play _._
+
+**Continuum**16 / 16![Image 12: Continuum preview](https://mirui.rs/demo-previews/light/continuum.webp)**Twin Beacons**02 / 16![Image 13: Twin Beacons preview](https://mirui.rs/demo-previews/light/twin_beacons.webp)![Image 14](https://mirui.rs/)![Image 15](https://mirui.rs/)![Image 16](https://mirui.rs/)
+
+**Marble Playground**Creative
+
+![Image 17: Marble Play preview](https://mirui.rs/demo-previews/light/marble_play.webp)
+
+**{ }**Source**▦**480 × 320✳++← DRAG →
+
+←→01 / 16 Play full screen
+
+![Image 18: Marble Play preview](https://mirui.rs/demo-previews/light/marble_play.webp)![Image 19: Twin Beacons preview](https://mirui.rs/demo-previews/light/twin_beacons.webp)![Image 20: Tidal Atlas preview](https://mirui.rs/demo-previews/light/tidal_atlas.webp)![Image 21: Echo Walker preview](https://mirui.rs/demo-previews/light/echo_walker.webp)![Image 22: Pixel Loom preview](https://mirui.rs/demo-previews/light/pixel_loom.webp)![Image 23: Lumen Lab preview](https://mirui.rs/demo-previews/light/lumen_lab.webp)![Image 24: Folding Ark preview](https://mirui.rs/demo-previews/light/folding_ark.webp)![Image 25: Atlas Restoration preview](https://mirui.rs/demo-previews/light/atlas_restoration.webp)![Image 26: Module Factory preview](https://mirui.rs/demo-previews/light/module_factory.webp)![Image 27: Orbital Mission preview](https://mirui.rs/demo-previews/light/orbital_mission.webp)![Image 28: Logic Circuit preview](https://mirui.rs/demo-previews/light/logic_circuit.webp)![Image 29: Moss Study preview](https://mirui.rs/demo-previews/light/moss_study.webp)![Image 30: Pocket Post preview](https://mirui.rs/demo-previews/light/pocket_post.webp)![Image 31: Pixel Flight preview](https://mirui.rs/demo-previews/light/pixel_flight.webp)![Image 32: Flux Run preview](https://mirui.rs/demo-previews/light/flux_run.webp)![Image 33: Continuum preview](https://mirui.rs/demo-previews/light/continuum.webp)
+
+$`cargo add mirui`Copy
+
+[Browse demos](https://mirui.rs/#play)[Get started](https://mirui.rs/#start)
+
+**↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT**
+
+**↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT****↗ PLAY****✳ MAKE****⌘ CODE****◎ REPEAT**
+
+Games
+
+## Play _._
+
+Games for small screens and desktop windows. Each one also builds as a native app.
+
+All Puzzle Strategy Creative
+
+16 / 16
+
+![Image 34: Marble Play preview](https://mirui.rs/demo-previews/light/marble_play.webp)
+
+**Marble Playground**Creative 480 × 320
+
+![Image 35: Twin Beacons preview](https://mirui.rs/demo-previews/light/twin_beacons.webp)
+
+**Twin Beacons**Puzzle 480 × 320
+
+![Image 36: Tidal Atlas preview](https://mirui.rs/demo-previews/light/tidal_atlas.webp)
+
+**Tidal Atlas**Strategy 480 × 320
+
+![Image 37: Echo Walker preview](https://mirui.rs/demo-previews/light/echo_walker.webp)
+
+**Echo Walker**Puzzle 480 × 320
+
+![Image 38: Pixel Loom preview](https://mirui.rs/demo-previews/light/pixel_loom.webp)
+
+**Pixel Loom**Creative 480 × 320
+
+![Image 39: Lumen Lab preview](https://mirui.rs/demo-previews/light/lumen_lab.webp)
+
+**Lumen Lab**Puzzle 480 × 320
+
+![Image 40: Folding Ark preview](https://mirui.rs/demo-previews/light/folding_ark.webp)
+
+**Folding Ark**Puzzle 480 × 320
+
+![Image 41: Atlas Restoration preview](https://mirui.rs/demo-previews/light/atlas_restoration.webp)
+
+**Atlas Restoration**Puzzle 480 × 320
+
+![Image 42: Module Factory preview](https://mirui.rs/demo-previews/light/module_factory.webp)
+
+**Module Factory**Strategy 480 × 320
+
+![Image 43: Orbital Mission preview](https://mirui.rs/demo-previews/light/orbital_mission.webp)
+
+**Orbital Mission**Creative 480 × 320
+
+![Image 44: Logic Circuit preview](https://mirui.rs/demo-previews/light/logic_circuit.webp)
+
+**Logic Circuit**Creative 480 × 320
+
+![Image 45: Moss Study preview](https://mirui.rs/demo-previews/light/moss_study.webp)
+
+**Moss Study**Creative 480 × 320
+
+![Image 46: Pocket Post preview](https://mirui.rs/demo-previews/light/pocket_post.webp)
+
+**Pocket Post**Strategy 480 × 320
+
+![Image 47: Pixel Flight preview](https://mirui.rs/demo-previews/light/pixel_flight.webp)
+
+**Pixel Flight**Creative 1280 × 720
+
+![Image 48: Flux Run preview](https://mirui.rs/demo-previews/light/flux_run.webp)
+
+**Flux Run**Action 800 × 600
+
+![Image 49: Continuum preview](https://mirui.rs/demo-previews/light/continuum.webp)
+
+**Continuum**Creative 960 × 560
+
+No games match this search.
+
+Demos
+
+## Explore _._
+
+Components, rendering, motion, effects, state and scrolling, each with its Rust source.
+
+Showcase 10 Music 1 Components 9 Product 2 Basics 2 Animation 13 Effects 14 Interaction 1 State 10 Scroll 4
+
+### Showcase
+
+10 demos
+
+![Image 50: Orbit Console preview](https://mirui.rs/demo-previews/light/orbit_console.webp)
+
+**Orbit Console**320–1024 × 320–640</>
+
+![Image 51: Iris preview](https://mirui.rs/demo-previews/light/iris.webp)
+
+**Iris**128–1440 × 128–900</>
+
+![Image 52: Layout Lab preview](https://mirui.rs/demo-previews/light/layout_lab.webp)
+
+**Layout Lab**320–1024 × 320–720</>
+
+![Image 53: Typography Lab preview](https://mirui.rs/demo-previews/light/typography_lab.webp)
+
+**Typography Lab**320–1024 × 320–720</>
+
+![Image 54: Kinetic Type preview](https://mirui.rs/demo-previews/light/curve_text.webp)
+
+**Kinetic Type**320–960 × 320–540</>
+
+![Image 55: Curve Text Compact preview](https://mirui.rs/demo-previews/light/curve_text_compact.webp)
+
+**Curve Text Compact**128 × 128</>
+
+![Image 56: Interaction Lab preview](https://mirui.rs/demo-previews/light/interaction_lab.webp)
+
+**Interaction Lab**320–1024 × 320–720</>
+
+![Image 57: Glass Light Toggle preview](https://mirui.rs/demo-previews/light/glass_light_toggle.webp)
+
+**Glass Light Toggle**≥ 320 × 320</>
+
+![Image 58: Page Studio preview](https://mirui.rs/demo-previews/light/page_studio.webp)
+
+**Page Studio**960 × 680</>
+
+![Image 59: Kinetic Console preview](https://mirui.rs/demo-previews/light/kinetic_console.webp)
+
+**Kinetic Console**128 × 128</>
+
+### Music
+
+1 demos
+
+![Image 60: Chord Prompter preview](https://mirui.rs/demo-previews/light/chord_prompter.webp)
+
+**Chord Prompter**≥ 128 × 128</>
+
+### Components
+
+9 demos
+
+![Image 61: Editor Lab preview](https://mirui.rs/demo-previews/light/editor_lab.webp)
+
+**Editor Lab**440 × 760</>
+
+![Image 62: canvas 2d preview](https://mirui.rs/demo-previews/light/canvas.webp)
+
+**canvas 2d**≤ 480 × ≤ 320</>
+
+![Image 63: slider valueChanged preview](https://mirui.rs/demo-previews/light/slider_value_changed.webp)
+
+**slider valueChanged**≤ 720 × ≤ 320</>
+
+![Image 64: tabbar preview](https://mirui.rs/demo-previews/light/tabbar.webp)
+
+**tabbar**≤ 480 × ≤ 320</>
+
+![Image 65: text input preview](https://mirui.rs/demo-previews/light/text_input.webp)
+
+**text input**≤ 480 × ≤ 340</>
+
+![Image 66: theme swap preview](https://mirui.rs/demo-previews/light/theme_swap.webp)
+
+**theme swap**≤ 480 × ≤ 320</>
+
+![Image 67: widgets preview](https://mirui.rs/demo-previews/light/widgets.webp)
+
+**widgets**≤ 512 × ≤ 512</>
+
+![Image 68: widgets compact preview](https://mirui.rs/demo-previews/light/widgets_compact.webp)
+
+**widgets compact**128 × 128</>
+
+![Image 69: builder API (no DSL) preview](https://mirui.rs/demo-previews/light/builder_form.webp)
+
+**builder API (no DSL)**≤ 420 × ≤ 360</>
+
+### Product
+
+2 demos
+
+![Image 70: Signal Scope preview](https://mirui.rs/demo-previews/light/signal_scope.webp)
+
+**Signal Scope**320–800 × 240–480</>
+
+![Image 71: Nearby preview](https://mirui.rs/demo-previews/light/nearby.webp)
+
+**Nearby**≥ 360 × 480</>
+
+### Basics
+
+2 demos
+
+![Image 72: niche slots (@name) preview](https://mirui.rs/demo-previews/light/niche.webp)
+
+**niche slots (@name)**≤ 480 × ≤ 320</>
+
+![Image 73: i18n locale toggle preview](https://mirui.rs/demo-previews/light/i18n.webp)
+
+**i18n locale toggle**≤ 480 × ≤ 320</>
+
+### Animation
+
+13 demos
+
+![Image 74: tween + ping pong preview](https://mirui.rs/demo-previews/light/animation.webp)
+
+**tween + ping pong**≤ 320 × ≤ 180</>
+
+![Image 75: three body preview](https://mirui.rs/demo-previews/light/three_body.webp)
+
+**three body**≤ 480 × ≤ 320</>
+
+![Image 76: game of life preview](https://mirui.rs/demo-previews/light/life.webp)
+
+**game of life**≤ 640 × ≤ 640</>
+
+![Image 77: life compact preview](https://mirui.rs/demo-previews/light/life_compact.webp)
+
+**life compact**128 × 128</>
+
+![Image 78: particles preview](https://mirui.rs/demo-previews/light/particles.webp)
+
+**particles**≤ 480 × ≤ 320</>
+
+![Image 79: butterfly preview](https://mirui.rs/demo-previews/light/butterfly.webp)
+
+**butterfly**≤ 480 × ≤ 480</>
+
+![Image 80: shapes preview](https://mirui.rs/demo-previews/light/shapes.webp)
+
+**shapes**≤ 480 × ≤ 480</>
+
+![Image 81: subpixel motion preview](https://mirui.rs/demo-previews/light/subpixel.webp)
+
+**subpixel motion**≤ 480 × ≤ 320</>
+
+![Image 82: spatial anim preview](https://mirui.rs/demo-previews/light/spatial_anim.webp)
+
+**spatial anim**≤ 400 × ≤ 300</>
+
+![Image 83: transform preview](https://mirui.rs/demo-previews/light/transform.webp)
+
+**transform**≤ 480 × ≤ 240</>
+
+![Image 84: image flip 3d preview](https://mirui.rs/demo-previews/light/image_flip.webp)
+
+**image flip 3d**≤ 480 × ≤ 320</>
+
+![Image 85: flip card preview](https://mirui.rs/demo-previews/light/flip_card.webp)
+
+**flip card**≤ 480 × ≤ 320</>
+
+![Image 86: book flip preview](https://mirui.rs/demo-previews/light/book_flip.webp)
+
+**book flip**≤ 640 × ≤ 360</>
+
+### Effects
+
+14 demos
+
+![Image 87: effect panels preview](https://mirui.rs/demo-previews/light/effect_panels.webp)
+
+**effect panels**≤ 360 × ≤ 560</>
+
+![Image 88: effect glass preview](https://mirui.rs/demo-previews/light/effect_glass.webp)
+
+**effect glass**128 × 128</>
+
+![Image 89: offscreen render preview](https://mirui.rs/demo-previews/light/offscreen.webp)
+
+**offscreen render**≤ 360 × ≤ 360</>
+
+![Image 90: offscreen modal preview](https://mirui.rs/demo-previews/light/offscreen_modal.webp)
+
+**offscreen modal**≤ 360 × ≤ 360</>
+
+![Image 91: custom view (Diamond) preview](https://mirui.rs/demo-previews/light/custom_view.webp)
+
+**custom view (Diamond)**≤ 480 × ≤ 200</>
+
+![Image 92: vector mandala preview](https://mirui.rs/demo-previews/light/vector_mandala.webp)
+
+**vector mandala**≤ 512 × ≤ 512</>
+
+![Image 93: icon set preview](https://mirui.rs/demo-previews/light/icon.webp)
+
+**icon set**≤ 540 × ≤ 320</>
+
+![Image 94: blit composite modes preview](https://mirui.rs/demo-previews/light/composite.webp)
+
+**blit composite modes**≤ 720 × ≤ 360</>
+
+![Image 95: gradient paint preview](https://mirui.rs/demo-previews/light/gradient.webp)
+
+**gradient paint**480 × 320</>
+
+![Image 96: stroke styles preview](https://mirui.rs/demo-previews/light/stroke_styles.webp)
+
+**stroke styles**480 × 440</>
+
+![Image 97: clip path preview](https://mirui.rs/demo-previews/light/clip_path.webp)
+
+**clip path**320 × 320</>
+
+![Image 98: fill rules preview](https://mirui.rs/demo-previews/light/fill_rules.webp)
+
+**fill rules**400 × 320</>
+
+![Image 99: blur filter preview](https://mirui.rs/demo-previews/light/blur_filter.webp)
+
+**blur filter**480 × 300</>
+
+![Image 100: render showcase preview](https://mirui.rs/demo-previews/light/render_showcase.webp)
+
+**render showcase**640 × 660</>
+
+### Interaction
+
+1 demos
+
+![Image 101: pinch + rotate preview](https://mirui.rs/demo-previews/light/pinch_rotate.webp)
+
+**pinch + rotate**≤ 480 × ≤ 360</>
+
+### State
+
+10 demos
+
+![Image 102: reactive counter preview](https://mirui.rs/demo-previews/light/state_counter.webp)
+
+**reactive counter**≤ 360 × ≤ 240</>
+
+![Image 103: reactive computed preview](https://mirui.rs/demo-previews/light/state_computed.webp)
+
+**reactive computed**≤ 360 × ≤ 240</>
+
+![Image 104: reactive effect preview](https://mirui.rs/demo-previews/light/state_effect.webp)
+
+**reactive effect**≤ 360 × ≤ 260</>
+
+![Image 105: reactive form preview](https://mirui.rs/demo-previews/light/state_form.webp)
+
+**reactive form**≤ 360 × ≤ 280</>
+
+![Image 106: reactive todo preview](https://mirui.rs/demo-previews/light/state_todo.webp)
+
+**reactive todo**≤ 320 × ≤ 280</>
+
+![Image 107: reactive if / match preview](https://mirui.rs/demo-previews/light/state_show.webp)
+
+**reactive if / match**≤ 320 × ≤ 320</>
+
+![Image 108: reactive walk list preview](https://mirui.rs/demo-previews/light/state_list.webp)
+
+**reactive walk list**≤ 320 × ≤ 320</>
+
+![Image 109: keyed walk reorder preview](https://mirui.rs/demo-previews/light/state_keyed.webp)
+
+**keyed walk reorder**≤ 320 × ≤ 320</>
+
+![Image 110: persistence counter preview](https://mirui.rs/demo-previews/light/persistence_counter.webp)
+
+**persistence counter**≤ 320 × ≤ 240</>
+
+![Image 111: reader settings preview](https://mirui.rs/demo-previews/light/persistence_settings.webp)
+
+**reader settings**≤ 320 × ≤ 320</>
+
+### Scroll
+
+4 demos
+
+![Image 112: scroll preview](https://mirui.rs/demo-previews/light/scroll.webp)
+
+**scroll**≤ 480 × ≤ 320</>
+
+![Image 113: nested scroll preview](https://mirui.rs/demo-previews/light/nested_scroll.webp)
+
+**nested scroll**≤ 480 × ≤ 400</>
+
+![Image 114: lazy list preview](https://mirui.rs/demo-previews/light/lazy_list.webp)
+
+**lazy list**≤ 320 × ≤ 320</>
+
+![Image 115: cover flow preview](https://mirui.rs/demo-previews/light/cover_flow.webp)
+
+**cover flow**≤ 640 × ≤ 360</>
+
+No demos match this search.
+
+Live module
+
+## Edit live _._
+
+Compile #[model], #[compose], #[preview] and retained Canvas 2D to .mirx bytecode in your browser — state stays intact across hot-reloads.
+
+Flight PID Glass 3D Orbit Canvas Telemetry HUD
+
+Reload⌘↵
+
+[Playground Studio](https://mirui.rs/docs/dev/playground/?preset=flight)
+
+lib.rs control.rs terrain.rs scope.rs mirvm.toml
+
+999
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+21
+
+22
+
+23
+
+24
+
+25
+
+26
+
+27
+
+28
+
+29
+
+30
+
+31
+
+32
+
+33
+
+34
+
+35
+
+36
+
+›
+
+⌄
+
+⌄
+
+mod assets;
+
+pub mod control;
+
+pub mod scope;
+
+pub mod terrain;
+
+  
+
+use mirui::prelude::*;
+
+use mirui::types::Color;
+
+use mirui::ui::{ComputedRect, IgnoreHitTest};
+
+use mirui::ui::widgets::{BackgroundBlur, Button, Slider, Text};
+
+  
+
+use control::{FlightDeck, FlightMode, flight_tick};
+
+use scope::{paint_pid_scope, scope_card};
+
+use terrain::{JetActor, TerrainActor, chase_viewport, sync_stage};
+
+  
+
+// Cascaded Flight Control System (FCS-01) — Multi-file self-contained .mirx project:
+
+// mirvm.toml -> bundles assets/jet.mirx & generates `mod assets;`
+
+// control.rs -> FlightDeck model & cascaded outer-guidance + inner Roll PID physics
+
+// terrain.rs -> 2.5D canyon HeightField, camera, chase viewport + per-file #[preview]
+
+// scope.rs -> Roll PID step-response oscilloscope + per-file #[preview]
+
+const ACCENT: ColorToken=![Image 116](https://mirui.rs/)ColorToken::Primary;
+
+const SAFE_COLOR: ColorToken=![Image 117](https://mirui.rs/)ColorToken::Success;
+
+const WARN_COLOR: ColorToken=![Image 118](https://mirui.rs/)ColorToken::Error;
+
+  
+
+const SURFACE_WELL: StylePreset=style!{
+
+bg_color: ![Image 119](https://mirui.rs/)ColorToken::SurfaceVariant,
+
+border: (![Image 120](https://mirui.rs/)ColorToken::Outline,1),
+
+border_radius: 7,
+
+};
+
+  
+
+const MODE_CHIP: StylePreset<Button>=style!{
+
+height: 19,
+
+padding: (7,1),
+
+border_radius: 4,
+
+font_size: 9,
+
+pressed_color: ![Image 121](https://mirui.rs/)ColorToken::Outline,
+
+};
+
+lib.rs GCS · Wide 540×320 Cockpit · Daylight 540×320 Handheld · Compact 320×260
+
+Z-Spread 22px Reset view
+
+Loading mircc + mirvm WebAssembly runtime…
+
+54.5 KB .mirx · 610 ms · 61 nodes 0 B/f steady
+
+Alt+Drag numbers · Click color swatches
+
+×
+
+Apply
+
+How it works
+
+## Build once.  
+Route precisely _._
+
+One retained component tree. Layout runs in Q24.8 fixed point, then each target draws it with the backend it has.
+
+Q24.8 layout + hit testing no_std + alloc core Dirty-region redraw Software + GPU routes
+
+Compose · ui!README.md
+
+#[compose]
+fn build_root() {
+    ui! {
+        Column (grow: 1.0) {
+            View (
+                bg_color: ColorToken::Primary,
+                text_color: ColorToken::OnPrimary,
+                height: 40,
+                border_radius: 8,
+                padding: Padding::all(10)
+            ) {
+                Text ("Hello mirui!")
+            }
+            View (bg_color: ColorToken::SurfaceVariant, grow: 1.0)
+            Text ("ECS + DSL", height: 30, paragraph: ParagraphStyle::label())
+        }
+    };
+}
+
+Bind · $README.md, adapted
+
+#[model]
+struct Counter {
+    #[observe]
+    value: i32,
+}
+
+#[compose]
+fn counter_panel(counter: model!(Counter)) {
+    ui! {
+        Row {
+            Button(text: "+") on Tap { counter.increment(); }
+            Text(text: ${ format!("count: {}", counter.value()) })
+        }
+    };
+}
+
+// Starts at 41. One tap and the Text reads 42.
+
+Respond · @README.md
+
+ui! {
+    Column (container: true) {
+        Text(
+            "Adaptive title",
+            font_size: @width {
+                if width < Fixed::from_int(520) { 18_u16 } else { 30_u16 }
+            },
+            padding: @(width, height) {
+                Padding::all(width.min(height) / 24)
+            }
+        )
+    }
+}
+Drag the screen corner in the hero to watch this kind of rule run.
+
+Route · Surface compose_backend!
+
+RETAINED**UI TREE**ECS · Q24.8
+
+NORMALIZED**SCENE**COMMANDS
+
+BOUNDED**SOFTWARE**RGB565 · MCU
+
+NATIVE**GPU**WGPU · SDL
+
+BROWSER**WEB**CANVAS
+
+FRAMEBUF · SDL2 · WGPU · WEB CANVAS · FBDEV / DRM · NUTTX
+
+←**Compose**ui! macro · #[compose]→
+
+Runtime targets
+
+## Everywhere _._
+
+The same component tree on each host. Rows marked Show open that screen in the hero above.
+
+Target Hardware or OS mirui backend
+
+**MCU**RISC-V, Arm Cortex-M and other microcontrollers. No FPU needed`FramebufSurface · no_std + alloc`[Template](https://github.com/W-Mai/mirui-templates/tree/main/templates/esp32c3)Show
+
+**NuttX**Real-time OS · round 1.28″ 240 × 240`NuttX surface`Show
+
+**Linux**Embedded Linux without a compositor`fbdev · DRM`
+
+**Android · iOS**Phones and tablets`WGPU · bounded software`[Template](https://github.com/W-Mai/mirui-templates/tree/main/templates/android)Show
+
+**Desktop**Linux · macOS · Windows`SDL2 CPU / GPU · WGPU`[Template](https://github.com/W-Mai/mirui-templates/tree/main/templates/desktop)
+
+**Browser**WebAssembly. This page is one`Web Canvas`[Template](https://github.com/W-Mai/mirui-templates/tree/main/templates/wasm)Show
+
+Built with mirui
+
+## In the wild _._
+
+Open-source hardware and desktop projects built with mirui.
+
+5 projects
+
+[![Image 122](https://mirui.rs/showcase/hachimodock-mark.png) HachimoDock ai-maker-lab/HachimoDock 1.1k↗ ESP32-P4 AI Agent desktop companion (480×640 · keys & joystick). Links mirui sprite-stack into its WAMR host for 2.5D/3D RGB565. mirui-sprite-stack ESP32-P4 · no_std WAMR · RGB565](https://github.com/ai-maker-lab/HachimoDock)[![Image 123](https://mirui.rs/showcase/cardputer-zero-pixel-flight-mark.png) Cardputer Zero Pixel Flight zzxzzk115/cardputer-zero-pixel-flight 1↗ Tilt-controlled Pixel Flight on M5Stack Cardputer Zero (320×170). Single-buffer Linux DRM rendering, 3 camera views & SDL2 audio. mirui-sprite-stack linux-drm · 320×170 Cardputer Zero](https://github.com/zzxzzk115/cardputer-zero-pixel-flight)[![Image 124](https://mirui.rs/showcase/mirui-kit-mark.png) mirui-kit smart-foundation/mirui-kit 0↗ Desktop-class #![no_std] UI kit, file manager & Studio prototype. Virtualized lists, menus, palette, drag & drop on SDL2 and RISC-V. no_std + alloc MIRX · path!SDL2 · RISC-V](https://github.com/smart-foundation/mirui-kit)[![Image 125](https://mirui.rs/showcase/mirui-atk-dnesp32s3-mark.png) ATK-DNESP32S3 tricorelife/mirui-atk-dnesp32s3 1↗ no_std Rust firmware on ALIENTEK ESP32-S3 (8 MB PSRAM). ST7789V 320×240 SPI display, ES8388 audio & weather/BTC UI. ESP32-S3 · no_std ST7789V · 320×240 ES8388 · Wi-Fi](https://github.com/tricorelife/mirui-atk-dnesp32s3)[![Image 126](https://mirui.rs/showcase/howff-mark.png) Howff W-Mai/howff 8↗ R36S handheld game launcher & Wi-Fi Direct nearby netplay UI. Gamepad navigation, MIRX fonts, saves, themes & pinyin search. R36S · ArkOS MIRX · audio Wi-Fi Direct](https://github.com/W-Mai/howff)
+
+[![Image 127](https://mirui.rs/showcase/hachimodock-mark.png) HachimoDock ai-maker-lab/HachimoDock 1.1k↗ ESP32-P4 AI Agent desktop companion (480×640 · keys & joystick). Links mirui sprite-stack into its WAMR host for 2.5D/3D RGB565. mirui-sprite-stack ESP32-P4 · no_std WAMR · RGB565](https://github.com/ai-maker-lab/HachimoDock)[![Image 128](https://mirui.rs/showcase/cardputer-zero-pixel-flight-mark.png) Cardputer Zero Pixel Flight zzxzzk115/cardputer-zero-pixel-flight 1↗ Tilt-controlled Pixel Flight on M5Stack Cardputer Zero (320×170). Single-buffer Linux DRM rendering, 3 camera views & SDL2 audio. mirui-sprite-stack linux-drm · 320×170 Cardputer Zero](https://github.com/zzxzzk115/cardputer-zero-pixel-flight)[![Image 129](https://mirui.rs/showcase/mirui-kit-mark.png) mirui-kit smart-foundation/mirui-kit 0↗ Desktop-class #![no_std] UI kit, file manager & Studio prototype. Virtualized lists, menus, palette, drag & drop on SDL2 and RISC-V. no_std + alloc MIRX · path!SDL2 · RISC-V](https://github.com/smart-foundation/mirui-kit)[![Image 130](https://mirui.rs/showcase/mirui-atk-dnesp32s3-mark.png) ATK-DNESP32S3 tricorelife/mirui-atk-dnesp32s3 1↗ no_std Rust firmware on ALIENTEK ESP32-S3 (8 MB PSRAM). ST7789V 320×240 SPI display, ES8388 audio & weather/BTC UI. ESP32-S3 · no_std ST7789V · 320×240 ES8388 · Wi-Fi](https://github.com/tricorelife/mirui-atk-dnesp32s3)[![Image 131](https://mirui.rs/showcase/howff-mark.png) Howff W-Mai/howff 8↗ R36S handheld game launcher & Wi-Fi Direct nearby netplay UI. Gamepad navigation, MIRX fonts, saves, themes & pinyin search. R36S · ArkOS MIRX · audio Wi-Fi Direct](https://github.com/W-Mai/howff)
+
+[![Image 132](https://mirui.rs/showcase/mirui-atk-dnesp32s3-mark.png) ATK-DNESP32S3 tricorelife/mirui-atk-dnesp32s3 1↗ no_std Rust firmware on ALIENTEK ESP32-S3 (8 MB PSRAM). ST7789V 320×240 SPI display, ES8388 audio & weather/BTC UI. ESP32-S3 · no_std ST7789V · 320×240 ES8388 · Wi-Fi](https://github.com/tricorelife/mirui-atk-dnesp32s3)[![Image 133](https://mirui.rs/showcase/howff-mark.png) Howff W-Mai/howff 8↗ R36S handheld game launcher & Wi-Fi Direct nearby netplay UI. Gamepad navigation, MIRX fonts, saves, themes & pinyin search. R36S · ArkOS MIRX · audio Wi-Fi Direct](https://github.com/W-Mai/howff)[![Image 134](https://mirui.rs/showcase/hachimodock-mark.png) HachimoDock ai-maker-lab/HachimoDock 1.1k↗ ESP32-P4 AI Agent desktop companion (480×640 · keys & joystick). Links mirui sprite-stack into its WAMR host for 2.5D/3D RGB565. mirui-sprite-stack ESP32-P4 · no_std WAMR · RGB565](https://github.com/ai-maker-lab/HachimoDock)[![Image 135](https://mirui.rs/showcase/cardputer-zero-pixel-flight-mark.png) Cardputer Zero Pixel Flight zzxzzk115/cardputer-zero-pixel-flight 1↗ Tilt-controlled Pixel Flight on M5Stack Cardputer Zero (320×170). Single-buffer Linux DRM rendering, 3 camera views & SDL2 audio. mirui-sprite-stack linux-drm · 320×170 Cardputer Zero](https://github.com/zzxzzk115/cardputer-zero-pixel-flight)[![Image 136](https://mirui.rs/showcase/mirui-kit-mark.png) mirui-kit smart-foundation/mirui-kit 0↗ Desktop-class #![no_std] UI kit, file manager & Studio prototype. Virtualized lists, menus, palette, drag & drop on SDL2 and RISC-V. no_std + alloc MIRX · path!SDL2 · RISC-V](https://github.com/smart-foundation/mirui-kit)
+
+[![Image 137](https://mirui.rs/showcase/mirui-atk-dnesp32s3-mark.png) ATK-DNESP32S3 tricorelife/mirui-atk-dnesp32s3 1↗ no_std Rust firmware on ALIENTEK ESP32-S3 (8 MB PSRAM). ST7789V 320×240 SPI display, ES8388 audio & weather/BTC UI. ESP32-S3 · no_std ST7789V · 320×240 ES8388 · Wi-Fi](https://github.com/tricorelife/mirui-atk-dnesp32s3)[![Image 138](https://mirui.rs/showcase/howff-mark.png) Howff W-Mai/howff 8↗ R36S handheld game launcher & Wi-Fi Direct nearby netplay UI. Gamepad navigation, MIRX fonts, saves, themes & pinyin search. R36S · ArkOS MIRX · audio Wi-Fi Direct](https://github.com/W-Mai/howff)[![Image 139](https://mirui.rs/showcase/hachimodock-mark.png) HachimoDock ai-maker-lab/HachimoDock 1.1k↗ ESP32-P4 AI Agent desktop companion (480×640 · keys & joystick). Links mirui sprite-stack into its WAMR host for 2.5D/3D RGB565. mirui-sprite-stack ESP32-P4 · no_std WAMR · RGB565](https://github.com/ai-maker-lab/HachimoDock)[![Image 140](https://mirui.rs/showcase/cardputer-zero-pixel-flight-mark.png) Cardputer Zero Pixel Flight zzxzzk115/cardputer-zero-pixel-flight 1↗ Tilt-controlled Pixel Flight on M5Stack Cardputer Zero (320×170). Single-buffer Linux DRM rendering, 3 camera views & SDL2 audio. mirui-sprite-stack linux-drm · 320×170 Cardputer Zero](https://github.com/zzxzzk115/cardputer-zero-pixel-flight)[![Image 141](https://mirui.rs/showcase/mirui-kit-mark.png) mirui-kit smart-foundation/mirui-kit 0↗ Desktop-class #![no_std] UI kit, file manager & Studio prototype. Virtualized lists, menus, palette, drag & drop on SDL2 and RISC-V. no_std + alloc MIRX · path!SDL2 · RISC-V](https://github.com/smart-foundation/mirui-kit)
+
+Getting started
+
+## Open a terminal.  
+Make it yours _._
+
+Add mirui to an existing crate, or generate a project for desktop, browser, mobile or an embedded board.
+
+### Add to a crate
+
+crates.io
+
+Use the library directly when the runtime and window integration already exist.
+
+`cargo add mirui`Copy
+
+[Read the API docs](https://docs.rs/mirui)
+
+### Start from a template
+
+[W-Mai/mirui-templates](https://github.com/W-Mai/mirui-templates)
+
+Generate one target, or a workspace with desktop, WebAssembly, embedded, Android and iOS apps.
+
+`cargo install cargo-generatecargo generate --git https://github.com/W-Mai/mirui-templates.git templates/workspace --name hello-mirui`Copy
+
+[desktop](https://github.com/W-Mai/mirui-templates/tree/main/templates/desktop)[wasm](https://github.com/W-Mai/mirui-templates/tree/main/templates/wasm)[workspace](https://github.com/W-Mai/mirui-templates/tree/main/templates/workspace)[android](https://github.com/W-Mai/mirui-templates/tree/main/templates/android)[ios](https://github.com/W-Mai/mirui-templates/tree/main/templates/ios)[esp32c3](https://github.com/W-Mai/mirui-templates/tree/main/templates/esp32c3)
+
+[](https://mirui.rs/)
+MIT licensed. The live demos on this page are mirui compiled to WebAssembly.
+
+[crates.io](https://crates.io/crates/mirui)[docs.rs](https://docs.rs/mirui)[GitHub](https://github.com/W-Mai/mirui)[Templates](https://github.com/W-Mai/mirui-templates)[License](https://github.com/W-Mai/mirui/blob/main/LICENSE)
+
+# Iris
+
+[Open prompter Prompter](https://mirui.rs/chord-prompter/)中[W-Mai/mirui](https://github.com/W-Mai/mirui)
+
+Source
+
+iris.rs style.rs state.rs lens.rs meters.rs composition.rs runtime.rs tests.rs
+
+[](https://github.com/W-Mai/mirui/blob/main/src/gallery/demos/iris/composition.rs#L695-L717 "Open on GitHub")Copy
+
+src/gallery/demos/iris/**composition.rs**23 lines
+
+695 ui! {
+
+696 View (
+
+697 id: "iris_shell",
+
+698 style: StylePreset::FILL,
+
+699 bg_color: BG,
+
+700 clip_children: true
+
+701 ) {
+
+702 match ${ model.layout() } {
+
+703 IrisLayout :: Micro => {
+
+704 compose_micro (model)
+
+705 }
+
+706 IrisLayout :: Dial => {
+
+707 compose_dial (model)
+
+708 }
+
+709 IrisLayout :: Portrait => {
+
+710 compose_portrait (model)
+
+711 }
+
+712 IrisLayout :: Landscape => {
+
+713 compose_landscape (model)
+
+714 }
+
+715 }
+
+716 } on SizeChanged { model.set_viewport(event.new.width, event.new.height); }
+
+717};

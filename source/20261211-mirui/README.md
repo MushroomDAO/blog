@@ -1,0 +1,3 @@
+# Mirui research and publication — 2026-12-11
+
+Official website and repo text fetched using authorized Jina fallback (agent-reach not installed). Source pinned7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd/version0.61.0 MIT. RISC-V no-default core check passed; default library tests2910pass/2ignored; no-default test compilation failed, no upstream changes made. Initial locked run failed because repo has no tracked Cargo.lock; resolvedlock archived. Live-site four radio presets and mobile viewport observed in headless Chromium, not physical hardware tests. No FPS/memory/power or VM/OTA guarantee reproduced. Banner adopts pinned upstream Iris artwork converted from SVG via browser, not a hardware photo or screenshot of our own article.

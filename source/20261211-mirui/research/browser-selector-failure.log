@@ -1,0 +1,10 @@
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'MCU', exact: true })[22m
+
+    at /Users/jason/Dev/mycelium/blog/source/20261211-mirui/research/browser-smoke.cjs:7:52 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'MCU', exact: true })"
+  ],
+  name: 'TimeoutError'
+}

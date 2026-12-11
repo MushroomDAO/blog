@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd",
+  "chip": "Apple M4",
+  "toolchain": "Rust1.97.0 pinned by repository, macOS Apple Silicon",
+  "resolvedLockSha256": "f8c38cc41b90e69e4a736ffa89a775700b91285937484c40cc0c524f0b053bdb",
+  "upstreamLockTracked": false,
+  "crossCheck": {
+    "command": "cargo check -p mirui --no-default-features --target riscv32imc-unknown-none-elf",
+    "status": "passed",
+    "scope": "library compilation only, no allocator/linking/board execution"
+  },
+  "defaultLibraryTests": {
+    "command": "cargo test -p mirui --lib",
+    "passed": 2910,
+    "failed": 0,
+    "ignored": 2,
+    "benchmark": false
+  },
+  "noDefaultLibraryTests": {
+    "command": "cargo test -p mirui --no-default-features --lib",
+    "status": "compile-failed",
+    "reportedErrors": 374,
+    "scope": "test harness compilation, includes unavailable std references; no upstream fixes applied"
+  },
+  "initialLockedAttempt": "failed because upstream checkout has no tracked Cargo.lock; generated resolved lock archived",
+  "hardwareTests": false
+}

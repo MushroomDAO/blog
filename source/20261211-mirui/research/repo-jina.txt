@@ -1,0 +1,497 @@
+Title: GitHub - W-Mai/mirui: A lightweight, no_std ECS-driven UI framework for embedded, desktop, and WebAssembly
+
+URL Source: https://github.com/W-Mai/mirui
+
+Markdown Content:
+![Image 1: mirui — the Iris lens demo running at 128×160, 240×240, 390×844 and 1280×800](https://github.com/W-Mai/mirui/raw/main/docs/assets/readme-hero-light.svg)
+
+**A `no_std`, ECS-driven UI framework for embedded, mobile, desktop, Linux, and WebAssembly**
+
+Q24.8 fixed-point layout · dirty-region redraw · hot-swappable `no_std` VM · software, GPU & Web backends
+
+[![Image 2: Crates.io](https://camo.githubusercontent.com/499579df4c40e2c9bbd5c8088dbd78b26be399236b9cd5b2efea9f61dc6ca682/68747470733a2f2f696d672e736869656c64732e696f2f6372617465732f762f6d697275693f7374796c653d666c61742d737175617265266c6f676f3d7275737426636f6c6f723d636534323262)](https://crates.io/crates/mirui)[![Image 3: docs.rs](https://camo.githubusercontent.com/50aa659e25ee28f1dfafc767f52b8434cd73bcaae870360c49e6ad52cc255d95/68747470733a2f2f696d672e736869656c64732e696f2f646f637372732f6d697275693f7374796c653d666c61742d73717561726526636f6c6f723d333934396238)](https://docs.rs/mirui)[![Image 4: License: MIT](https://camo.githubusercontent.com/d5dfee569f5a7464fe6982d3eb3b9de78fd7c4db83bbb25ff7a4794262da4745/68747470733a2f2f696d672e736869656c64732e696f2f6372617465732f6c2f6d697275693f7374796c653d666c61742d73717561726526636f6c6f723d303061333863)](https://github.com/W-Mai/mirui/blob/main/LICENSE)[![Image 5: no_std + alloc](https://camo.githubusercontent.com/2f582328cecc4fceda6e7cfdcaf9e4ee85575eba21014dc595107e1881ba20d5/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6e6f5f5f7374642d616c6c6f632d3339343962383f7374796c653d666c61742d737175617265)](https://github.com/W-Mai/mirui#feature-flags)[![Image 6: MSRV 1.85](https://camo.githubusercontent.com/13a60d880cf2371c420e464a62ee7a93c07f56ab458fa5aa4d3347af0b6e4c2b/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4d5352562d312e38352d3234373963343f7374796c653d666c61742d737175617265)](https://github.com/W-Mai/mirui/blob/main/Cargo.toml)
+
+**English** · [简体中文](https://github.com/W-Mai/mirui/blob/main/README.zh-CN.md)
+
+[Live Gallery](https://mirui.rs/) · [Playground Studio](https://mirui.rs/docs/playground/) · [Manual](https://mirui.rs/docs/) · [Quick Start](https://github.com/W-Mai/mirui#quick-start) · [Architecture](https://github.com/W-Mai/mirui#architecture--targets) · [Dynamic Modules](https://github.com/W-Mai/mirui#dynamic-modules--live-previews-mircc--mirvm) · [Examples](https://github.com/W-Mai/mirui#live-gallery--examples) · [Features](https://github.com/W-Mai/mirui#feature-flags) · [Docs](https://github.com/W-Mai/mirui#documentation)
+
+> The hero artwork above is the **Iris** demo — one component tree rendered by mirui at `128×160`, `240×240`, `390×844`, and `1280×800`.
+
+* * *
+
+## Quick Start
+
+[](https://github.com/W-Mai/mirui#quick-start)
+Add `mirui` to `Cargo.toml`:
+
+[dependencies]
+mirui = { version = "0.61", features = ["sdl"] }
+
+use mirui::prelude::*;
+use mirui::surface::sdl::SdlSurface;
+use mirui::ui::widgets::{ParagraphStyle, Text};
+
+fn main() {
+    let backend = SdlSurface::new("hello mirui", 480, 320);
+    let mut app = App::new(backend);
+    app.with_default_widgets().with_default_systems();
+
+    // Root fills the viewport with Surface background and Stack + Stretch layout by default.
+    let root = app.spawn_root().id();
+    app.compose(root, build_root());
+    app.run();
+}
+
+#[compose]
+fn build_root() {
+    ui! {
+        Column (grow: 1.0) {
+            View (
+                bg_color: ColorToken::Primary,
+                text_color: ColorToken::OnPrimary,
+                height: 40,
+                border_radius: 8,
+                padding: Padding::all(10)
+            ) {
+                Text ("Hello mirui!")
+            }
+            View (bg_color: ColorToken::SurfaceVariant, grow: 1.0)
+            Text ("ECS + DSL", height: 30, paragraph: ParagraphStyle::label())
+        }
+    };
+}
+
+*   `mirui::prelude` exports `App`, layout types, `Color` / `Dimension` / `Fixed`, ECS roles, theme tokens, and authoring macros. Surface backends, plugins, and widget kinds remain on their canonical module paths.
+*   `#[compose]` builds a stack-held composition executed via `app.compose(root, build_root())`. Inside a `ui!` tree, invoke another compose function directly (`status_row(model, "ready")`), or via `ui!(status_row(model, "ready"))` inside a composition body.
+*   Enable `sync` when sharing textures, pixel guards, byte sources, or immutable cache handles across threads. See [`docs/shared-textures.md`](https://github.com/W-Mai/mirui/blob/main/docs/shared-textures.md).
+
+* * *
+
+## Architecture & Targets
+
+[](https://github.com/W-Mai/mirui#architecture--targets)
+[![Image 7: mirui architecture: a retained ui! component tree flows through ECS SystemSlot scheduling, Q24.8 fixed-point Flexbox layout, dirty-region diffing, and unified DrawCommand emission to MCU, NuttX, Linux, Desktop, Mobile, and WebAssembly targets](https://github.com/W-Mai/mirui/raw/main/docs/assets/readme-architecture.svg)](https://github.com/W-Mai/mirui/blob/main/docs/assets/readme-architecture.svg)
+
+*   **`no_std` + `alloc` core** — runs on bare-metal MCUs (ESP32-C3, STM32) with no FPU required.
+*   **Q24.8 fixed-point pipeline** — Flexbox, absolute positioning, hit testing, HiDPI scaling, and dirty-region partial refresh share integer geometry.
+*   **Subpixel rendering & shaped typography** — scanline coverage anti-aliasing on arbitrary `Path`s, SDF / 2×2 supersample fast paths for transformed quads, plus bounded Unicode/bidi/curved-path layout via [TextFlow](https://github.com/W-Mai/textflow).
+*   **Zero-`World` application API** — declarative `ui!` DSL (powered by [xrune](https://github.com/W-Mai/xrune)), typed `#[model]` / `#[view]` hooks, and ordered ECS `SystemSlot` scheduling.
+*   **Dual-mode dynamic UI (`mircc` + `mirvm`)** — compile the exact same Rust UI source either statically into firmware (AOT) or into self-contained `.mirx` bytecode modules executed inside a `#![no_std]` zero-steady-state-allocation sandbox with atomic hot-swap.
+
+### Backends
+
+[](https://github.com/W-Mai/mirui#backends)
+| Target | Host / OS | Backend / Feature |
+| --- | --- | --- |
+| **Bare-metal MCU** | RISC-V (ESP32-C3), ARM Cortex-M | `FramebufSurface` (`default-features = false`) |
+| **RTOS** | NuttX (e.g. 1.28″ round 240×240) | `nuttx` |
+| **Embedded Linux** | Headless fbdev / KMS-DRM | `linux-fb` / `linux-drm` |
+| **Desktop** | macOS, Linux, Windows | `sdl`, `sdl-gpu`, `wgpu` |
+| **Mobile** | Android, iOS | `wgpu`, `wgpu-android`, or software rasterizer |
+| **Browser** | WebAssembly | `web-canvas` (+ `web-audio`) |
+
+See [`docs/quickstart.md`](https://github.com/W-Mai/mirui/blob/main/docs/quickstart.md) for mobile, ESP32-C3, and multi-target workspace setup, and [`docs/backend-targets.md`](https://github.com/W-Mai/mirui/blob/main/docs/backend-targets.md) for backend details.
+
+### Hybrid Routing (`compose_backend!`)
+
+[](https://github.com/W-Mai/mirui#hybrid-routing-compose_backend)
+Route selected command classes through hardware accelerators while sharing one output target:
+
+use mirui_macros::compose_backend;
+
+compose_backend! {
+    pub struct Hybrid {
+        sw: SwRenderer,
+        blitter: DmaBlitEngine,
+    }
+    route {
+        default => sw,
+        blit => blitter,
+    }
+}
+
+let renderer = Hybrid::new(sw_renderer, dma_blitter);
+
+The `default` field owns the target; routed fields implement `RenderEngine<Target>` with begin/end barriers around submission. See [`docs/backend-fallback.md`](https://github.com/W-Mai/mirui/blob/main/docs/backend-fallback.md) and `gallery/examples/backends/compose_backend_dsl.rs`.
+
+* * *
+
+## Live Gallery & Examples
+
+[](https://github.com/W-Mai/mirui#live-gallery--examples)
+Try interactive browser demos at [mirui.rs](https://mirui.rs/), edit and hot-reload multi-file `.mirx` projects right in the browser with [Playground Studio](https://mirui.rs/docs/playground/) (including the 2.5D **Flight PID Deck** and live `v1 ⇄ v2`**Telemetry HUD** hot-swap), or launch native builds from the workspace:
+
+| Demo | Focus | Native Command |
+| --- | --- | --- |
+| **Iris** | Adaptive single-tree UI across 4 screen sizes | `cargo run -p gallery --example iris_demo --release --features wgpu` |
+| **Orbit Console** | Multi-panel telemetry dashboard | `cargo run -p gallery --example orbit_console_demo --release --features wgpu` |
+| **Glass Light Toggle** | Interactive glass shader, drag & keyboard controls | `cargo run -p gallery --example glass_light_toggle_demo --release --no-default-features --features sdl-gpu` |
+| **Pixel Flight** | Layered MIRX sprite-stack flight game | `cargo run -p gallery --example pixel_flight_demo --release --no-default-features --features wgpu,pixel-flight` |
+| **Flux Run** | Fixed-point magnetic-tether harbor salvage game | `cargo run -p gallery --example flux_run_demo --release --no-default-features --features wgpu,flux-run` |
+| **Continuum** | Zero-float procedural 12-world highway & 8 depth styles | `cargo run -p gallery --example continuum_demo --release --no-default-features --features wgpu,continuum` |
+
+### ESP32-C3 Hardware Demos
+
+[](https://github.com/W-Mai/mirui#esp32-c3-hardware-demos)
+[mirui-examples](https://github.com/W-Mai/mirui-examples) hosts ready-to-flash ESP32-C3 demos (`cargo run --release --features demo-XXX --no-default-features`):
+
+`demo-threebody` (default) · `demo-particles` · `demo-subpixel` · `demo-shapes` · `demo-butterfly` · `demo-coverflow` · `demo-flipcard` · `demo-gesture` · `demo-widgets` · `demo-hidpi-downscale` · `demo-hidpi-upscale`
+
+* * *
+
+## Built with mirui
+
+[](https://github.com/W-Mai/mirui#built-with-mirui)
+[![Image 8: HachimoDock — ESP32-P4 AI Agent desktop companion (480×640 · keys & joystick).](https://github.com/W-Mai/mirui/raw/main/docs/assets/showcase/hachimodock.svg)](https://github.com/ai-maker-lab/HachimoDock)[![Image 9: Cardputer Zero Pixel Flight — Tilt-controlled Pixel Flight on M5Stack Cardputer Zero (320×170).](https://github.com/W-Mai/mirui/raw/main/docs/assets/showcase/cardputer-zero-pixel-flight.svg)](https://github.com/zzxzzk115/cardputer-zero-pixel-flight)[![Image 10: mirui-kit — Desktop-class #![no_std] UI kit, file manager & Studio prototype.](https://github.com/W-Mai/mirui/raw/main/docs/assets/showcase/mirui-kit.svg)](https://github.com/smart-foundation/mirui-kit)[![Image 11: ATK-DNESP32S3 — no_std Rust firmware on ALIENTEK ESP32-S3 (8 MB PSRAM).](https://github.com/W-Mai/mirui/raw/main/docs/assets/showcase/mirui-atk-dnesp32s3.svg)](https://github.com/tricorelife/mirui-atk-dnesp32s3)[![Image 12: Howff — R36S handheld game launcher & Wi-Fi Direct nearby netplay UI.](https://github.com/W-Mai/mirui/raw/main/docs/assets/showcase/howff.svg)](https://github.com/W-Mai/howff)
+
+* * *
+
+## Authoring: DSL, Models & ECS
+
+[](https://github.com/W-Mai/mirui#authoring-dsl-models--ecs)
+[![Image 13: mirui two-channel reactivity: registered #[model] and owned child state drive $ bindings and #[view] watch selectors, while @ layout queries evaluate responsive geometry, converging into bounded dirty-rect redraws](https://github.com/W-Mai/mirui/raw/main/docs/assets/readme-reactivity.svg)](https://github.com/W-Mai/mirui/blob/main/docs/assets/readme-reactivity.svg)
+
+### `ui!` DSL & Layout Queries (`@`)
+
+[](https://github.com/W-Mai/mirui#ui-dsl--layout-queries-)
+
+#[compose]
+fn dashboard(items: &[Item], show_footer: bool) {
+    ui! {
+        Column (container: true, grow: 1.0) {
+            Text (
+                "Adaptive title",
+                font_size: @width {
+                    if width < Fixed::from_int(520) { 18_u16 } else { 30_u16 }
+                },
+                padding: @(width, height) {
+                    Padding::all(width.min(height) / 24)
+                }
+            )
+            // Enchants attach extra ECS components to the spawned entity
+            View (width: 16, height: 16) [
+                PhysicsBody { position: Fixed::ZERO },
+                Velocity(Fixed::ONE),
+            ]
+            walk items.iter() with item {
+                Text (item.name, bg_color: item.color)
+            }
+            if show_footer {
+                Text ("visible")
+            }
+        }
+    };
+}
+
+*   `$` binds signal-driven state; `@` binds layout-responsive geometry (`width` / `height` from the nearest `container: true` ancestor, or `id(name).width` / `@id(stage).width as stage_width { ... }`). Up to 4 dependencies are stored inline and verified at compile time.
+*   Integer literals in attributes (`height: 40`) coerce to `Fixed` / `Dimension` via `Into`.
+
+Common widget attributes
+| Attribute | Type | Notes |
+| --- | --- | --- |
+| `bg_color` / `text_color` / `border_color` | `Color` or `ColorToken` | Solid color or theme token |
+| `text` | `&str` | Text-bearing widgets |
+| `border_radius` / `border_width` | `Fixed` | Subpixel-accurate |
+| `width` / `height` | `Dimension` | `Px`, `Percent`, `Auto`, `Content` |
+| `grow` / `shrink` | `f32` | Flex factors |
+| `direction` / `justify` / `align` | `FlexDirection` / `JustifyContent` / `AlignItems` | Flex axis layout |
+| `padding` / `gap` | `Padding` / `Fixed` | Inner spacing |
+| `position` / `left` / `top` | `Position` / `Dimension` | `Flex` or `Absolute` |
+| `src` | `ImageSource` | Texture token, `Path`, or `IconAsset` |
+
+### Models, Views & Owned Children
+
+[](https://github.com/W-Mai/mirui#models-views--owned-children)
+`#[model]` registers reactive application state; `#[observe]` marks small fields watched by `$` expressions; `model!(T)` passes a registered instance without exposing handle internals:
+
+use mirui::prelude::*;
+use mirui::ui::widgets::{Button, Text};
+
+#[model]
+struct Counter {
+    #[observe]
+    value: i32,
+}
+
+#[model]
+impl Counter {
+    fn increment(&mut self) { self.value += 1; }
+}
+
+#[compose]
+fn counter_panel(counter: model!(Counter)) {
+    ui! {
+        Row {
+            Button (text: "+") on Tap { counter.increment(); }
+            Text (text: ${ format!("count: {}", counter.value()) })
+        }
+    };
+}
+
+fn install_counter<B: Surface, F: RendererFactory<B>>(app: &mut App<B, F>, root: Entity) {
+    let counter = app.add_model(Counter { value: 0 }).finish();
+    app.compose(root, counter_panel(counter));
+}
+
+*   Attach models to entities with `#[component]` and consume them in typed `#[view(component = T)]` paint/attach/input/system hooks (`watch(...)`, `view().with_systems([...])`).
+*   Nest child state with `child: model!(owned Child)`: one registration, single-tree atomic notifications, and preserved field identity across data replacement.
+*   Mutable model methods returning `Result<T, E>` discard pending notifications and effects on `Err`.
+*   Deep dives: [State management](https://github.com/W-Mai/mirui/blob/main/docs/state-management.md) · [Model collections](https://github.com/W-Mai/mirui/blob/main/docs/model-collections.md) · [Events & callbacks](https://github.com/W-Mai/mirui/blob/main/docs/events.md) · [Composition](https://github.com/W-Mai/mirui/blob/main/docs/composition.md).
+
+### ECS Systems & Queries
+
+[](https://github.com/W-Mai/mirui#ecs-systems--queries)
+
+use mirui::prelude::*;
+
+#[component]
+struct PhysicsBody { position: Fixed }
+
+#[component]
+struct Velocity(Fixed);
+
+struct MotionStep(Fixed);
+
+#[system(order = Animation)]
+fn physics_system(step: res!(MotionStep), bodies: query!(mut PhysicsBody, optional Velocity)) {
+    for (body, velocity) in bodies {
+        if let Some(velocity) = velocity {
+            body.position += velocity.0 * step.0;
+        }
+    }
+}
+
+System parameters declare roles via `model!`, `res!`, `query!`, and `commands!`. `query!` supports iteration and generation-checked point lookups (`rows.get(entity)`). `SystemSlot` defines standard execution order (`SimInput`, `DeltaTime`, `InteractionState`, `Animation`, `Timer`, `ScrollInertia`, `LazyList`, `TabPages`, `Normal`, `PreRender`).
+
+* * *
+
+## UI Essentials & Plugins
+
+[](https://github.com/W-Mai/mirui#ui-essentials--plugins)
+### Theme, Images & ScrollView
+
+[](https://github.com/W-Mai/mirui#theme-images--scrollview)
+
+// Editable palette with automatic WidgetState (Hovered / Pressed / Error / Disabled) overlays
+let theme = Theme::dark()
+    .with_info(ThemeInfo::new("ocean", "Ocean", "Low-glare cyan palette"))
+    .with(ColorToken::Primary, Color::rgb(72, 214, 200));
+app.register_theme(theme);
+app.set_theme("ocean").unwrap();
+
+// Images & vector icons scale on the fly without per-frame command allocation;
+// Scroll derives bounds from retained layout with inertia, bounce & nested chaining.
+ui! {
+    Scroll (grow: 1.0) {
+        Image ("avatar")
+        Image (src: ICON_HOME, color: ColorToken::Primary, viewbox: 24)
+        walk items.iter() with item {
+            Text (item.label, height: 60, bg_color: item.color)
+        }
+    }
+};
+
+### Animation & Timers
+
+[](https://github.com/W-Mai/mirui#animation--timers)
+
+use mirui::anim::{Spring, SpringConfig};
+
+let mut spring = Spring::new(SpringConfig::new(220, 0.3), Fixed::ZERO);
+spring.target(Fixed::from_int(100));
+
+#[animate(component = AnimateOpacity)]
+fn apply_opacity(value: motion!(), opacity: component!(mut Opacity)) {
+    opacity.0 = value;
+}
+
+#[timer(every = 1_000)]
+fn advance(counter: model!(Counter)) {
+    counter.increment();
+}
+
+Register with `app.add_system(AnimateOpacity::system())` and `app.add_timer(advance::timer(counter))`. Multi-touch pinch/rotate gestures and scripted `SimAction` tests are built in; see [`docs/scrolling.md`](https://github.com/W-Mai/mirui/blob/main/docs/scrolling.md) and [`docs/typography.md`](https://github.com/W-Mai/mirui/blob/main/docs/typography.md).
+
+### Built-in Plugins
+
+[](https://github.com/W-Mai/mirui#built-in-plugins)
+| Plugin | Inserts |
+| --- | --- |
+| `StdInstantClockPlugin` | `MonoClock` resource (`std`) |
+| `PerfReportPlugin` | `SystemPerfSnapshot`, `PerfResetFlag`, `on_timing` hook |
+| `FpsSummaryPlugin` | `on_timing` hook (operation wall time, phase time, callback cadence) |
+| `InputFeedbackPlugin` | `InputFeedback` resources, cursor + rotary systems/views, `on_event`&`pre_render` hooks |
+| `AudioPlugin` (`audio`) | `AudioHandle`, `AudioStateSignal`, lifecycle & frame hooks |
+
+Custom plugins implement `mirui::app::plugin::Plugin`.
+
+* * *
+
+## Dynamic Modules & Live Previews (`mircc` + `mirvm`)
+
+[](https://github.com/W-Mai/mirui#dynamic-modules--live-previews-mircc--mirvm)
+[![Image 14: mirui dual-mode dynamic modules: a single Rust source with #[model(export)], #[compose(export)], #[preview], and mirvm.toml compiles either statically via mirui-macros or through miril and mircc into a self-contained .mirx bundle executed by the no_std mirvm sandbox with atomic hot-swap and browser WebAssembly Studio previews](https://github.com/W-Mai/mirui/raw/main/docs/assets/readme-mirvm.svg)](https://github.com/W-Mai/mirui/blob/main/docs/assets/readme-mirvm.svg)
+
+`mircc` and `mirvm` bring hot-swappable, sandboxed dynamic UI to embedded and desktop Rust without leaving the mirui authoring model:
+
+*   **Dual-mode single source** — one module written with `#[model(export)]`, `#[compose(export)]`, `#[system(..., export)]`, `#[timer(..., export)]`, `style!`, and `ui!` compiles statically into firmware via `mirui-macros` or into `MRVM` bytecode via `mircc`. Both paths share the `miril` frontend and deterministic `mirui-schema` ABI fingerprint.
+*   **`#![no_std]` zero-steady-state-alloc sandbox** — `mirvm` runs a single-pass bytecode verifier, enforces instruction and stack budgets with zero `unsafe`, and isolates mount faults (`mirvm::mount` renders a non-panicking fault box instead of taking down host firmware).
+*   **Atomic hot-swap with state preservation** — reloading a `.mirx` module atomically replaces its UI trees, systems, and timers while preserving live `#[model]` field state across compatible schemas, enabling OTA skin/feature updates without resetting user state.
+*   **Self-contained `.mirx` bundles & extension seams** — `mirvm.toml` packages multi-file Rust sources alongside fonts, images, vectors, i18n tables, and extension assets (such as 2.5D `SpriteStack` models) into one `.mirx` file, auto-generating typed `mod assets;` constants. Extensions plug in without hand-written glue via `#[mirui::native(commands(...))]`, `mirui::ecs::DeferredCommands`, and `ModuleResourcesPlugin::with_asset::<A>()`.
+*   **First-class `#[preview]`& browser Studio** — `#[preview(name, size, theme)]` drives headless simulation tests and multi-variant previews alike; the full `mircc` + `mirvm` stack runs compiled to WebAssembly in [Playground Studio](https://mirui.rs/docs/playground/) with multi-file editing, 2D/3D layer inspection, live State/Theme injection, and `.mirx` export.
+
+// 1. Author once (compiles both AOT and via `mircc` into `hud.mirx`):
+#[model(export)]
+pub struct Telemetry {
+    #[observe]
+    pub rpm: i32,
+}
+
+#[compose(export)]
+pub fn panel(state: model!(Telemetry)) -> Entity {
+    ui! {
+        Column (padding: 14, gap: 10, bg_color: ColorToken::Surface) {
+            Text (font_size: 28, ${ format_args!("{} RPM", state.rpm()) })
+            Button ("+400 RPM") on Tap { state.rev(400); }
+        }
+    }
+}
+
+#[preview(name = "HUD · Dark", size = (440, 260), theme = "dark")]
+pub fn hud_preview(state: model!(Telemetry)) -> Entity {
+    ui! { panel(state) }
+}
+
+// 2. Host mounts the `.mirx` bundle with zero `World` boilerplate:
+use mirvm::ModuleResourcesPlugin;
+
+app.add_plugin(
+    ModuleResourcesPlugin::new()
+        .with_native_api::<SpriteStackApi>()
+        .with_asset::<SpriteStackAssets>()
+        .with_watched_file("hud", "hud.mirx"), // or `.with_mirx("hud", include_bytes!("hud.mirx").as_slice())`
+);
+
+// Inside any `#[compose]` tree — hot-reloads in place while keeping `Telemetry::rpm`:
+ui! {
+    Column (grow: 1.0) {
+        mirvm::mount("hud::panel")
+    }
+};
+
+Dynamic module crate architecture
+| Crate | Responsibility | Target |
+| --- | --- | --- |
+| **`mirui-schema`** | Stable numeric IDs for widgets, styles, events, tokens, icons, `schema_abi_fingerprint()`, and native `ApiCatalog` wire format | `#![no_std]` |
+| **`miril`** | Shared `syn` + `xrune` frontend, HIR/name resolution, `ApiCatalog`-driven type inference, and THIR lowering for AOT & VM | Host / build |
+| **`mircc`** | Safe Rust-subset compiler (`mircc::Compiler`& CLI) emitting verified `MRVM` bytecode, `#[preview]` tables, and typed `.bind.rs` | `std`&`wasm32` |
+| **`mirvm`** | Single-pass bytecode verifier, native linker, `ModuleResourcesPlugin`, `mirvm::mount`, and per-`World``VmRuntime` | `#![no_std]` + `alloc` |
+| **`mirx`** | Checked binary container bundling `MODULE` bytecode with `FONT`, `IMAGE`, `FRAMES`, `VECTOR`, `META` (i18n), and extension chunks | `#![no_std]` |
+
+See [`docs/dynamic-modules.md`](https://github.com/W-Mai/mirui/blob/main/docs/dynamic-modules.md) for the full compiler subset, host binding, and OTA workflow.
+
+* * *
+
+## MIRX Assets & Sprite Stack
+
+[](https://github.com/W-Mai/mirui#mirx-assets--sprite-stack)
+[![Image 15: MIRX checked media pipeline: gen-mirx encodes images, fonts, and tile frames into checked MIRX containers planned under DecodeRequest for zero-copy flash borrowing and caller-owned workspace playback](https://github.com/W-Mai/mirui/raw/main/docs/assets/readme-mirx.svg)](https://github.com/W-Mai/mirui/blob/main/docs/assets/readme-mirx.svg)
+
+`mirx` is the checked binary container behind both static media (`IMAGE`, `FONT`, `FRAMES`) and self-contained dynamic UI packages (`MODULE` + extension chunks), supporting RAW (zero-copy borrowed), native pixel, RLE, LZ4, reversible frequency, and quantized frequency coding with explicit `DecodeRequest` memory, alignment, and cache contracts:
+
+cargo xtask gen-mirx image  --in logo.png --out logo.mirx --format rgba8888 --coding frequency-quantized --quality 75
+cargo xtask gen-mirx frames --in frame-000.png --in frame-001.png --out animation.mirx --format rgba8888 --tile 32x32
+
+Explicit flash, DMA alignment & cache-boundary CLI options
+
+cargo xtask gen-mirx image --in logo.png --out logo.mirx --format rgba8888 \
+  --coding frequency-quantized --quality 75 --input-memory flash \
+  --output-align 64 --stride-multiple 64 --output-memory shared-noncoherent \
+  --workspace-align 64 --workspace-memory shared-coherent
+
+cargo xtask gen-mirx frames --in frame-000.png --in frame-001.png --out animation.mirx \
+  --format rgba8888 --tile 32x32 --input-align 64 --input-memory flash \
+  --output-align 64 --stride-multiple 64 --output-memory shared-noncoherent \
+  --workspace-align 64 --workspace-memory shared-coherent
+
+use mirui::render::texture::{MirxTextureOptions, Texture};
+use mirx::types::ByteAlignment;
+
+let options = MirxTextureOptions::new()
+    .with_base_alignment(ByteAlignment::new(64).unwrap())
+    .with_plane_alignment(ByteAlignment::new(64).unwrap())
+    .with_stride_multiple(64);
+let texture = Texture::from_mirx_with(include_bytes!("logo.mirx"), options)?;
+
+*   **Zero-allocation playback & fonts**: `Texture::plan_mirx`, `MirxFramesPlan::open` / `MirxFramesSession::present`, and `MirxFontProvider::from_mirx_with_storage` bind caller-owned static buffers once and return borrowed rasters without hidden per-frame or per-glyph allocations.
+*   **2.5D Sprite Stack**: [`extensions/sprite-stack`](https://github.com/W-Mai/mirui/blob/main/extensions/sprite-stack) renders layered MIRX and procedural `SolidStack` models in [`Pixel Flight`](https://github.com/W-Mai/mirui/blob/main/gallery/pixel-flight), [`Flux Run`](https://github.com/W-Mai/mirui/blob/main/gallery/flux-run), and [`Continuum`](https://github.com/W-Mai/mirui/blob/main/gallery/continuum).
+*   **Contact-sheet tool**: `cargo run -p gallery --example mirx_frames_snapshot -- /tmp/mirx-frames.ppm`.
+
+* * *
+
+## Performance & Diagnostics
+
+[](https://github.com/W-Mai/mirui#performance--diagnostics)
+[![Image 16: ESP32-C3 160 MHz no-FPU benchmark chart showing ~13 ms (~77 FPS) for Three-body widgets with dirty rects and ~52 ms (~19 FPS) for Cover-flow 3D quads alongside opt-in Perfetto span tracing](https://github.com/W-Mai/mirui/raw/main/docs/assets/readme-performance.svg)](https://github.com/W-Mai/mirui/blob/main/docs/assets/readme-performance.svg)
+
+ESP32-C3 (RV32IMC 160 MHz, no FPU) + ST7735S 128×128 SPI:
+
+| Demo | Frame Avg | FPS | Notes |
+| --- | --- | --- | --- |
+| Three-body (widgets + dirty rect) | ~13 ms | ~77 | `quad-aa` off; partial refresh |
+| Cover-flow (3D quad transforms) | ~52 ms | ~19 | `default-features = false` |
+
+*   **Demand-driven timing**: collection runs only when requested by `FpsSummaryPlugin`, `BudgetReportPlugin`, an active trace capture, or `app.request_timings(true)` — zero clock cost otherwise.
+*   **Perfetto span export**: annotate with `mirui::trace_span!("name")` or `#[mirui::trace_fn("name")]`, collect via `PerfReportPlugin` or `mirui::core::perf::Capture`, and export Chrome trace JSON (`PerfReportPlugin::with_perfetto_writer` on `std`, or `tools/esp-trace.py` on ESP32). See [`docs/timing-diagnostics.md`](https://github.com/W-Mai/mirui/blob/main/docs/timing-diagnostics.md).
+
+* * *
+
+## Feature Flags
+
+[](https://github.com/W-Mai/mirui#feature-flags)
+Default features are `["quad-aa", "log-stderr"]`. Bare-metal MCU targets should set `default-features = false`.
+
+| Feature | Adds |
+| --- | --- |
+| `quad-aa`_(default)_ | Anti-aliased 3D-transformed quads (Fixed64 SDF on `std`; 2×2 supersample on `no_std`) |
+| `std` | Standard library clock and host integrations |
+| `sdl` / `sdl-gpu` | Desktop SDL2 CPU framebuffer / SDL2 GPU + Lyon path tessellation |
+| `wgpu` / `wgpu-android` | Cross-platform GPU renderer (`wgpu` + `winit`) |
+| `web-canvas` | WebAssembly HTML Canvas backend |
+| `linux-fb` / `linux-drm` | Headless Linux framebuffer / KMS-DRM with `evdev` input |
+| `nuttx` | NuttX RTOS framebuffer and syslog backend |
+| `audio` / `sdl-audio` / `web-audio` | Integer PCM mixer, static scores, and SDL/Web Audio sinks |
+| `persistence` | `serde` + `postcard` state persistence |
+| `sync` | Thread-safe textures, pixel guards, byte sources, and cache handles |
+| `perf` | Fine-grained performance trace counters |
+| `log-max-level-*` / `log-bridge` / `tracing-bridge` | Compile-time log DCE caps and `log`/`tracing` bridges |
+
+* * *
+
+## Documentation
+
+[](https://github.com/W-Mai/mirui#documentation)
+| Area | Guides |
+| --- | --- |
+| **Getting Started** | [Quick Start](https://github.com/W-Mai/mirui/blob/main/docs/quickstart.md) · [Built-in Widgets](https://github.com/W-Mai/mirui/blob/main/docs/widgets.md) · [Composition](https://github.com/W-Mai/mirui/blob/main/docs/composition.md) · [Surface Sizing](https://github.com/W-Mai/mirui/blob/main/docs/surface-sizing.md) |
+| **State & Events** | [State Management](https://github.com/W-Mai/mirui/blob/main/docs/state-management.md) · [Model Collections](https://github.com/W-Mai/mirui/blob/main/docs/model-collections.md) · [Events](https://github.com/W-Mai/mirui/blob/main/docs/events.md) · [Widget Events](https://github.com/W-Mai/mirui/blob/main/docs/widget-events.md) · [Resources](https://github.com/W-Mai/mirui/blob/main/docs/resources.md) · [Persistence](https://github.com/W-Mai/mirui/blob/main/docs/persistence.md) |
+| **UI, Effects & Text** | [Effects, Blur & 3D](https://github.com/W-Mai/mirui/blob/main/docs/effects-3d.md) · [Vector Drawing & Icons](https://github.com/W-Mai/mirui/blob/main/docs/vector-drawing.md) · [Theming & I18n](https://github.com/W-Mai/mirui/blob/main/docs/theming-i18n.md) · [Typography & Text Paths](https://github.com/W-Mai/mirui/blob/main/docs/typography.md) · [Text Editing](https://github.com/W-Mai/mirui/blob/main/docs/text-editing.md) · [Scrolling](https://github.com/W-Mai/mirui/blob/main/docs/scrolling.md) · [Navigation](https://github.com/W-Mai/mirui/blob/main/docs/navigation.md) · [Clipboard](https://github.com/W-Mai/mirui/blob/main/docs/clipboard.md) |
+| **Media & Extensions** | [MIRX Media Assets](https://github.com/W-Mai/mirui/blob/main/docs/mirx-media.md) · [Dynamic Modules (`mirvm`&`mircc`)](https://github.com/W-Mai/mirui/blob/main/docs/dynamic-modules.md) · [2.5D Sprite Stack](https://github.com/W-Mai/mirui/blob/main/docs/sprite-stack.md) · [Audio & PCM Mixing](https://github.com/W-Mai/mirui/blob/main/docs/audio.md) · [Shared Textures](https://github.com/W-Mai/mirui/blob/main/docs/shared-textures.md) |
+| **Backends & Tooling** | [Backend Targets](https://github.com/W-Mai/mirui/blob/main/docs/backend-targets.md) · [Backend Fallback](https://github.com/W-Mai/mirui/blob/main/docs/backend-fallback.md) · [Porting](https://github.com/W-Mai/mirui/blob/main/docs/porting.md) · [Timing Diagnostics](https://github.com/W-Mai/mirui/blob/main/docs/timing-diagnostics.md) · [Headless Testing](https://github.com/W-Mai/mirui/blob/main/docs/testing.md) · [Logging & Features](https://github.com/W-Mai/mirui/blob/main/docs/logging-features.md) |
+| **Contributing** | [CI & Verification Guide](https://github.com/W-Mai/mirui/blob/main/docs/ci.md) |
+
+* * *
+
+## Development Checks
+
+[](https://github.com/W-Mai/mirui#development-checks)
+
+cargo xtask ci --list   # list selectable checks
+cargo xtask ci          # run the full verification suite
+
+See [`docs/ci.md`](https://github.com/W-Mai/mirui/blob/main/docs/ci.md) for test groups, prerequisites, and parallel workflow execution.
+
+## License
+
+[](https://github.com/W-Mai/mirui#license)
+MIT
