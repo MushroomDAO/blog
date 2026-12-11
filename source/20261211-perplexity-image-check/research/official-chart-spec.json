@@ -1,0 +1,646 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Base model log-perplexity on the internal OpenAI codebase. The line connects released models. A square shows a separate internal model. The shaded band spans 0.68 to 0.70.",
+  "title": {
+    "text": "Base model log-perplexity",
+    "subtitle": [
+      "Internal OpenAI codebase"
+    ]
+  },
+  "data": {
+    "name": "points"
+  },
+  "datasets": {
+    "points": [
+      {
+        "month": "2022-03",
+        "year": 2022.2083333333333,
+        "value": 0.986,
+        "model": "GPT-3.5",
+        "modelLabel": "GPT-3.5",
+        "series": "Released models",
+        "milestone": "Fluent conversation",
+        "labelYear": 2022.22,
+        "labelValue": 1.003,
+        "labelLinkValue": 0.9969999999999999,
+        "labelLinkYear": 2022.22
+      },
+      {
+        "month": "2023-03",
+        "year": 2023.2083333333333,
+        "value": 0.913,
+        "model": "GPT-4",
+        "modelLabel": "GPT-4",
+        "series": "Released models",
+        "milestone": "Benefits from thinking before answering",
+        "labelYear": 2023.26,
+        "labelValue": 0.939,
+        "labelLinkValue": 0.9329999999999999,
+        "labelLinkYear": 2023.26
+      },
+      {
+        "month": "2023-11",
+        "year": 2023.875,
+        "value": 0.909,
+        "model": "GPT-4 Turbo",
+        "modelLabel": "GPT-4 Turbo",
+        "series": "Released models",
+        "labelYear": 2023.89,
+        "labelValue": 0.891,
+        "labelLinkValue": 0.897,
+        "labelLinkYear": 2023.89
+      },
+      {
+        "month": "2024-05",
+        "year": 2024.375,
+        "value": 0.904,
+        "model": "GPT-4o / o1",
+        "modelLabel": "GPT-4o / o1",
+        "series": "Released models",
+        "labelYear": 2024.3,
+        "labelValue": 0.94,
+        "labelLinkValue": 0.9339999999999999,
+        "labelLinkYear": 2024.3
+      },
+      {
+        "month": "2025-02",
+        "year": 2025.125,
+        "value": 0.876,
+        "model": "GPT-4.5",
+        "modelLabel": "GPT-4.5",
+        "series": "Released models",
+        "labelYear": 2025.04,
+        "labelValue": 0.858,
+        "labelLinkValue": 0.864,
+        "labelLinkYear": 2025.04
+      },
+      {
+        "month": "2025-04",
+        "year": 2025.2916666666667,
+        "value": 0.902,
+        "model": "GPT-4.1 / o3",
+        "modelLabel": "GPT-4.1 / o3",
+        "series": "Released models",
+        "labelYear": 2025.25,
+        "labelValue": 0.955,
+        "labelLinkValue": 0.949,
+        "labelLinkYear": 2025.25
+      },
+      {
+        "month": "2025-08",
+        "year": 2025.625,
+        "value": 0.893,
+        "model": "GPT-5 / 5.1",
+        "modelLabel": "GPT-5 / 5.1",
+        "series": "Released models",
+        "labelValue": 0.954,
+        "rightCallout": true
+      },
+      {
+        "month": "2025-12",
+        "year": 2025.9583333333333,
+        "value": 0.888,
+        "model": "GPT-5.2",
+        "modelLabel": "GPT-5.2",
+        "series": "Released models",
+        "labelValue": 0.93,
+        "rightCallout": true
+      },
+      {
+        "month": "2026-02",
+        "year": 2026.125,
+        "value": 0.871,
+        "model": "GPT-5.3-Codex / 5.4",
+        "modelLabel": "GPT-5.3-Codex / 5.4",
+        "series": "Released models",
+        "milestone": "Useful coder",
+        "labelValue": 0.906,
+        "rightCallout": true
+      },
+      {
+        "month": "2026-04",
+        "year": 2026.2916666666667,
+        "value": 0.848,
+        "model": "GPT-5.5",
+        "modelLabel": "GPT-5.5",
+        "series": "Released models",
+        "labelValue": 0.877,
+        "rightCallout": true
+      },
+      {
+        "month": "2026-07",
+        "year": 2026.5416666666667,
+        "value": 0.828,
+        "model": "GPT-5.6 Sol",
+        "modelLabel": "GPT-5.6 Sol",
+        "series": "Released models",
+        "milestone": "Cybersecurity expert",
+        "labelValue": 0.844,
+        "rightCallout": true
+      },
+      {
+        "month": "2026-09",
+        "year": 2026.7083333333333,
+        "value": 0.783,
+        "model": "GPT-6 Astra",
+        "modelLabel": "GPT-6 Astra",
+        "series": "Released models",
+        "labelValue": 0.81,
+        "rightCallout": true
+      },
+      {
+        "month": "2026-11",
+        "year": 2026.875,
+        "value": 0.761,
+        "model": "GPT-6.2 Astra",
+        "modelLabel": "GPT-6.2 Astra",
+        "series": "Released models",
+        "milestone": "Solved a Millennium Prize math problem",
+        "labelValue": 0.776,
+        "rightCallout": true
+      },
+      {
+        "month": "2026-11",
+        "year": 2026.875,
+        "value": 0.732,
+        "modelLabel": "Internal model",
+        "series": "Internal model",
+        "model": "Internal model",
+        "labelValue": 0.74,
+        "rightCallout": true
+      }
+    ],
+    "guides": [
+      {
+        "value": 0.986,
+        "milestone": "Fluent conversation"
+      },
+      {
+        "value": 0.913,
+        "milestone": "Benefits from thinking before answering"
+      },
+      {
+        "value": 0.871,
+        "milestone": "Useful coder"
+      },
+      {
+        "value": 0.828,
+        "milestone": "Cybersecurity expert"
+      },
+      {
+        "value": 0.761,
+        "milestone": "Solved a Millennium Prize math problem"
+      }
+    ],
+    "window": [
+      {
+        "low": 0.68,
+        "high": 0.7,
+        "mid": 0.69,
+        "label": "?"
+      }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": "Release or evaluation date",
+      "scale": {
+        "domain": [
+          {
+            "expr": "2022 - 4.875 * milestoneGutter / max(1, width - milestoneGutter)"
+          },
+          2026.875
+        ],
+        "nice": false,
+        "zero": false
+      },
+      "axis": {
+        "format": "d",
+        "values": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "labelOverlap": "greedy",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Log-perplexity",
+      "scale": {
+        "domain": [
+          0.68,
+          1.05
+        ],
+        "zero": false,
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1,
+          1.05
+        ],
+        "format": ".2f",
+        "domain": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "name": "window_band",
+      "data": {
+        "name": "window"
+      },
+      "mark": {
+        "type": "rect",
+        "color": "theme5",
+        "opacity": 0.24,
+        "aria": false
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "x2": {
+          "value": "width"
+        },
+        "y": {
+          "field": "low",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "high"
+        }
+      }
+    },
+    {
+      "name": "milestone_rules",
+      "data": {
+        "name": "guides"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "theme4",
+        "strokeDash": [
+          2,
+          3
+        ],
+        "aria": false,
+        "opacity": 0.7
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "x2": {
+          "value": "width"
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "name": "window_label",
+      "data": {
+        "name": "window"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "color": "theme2",
+        "dx": 8,
+        "aria": false
+      },
+      "encoding": {
+        "y": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "x": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "name": "model_label_leaders",
+      "mark": {
+        "type": "rule",
+        "color": "theme4",
+        "aria": false,
+        "opacity": 0.78
+      },
+      "encoding": {
+        "x2": {
+          "field": "labelLinkYear"
+        },
+        "y2": {
+          "field": "labelLinkValue"
+        }
+      },
+      "transform": [
+        {
+          "filter": "!datum.rightCallout"
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.rightCallout"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "theme4",
+        "aria": false,
+        "opacity": 0.78
+      },
+      "name": "right_callout_horizontal",
+      "encoding": {
+        "x2": {
+          "value": {
+            "expr": "width + 5"
+          }
+        },
+        "y2": {
+          "field": "value"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.rightCallout"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "theme4",
+        "aria": false,
+        "opacity": 0.78
+      },
+      "name": "right_callout_diagonal",
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width + 5"
+          }
+        },
+        "x2": {
+          "value": {
+            "expr": "width + 22"
+          }
+        },
+        "y2": {
+          "field": "labelValue"
+        }
+      }
+    },
+    {
+      "name": "released_model_line",
+      "transform": [
+        {
+          "filter": "datum.model !== 'Internal model'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "point": false,
+        "aria": false,
+        "color": "theme2"
+      },
+      "encoding": {}
+    },
+    {
+      "name": "plotted_models",
+      "transform": [
+        {
+          "calculate": "datum.modelLabel + ' \u00b7 ' + 'Month' + ': ' + datum.monthLabel + ' \u00b7 ' + 'Log-perplexity' + ': ' + datum.tooltipValue + (isValid(datum.milestone) ? ' \u00b7 ' + datum.milestone : '')",
+          "as": "pointDescription"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70
+      },
+      "encoding": {
+        "shape": {
+          "condition": [
+            {
+              "test": "datum.model === 'Internal model'",
+              "value": "square"
+            }
+          ],
+          "value": "circle"
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Released models",
+              "Internal model"
+            ],
+            "range": [
+              "theme2",
+              "theme4"
+            ]
+          },
+          "legend": null
+        },
+        "description": {
+          "field": "pointDescription",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "modelLabel",
+            "type": "nominal",
+            "title": "Model"
+          },
+          {
+            "field": "monthLabel",
+            "type": "nominal",
+            "title": "Month"
+          },
+          {
+            "field": "tooltipValue",
+            "type": "nominal",
+            "title": "Log-perplexity value"
+          },
+          {
+            "field": "tooltipAchievement",
+            "type": "nominal",
+            "title": "Achievement"
+          }
+        ]
+      }
+    },
+    {
+      "name": "milestone_labels",
+      "data": {
+        "name": "guides"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 8,
+        "dy": 3,
+        "aria": false
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "text": {
+          "field": "milestone",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "model_labels",
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "fontWeight": "bold",
+        "aria": false
+      },
+      "encoding": {
+        "x": {
+          "field": "labelYear",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "labelValue",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "modelLabel",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "modelLabel",
+            "type": "nominal",
+            "title": "Model"
+          },
+          {
+            "field": "monthLabel",
+            "type": "nominal",
+            "title": "Month"
+          },
+          {
+            "field": "tooltipValue",
+            "type": "nominal",
+            "title": "Log-perplexity value"
+          },
+          {
+            "field": "tooltipAchievement",
+            "type": "nominal",
+            "title": "Achievement"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "!datum.rightCallout"
+        }
+      ]
+    },
+    {
+      "name": "right_model_labels",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontWeight": "bold",
+        "aria": false,
+        "dx": 5
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width + 22"
+          }
+        },
+        "y": {
+          "field": "labelValue",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "modelLabel",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "modelLabel",
+            "type": "nominal",
+            "title": "Model"
+          },
+          {
+            "field": "monthLabel",
+            "type": "nominal",
+            "title": "Month"
+          },
+          {
+            "field": "tooltipValue",
+            "type": "nominal",
+            "title": "Log-perplexity value"
+          },
+          {
+            "field": "tooltipAchievement",
+            "type": "nominal",
+            "title": "Achievement"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.rightCallout"
+        }
+      ]
+    }
+  ],
+  "params": [
+    {
+      "name": "milestoneGutter",
+      "value": 176
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "utcFormat(utc(toNumber(slice(datum.month, 0, 4)), toNumber(slice(datum.month, 5, 7)) - 1, 1), '%B %Y')",
+      "as": "monthLabel"
+    },
+    {
+      "calculate": "format(datum.value, '.3f')",
+      "as": "tooltipValue"
+    },
+    {
+      "calculate": "isValid(datum.milestone) ? datum.milestone : ''",
+      "as": "tooltipAchievement"
+    }
+  ]
+}

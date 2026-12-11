@@ -1,0 +1,851 @@
+Reading additional input from stdin...
+2026-12-11T12:35:13.309650Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T12:35:13.309690Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T12:35:13.309695Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T12:35:13.309698Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a26519-b27a-7d31-b5fa-072a7028e62d
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/openai-perplexity-intelligence-viral-chart-source-check.md and generate exactly 3 separate 16:9 white-background hand-drawn Little M illustrations. Red mushroom cap, white dots, cream stem, black outline. Anchors: 1 separate a social post, measured chart and added forecast with source tags, do not label everything fake; 2 same measurement scale can correspond to different task outcomes, no calendar can be inferred from a score; 3 Little M combines measurement protocol, task examples and failure records before drawing a conclusion. Minimal short Chinese labels, lots of whitespace, Little M acts on the main logic. Use image generation and copy outputs in this same turn to src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-01.png through fig-03.png; compress each under 90KB; preserve originals. Do not edit article, banner, source, git or user images. No banner generation.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读完文章，围绕你指定的三个锚点分别生图。生成后会保留原图，逐张检查画意、16:9 比例和 90 KB 的体积上限。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+exec
+/bin/zsh -lc 'cat src/content/blog/openai-perplexity-intelligence-viral-chart-source-check.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'command -v magick pngquant oxipng sips python3' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'ls -ld /Users/jason/.codex/generated_images /mnt/data /private/tmp' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "OpenAI困惑度图：原始测量如何变成能力时间表"
+titleEn: "OpenAI's Perplexity Chart: Evidence Versus AI Timelines"
+description: "一张拼接 Sam Altman 发帖的中文图，把模型困惑度延伸成未来能力时间表。本文追溯原文并提取官网图表数据，区分历史测量、研究判断和来源未核实的预测，再用可复核算例解释损失、准确率与能力的边界。"
+descriptionEn: "Trace a viral OpenAI perplexity chart to its source, separate measured data from added forecasts, and use reproducible examples to explain evaluation limits."
+wechatTitle: "OpenAI困惑度图：哪些是测量，哪些是预测"
+wechatDigest: "追溯原始图表，用可复核算例拆清模型损失与未来能力时间表的边界。"
+pubDate: "2026-12-11"
+updatedDate: "2026-12-11"
+category: "Tech-News"
+tags: ["AI", "Research", "Evaluation", "OpenAI", "Fact Check"]
+heroImage: "../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-banner.jpg"
+---
+
+> **一句话结论**：截图中的发帖有可追溯出处，但右侧多年能力时间表不在我们提取的 OpenAI 原始图表中；困惑度可以描述预测表现，不能单凭一条下降曲线推出某年必然出现某种能力。
+
+这张流传图把三种内容拼在一起：Sam Altman 的发帖、模型历史数据，以及延伸到遥远未来的彩色预测。最需要核对的是各部分的证据身份：同处一张图，不代表由同一作者发布，也不代表采用相同的方法得到。
+
+## 我们追到了什么来源？
+
+对应原文是 OpenAI 于 2026 年 11 月 22 日发布、Jakub Pachocki 署名的《Perplexity and Intelligence》。它提出用预训练测量辅助讨论共同安全边界。文中确有对最早 2027 年研究进展的条件式判断，不能将其改写成整张逐年能力日历。
+
+原文：https://openai.com/index/perplexity-and-intelligence/
+
+截图中的 Sam Altman 帖文对应以下地址。直接读取 X 未成功；我们通过公开来源定位帖子 ID，并与 Nitter 镜像中的正文核对一致。因此可以说明转发文字有出处，但不把镜像读取说成对 X 原站的直接核验。
+
+https://x.com/sama/status/2124551594691932405
+
+两张用户提供的文件经 SHA-256 和逐字节比较，确认内容完全相同，本次只作为一份素材处理。
+
+## 原始图里有没有那些未来曲线？
+
+我们没有只看网页截图，而是从官网 HTML 中提取了嵌入的 Vega-Lite 图表定义，保存原始数据和校验脚本。结果如下：
+
+| 核对对象 | 提取结果 | 读者应怎样使用 |
+| --- | --- | --- |
+| points 数据集 | 14 个点，分为已发布模型与内部模型两类 | 当作发布方提供的数据，本文未复现模型测量 |
+| 时间范围 | 点数据止于 2026 年 | 不据此填入未来模型的发布日期 |
+| 阴影带 | 标示 0.68–0.70 区间 | 区间本身不包含逐项能力承诺 |
+| 转发图中的多年预测线 | 在该官网嵌入图中未找到对应数据系列 | 来源与推导方法仍待核实 |
+
+这些检查说明图表版本不同，并不足以证明截图中的所有内容都是伪造。历史点、发帖和后来加上的推演，应分别判断。目前不能确认彩色预测线的制作者，也不能将其归为 OpenAI 官方承诺。
+
+![小M把发帖、历史测量和增补预测分开摆放，逐一检查出处](../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-01.png)
+
+## 对数困惑度究竟量了什么？
+
+对给定文本，模型会为下一个 token 分配概率。把实际出现的 token 的负对数概率取平均，就得到一种预测损失。若采用自然对数约定，困惑度是该平均损失的指数：
+
+```text
+H   = -(1/N) * sum(log p(actual_token | prefix))
+PPL = exp(H)
+```
+
+这个定义涉及文本、切分方法和上下文，不是直接询问模型会不会解决某一道数学题。Hugging Face 的技术文档特别说明，tokenization 会影响困惑度；有限上下文的评估切分方式也会改变结果。比较模型时，不能只拿裸分数排队。
+
+定义与计算说明：https://huggingface.co/docs/transformers/en/perplexity
+
+下面的算例使用自然对数，只解释指标关系，不用于反算或复现 OpenAI 的内部实验。
+
+## 同一个平均损失，可以对应不同结果吗？
+
+可以。设有两个二选一预测位置，每一行给出模型对正确答案分配的概率。另一个选项的概率为一减去该值，因此正确答案概率大于 0.5 时，top-1 选择就是正确的。
+
+| 假想模型 | 两个正确答案的概率 | 平均负对数损失 H | PPL | top-1 正确率 |
+| --- | --- | --- | --- | --- |
+| A | 0.9、0.4 | 0.510826 | 1.666667 | 50% |
+| B | 0.6、0.6 | 0.510826 | 1.666667 | 100% |
+| C | 0.9、0.9 | 0.105361 | 1.111111 | 100% |
+
+A 与 B 的平均损失相同，正确率却不同；B 与 C 的正确率相同，损失又不同。我们用 Python 实际计算并保存了结果，脚本同时检查这些关系。
+
+这不反驳损失与能力之间可能存在有用的经验关联。它说明一个平均值不会唯一确定另一个指标，更不会自动确定长任务成功率、工具权限判断、科学成果质量或达到能力的年份。
+
+![小M对照相同刻度下的不同任务结果，说明一个分数不能唯一决定能力](../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-02.png)
+
+## 从损失曲线到能力日历，中间缺什么？
+
+至少缺三层推导。
+
+第一层是从时间到分数。需要说明计算资源、算法改进、数据组成等假设，以及预测区间如何估计。把有限历史点连成线，再将线延长，并没有自动获得这些条件。
+
+第二层是从分数到任务。需要在独立评估中检验：某一分数范围的模型，在什么任务、预算和环境下能做成什么。若把结果写为“可自主科研”，还要进一步说明问题选择、实验执行、结果验证和失败处理分别由谁完成。
+
+第三层是从任务演示到可靠系统。一次成功与稳定运行之间，还隔着复现、错误恢复、资源限制和监督条件。能力日历若把这三层压成一条曲线，图形会比证据显得确定得多。
+
+因此，遇到“某年解决某类重大问题”的标注，我会先寻找对应任务集、成功标准、样本数与不确定性说明。没有这些材料，可以把它当成待讨论的情景，不能拿来安排产品承诺或研究验收节点。
+
+## 如果想把这个指标用进评估，应记录什么？
+
+不必先寻找一个能解释一切的总分。先把比较条件写清楚，再看数字能回答哪个问题。
+
+| 记录项 | 作用 |
+| --- | --- |
+| 评估集版本、领域与排除规则 | 确认分数比较的是哪类数据 |
+| tokenizer 与计分单位 | 避免 token 长短差异被误当成模型差异 |
+| 上下文长度、窗口和 stride | 说明每个预测位置可看到多少历史 |
+| prompt、工具与推理预算 | 将基础预测与系统配置的影响分开 |
+| 下游任务与验收条件 | 核对分数变化是否转化成所需行为 |
+| 失败案例和重复运行结果 | 保留平均值可能遮住的差异 |
+
+这是本文建议的记录方式，不是声称已经建立跨实验室通用协议。对应用团队，更有用的结果可能是“这个版本在我们的固定任务上减少了哪类失败”，而不是替某个综合分数寻找一个宏大能力名称。
+
+![小M把评估尺、任务样本和失败记录放在一起，再决定如何解释分数](../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-03.png)
+
+## 这次核验能证明到哪里？
+
+我们实际完成了原文与图表结构提取、14 个数据点的时间和系列检查、两张输入图的文件同一性校验，以及三个透明算例的计算。它们支持来源区分与指标解释，不构成对任何闭源模型得分的复现。
+
+图中长期预测线的制作者、推导方法和概率含义没有核实。X 原站未能直接读取，镜像仅用于交叉核对帖文；本地 Mage-VL 后端因启动文件缺失未能运行，图片内容由直接查看和官网数据对照处理。对这些限制，不能用看起来像官方图的排版来补齐。
+
+我的判断是：公开可比较的测量值得关注，但每多画一层未来解释，就多承担一层举证责任。保留测量、研究判断与增补推演各自的来源，比简单宣布整张图“真”或“假”更有帮助。
+
+## 常见问题
+
+### 这张图全部是假的吗？
+
+不能这样概括。发帖文字有可追溯出处，官网也有历史测量图；但我们没有在原始嵌入图中找到截图右侧的多年预测线，不能把它们直接归给官方。
+
+### 困惑度越低，是否就知道模型能完成什么？
+
+更好的预测得分可以提供信息，但不会唯一确定具体任务行为。本文的简单算例表明，相同平均损失可对应不同 top-1 正确率；复杂能力仍需对应评估。
+
+### 能把图中的未来年份当成部署规划吗？
+
+不宜。未经核实的情景年份缺少可用作验收条件的任务定义和不确定性说明。规划应依据可以验证的当前任务表现，并为版本与环境变化保留余量。
+
+来源：
+
+https://openai.com/index/perplexity-and-intelligence/
+
+https://huggingface.co/docs/transformers/en/perplexity
+
+https://x.com/sama/status/2124551594691932405
+
+镜像核对：https://nitter.gq/sama/status/2124551594691932405
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: The screenshot's post has a traceable source, but its long-range capability timelines are absent from the OpenAI chart data we extracted. A falling prediction loss alone cannot establish which capability will arrive in which year.
+
+The image combines a social post, historical measurements and colored future scenarios. Sharing a canvas does not establish shared authorship or methodology.
+
+## What did we trace?
+
+The associated essay is OpenAI's November 22, 2026 Perplexity and Intelligence, by Jakub Pachocki. It discusses pretraining measurements and shared safety limits, including a conditional possibility of research progress as early as 2027. That is not a dated schedule of every capability in the viral image.
+
+https://openai.com/index/perplexity-and-intelligence/
+
+We located the Sam Altman post ID through public sources and matched its wording against a Nitter mirror. Direct X retrieval failed, so this is not a claim of direct first-party verification of the post.
+
+https://x.com/sama/status/2124551594691932405
+
+The two supplied image files are byte-identical, as verified by SHA-256 and comparison. We treated them as one item.
+
+## Are the future curves in the original chart?
+
+We extracted the embedded Vega-Lite specification from the official HTML. Its points dataset contains fourteen entries, split between released and internal models, ending in 2026. The chart also marks a 0.68–0.70 band. We found no corresponding multi-decade prediction series from the screenshot.
+
+That establishes a version difference. It does not make every part of the screenshot fabricated. The added scenarios' creator and method remain unverified, and should not be attributed to OpenAI as commitments.
+
+![Little M separates the post, measured data and added forecasts before checking their sources](../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-01.png)
+
+## What does log-perplexity measure?
+
+For a given token sequence, average the negative log probability assigned to the observed token. Under the natural-log convention, perplexity is the exponential of that average loss:
+
+```text
+H   = -(1/N) * sum(log p(actual_token | prefix))
+PPL = exp(H)
+```
+
+The calculation depends on text, tokenization and available context. Hugging Face documents the effects of tokenization and fixed-context evaluation strategies. A bare score is therefore insufficient for a meaningful cross-model comparison.
+
+https://huggingface.co/docs/transformers/en/perplexity
+
+Our examples use natural logarithms to illustrate metric relationships, not to reconstruct OpenAI's private evaluation protocol.
+
+## Can equal loss produce different outcomes?
+
+Consider two binary prediction positions. Each number below is the probability assigned to the correct option; the alternative has the remaining probability. With no ties, top-1 is correct when the assigned probability exceeds 0.5.
+
+| Toy model | Correct-option probabilities | Mean NLL | Perplexity | Top-1 accuracy |
+| --- | --- | --- | --- | --- |
+| A | 0.9, 0.4 | 0.510826 | 1.666667 | 50% |
+| B | 0.6, 0.6 | 0.510826 | 1.666667 | 100% |
+| C | 0.9, 0.9 | 0.105361 | 1.111111 | 100% |
+
+We computed and saved these values with Python. A and B have equal mean loss but different accuracy; B and C have equal accuracy but different loss.
+
+This does not refute useful empirical correlations between loss and capabilities. It shows that one average does not uniquely determine another metric, much less long-task reliability, scientific quality or arrival dates.
+
+![Little M compares different task outcomes under the same score](../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-02.png)
+
+## What is missing between a loss curve and a capability calendar?
+
+Three mappings require separate evidence.
+
+First, time to score: compute, algorithms, data composition and uncertainty assumptions. Extending a line does not supply them.
+
+Second, score to task: independent evaluation under specified tasks, budgets and environments. A phrase such as autonomous research still needs definitions for selecting problems, running experiments, checking results and handling failure.
+
+Third, demonstration to dependable system: repeatability, recovery, resource constraints and supervision. A single success and a reliable deployment are different claims.
+
+For a dated capability annotation, look for its task set, success definition, sample count and uncertainty model. Without them, treat it as a scenario for discussion rather than an acceptance milestone.
+
+## What should an evaluation record include?
+
+Our suggested record combines dataset version and exclusions, tokenizer and scoring unit, context window and stride, prompting and inference budget, downstream acceptance criteria, repeated runs and failure examples.
+
+This is a practical reporting proposal, not a claim that a universal cross-lab protocol already exists. An application team can learn more from a documented reduction in failures on its own fixed tasks than from assigning a sweeping capability label to one score.
+
+![Little M combines a measurement scale, task samples and failure records before interpreting the number](../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-03.png)
+
+## What are this check's limits?
+
+We extracted the source chart, checked its fourteen point records and series, verified the two image files were identical, and calculated the transparent toy examples. We did not reproduce closed-model scores or validate future forecasts.
+
+The long-range overlay's authorship and probability semantics remain unknown. X was accessible only through cross-referencing a mirror. The local Mage-VL helper could not run because its startup file was missing; we used direct image inspection and source-data comparison.
+
+Our conclusion is about evidence handling: every added interpretation needs its own support. Keeping measurements, research judgments and later scenarios separately attributed is more useful than giving the entire composite one true-or-false label.
+
+## FAQ
+
+### Is the whole screenshot fake?
+
+That is too broad. The post has a traceable source and an official historical chart exists. We did not find the multi-decade scenarios in the embedded chart and cannot assign them official authorship.
+
+### Does lower perplexity reveal exactly what a model can do?
+
+No single average uniquely determines task behavior. Our toy example gives equal mean loss with different top-1 accuracy. Specific capabilities still need relevant evaluations.
+
+### Should the future dates guide deployment commitments?
+
+Unverified scenario dates lack the task definitions and uncertainty needed for acceptance criteria. Plan against measured current behavior and allow for changes in versions and environments.
+
+Sources:
+
+https://openai.com/index/perplexity-and-intelligence/
+
+https://huggingface.co/docs/transformers/en/perplexity
+
+https://x.com/sama/status/2124551594691932405
+
+Mirror cross-check: https://nitter.gq/sama/status/2124551594691932405
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+ exited 1 in 0ms:
+/opt/homebrew/bin/magick
+/usr/bin/sips
+/Users/jason/.pyenv/shims/python3
+
+ exited 1 in 0ms:
+ls: /mnt/data: No such file or directory
+drwxr-xr-x@   84 jason  staff   2688 Dec 11 16:25 /Users/jason/.codex/generated_images
+drwxrwxrwt  1860 root   wheel  59520 Dec 11 19:35 /private/tmp
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'openai-perplexity-intelligence-viral-chart-source-check*'" in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse Completed
+ succeeded in 0ms:
+src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张原图已生成。第一张保留了“帖文镜像、官网原图、预测待核”三个来源标签，第二张的两份答卷也与正文算例一致。现在压缩发布用 PNG，并核对文章已有的图片路径。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/mycelium-source-check.XXXXXXXX' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/private/tmp/mycelium-source-check.dcd8FdrZ
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a26519-b27a-7d31-b5fa-072a7028e62d/exec-8ce417a4-cd06-4a4d-bb59-3884be106f65.png' -background white -alpha remove -alpha off -colorspace sRGB -resize 1440x810 -gravity center -extent 1440x810 -fuzz 4% -fill white -opaque white +dither -colors 64 -strip -define png:compression-level=9 'PNG8:/private/tmp/mycelium-source-check.dcd8FdrZ/fig-03.png'" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a26519-b27a-7d31-b5fa-072a7028e62d/exec-e808ef72-aca2-42bc-a18e-ea98e76969a3.png' -background white -alpha remove -alpha off -colorspace sRGB -resize 1440x810 -gravity center -extent 1440x810 -fuzz 4% -fill white -opaque white +dither -colors 64 -strip -define png:compression-level=9 'PNG8:/private/tmp/mycelium-source-check.dcd8FdrZ/fig-02.png'" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a26519-b27a-7d31-b5fa-072a7028e62d/exec-5552c7ad-144d-4eb4-a23c-8cb5aef053e1.png' -background white -alpha remove -alpha off -colorspace sRGB -resize 1440x810 -gravity center -extent 1440x810 -fuzz 4% -fill white -opaque white +dither -colors 64 -strip -define png:compression-level=9 'PNG8:/private/tmp/mycelium-source-check.dcd8FdrZ/fig-01.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 90ms:
+hook: PostToolUse
+ succeeded in 92ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+ succeeded in 105ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %b %[pixel:p{0,0}]\\n' '/private/tmp/mycelium-source-check.dcd8FdrZ'/*.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+fig-01.png 1440x810 60455B srgb(255,255,255)
+fig-02.png 1440x810 62138B srgb(255,255,255)
+fig-03.png 1440x810 78791B srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - '/private/tmp/mycelium-source-check.dcd8FdrZ' 'src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-0' <<'PY'
+from pathlib import Path
+import re, sys, struct, zlib
+stage, prefix = sys.argv[1:]
+article = Path(\"src/content/blog/openai-perplexity-intelligence-viral-chart-source-check.md\")
+refs = re.findall(r'"'!'"\\[["'^'"\\]]*\\]\\((["'^)]+)'"\\)', article.read_text())
+for i in (1,2,3):
+    destination = Path(f\"{prefix}{i}.png\")
+    assert sum((article.parent / ref).resolve() == destination.resolve() for ref in refs) == 2
+    data = (Path(stage) / f\"fig-0{i}.png\").read_bytes()
+    assert data.startswith(b\"\\x89PNG\\r\\n\\x1a\\n\") and len(data) < 90000
+    assert struct.unpack(\">II\", data[16:24]) == (1440,810)
+    with destination.open(\"xb\") as f:
+        f.write(data)
+    assert destination.read_bytes() == data
+    print(destination.name, len(data), \"bytes\")
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 1ms:
+openai-perplexity-intelligence-viral-chart-source-check-fig-01.png 60455 bytes
+openai-perplexity-intelligence-viral-chart-source-check-fig-02.png 62138 bytes
+openai-perplexity-intelligence-viral-chart-source-check-fig-03.png 78791 bytes
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张小 M 正文配图已保存，均为 **1440 × 810（16:9）白底 PNG**，每张小于 90 KB。已核对中英文正文的图片引用。
+
+| 文件 | 画面 | 大小 |
+|---|---|---:|
+| [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-01.png) | 小 M 揭开预测图层，分别标出「帖文镜像」「官网原图」「预测待核」。 | 60.5 KB |
+| [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-02.png) | 小 M 用同一刻度对齐两份答卷，一份答对一题，另一份答对两题。日历上的问号保留了年份的不确定性。 | 62.1 KB |
+| [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-03.png) | 小 M 把测量方法、任务样例和失败记录夹在一起，再提笔写结论。 | 78.8 KB |
+
+三张未压缩原图均已保留在[原图目录](/Users/jason/.codex/generated_images/01a26519-b27a-7d31-b5fa-072a7028e62d)。
+hook: Stop
+hook: Stop Completed
+tokens used
+38,370
+三张小 M 正文配图已保存，均为 **1440 × 810（16:9）白底 PNG**，每张小于 90 KB。已核对中英文正文的图片引用。
+
+| 文件 | 画面 | 大小 |
+|---|---|---:|
+| [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-01.png) | 小 M 揭开预测图层，分别标出「帖文镜像」「官网原图」「预测待核」。 | 60.5 KB |
+| [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-02.png) | 小 M 用同一刻度对齐两份答卷，一份答对一题，另一份答对两题。日历上的问号保留了年份的不确定性。 | 62.1 KB |
+| [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/openai-perplexity-intelligence-viral-chart-source-check-fig-03.png) | 小 M 把测量方法、任务样例和失败记录夹在一起，再提笔写结论。 | 78.8 KB |
+
+三张未压缩原图均已保留在[原图目录](/Users/jason/.codex/generated_images/01a26519-b27a-7d31-b5fa-072a7028e62d)。
