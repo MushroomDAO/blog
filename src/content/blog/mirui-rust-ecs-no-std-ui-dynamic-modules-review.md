@@ -10,6 +10,7 @@ updatedDate: "2026-12-11"
 category: "Tech-News"
 tags: ["Rust", "嵌入式", "UI框架", "WebAssembly", "ECS"]
 heroImage: "../../assets/images/mirui-rust-ecs-no-std-ui-dynamic-modules-review-banner.jpg"
+lastPublishedAt: "2026-12-11T01:23:18Z"
 ---
 
 > **一句话结论**：Mirui把组件树、定点布局和多后端渲染连接起来，适合研究小屏到浏览器的UI复用；真正值得评估的是内存、输入、驱动与模块更新契约，而不是把`no_std`或“一套代码”理解成自动适配所有设备。
