@@ -1856,3 +1856,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 用户再次给出实体，官方HelixDB/helix-foundry精确URL命中2026-10-15文章/M2/KB，复用helix-foundry-company-ontology。通用Helix/Foundry分词的其他匹配忽略，不另写重复稿、不重跑39旧测试、不重建banner或部署。文章明确00d7927固定版本，当前mainf46eaa3文档已有Go/MySQL/对象存储/agent-draft架构变化，保留历史边界，不以旧文代表当前main。
 - 线上原文200、唯一catalog路由、5图200；原adopted项目UI封面门禁通过。索引dryrun0changed/2unchanged，当前2向量与公开搜索实际读回，不重复embedding。
 - 旧draft/get40007，完整7条草稿箱无匹配，freepublish48001。旧创建mediaId留存，当前mediaId空、wechatStatus=recorded并明确当前是否已发表未知；未调用draft/add。当前KB实际数据库读回包含最新核验标记和recorded状态。
+
+
+## 2026-12-11 · mobile-agent-testers：环境任务、并发与缺陷证据分开算
+
+- 官方pierridotite/mobile-agent-testers，固定918aa668/MIT；精确source/name查重仅rawKB，无旧Blog/draft/M2。默认2Android+2iOS，all10+10，固定工作流并发Android10/iOS5，另4web角色；20环境任务不等于20实体机或20同刻启动。
+- 313offline测试运行：307passed6skipped；7真实matrixCLI场景成功，未知/错平台拒绝。作者LocalSend数据20agents103reports46groups，仅8组checked；69min/$4.62为作者历史记录，未当成实测准确率/报价。无CI、模拟器、用户App、模型调用，测试输出中的Claude费用是fixture。Android ECR路径默认无checks，须明确结果断言，不外推iOS同等重放。自有App示例补app_dir=.覆盖demo-app默认，私有App用私有workflow。
+- 采用官方20环境演示拼图，明确非本次实测；3小M插图，SEO100。部署bf585881，list4/carousel1、图片/6FAQ/1089旧文章输入和路由核验。公众号单次创建后远程字段、封面、规范化正文、3CDN图核验。KB实际回读；语义仅upsert一次2语言，等待传播只读检查。
