@@ -6,4 +6,4 @@ q=','.join('?'for _ in ids);text=[v[0]for v in c.execute(f"select string_value f
 if not text:text=[v[0]for v in c.execute(f'select string_value from embedding_fulltext_search where rowid in ({q})',ids)]
 s='\n'.join(text)
 for marker in [x['blogUrl'],x['mediaId'],x['checkedAt'],x['sourceCommit'],x['deployment'],'No real VLM or live-camera test']:assert marker in s,marker
-out={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceFile':p,'rowsRead':len(text),'currentMediaIdVerified':x['mediaId'],'currentUpdateMarkerFound':True,'sourceRevisionAndDeployFound':True,'failedTestScopeFound':True};(r/'kb-readback.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))
+out={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceFile':p,'rowsRead':len(text),'currentMediaIdVerified':x['mediaId'],'currentUpdateMarkerFound':True,'sourceRevisionAndDeployFound':True,'validationScopeFound':True};(r/'kb-readback.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))

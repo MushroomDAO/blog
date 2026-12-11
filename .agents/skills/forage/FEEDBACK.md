@@ -1840,3 +1840,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 对应主题FLUX音乐桌面banner+3小M图，SEO100，部署c6bed0dd；列表与轮播首位、图片、6FAQ以及1087旧文章路由/输入核验。公众号单次创建后远程全字段与规范化正文/3图核验。KB实际数据库回读，语义只upsert一次2语言，传播期间只读检查不重复写入。
 
 - Magenta语义传播已于2026-12-11T03:53:10.344278+00:00完成：当前2向量get_by_ids与公开搜索均核验。
+
+
+## 2026-12-11 · ClothoDB：回源契约比视频问答演示更值得验证
+
+- 修正拆行URL，精确StreamingTelligence/ClothoDB+ClothoDB查重仅rawKB；原github.com广义匹配是假阳性，无旧文章/草稿/M2。发布列表48001，草稿远程可读。官网直接抓取及95dad7e/clothosdb0.3.0 Apache2文档核对；Session素材时间不是UTC/多机位同步，FTS5不是向量检索，候选证据不是逐帧剪辑点。
+- 独立Python3.12.15+FFmpeg9：17上游测试通过，替身模型边界明确。真实无keyHTTP2+3秒追加、同键同ID、异内容409/旧起点409、人工SMPTE检索、原片SHA一致、media5000/searchable0/blockedjobs、query503通过。SDK进程内MCP桥接真实HTTP，未连外部编辑器。Chromium点击标注后全局2秒/片内0秒，无pageerrors。无真实VLM、摄像头、长期直播和性能测试。
+- 原神话人物封面有脸不采用，生成对应胶片/存储桌面banner+3小M图；SEO100。部署a8a0a403，列表/轮播首位，图片与6FAQ核验，1088旧文章输入/路由保留。公众号单次创建后远程字段/封面/规范化正文/3CDN图核验。KB实际数据库回读。语义仅upsert一次2语言，传播期间只读确认。
