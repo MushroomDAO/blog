@@ -10,6 +10,7 @@ updatedDate: "2026-12-11"
 category: "Tech-News"
 tags: ["AI", "Open Source", "Music", "Machine Learning"]
 heroImage: "../../assets/images/magenta-music-ai-archived-repo-midi-workflow-guide-banner.jpg"
+lastPublishedAt: "2026-12-11T03:49:28Z"
 ---
 
 > **一句话结论**：Magenta 是帮助创作者生成和编辑音乐素材的研究工具集合；原 Python 仓库已归档，今天更适合选定模型、固定环境、输出 MIDI 后交给人继续制作。
