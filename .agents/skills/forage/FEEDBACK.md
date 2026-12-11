@@ -1849,3 +1849,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 原神话人物封面有脸不采用，生成对应胶片/存储桌面banner+3小M图；SEO100。部署a8a0a403，列表/轮播首位，图片与6FAQ核验，1088旧文章输入/路由保留。公众号单次创建后远程字段/封面/规范化正文/3CDN图核验。KB实际数据库回读。语义仅upsert一次2语言，传播期间只读确认。
 
 - ClothoDB语义传播已于2026-12-11T05:17:45.638984+00:00核验：当前zh/en2向量readback与公开搜索均通过。
+
+
+## 2026-12-11 · Helix Foundry：复用已发主题，不能将旧凭证当现存草稿
+
+- 用户再次给出实体，官方HelixDB/helix-foundry精确URL命中2026-10-15文章/M2/KB，复用helix-foundry-company-ontology。通用Helix/Foundry分词的其他匹配忽略，不另写重复稿、不重跑39旧测试、不重建banner或部署。文章明确00d7927固定版本，当前mainf46eaa3文档已有Go/MySQL/对象存储/agent-draft架构变化，保留历史边界，不以旧文代表当前main。
+- 线上原文200、唯一catalog路由、5图200；原adopted项目UI封面门禁通过。索引dryrun0changed/2unchanged，当前2向量与公开搜索实际读回，不重复embedding。
+- 旧draft/get40007，完整7条草稿箱无匹配，freepublish48001。旧创建mediaId留存，当前mediaId空、wechatStatus=recorded并明确当前是否已发表未知；未调用draft/add。当前KB实际数据库读回包含最新核验标记和recorded状态。
