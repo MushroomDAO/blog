@@ -1,0 +1,902 @@
+Reading additional input from stdin...
+2026-12-11T09:24:50.998622Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T09:24:50.998805Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T09:24:50.998811Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-11T09:24:50.998815Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2646b-67b3-73f3-95ff-e10456116a8e
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review.md. Generate exactly 3 separate 16:9 white-background hand-drawn Little M illustrations, red cap with white spots and cream stem, sparse Chinese handwritten labels. Anchors: 1 twenty different emulator/persona task cards wait for limited parallel slots, clearly no twenty physical handsets; 2 candidate bug reports pass through human reproduction before regression acceptance; 3 a navigation path reaches a destination but explicit outcome checks are needed to prove correctness. Little M acts on each core mechanism, generous whitespace, no infographic title. Copy generated images in this same turn into src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png through fig-03.png and compress each under 90KB, preserve originals. Do not edit article, banner, source files or git; do not make a banner.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill, read the article, then generate each scene separately. I’ll check the three PNGs for visual clarity, 16:9 dimensions, and file size before handing them over.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'which pngquant oxipng optipng magick sips python3' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+pngquant not found
+oxipng not found
+optipng not found
+/opt/homebrew/bin/magick
+/usr/bin/sips
+/Users/jason/.pyenv/shims/python3
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+exec
+/bin/zsh -lc 'cat src/content/blog/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "mobile-agent-testers：20种环境找漏洞，怎样验收"
+titleEn: "Mobile Agent Testers: What 20 Device Profiles Actually Prove"
+description: "mobile-agent-testers 用 Claude Code 在 iOS 与 Android 模拟器中做探索测试。本文核对默认四角色与二十环境矩阵、并发上限和报告证据，运行离线测试，区分发现候选问题、人工复现与 Android 回归重放。"
+descriptionEn: "Audit mobile-agent-testers: emulator personas, job concurrency, reported bugs, offline checks and Android replay, with clear limits on cost and QA coverage."
+wechatTitle: "20个AI测试员，怎样验收它们找的漏洞"
+wechatDigest: "核对模拟器矩阵、并发与报告证据，把探索发现和确定性回归分开。"
+pubDate: "2026-12-11"
+updatedDate: "2026-12-11"
+category: "Tech-News"
+tags: ["AI", "Open Source", "Testing", "Mobile", "Claude Code"]
+heroImage: "../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-banner.jpg"
+---
+
+> **一句话结论**：mobile-agent-testers 把手机模拟环境、人物任务和 Claude Code 组合成探索式测试；20 是一轮可选的环境任务数，报告仍需复现，不能当成 20 台实体手机同时完成的验收证明。
+
+mobile-agent-testers 让 AI 打开 App、点击、输入、切换页面，再用截图说明哪里卡住了。官方仓库是 pierridotite/mobile-agent-testers，采用 MIT 许可；本文固定 2026 年 12 月 11 日核对的提交 918aa668810769d9599bd7635e5faf9ee4d4f146。
+
+封面采用作者公开的 LocalSend 演示拼图。本次验证的是源码、设备矩阵与离线工具，没有替用户的 App 启动二十个环境，也没有调用模型跑一轮探索测试。
+
+## “20 台手机同时测”应怎样理解？
+
+每个测试员对应一个 Claude Code 会话，以及 GitHub Actions 上的 Android emulator 或 iOS Simulator。角色带有目标、语言、字体、深浅主题等参数，例如大字号阅读、阿拉伯语布局或小屏输入。它们是可执行的环境差异，加上一段人物与任务提示，不是二十位真实用户，也不是二十种不同实体机型。
+
+| 说法 | 固定版本里的实际配置 |
+| --- | --- |
+| 默认开二十个测试员 | 默认是 Android anna、malik，加 iOS clara、jonas，共四个 |
+| 选择全部角色 | Android 十个、iOS 十个，共二十个环境任务 |
+| 二十个任务同刻启动 | Android job 的 max-parallel 为 10，iOS 为 5，还受账户配额与 runner 排队影响 |
+| 每台都是独立型号 | 部分角色使用同型号但不同字体、主题或语言，也包含平板 |
+
+因此，更准确的价值是“一轮覆盖多种可观察的使用条件”。并行矩阵可以减少串行等待，却不能省略构建、启动模拟器和排队，更不能用角色数量代替真实硬件兼容性覆盖率。
+
+![小M给多个模拟环境分发不同任务，队列仍按并发槽位启动](../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png)
+
+## 不写测试脚本，哪些工作还要做？
+
+它省掉的是逐步编写点击路径的工作。你仍要提供可以构建或安装的 App、标识符、测试目标、所需凭证和可用测试账号。仓库包含多种框架的构建适配，但“有适配脚本”不代表任意项目的签名、依赖和登录流程都会自动成功。
+
+Agent 根据 brief 和当前截图选择操作，适合寻找大字体溢出、遮挡、缺失翻译、令人困惑的状态和意料之外的流程。这种探索每次可能走不同路径；一次没报错，不能证明业务规则正确或关键流程没有回归。
+
+建议把“扮演首次使用者”收窄成可验收任务。例如：创建一个事项，修改文字，重启后确认仍存在；不要只写“全面测试一下”。任务、允许使用的数据和什么算失败，需要先说清楚。角色的年龄或职业提示可以激发不同探索方向，但不等于经过真人研究验证的行为模型。
+
+## 作者的 46 个问题，证据有多强？
+
+仓库公开了 2026 年 11 月 18 日的 LocalSend 案例：十个 Android 环境、十个 iOS 环境，覆盖十四种语言。作者记录 103 条报告，人工归为 46 组问题，另外排除了两组测试环境伪影；总耗时 69 分钟，模型用量成本 4.62 美元。
+
+我们核对了仓库中的原始 JSON 与问题表：二十个 agent 的报告条数合计为 103，表中有 46 组，只有 8 组标记 checked。这些是作者公开记录的内部一致性，不能写成我们独立确认了 46 个缺陷，更不是检出率或准确率指标。
+
+截图能支持“按钮被遮住”这类观察；“发送一直没有完成”还需要核对网络、测试服务和对端是否具备预期条件。多个角色重复报告同一现象，也不自动增加独立证据强度。真正的验收链应是：保留截图和操作路径，归并候选，人工复现，确定预期，再补回归检查。
+
+![小M把多张候选报告交给人工复现，再把确认问题收进回归集合](../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png)
+
+## 我们本地验证了什么？
+
+本次使用 Python 3.12 执行上游现有离线测试：共运行 313 项，307 项通过，6 项跳过。它们使用固定数据、命令替身等方式检查矩阵、报告、加密产物和相关工具，不需要真实手机或模型。这个结果不能当作 App 在二十种环境里的测试结果。
+
+另外直接运行 scripts/matrix.py 的七种输入，保存实际输出：
+
+| 检查 | 结果 |
+| --- | --- |
+| Android / iOS 各选 all | 分别生成十条环境配置 |
+| 两个平台各选默认双角色 | 分别生成两条，共四条 |
+| iOS 选 none | 生成空矩阵 |
+| 把 iOS 角色放进 Android 列表 | 非零退出，拒绝错误平台 |
+| 不存在的角色 ID | 非零退出，拒绝未知角色 |
+
+同一份源码的 persona 数据另外包含四个 web 角色，不能把它们悄悄混进“二十台手机”的统计。我们没有触发 GitHub Actions、运行模拟器、调用付费模型，也没有复测作者案例的速度、价格或缺陷真实性。
+
+## 怎样把探索路径变成回归测试？
+
+项目的 Android 工具会记录操作路径，再通过 Explore-Compile-Replay（ECR）与 Maestro 做无模型重放。这里有一个必须保留的区别：路径只说明“能走到这里”，检查项才说明“业务结果符合预期”。
+
+源码说明初始 trace 还没有 checks。只重放点击路径，可能只在找不到按钮时失败，却无法判断错误金额、丢失数据或错误状态。项目允许在地图上增加检查，让重放区分 bug 与 fixed；这一步仍需要明确预期。
+
+固定版本的这条 ECR 重放路径是 Android-only，不能外推为 iOS 已有同等能力。App 换文案、初始数据随机变化，或重放没有清空状态，都可能影响定位和结果。归档时应同时记录 App 构建、设备配置、trace 与检查项，而不是只留一张绿色截图。
+
+![小M将探索路线变成带验收条件的回归轨道，路径抵达不等于结果正确](../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png)
+
+## 首次接入应该从哪里开始？
+
+先用项目自带 demo 验证安装与收集链路，再换自己的 App。官方模板的起步命令如下；它们会创建仓库、配置密钥并触发 CI，本文只提供操作指南，没有代为执行：
+
+```bash
+gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+cd my-testers
+./setup.sh
+gh workflow run agent-testers.yml
+bash scripts/collect.sh <run-id>
+```
+
+这默认是四角色 demo。对自己的 App，可以先缩到一个平台的两个角色，验证构建、登录和报告收集，再扩充环境：
+
+```bash
+gh workflow run agent-testers.yml \
+  -f source_repo=OWNER/APP \
+  -f app_id=com.example.app \
+  -f android_personas=anna,malik \
+  -f ios_personas=none
+```
+
+OWNER/APP 和 App ID 需要替换；项目位于子目录或需要特定构建参数时，再按 configuration 文档设置。收集报告后，先审阅原始截图与路径，再选择适合自动回归的检查，不要一开始把所有模型报告直接发成团队缺陷单。
+
+## 免费、隐私和覆盖率应该怎样算？
+
+GitHub 官方计费文档说明，公开仓库的标准 GitHub-hosted runner 计算用量免费；大型 runner、私有仓库用量和产物存储有各自条件。模型调用仍有成本。作者案例的 4.62 美元是那一轮模型用量记录，不是你这次测试的总价或报价。README 中“私库 macOS 分钟十倍”等说法也应结合 GitHub 当前计费文档理解，不应当作永久费率。
+
+工具在上传前加密测试产物，私钥用于本机解密。但 Agent 要读取画面并调用你选择的模型服务，产物加密不等于推理全程离线。模型分组、Webhook 通知和创建 issue 又是另外的可选动作，不能把所有报告处理都理解为默认本地、默认零调用。
+
+我的建议是把它放在发布前探索与问题分流的位置：先找传统脚本可能没覆盖的异常，再由人确认并转换成有断言的回归测试。模型探索扩大的是观察入口，确定性测试守住的是已经确认的规则；二者配合，比用“无需脚本”替代整个 QA 流程更有实际价值。
+
+## 常见问题
+
+### 它真的能同时调用二十台实体手机吗？
+
+当前官方工作流用 iOS Simulator 与 Android emulator。全部移动角色是二十个环境任务；默认四个，实际并发还受固定工作流上限和 runner 可用性影响，不是实体设备农场。
+
+### 不写脚本是否意味着没有测试准备？
+
+不是。你仍需提供可安装构建、任务目标、测试数据和账号。Agent 自选操作路径，报告也需要人工复现与预期判断，不能以一次探索替代固定回归测试。
+
+### 报告或重放通过，能否证明 App 没有缺陷？
+
+不能。探索只覆盖走过的路径，报告可能误判或重复。重放还需要明确检查项；固定版本的 ECR 路径目前只覆盖 Android，不构成跨平台完整验收。
+
+来源：
+
+https://github.com/pierridotite/mobile-agent-testers
+
+https://github.com/pierridotite/mobile-agent-testers/tree/918aa668810769d9599bd7635e5faf9ee4d4f146
+
+https://github.com/pierridotite/mobile-agent-testers/blob/918aa668810769d9599bd7635e5faf9ee4d4f146/docs/runs/localsend-20.md
+
+https://github.com/pierridotite/mobile-agent-testers/blob/918aa668810769d9599bd7635e5faf9ee4d4f146/docs/replay.md
+
+https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: mobile-agent-testers combines emulator profiles, persona goals and Claude Code for exploratory QA. Twenty is the optional mobile job count, not proof that twenty physical phones ran simultaneously or that every reported issue is confirmed.
+
+The tool opens an app, taps, types and navigates, then reports friction with screenshots. The official repository is pierridotite/mobile-agent-testers, licensed under MIT. We inspected commit 918aa668810769d9599bd7635e5faf9ee4d4f146 on December 11, 2026.
+
+The cover uses the author's public LocalSend demonstration collage. Our work here was a source and offline-tool audit, not a twenty-device test of your app.
+
+## What do the twenty phones represent?
+
+Each tester is a Claude Code session paired with an Android emulator or iOS Simulator on GitHub Actions. Personas combine goals with settings such as language, text size and theme. These are configured environments and behavioral prompts, not human research participants or twenty distinct physical handset models.
+
+| Claim | Pinned implementation |
+| --- | --- |
+| Twenty testers by default | Two Android plus two iOS personas |
+| Select all mobile personas | Ten Android and ten iOS jobs |
+| All twenty start together | Android max-parallel is 10; iOS is 5, with further account and queue limits |
+| Twenty different hardware models | Some personas share a model with different settings; tablets are included |
+
+The useful promise is broader environmental coverage in one run. Parallel jobs still incur build, simulator startup and scheduling time.
+
+![Little M distributes tasks across emulator profiles while concurrency slots control starts](../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png)
+
+## What does scriptless testing still require?
+
+It removes the need to specify every tap in advance. You still need an installable app, identifiers, a task, test data and any required credentials. Build adapters do not guarantee every application's signing, dependencies or authentication flow will work unchanged.
+
+Exploration can expose large-text overflow, occlusion, missing translations and confusing states. Paths vary between runs. A clean report is not proof of correct business logic or regression coverage.
+
+Give the agent an assessable goal, such as creating an item, editing it and confirming persistence after relaunch. A demographic persona can suggest exploration directions; it is not a validated substitute for observing real users.
+
+## How strong is the LocalSend evidence?
+
+The author's November 18, 2026 record describes twenty emulator/simulator profiles in fourteen languages: 103 reports, manually grouped into 46 issue groups, with two artifact groups set aside. It records 69 minutes including builds and USD4.62 in model usage.
+
+We checked that the twenty agents' report counts sum to 103 and that the table contains 46 groups. Only eight groups are marked checked. This is consistency checking of the author's records, not independent confirmation of 46 defects or a measured detection rate.
+
+A screenshot can support an observation about a hidden control. A stalled network operation also requires checking the backend, peer and environment assumptions. Duplicate reports are not automatically independent corroboration. Preserve evidence, group candidates, reproduce them, establish expected behavior and then add regression checks.
+
+![Little M sends candidate findings through human reproduction before promoting them into regressions](../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png)
+
+## What did we run locally?
+
+We ran the existing offline suite with Python 3.12: 313 tests ran, with 307 passing and six skipped. The suite uses fixtures and command substitutes to check infrastructure such as matrices, reports and encrypted artifacts. It does not demonstrate an app working on twenty phones.
+
+Seven direct matrix CLI cases confirmed ten rows per platform for all, two per platform for the defaults, an empty iOS matrix for none, and nonzero exits for an unknown persona or an iOS persona placed in Android's list. The persona file also has four web profiles, outside the twenty mobile jobs.
+
+We did not trigger GitHub Actions, start emulators, call paid models or reproduce the author's timing, cost or defects.
+
+## When does exploration become regression coverage?
+
+Android tooling records actions as Explore-Compile-Replay traces and uses Maestro for model-free replay. A path says where the agent went; assertions say whether the result was correct.
+
+The trace generator explicitly starts without checks. Replaying navigation may fail when a button disappears yet miss an incorrect amount or lost data. The project lets you add checks through its map, but expected outcomes must still be defined.
+
+This ECR replay path is Android-only at the inspected revision. Changed labels, random initial data and incomplete resets can affect replay. Keep the app build, device profile, trace and checks together when interpreting a result.
+
+![Little M turns an exploration path into a regression route with explicit expected outcomes](../../assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png)
+
+## How should you start?
+
+First use the bundled demo to validate setup and result collection. These official starter commands create a repository, configure credentials and trigger CI; we did not execute them:
+
+```bash
+gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+cd my-testers
+./setup.sh
+gh workflow run agent-testers.yml
+bash scripts/collect.sh <run-id>
+```
+
+That is the four-persona demo. For your app, start with two personas on one platform before increasing coverage:
+
+```bash
+gh workflow run agent-testers.yml \
+  -f source_repo=OWNER/APP \
+  -f app_id=com.example.app \
+  -f android_personas=anna,malik \
+  -f ios_personas=none
+```
+
+Replace the repository and app identifier. Set the app subdirectory and build arguments as needed using the configuration guide. Review screenshots and paths before turning findings into team issues.
+
+## What should you count as cost and coverage?
+
+GitHub's current billing documentation makes standard hosted runner compute free for public repositories. Larger runners, private repository usage and artifact storage have separate conditions. Model usage remains a cost; the author's USD4.62 is a historical model-use record, not a quote for your run. Interpret the project's older private-macOS minute multiplier against current GitHub billing documentation.
+
+Encrypting artifacts before upload does not make inference offline: the agent still reads screens through the selected model service. Optional grouping, webhooks and issue creation introduce additional data flows or calls; they should not be mistaken for the default local collection path.
+
+Use the tool for exploratory discovery and triage before a release, then convert confirmed cases into explicit regressions. Exploration broadens observations; deterministic checks preserve already-agreed rules.
+
+## FAQ
+
+### Does it control twenty physical phones simultaneously?
+
+The standard workflow uses emulators and simulators. All mobile personas create twenty jobs, while the default is four. Fixed workflow caps and runner availability determine actual concurrency.
+
+### Does scriptless mean no preparation?
+
+No. You still provide a working build, task, test data and accounts. Agents select their paths, while people establish expected behavior and reproduce candidates.
+
+### Can a clean report or replay prove the app is defect-free?
+
+No. Exploration covers visited paths, and reports can be mistaken or duplicated. Replay requires assertions; the inspected ECR path is currently Android-only.
+
+Sources:
+
+https://github.com/pierridotite/mobile-agent-testers
+
+https://github.com/pierridotite/mobile-agent-testers/tree/918aa668810769d9599bd7635e5faf9ee4d4f146
+
+https://github.com/pierridotite/mobile-agent-testers/blob/918aa668810769d9599bd7635e5faf9ee4d4f146/docs/runs/localsend-20.md
+
+https://github.com/pierridotite/mobile-agent-testers/blob/918aa668810769d9599bd7635e5faf9ee4d4f146/docs/replay.md
+
+https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+exec
+/bin/zsh -lc "rg --files --hidden --no-ignore src/assets/images -g 'mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-*.png'" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The first scene has all 20 cards, but the generator added a caption to each one. I’ll simplify those to pictograms so the queue and limited slots are easier to read. The other two scenes show the human reproducing the clipped button and Little M checking the amount after arrival.
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/mobile-qa-figs.XXXXXXXX' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/private/tmp/mobile-qa-figs.2lYX4Stt
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'magick identify -ping /Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-648c8289-671f-45f7-a97d-1e8868c2d172.png /Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-f80add06-644c-422b-99ec-c6bf38ac8884.png /Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-a334ab68-63f8-4268-8951-3badd1c8285a.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-648c8289-671f-45f7-a97d-1e8868c2d172.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.16912MiB 0.000u 0:00.000
+/Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-f80add06-644c-422b-99ec-c6bf38ac8884.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.24114MiB 0.000u 0:00.000
+/Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-a334ab68-63f8-4268-8951-3badd1c8285a.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.05797MiB 0.000u 0:00.000
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-648c8289-671f-45f7-a97d-1e8868c2d172.png -background white -alpha remove -alpha off -resize 1192x670 -level 0%,97% -gravity center -extent 1280x720 -dither None -colors 96 -strip -define png:compression-level=9 PNG8:/private/tmp/mobile-qa-figs.2lYX4Stt/fig-01.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-a334ab68-63f8-4268-8951-3badd1c8285a.png -background white -alpha remove -alpha off -resize 1192x670 -level 0%,97% -gravity center -extent 1280x720 -dither None -colors 96 -strip -define png:compression-level=9 PNG8:/private/tmp/mobile-qa-figs.2lYX4Stt/fig-03.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e/exec-f80add06-644c-422b-99ec-c6bf38ac8884.png -background white -alpha remove -alpha off -resize 1192x670 -level 0%,97% -gravity center -extent 1280x720 -dither None -colors 96 -strip -define png:compression-level=9 PNG8:/private/tmp/mobile-qa-figs.2lYX4Stt/fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 40ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 79ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 97ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %B bytes %[pixel:p{0,0}]\\n' /private/tmp/mobile-qa-figs.2lYX4Stt/fig-01.png /private/tmp/mobile-qa-figs.2lYX4Stt/fig-02.png /private/tmp/mobile-qa-figs.2lYX4Stt/fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+fig-01.png 1280x720 61842 bytes srgb(255,255,255)
+fig-02.png 1280x720 74062 bytes srgb(255,255,255)
+fig-03.png 1280x720 26337 bytes srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp -n /private/tmp/mobile-qa-figs.2lYX4Stt/fig-01.png src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp -n /private/tmp/mobile-qa-figs.2lYX4Stt/fig-02.png src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp -n /private/tmp/mobile-qa-figs.2lYX4Stt/fig-03.png src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cmp src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png /private/tmp/mobile-qa-figs.2lYX4Stt/fig-03.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cmp src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png /private/tmp/mobile-qa-figs.2lYX4Stt/fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'cmp src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png /private/tmp/mobile-qa-figs.2lYX4Stt/fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %m %wx%h %B bytes\\n' src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png PNG 1280x720 61842 bytes
+mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png PNG 1280x720 74062 bytes
+mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png PNG 1280x720 26337 bytes
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Saved and verified three separate Little M illustrations. Each PNG is **1280 × 720 (16:9)** and under **90 KB**.
+
+| File | Scene | Size |
+|---|---|---:|
+| [Figure 01](/Users/jason/Dev/mycelium/blog/src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png) | Little M carries the twentieth emulator task card toward the limited slots while nineteen cards wait. | 61.8 KB |
+| [Figure 02](/Users/jason/Dev/mycelium/blog/src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png) | A human reproduces the clipped-button issue before Little M files the regression case. | 74.1 KB |
+| [Figure 03](/Users/jason/Dev/mycelium/blog/src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png) | The route reaches checkout. Little M catches the mismatch between ¥18 charged and ¥12 expected. | 26.3 KB |
+
+The [full-resolution originals](/Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e) are preserved.
+hook: Stop
+hook: Stop Completed
+tokens used
+39,995
+Saved and verified three separate Little M illustrations. Each PNG is **1280 × 720 (16:9)** and under **90 KB**.
+
+| File | Scene | Size |
+|---|---|---:|
+| [Figure 01](/Users/jason/Dev/mycelium/blog/src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-01.png) | Little M carries the twentieth emulator task card toward the limited slots while nineteen cards wait. | 61.8 KB |
+| [Figure 02](/Users/jason/Dev/mycelium/blog/src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-02.png) | A human reproduces the clipped-button issue before Little M files the regression case. | 74.1 KB |
+| [Figure 03](/Users/jason/Dev/mycelium/blog/src/assets/images/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review-fig-03.png) | The route reaches checkout. Little M catches the mismatch between ¥18 charged and ¥12 expected. | 26.3 KB |
+
+The [full-resolution originals](/Users/jason/.codex/generated_images/01a2646b-67b3-73f3-95ff-e10456116a8e) are preserved.
