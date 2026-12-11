@@ -1,0 +1,124 @@
+ClothoDB Open-Source Video Database | StreamingTelligence
+Skip to content
+StreamingTelligence
+Products
+Device SDKs, streaming models and video databases.
+Gelato
+Kairos
+ClothoDB
+Research
+Continuous intelligence, evaluated in the open.
+Research reports
+Latest publications
+Developers
+Build with real-time multimodal intelligence.
+Developer overview
+Quickstart
+API console
+Enterprise
+Custom systems for consequential live environments.
+Enterprise overview
+SafeZone
+GameGuard
+Book a demo
+Company
+Research, films, and the ideas behind StreamingTelligence.
+Mission
+Principles
+Films
+Search
+Login
+Open-source video database
+ClothoDB
+Keep recording while you search. ClothoDB puts files, live footage and notes on one timeline, so a question about a scene can take you back to the moment it happened.
+Explore the features
+Watch the demo
+ClothoDB product demo
+Follow a helmet camera down a mountain. The rider asks Clotho to find the highlights. Watch a jump appear on the timeline, then see how its evidence card leads back to the landing.
+Product film · 1 min 51 sec · English audio
+One timeline across files and live feeds
+A Session is a recording that can keep growing. Drop the first clip into the workspace, then append another. The second starts where the first ends. Each clip keeps its own source file, so a note made today will still point to the same footage after tomorrow’s upload.
+File input
+Append videos at their measured duration or add a still image as a one-second segment. Group related Sessions in a Workspace to keep projects together.
+Live capture
+Connect an RTSP, RTMP, HLS or HTTP video source. FFmpeg writes roughly ten seconds at a time, making earlier segments available while capture continues.
+End of recording
+Stop capture to append a file from another camera. Seal the Session when the recording is complete. Its timeline stays available for search and playback.
+Find the source behind a search result
+The five-second example in the repository starts with two seconds of test footage and appends three seconds of color bars. A reviewer adds a note containing “SMPTE” to the second clip. Searching for that word returns seconds 2–5 of the Session and opens bars.mp4 at its beginning.
+0:00 – 0:02
+test-pattern.mp4
+0:02 – 0:05
+bars.mp4
+The local workspace with the second source clip selected. Open the image to inspect the timeline at full size.
+Search your notes or ask about the scene
+Text search covers human annotations and indexed scene descriptions. Look across the library for a recurring subject, narrow the search to a project, or stay inside one Session. Notes are searchable as soon as you save them, even without a model key.
+For visual questions, select Kairos v2 or an image-capable Qwen model in the workspace. ClothoDB samples frames from the Session and returns an answer with candidate time ranges. In the workspace you can select the evidence beside the answer or its entry on the timeline to review the same source clip.
+See what is recorded and what is searchable
+During a long capture the camera can be ahead of the model. The Session tracks two positions: the end of the saved media and the end of the uninterrupted stretch that has been indexed. You can play newly saved footage while later scene descriptions are still being prepared.
+By default, background workers sample one frame per second and analyze windows of up to thirty seconds within each clip. Scene records retain the model that produced them. If analysis is waiting for a key, configure the provider and retry the job on the existing footage.
+Build with ClothoDB
+The Apache-2.0 repository runs on a single machine with Python 3.11 or newer, FFmpeg and FFprobe. SQLite stores Session metadata, scenes and notes. Source media stays on disk. With those prerequisites installed, start the local workspace from a terminal.
+git clone https://github.com/StreamingTelligence/ClothoDB.git
+cd ClothoDB
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/uvicorn clothosdb.api:app --host 127.0.0.1 --port 8765
+Open http://127.0.0.1:8765 in your browser and drop in a video to create your first Session. The same server exposes interactive HTTP API documentation at /docs.
+Connect an editor over MCP
+An MCP client can read the timeline, fetch original media links, search notes and ask about a Session. It can also append a local file or start and stop live capture. Editors connect over stdio or local Streamable HTTP and work with the same recordings you see in the browser.
+Architecture
+·
+Storage format
+·
+MCP integration
+View source on GitHub
+Let's build together
+Tell us what you have in mind. Our team will be in touch.
+Your name
+Email
+Company
+(optional)
+What brings you here?
+Select an interest
+Build a product together
+Business solutions
+Something else
+What do you have in mind?
+Website
+I agree to be contacted about this enquiry.
+Send enquiry
+Your details are used only to respond to this enquiry.
+StreamingTelligence
+Download access
+We are handling compliance requirements
+Leave your email and we will send download guidance as soon as access is ready.
+Email
+Notify me
+Research
+Reports
+Publications
+News archive
+Developers
+Overview
+Quickstart
+API console
+Login
+Enterprise
+Overview
+SafeZone
+GameGuard
+Book a demo
+Products
+Gelato
+Kairos
+ClothoDB
+Company
+Mission
+Principles
+Films
+Email
+StreamingTelligence Lab © 2026
+License
+English
+简体中文
