@@ -7,3 +7,5 @@ Task33ea73ec-1a28-47f0-b494-c77cdb05185d. Official pierridotite/mobile-agent-tes
 Adopted officialsocialpreview author20environmentdemo collage, not thisrun screenshot. ThreeLittleMbody illustrations generated and verified. PublicstandardGitHubrunnercompute free doesnotmeanallmodel/private/storagefree. Explicitapp_dir=. in ownApp root example corrects demo-app default trap.
 
 Deployment bf585881 verified live200,list4/carousel1,five imagevariants200,6FAQ,1089priorarticleinputs/routes preserved. Remote draft fields/cover/normalizedbody/3CDNimages verified;current KB database readback passed. Refer semantic-status.json for current propagation state.
+
+Both current semantic vector IDs and public search verified 2026-12-11T09:32:36.886699+00:00.

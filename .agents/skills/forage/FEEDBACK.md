@@ -1863,3 +1863,5 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 官方pierridotite/mobile-agent-testers，固定918aa668/MIT；精确source/name查重仅rawKB，无旧Blog/draft/M2。默认2Android+2iOS，all10+10，固定工作流并发Android10/iOS5，另4web角色；20环境任务不等于20实体机或20同刻启动。
 - 313offline测试运行：307passed6skipped；7真实matrixCLI场景成功，未知/错平台拒绝。作者LocalSend数据20agents103reports46groups，仅8组checked；69min/$4.62为作者历史记录，未当成实测准确率/报价。无CI、模拟器、用户App、模型调用，测试输出中的Claude费用是fixture。Android ECR路径默认无checks，须明确结果断言，不外推iOS同等重放。自有App示例补app_dir=.覆盖demo-app默认，私有App用私有workflow。
 - 采用官方20环境演示拼图，明确非本次实测；3小M插图，SEO100。部署bf585881，list4/carousel1、图片/6FAQ/1089旧文章输入和路由核验。公众号单次创建后远程字段、封面、规范化正文、3CDN图核验。KB实际回读；语义仅upsert一次2语言，等待传播只读检查。
+
+- mobile-agent-testers语义传播已于2026-12-11T09:32:36.886699+00:00完成：当前zh/en2向量readback与公开搜索均核验。
