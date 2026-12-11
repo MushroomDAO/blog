@@ -10,6 +10,7 @@ updatedDate: "2026-12-11"
 category: "Tech-News"
 tags: ["AI", "Research", "Evaluation", "OpenAI", "Fact Check"]
 heroImage: "../../assets/images/openai-perplexity-intelligence-viral-chart-source-check-banner.jpg"
+lastPublishedAt: "2026-12-11T12:38:36Z"
 ---
 
 > **一句话结论**：截图中的发帖有可追溯出处，但右侧多年能力时间表不在我们提取的 OpenAI 原始图表中；困惑度可以描述预测表现，不能单凭一条下降曲线推出某年必然出现某种能力。
