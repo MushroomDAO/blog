@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=openai-perplexity-intelligence-viral-chart-source-check
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「OpenAI困惑度图：哪些是测量，哪些是预测」(22 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.418 seconds
+  ✓ route built: /blog/openai-perplexity-intelligence-viral-chart-source-check/
+[3/5] committing article to git…
+[main 6db75a14] feat(blog): publish openai-perplexity-intelligence-viral-chart-source-check
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   7192be65..6db75a14  main -> main
+  ✓ 已进 origin/main @ 6db75a14
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1097 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 6db75a14
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://4a907431.blog-mushroom.pages.dev
+✅ 部署完成 @ 6db75a14
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/openai-perplexity-intelligence-viral-chart-source-check/ → 200
+[4.7] updating semantic search index for openai-perplexity-intelligence-viral-chart-source-check…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/openai-perplexity-intelligence-viral-chart-source-check/

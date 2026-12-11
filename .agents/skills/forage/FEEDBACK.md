@@ -1865,3 +1865,10 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - 采用官方20环境演示拼图，明确非本次实测；3小M插图，SEO100。部署bf585881，list4/carousel1、图片/6FAQ/1089旧文章输入和路由核验。公众号单次创建后远程字段、封面、规范化正文、3CDN图核验。KB实际回读；语义仅upsert一次2语言，等待传播只读检查。
 
 - mobile-agent-testers语义传播已于2026-12-11T09:32:36.886699+00:00完成：当前zh/en2向量readback与公开搜索均核验。
+
+
+### 2026-12-11 — OpenAI perplexity composite source check
+- Published `openai-perplexity-intelligence-viral-chart-source-check`; deployment `4a907431`, HTTP200, list5/carousel1,6FAQ,5imagevariants200,1090priorarticles preserved. FLUX optics banner +3LittleM illustrations; SEO/GEO100.
+- Both supplied images byte-identical SHA/cmp; corrected initial blank-second-preview interpretation before writing. Generic filesystem/title dedup false positives excluded using exact source URL/entity checks.
+- Official Vega-Lite14points released/internal2022–2026; conditional2027 prose distinguished from unverified composite2030/2040 predictions. Attribution of added curves unknown. Xdirect failed; mirror crosscheck used. Mage-VL helper missing; direct view and official HTML used. Three computed toy examples are arithmetic only, not model evaluation or forecast validation.
+- One WeChat draft created and remote fields/body/cover/images verified; actual KB readback verified. Two bilingual vectors upserted once, current ID readback and public search verified. Final receipts in `source/20261211-perplexity-image-check/`.
