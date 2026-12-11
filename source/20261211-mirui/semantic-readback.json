@@ -1,0 +1,38 @@
+[
+  {
+    "id": "8dafd6cb26e8f809f0b26a1afd8ecb84a08cca000940ce79",
+    "metadata": {
+      "article_id": "mirui-rust-ecs-no-std-ui-dynamic-modules-review",
+      "content_hash": "a6d95c142dee1f77",
+      "excerpt": "Mirui：Rust小屏UI、ECS与动态模块的边界 Mirui以Rust和ECS组织保留式组件树，把定点布局、局部重绘与多种渲染后端连接起来，并支持mircc/mirvm动态模块。本文核对官网和0.61.0源码，记录RISC-V核心库交叉检查、测试失败及浏览器验证，区分no_std、alloc与稳态零分配，分析嵌入式界面的复用和上线边界。 Rust 嵌入式 UI框架 WebAssembly ECS Mirui是什么，为什么从小屏开始看？ 一棵组件树，哪些部分可以复用？ no_std，为什么仍要关心堆内存？ .mirx动态界面，不是完整Rust运行时 本",
+      "language": "zh",
+      "tags": [
+        "Rust",
+        "嵌入式",
+        "UI框架",
+        "WebAssembly",
+        "ECS"
+      ],
+      "title": "Mirui：Rust小屏UI、ECS与动态模块的边界",
+      "url": "/blog/mirui-rust-ecs-no-std-ui-dynamic-modules-review/"
+    }
+  },
+  {
+    "id": "67de68056c3446f19d68e02351ee3149083b1b3204846ca3",
+    "metadata": {
+      "article_id": "mirui-rust-ecs-no-std-ui-dynamic-modules-review",
+      "content_hash": "7b7c62d7d9b68d34",
+      "excerpt": "Mirui: Rust ECS UI, no_std and Hot-Swappable Modules Review Mirui's Rust ECS UI, fixed-point layout and dynamic modules, with RISC-V checks, browser observations and clear no_std, allocation and testing limits. Rust 嵌入式 UI框架 WebAssembly ECS What Mirui shares across screens no_std",
+      "language": "en",
+      "tags": [
+        "Rust",
+        "嵌入式",
+        "UI框架",
+        "WebAssembly",
+        "ECS"
+      ],
+      "title": "Mirui: Rust ECS UI, no_std and Hot-Swappable Modules",
+      "url": "/blog/mirui-rust-ecs-no-std-ui-dynamic-modules-review/"
+    }
+  }
+]

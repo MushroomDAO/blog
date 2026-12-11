@@ -1,4 +1,4 @@
-const {chromium}=require('/tmp/littlecity-20261208/node_modules/playwright');
+const {chromium}=require(process.env.MIRUI_PLAYWRIGHT_PATH || 'playwright');
 const fs=require('fs'),path=require('path');
 (async()=>{const browser=await chromium.launch({headless:true});let errors=[];const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});page.on('pageerror',e=>errors.push(String(e)));
 try{

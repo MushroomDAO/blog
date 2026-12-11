@@ -1825,3 +1825,9 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 - HardwareBridge、NovaHarness、Qwen4本地Agent、LittleCity、OfficeRL、Cohere Nano/MLX、小票机、Zword共8份草稿各创建一次，全部远程get验证正文规范化等价、标题/作者/摘要/原文链接/封面/评论设置及3图HTTP200。token失效仅刷新后读回原稿，不重复创建。
 - KB八个原项目笔记实际读回成功；发布账本、M2凭证、原任务目录同步。SQLite9条failed均补偿complete，当前running交bot收尾。小票机待传播向量现已验证；其余成功索引复用。
 - freepublish接口仍48001；53条recorded旧凭证保留，未重建可能已发布内容。详细批次证据source/20261210-wechat-backfill。
+
+## 2026-12-11 · Mirui：跨端UI应核对资源与更新契约
+
+- 官网+README用授权Jina后端抓取，agent-reach本机不存在；精确URL+Mirui查重仅原始KB命中，新建唯一slug。固定7c8a92f/0.61.0 MIT，区分ECS保留树、Q24.8、no_std+alloc、默认日志引std及VM稳态零分配边界。
+- Rust1.97.0/M4：RISC-V no-default核心库检查通过；默认lib2910pass/2ignored；no-default libtest编译失败保留，未修改上游。仓库无Cargo.lock，首次--locked失败，后归档解析锁。Chromium四预设radio选中与Canvas/390宽度观察通过；误用button选择器的失败与修正保留。无实机、帧率、功耗或完整热更实测宣称。
+- 采用作者Iris原始SVG示意图作banner，非板卡实拍，另3小M原图；双语SEO100。部署799e5647，list1/carousel1/4图/6FAQ核验，1086旧文章保留。公众号新草稿单次创建、远程字段/封面/规范化正文/3图HTTP200验证。KB同一项目笔记写入并实际读回；语义2向量受理后等传播，不重复upsert。

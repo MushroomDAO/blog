@@ -23,5 +23,15 @@
     "scope": "test harness compilation, includes unavailable std references; no upstream fixes applied"
   },
   "initialLockedAttempt": "failed because upstream checkout has no tracked Cargo.lock; generated resolved lock archived",
-  "hardwareTests": false
+  "hardwareTests": false,
+  "browser": {
+    "status": "passed selected preset checks",
+    "runtime": "headless Chromium via Playwright",
+    "playwrightVersion": "1.65.1",
+    "presets": 4,
+    "viewport": "1280x900 then390x844",
+    "pageErrors": 0,
+    "scope": "selected radio states,nonemptycanvas,viewportdocumentwidth only;no finalpixelmatch/hardware/fullhotreload",
+    "initialSelectorFailure": "controls have radio role; selecting button timed out; no website change"
+  }
 }

@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "mirui-rust-ecs-no-std-ui-dynamic-modules-review",
+    "query": "Mirui Rust no_std ECS UI 动态模块",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "mirui-rust-ecs-no-std-ui-dynamic-modules-review",
+          "title": "Mirui：Rust小屏UI、ECS与动态模块的边界",
+          "url": "/blog/mirui-rust-ecs-no-std-ui-dynamic-modules-review/",
+          "language": "zh",
+          "excerpt": "Mirui：Rust小屏UI、ECS与动态模块的边界 Mirui以Rust和ECS组织保留式组件树，把定点布局、局部重绘与多种渲染后端连接起来，并支持mircc/mirvm动态模块。本文核对官网和0.61.0源码，记录RISC-V核心库交叉检查、测试失败及浏览器验证，区分no_std、alloc与稳态零分配，分析嵌入式界面的复用和上线边界。 Rust 嵌入式 UI框架 WebAssembly ECS Mirui是什么，为什么从小屏开始看？ 一棵组件树，哪些部分可以复用？ no_std，为什么仍要关心堆内存？ .mirx动态界面，不是完整Rust运行时 本",
+          "score": 0.7495897
+        },
+        {
+          "article_id": "sprite-maker-sprite-studio-ai-2d-game-art-tauri-rig-animation",
+          "title": "Sprite Studio：本地优先 AI 2D 游戏美术工作台，Rust 骨骼引擎确定性渲染 + Codex 驱动逐帧动画",
+          "url": "/blog/sprite-maker-sprite-studio-ai-2d-game-art-tauri-rig-animation/",
+          "language": "zh",
+          "excerpt": "Sprite Studio：本地优先 AI 2D 游戏美术工作台，Rust 骨骼引擎确定性渲染 + Codex 驱动逐帧动画 Sprite Studio 是一个开源（MIT）的本地优先 AI 2D 游戏美术桌面工作台，基于 Tauri 2 + Svelte + Rust + SQLite + Codex CLI。支持聊天生成精灵、AI 逐帧动画（身份参考 + 邻帧参考保证风格连贯）、原生 Rust 骨骼绑定引擎（关节点 + 胶囊骨骼 + IK + 确定性像素渲染，无需图像生成）、以及 PNG 精灵表导出。覆盖 macOS、Windows、Linux，内置",
+          "score": 0.58233136
+        },
+        {
+          "article_id": "grok-build-xai-coding-agent-rust-tui-fullscreen-acp",
+          "title": "Grok Build：xAI 开源 Rust 编码 Agent，全屏 TUI + ACP 协议",
+          "url": "/blog/grok-build-xai-coding-agent-rust-tui-fullscreen-acp/",
+          "language": "zh",
+          "excerpt": "Grok Build：xAI 开源 Rust 编码 Agent，全屏 TUI + ACP 协议 xai-org/grok-build ⭐26283，SpaceXAI（xAI）开源的终端编码 Agent，Rust 实现，全屏鼠标交互 TUI，支持文件编辑/命令执行/网页搜索/长任务，交互/无头/编辑器嵌入三种模式，ACP 协议，MCP/Skills/插件/沙盒，Apache 2.0。 AI coding agent Rust TUI xAI open source MCP ACP terminal coding tools xAI 把自己的编码 Agent",
+          "score": 0.5408748
+        },
+        {
+          "article_id": "adk-rust-zavora-ai-rust-agent-framework-43-crates-modular",
+          "title": "ADK-Rust：43 个 crate 拆开来用，社区复刻的 Rust Agent 运行时",
+          "url": "/blog/adk-rust-zavora-ai-rust-agent-framework-43-crates-modular/",
+          "language": "zh",
+          "excerpt": "ADK-Rust：43 个 crate 拆开来用，社区复刻的 Rust Agent 运行时 zavora-ai 社区维护的 ADK-Rust v2.2.0——不是 Google 官方项目，但把 Agent 运行时拆成 43 个可独立发布的 crate，按需引用。Type-safe、全异步、568 μs agent loop 开销，支持 Gemini/OpenAI/Anthropic/Ollama，含 graph 工作流、durable resume、realtime 语音、adk-skill 解析。本文做一次工程拆解。 rust agent-runtim",
+          "score": 0.5359203
+        },
+        {
+          "article_id": "pi-rust-agent-runtime",
+          "title": "pi-rust: A Rust Coding Agent You Can Embed and Test",
+          "url": "/blog/pi-rust-agent-runtime/",
+          "language": "en",
+          "excerpt": "pi-rust: A Rust Coding Agent You Can Embed and Test Review pi-rust v0.10.0: embeddable Rust agents, Mac installation, native plugins, durable sessions, remote mode, and a verified local tool-call smoke test. pi-rust Rust AI Agent 开发工具 本地测试 What makes the architecture useful? How ",
+          "score": 0.5298481
+        },
+        {
+          "article_id": "orion-core-rust-agent-harness-local-llm-teardown",
+          "title": "orion-core 实测：3 星 Rust 库给本地小模型补上 Agent 循环，工具调用靠文本约定，中文 token 少估一半多",
+          "url": "/blog/orion-core-rust-agent-harness-local-llm-teardown/",
+          "language": "zh",
+          "excerpt": "orion-core 实测：3 星 Rust 库给本地小模型补上 Agent 循环，工具调用靠文本约定，中文 token 少估一半多 orion-core 是从桌面应用 OrionPod 拆出的 Rust Agent harness（MIT，3 star，crates.io 下载 74 次）：提供工具调用循环、按整轮裁剪的上下文预算、10 种聊天模板和 15 种流式事件，但不带工具、沙箱、记忆和 MCP，现成后端只有一个 OpenAI 兼容 HTTP 客户端。我们在 M4 Mac mini 上接 mlx_lm.server + Qwen2.5-1.5B ",
+          "score": 0.52187806
+        },
+        {
+          "article_id": "rust-anything-record-replay-rust-migration-guide",
+          "title": "rust-anything：用录制回放给Rust重写划边界",
+          "url": "/blog/rust-anything-record-replay-rust-migration-guide/",
+          "language": "zh",
+          "excerpt": "rust-anything：用录制回放给Rust重写划边界 rust-anything把原程序的行为录成可回放用例，给Rust迁移生成桥接、差异检查与验收流程。本文拆解它为何不是自动翻译器，为什么逐函数移植可能更慢，怎样处理UTF-16、异常和动态输出，并给出从小型CLI开始的工程路径、影子运行与回退边界，以及本地测试范围，帮助团队判断哪些代码值得迁移、哪些应保留。 Rust 代码迁移 MCP 差分测试 开发工具 它为什么不是“把项目一键翻译成 Rust”？ 工程链路：录制、桥接、回放，再决定是否切换 为什么已经迁移到 Rust，反而可能更慢？ 如何从一",
+          "score": 0.5216828
+        },
+        {
+          "article_id": "jit-agent-dynamic-harness-generation-just-in-time-self-evolving",
+          "title": "JIT-Agent：不再套固定 Prompt，给每个任务动态生成专属 Harness",
+          "url": "/blog/jit-agent-dynamic-harness-generation-just-in-time-self-evolving/",
+          "language": "zh",
+          "excerpt": "JIT-Agent：不再套固定 Prompt，给每个任务动态生成专属 Harness bingreeky/JIT 开源项目：给定任务、工具、Skills 和历史 Harness，Agent 即时生成 Memory、Planning、Action、Capability 四模块专属框架，执行过程中 Trace 和反馈可反过来修正 Harness。模型不变，工作方法持续进化。 AI Agent JIT Harness 自进化 动态生成 Prompt 开源 架构 核心机制：四模块即时组装 Memory — 这个任务需要记住什么 Planning — 这个任务应该",
+          "score": 0.5206201
+        },
+        {
+          "article_id": "ohmyrust-rust-agent-cli-audit-gate-boundaries",
+          "title": "ohmyrust：Rust工程检查，满分不等于验证完成",
+          "url": "/blog/ohmyrust-rust-agent-cli-audit-gate-boundaries/",
+          "language": "zh",
+          "excerpt": "ohmyrust：Rust工程检查，满分不等于验证完成 ohmyrust把Rust技能与Node命令行工具放在一起，帮AI助手建立诊断、初始化、静态扫描和交付检查流程。我们固定源码，运行原测试与隔离样例，核对零依赖含义、换行unwrap漏检及degraded总状态边界。它能组织工程纪律，但仍依赖Rust工具链和外部检查器，不能把扫描满分当成类型安全证明。 ohmyrust Rust agent skills AI编程 Clippy ohmyrust解决的是哪一层问题？ 零依赖，为什么还需要安装其他工具？ 本机原测试为什么是16通过、1失败？ 为什么aud",
+          "score": 0.5197262
+        },
+        {
+          "article_id": "pi-muselinn-harness-kimi-code-subagents-goal-plan-tui",
+          "title": "Pi 编程 Agent 缺什么，pi-muselinn-harness 就补什么",
+          "url": "/blog/pi-muselinn-harness-kimi-code-subagents-goal-plan-tui/",
+          "language": "zh",
+          "excerpt": "Pi 编程 Agent 缺什么，pi-muselinn-harness 就补什么 pi-muselinn-harness 是一个 TypeScript 扩展包，把 Kimi Code 的核心子系统——Swarm 并行子 Agent、Goal 生命周期、Plan 模式、18 级权限链、Hooks 引擎、7 范围 Skills——移植进 Pi 编程 Agent。架构上做了 core/adapter 分离，23 个测试套件 660+ 断言，CI 覆盖 macOS/Ubuntu/Windows × Node 24/26。 Pi Agent Kimi Code 子",
+          "score": 0.51793444
+        }
+      ]
+    }
+  }
+]
