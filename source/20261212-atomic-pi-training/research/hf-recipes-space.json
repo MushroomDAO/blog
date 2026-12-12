@@ -1,0 +1,545 @@
+{
+  "_id": "6af6e06eaa2770453b8016b1",
+  "id": "trl-lib/trl-recipes",
+  "sdk": "static",
+  "likes": 88,
+  "tags": [
+    "static",
+    "trl",
+    "recipes",
+    "post-training",
+    "grpo",
+    "sft",
+    "rl",
+    "hf-jobs",
+    "rl-environment",
+    "region:us"
+  ],
+  "private": false,
+  "author": "trl-lib",
+  "sha": "2664e991c6bfebf7deeda4aa89b67dd15618caa1",
+  "lastModified": "2026-12-09T11:43:49.000Z",
+  "cardData": {
+    "title": "TRL Recipes",
+    "emoji": "\ud83c\udf73",
+    "colorFrom": "yellow",
+    "colorTo": "red",
+    "sdk": "static",
+    "pinned": false,
+    "short_description": "Reproducible training recipes built with TRL",
+    "tags": [
+      "trl",
+      "recipes",
+      "post-training",
+      "grpo",
+      "sft",
+      "rl",
+      "hf-jobs"
+    ]
+  },
+  "subdomain": "trl-lib-trl-recipes",
+  "gated": false,
+  "disabled": false,
+  "host": "https://trl-lib-trl-recipes.static.hf.space",
+  "models": [
+    "FineEnvs/LFM2.5-2.6B-multiharness-RL",
+    "FineEnvs/LFM2.5-2.6B-multiharness-SFT",
+    "FineEnvs/LFM2.5-2.6B-opencode-RL",
+    "FineEnvs/LFM2.5-2.6B-opencode-SFT",
+    "harness-hub/Inkling-2-Mini-codex-adapted",
+    "harness-hub/Inkling-2-Mini-dsh-adapted",
+    "harness-hub/Inkling-2-Mini-hermes-adapted",
+    "harness-hub/Inkling-2-Mini-omp-adapted",
+    "harness-hub/Inkling-2-Mini-opencode-adapted",
+    "harness-hub/Inkling-2-Mini-pi-adapted",
+    "harness-hub/Inkling-2-Mini-pi-adapted-preview",
+    "harness-hub/LFM2.5-24B-A2B-hermes-v2",
+    "harness-hub/LFM2.5-24B-A2B-opencode",
+    "harness-hub/LFM2.5-24B-A2B-pi-v2",
+    "harness-hub/LFM3-1.7B-hermes",
+    "harness-hub/LFM3-1.7B-opencode",
+    "harness-hub/LFM3-1.7B-pi",
+    "harness-hub/Qwen4-35B-A3B-pi-adapted",
+    "harness-hub/TwIL-8B-hermes",
+    "harness-hub/TwIL-8B-opencode",
+    "harness-hub/TwIL-8B-pi",
+    "HuggingFaceBio/Carbon-X",
+    "HuggingFaceBio/Carbon-X-Base",
+    "HuggingFaceBio/Carbon-X-SFT",
+    "kernels-community/flash-attn3",
+    "LiquidAI/LFM2.5-2.6B",
+    "LiquidAI/LFM2.5-24B-A2B",
+    "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "LiquidAI/LFM3-1.7B",
+    "LiquidAI/LFM3-1.7B-GGUF",
+    "mradermacher/TwIL-8B-GGUF",
+    "Qwen/Qwen3.5-0.8B",
+    "Qwen/Qwen3.5-2B",
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.8-Flash-Next",
+    "Qwen/Qwen4-35B-A3B",
+    "thinkingmachines/Inkling-2-Mini",
+    "webAI-Official/TwIL-8B"
+  ],
+  "datasets": [
+    "AdithyaSK/data_agent_rl_environment_train",
+    "FineEnvs/qwen38-27b-harbor-rollouts",
+    "FineEnvs/SmolDataEnvs-harbor-train",
+    "FineEnvs/SmolDataEnvs-multiharness-sft",
+    "harborframework/terminal-bench-2.1",
+    "harness-hub/agent-bundles",
+    "harness-hub/harness-adapters",
+    "harness-hub/scale800-harbor",
+    "harness-hub/scale800-heldout-harbor",
+    "harness-hub/swebench-pro-v2-hard51-harbor",
+    "harness-hub/termgrade-train-harbor",
+    "harness-hub/terminal-bench-4.1-harbor",
+    "harness-hub/traj2envs-rl",
+    "harness-hub/UltraCyber",
+    "harness-hub/UltraTerminal",
+    "HuggingFaceBio/DNAIntelligenceIndex",
+    "HuggingFaceBio/FineDNA",
+    "jupyter-agent/jupyter-agent-dataset",
+    "XiaomiMiMo/MiMo-V2.6-RL-oss"
+  ],
+  "region": "us",
+  "visibility": "public",
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "app.js"
+    },
+    {
+      "rfilename": "build.py"
+    },
+    {
+      "rfilename": "catalog.json"
+    },
+    {
+      "rfilename": "guides/guide.css"
+    },
+    {
+      "rfilename": "guides/guide.js"
+    },
+    {
+      "rfilename": "guides/multi-harness-rl/builder.js"
+    },
+    {
+      "rfilename": "guides/multi-harness-rl/figures.css"
+    },
+    {
+      "rfilename": "guides/multi-harness-rl/index.html"
+    },
+    {
+      "rfilename": "guides/multi-harness-rl/index.md"
+    },
+    {
+      "rfilename": "guides/multi-harness-rl/recipe.json"
+    },
+    {
+      "rfilename": "guides/openenv-coding-tasks/figures.css"
+    },
+    {
+      "rfilename": "guides/openenv-coding-tasks/index.html"
+    },
+    {
+      "rfilename": "guides/openenv-coding-tasks/index.md"
+    },
+    {
+      "rfilename": "guides/openenv-coding-tasks/prepare.py"
+    },
+    {
+      "rfilename": "guides/openenv-coding-tasks/recipe.json"
+    },
+    {
+      "rfilename": "index.html"
+    },
+    {
+      "rfilename": "llms-full.txt"
+    },
+    {
+      "rfilename": "llms.txt"
+    },
+    {
+      "rfilename": "recipes.json"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/README.md"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/eval_local.sh"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/index.html"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/index.md"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/job.sh"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/recipe.json"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/carbon-x/Carbon-X/train_local.sh"
+    },
+    {
+      "rfilename": "recipes/carbon-x/README.md"
+    },
+    {
+      "rfilename": "recipes/carbon-x/index.html"
+    },
+    {
+      "rfilename": "recipes/carbon-x/index.md"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/README.md"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/async_grpo_harbor.py"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/index.html"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/index.md"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/prepare_and_launch.py"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/prepare_data.py"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/prepare_model.py"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/recipe.json"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/cyber/Qwen4-35B-A3B/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/cyber/README.md"
+    },
+    {
+      "rfilename": "recipes/cyber/index.html"
+    },
+    {
+      "rfilename": "recipes/cyber/index.md"
+    },
+    {
+      "rfilename": "recipes/cyber/scripts/atif_harbor.py"
+    },
+    {
+      "rfilename": "recipes/cyber/scripts/evaluate_harbor.py"
+    },
+    {
+      "rfilename": "recipes/cyber/scripts/launcher_eval.py"
+    },
+    {
+      "rfilename": "recipes/cyber/scripts/launcher_train.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/async_grpo_harbor.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/eval_listener_hf.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/eval_listener_hf.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/filtered_tasks.txt"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/pi_adapted_tasks.txt"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/recipe.json"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Inkling-2-Mini/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/eval_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/recipe.json"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM2.5-24B-A2B/train_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/eval_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/recipe.json"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/LFM3-1.7B/train_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/async_grpo_harbor.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/eval_automationbench.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/eval_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/recipe.json"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/train_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-27B/trl.patch"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/async_grpo_harbor.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/eval_slurm.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/make_launcher_fsdp.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/modeling_qwen4_exp.flashnext.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/recipe.json"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/train_slurm.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen3.8-Flash-Next/trl.patch"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/async_grpo_harbor.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/prepare_and_launch.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/prepare_data.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/prepare_model.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/recipe.json"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/Qwen4-35B-A3B/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/README.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/chat_template.jinja"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/eval_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/eval_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/recipe.json"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/recipe.yaml"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/train_hf_jobs.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/TwIL-8B/train_local.sh"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/index.html"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/index.md"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/async_grpo_harbor.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/atif_harbor.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/atif_smoldataenvs.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/atif_traj2envs.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/eval_sweep.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/evaluate_harbor.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/launcher_eval.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/launcher_train.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/release_adapters.py"
+    },
+    {
+      "rfilename": "recipes/harness-adapters/scripts/slurm_setup.sh"
+    },
+    {
+      "rfilename": "sitemap.xml"
+    },
+    {
+      "rfilename": "style.css"
+    }
+  ],
+  "createdAt": "2026-11-13T10:03:26.000Z",
+  "usedStorage": 0,
+  "runtime": {
+    "stage": "RUNNING",
+    "hardware": {
+      "current": null,
+      "requested": null
+    },
+    "replicas": {
+      "requested": 1,
+      "current": 1
+    }
+  }
+}

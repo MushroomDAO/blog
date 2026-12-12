@@ -1,0 +1,33 @@
+const fs=require('fs');
+const path=require('path');
+const crypto=require('crypto');
+const root=process.cwd();
+const axios=require(path.join(root,'pipeline/m2/node_modules/axios'));
+const {WeChatClient}=require(path.join(root,'pipeline/m2/wechat-api/client'));
+const slug='atomic-qwen4-pi-lora-training-recipe-audit';
+const env=Object.fromEntries(fs.readFileSync('.env','utf8').split('\n').map(x=>x.match(/^(\w+)=(.+)$/)).filter(Boolean).map(x=>[x[1],x[2].trim()]));
+const check=(x,m)=>{if(!x)throw Error(m)};
+(async()=>{
+ const receipt=JSON.parse(fs.readFileSync(`pipeline/m2/output/${slug}.json`));
+ const client=new WeChatClient(env.WECHAT_APP_ID,env.WECHAT_APP_SECRET);
+ const token=await client.getAccessToken();
+ const {data}=await axios.post(`https://api.weixin.qq.com/cgi-bin/draft/get?access_token=${token}`,{media_id:receipt.mediaId},{timeout:30000});
+ check(!data.errcode,`draft/get failed ${data.errcode} ${data.errmsg}`);
+ check(data.news_item?.length===1,'unexpected article count');
+ const a=data.news_item[0];
+ for(const [k,v] of Object.entries({title:receipt.title,author:receipt.author,digest:receipt.digest,content_source_url:receipt.blogUrl,need_open_comment:1,only_fans_can_comment:0}))check(a[k]===v,`field mismatch ${k}`);
+ check(a.thumb_media_id,'missing cover');
+ const log=fs.readFileSync('/Users/jason/.heinu1-bot/jobs/atomic-pi-training-20261212/m2.log','utf8');
+ check(log.includes('Cover uploaded: media_id='+a.thumb_media_id),'cover does not match this attempt');
+ const local=fs.readFileSync(`pipeline/m2/output/${slug}.html`,'utf8');
+ fs.writeFileSync(path.join(__dirname,'wechat-remote-body.html'),a.content);
+ require('child_process').execFileSync('python3',[path.join(__dirname,'compare-wechat-body.py'),slug,__dirname]);
+ const comparison=JSON.parse(fs.readFileSync(path.join(__dirname,'wechat-body-comparison.json')));
+ check(comparison.canonicalContentEqual,'server body differs after observed WeChat normalization');
+ const urls=[...new Set(comparison.images.map(x=>x.url))];
+ check(urls.length>=3,'missing body illustrations');
+ const assets=[];
+ for(const url of urls){const r=await axios.get(url,{timeout:30000,responseType:'arraybuffer'});check(r.status===200 && r.headers['content-type'].startsWith('image/'),'invalid body image');assets.push({url,status:r.status,contentType:r.headers['content-type'],bytes:r.data.length});}
+ const result={checkedAt:new Date().toISOString(),mediaId:receipt.mediaId,status:'draft',fieldsVerified:['title','author','digest','content_source_url','need_open_comment','only_fans_can_comment','thumb_media_id','content'],canonicalRenderedBodyVerified:true,exactRenderedBody:a.content===local,contentSha256:crypto.createHash('sha256').update(a.content).digest('hex'),thumbMediaId:a.thumb_media_id,images:assets};
+ fs.writeFileSync(path.join(__dirname,'wechat-verification.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+})().catch(e=>{console.error(e.message);process.exitCode=1});

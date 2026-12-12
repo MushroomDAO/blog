@@ -1,0 +1,150 @@
+{
+  "checkedAt": "2026-12-12T06:24:29.436256+00:00",
+  "weightFilesSha256Verified": true,
+  "safetensorsBytes": 410152,
+  "ggufBytes": 205792,
+  "ggufVersion": 3,
+  "ggufMetadata": {
+    "general.architecture": "qwen4exp",
+    "general.type": "adapter",
+    "adapter.type": "lora",
+    "general.name": "Step 070",
+    "general.version": "070",
+    "general.basename": "step",
+    "general.base_model.count": 1,
+    "general.base_model.0.name": "Qwen4 35B A3B",
+    "general.base_model.0.organization": "Qwen",
+    "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "general.tags": [
+      "base_model:adapter:Qwen/Qwen4-35B-A3B",
+      "lora",
+      "transformers",
+      "text-generation"
+    ],
+    "adapter.lora.alpha": 16.0,
+    "general.quantization_version": 2
+  },
+  "trainableParameters": 102400,
+  "tensors": [
+    {
+      "peft": "base_model.model.model.layers.39.self_attn.q_proj.lora_A.weight",
+      "gguf": "blk.39.attn_q.weight.lora_a",
+      "shape": [
+        8,
+        2048
+      ],
+      "castF16Equal": true
+    },
+    {
+      "peft": "base_model.model.model.layers.39.self_attn.q_proj.lora_B.weight",
+      "gguf": "blk.39.attn_q.weight.lora_b",
+      "shape": [
+        8192,
+        8
+      ],
+      "castF16Equal": true
+    },
+    {
+      "peft": "base_model.model.model.layers.39.self_attn.v_proj.lora_A.weight",
+      "gguf": "blk.39.attn_v.weight.lora_a",
+      "shape": [
+        8,
+        2048
+      ],
+      "castF16Equal": true
+    },
+    {
+      "peft": "base_model.model.model.layers.39.self_attn.v_proj.lora_B.weight",
+      "gguf": "blk.39.attn_v.weight.lora_b",
+      "shape": [
+        512,
+        8
+      ],
+      "castF16Equal": true
+    }
+  ],
+  "sweTotals": {
+    "base": {
+      "duration_s": 2501.905765,
+      "output_tokens": 129936,
+      "tool_calls": 307
+    },
+    "step070": {
+      "duration_s": 1678.544961,
+      "output_tokens": 125843,
+      "tool_calls": 294
+    }
+  },
+  "sweReductionsPercent": {
+    "duration_s": 32.909345168721806,
+    "output_tokens": 3.150012313754469,
+    "tool_calls": 4.234527687296419
+  },
+  "sweSpeedRatio": 1.4905205538906026,
+  "sweAdapterFasterTasks": 2,
+  "sweLeaveOneOut": [
+    {
+      "excludedTask": "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+      "baseSeconds": 1996.924077,
+      "adapterSeconds": 1123.150326,
+      "timeReductionPercent": 43.75598256658208
+    },
+    {
+      "excludedTask": "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+      "baseSeconds": 2139.712827,
+      "adapterSeconds": 1424.256354,
+      "timeReductionPercent": 33.43703248267717
+    },
+    {
+      "excludedTask": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+      "baseSeconds": 2102.511757,
+      "adapterSeconds": 1059.3791230000002,
+      "timeReductionPercent": 49.61364094764489
+    },
+    {
+      "excludedTask": "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6",
+      "baseSeconds": 1266.568634,
+      "adapterSeconds": 1428.84908,
+      "timeReductionPercent": -12.812605779403818
+    }
+  ],
+  "ultraTasks": 32,
+  "ultraAttempts": 96,
+  "ultraSuccessCounts": {
+    "base": 79,
+    "step070": 85
+  },
+  "ultraPaired": {
+    "wins": 13,
+    "losses": 7
+  },
+  "ultraBothSolvedPairs": 72,
+  "ultraBothSolvedMeans": {
+    "base": {
+      "duration_s": 47.01564325438876,
+      "output_tokens": 1151.2222222222222,
+      "tool_calls": 6.041666666666667
+    },
+    "step070": {
+      "duration_s": 48.40046220823609,
+      "output_tokens": 1181.9583333333333,
+      "tool_calls": 5.916666666666667
+    }
+  },
+  "ultraBootstrap95PercentPoints": [
+    -1.0416666666666665,
+    13.541666666666666
+  ],
+  "bootstrapSeed": 20261212,
+  "bootstrapDraws": 10000,
+  "referencePythonSyntaxParsed": [
+    "hf-reference-prepare_data.py",
+    "hf-reference-async_grpo_harbor.py",
+    "hf-reference-prepare_model.py",
+    "hf-reference-prepare_and_launch.py"
+  ],
+  "referenceShellSyntaxPassed": true,
+  "trainingExecuted": false,
+  "modelInferenceExecuted": false,
+  "scope": "Published-metric arithmetic, task-stratified bootstrap and adapter hash/shape/F16-export checks only; no training, hardware performance benchmark or base-model inference."
+}

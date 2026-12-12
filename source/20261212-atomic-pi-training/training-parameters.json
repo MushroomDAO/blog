@@ -1,0 +1,13 @@
+{
+  "kind": "documented_recipe_inventory_not_executable_training_config",
+  "release": "AtomicChat/Qwen4-35B-A3B-Pi-LoRA step070",
+  "base": "Qwen/Qwen4-35B-A3B",
+  "base_revision": "849378c8db0d4537b7c6731738147378729d8920",
+  "lora": {"layer_index":39,"targets":["q_proj","v_proj"],"rank":8,"alpha":16,"dropout":0,"base_frozen":true},
+  "sft": {"data_description":"native Pi recorded tool-use episodes, assistant actions","dataset_download":null,"initial_checkpoint_download":null,"learning_rate":null,"epochs":null,"batch_size":null,"training_script":null},
+  "grpo_final_stage_documented": {"synchronous":true,"pi_version":"0.74.2","tools":["read","edit","bash"],"rollouts_per_group":4,"thinking":"off","temperature":0.8,"top_p":1,"full_vocabulary":true,"reward":"binary task verifier result only","mixed_groups_per_update":"7 or 8 on distinct tasks","probability_ratio_clip":[0.8,1.2],"trajectory_weighting":"equal","completion_gradients":"full","optimizer":"AdamW","learning_rate":0.00002,"schedule":"constant","weight_decay":0,"gradient_norm_clip":1,"adam_betas":null,"adam_epsilon":null,"kl_coefficient":null,"training_context_length_for_all_stages":null,"minibatches_and_epochs_per_update":null,"training_seeds":null},
+  "hardware_documented": {"initial":"RTX A6000","later":"8x A100 SXM4 40GB","resume_checkpoint":"037 with optimizer state (not located as public artifact)"},
+  "training_counts_documented": {"attempts":5172,"externally_graded_infrastructure_valid":5088,"mixed_groups_consumed":492,"unique_training_task_ids":39,"final_update_groups":8,"final_update_completion_tokens":61935,"final_update_mean_probability_ratio":1.001},
+  "not_found_in_checked_public_sources":["Atomic-specific trainer source and launch config","SFT demonstration corpus and initial checkpoint","complete selected training task ID list and preprocessing","complete training trajectories, per-update logs and optimizer state","full provenance for every earlier hyperparameter change"],
+  "reference_code_is_separate":"trl-lib/trl-recipes recipes/harness-adapters/Qwen4-35B-A3B; async GRPO and different LoRA/reward/checkpoint, not Atomic step070"
+}

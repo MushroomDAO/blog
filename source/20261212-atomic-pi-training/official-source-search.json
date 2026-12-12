@@ -1,0 +1,41 @@
+[
+  {
+    "file": "atomic-chat-tree.json",
+    "sha": "d2a912a2041caae9317edb11f2592d3a01f365e3",
+    "truncated": false,
+    "pathCount": 6729,
+    "matchingPaths": [
+      "docs/decisions/2026-06-15-raise-the-mlx-default-load-context-to-min-train-max-16384.md",
+      "docs/decisions/2026-07-24-constrain-and-bound-agent-tool-call-generation.md",
+      "docs/decisions/2026-11-26-model-lora-selection.md",
+      "web-app/src/containers/LoraPicker.tsx",
+      "web-app/src/containers/hub/ImportLora.tsx",
+      "web-app/src/containers/hub/LorasHub.layout.test.tsx",
+      "web-app/src/containers/hub/LorasHub.tsx",
+      "web-app/src/services/loras",
+      "web-app/src/services/loras/index.ts"
+    ],
+    "responseSha256": "1b3bc029a06390a6c955a6985a2f464d1a99097372444e93435ad2cfc9015b1c"
+  },
+  {
+    "file": "atomic-core-tree.json",
+    "sha": "cb81e12b3be74b21a245f4ccb52bf4c3a7eae40e",
+    "truncated": false,
+    "pathCount": 3674,
+    "matchingPaths": [
+      "docs/decisions/2026-11-26-model-lora-selection.md",
+      "docs/decisions/2026-12-01-import-local-lora-weights.md",
+      "src/drafters/lora-catalog.test.ts",
+      "src/drafters/lora-catalog.ts",
+      "src/drafters/lora-import.test.ts",
+      "src/drafters/lora-import.ts",
+      "src/drafters/lora-service.test.ts",
+      "src/drafters/lora-service.ts",
+      "src/server/control/routes/loras.test.ts",
+      "src/server/control/routes/loras.ts",
+      "test/e2e/lora-import.test.ts",
+      "test/live/lora.test.ts"
+    ],
+    "responseSha256": "3ffacd11f680c289fdc8fb78155e3707ddfdebb4b2bec3f8da8d2f1534e392cc"
+  }
+]

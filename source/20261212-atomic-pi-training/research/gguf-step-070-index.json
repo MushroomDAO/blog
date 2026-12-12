@@ -1,0 +1,97 @@
+{
+  "base": "AtomicChat/Qwen4-35B-A3B-GGUF",
+  "base_revision": "91ef407731fc5e4fef82bd6fe32f566ac220373d",
+  "adapter_revision": "8e72eb36a0079f9f1a5b5152bf92486d3569a0c9",
+  "method": "LoRA at multiplier 1 merged into dequantized layer-39 Q/V projections stored as F32; all other source tensor payloads and original metadata preserved.",
+  "layouts": [
+    {
+      "layout": "Qwen4-35B-A3B-AD-IQ1-Quality",
+      "files": [
+        {
+          "name": "Qwen4-35B-A3B-Pi070-AD-IQ1-Quality.gguf",
+          "bytes": 21196755232,
+          "sha256": "2ae70b2e07d1a7de5e7cca00bd4d933204d18432bd4a1916aea3b3010254def5",
+          "source": "Qwen4-35B-A3B-AD-IQ1-Quality.gguf",
+          "source_sha256": "efa315072227c4ba26dd3b89b6d1557a6650d7a0448bd115ab1f72465b469676"
+        }
+      ],
+      "private_revision": "03d496f30efd5543abf82f5a058f44003855d5ef",
+      "public_revision": "2fcc4c41852be3d98869aa14c0fc3ab92f7cf5f4",
+      "elapsed_s": 202.35163497924805
+    },
+    {
+      "layout": "Qwen4-35B-A3B-AD-IQ2-Quality-v3",
+      "files": [
+        {
+          "name": "Qwen4-35B-A3B-Pi070-AD-IQ2-Quality-v3-00001-of-00002.gguf",
+          "bytes": 17626317088,
+          "sha256": "87346497f8dfc7bba5a4bd907ae87cdea72de70820e02c2d17d1851f19406d4c",
+          "source": "Qwen4-35B-A3B-AD-IQ2-Quality-v3-00001-of-00002.gguf",
+          "source_sha256": "b3afb5695ba4af2cdfdf66fd1cfcfd44f6a400d909e796446458578a5a12af64"
+        },
+        {
+          "name": "Qwen4-35B-A3B-Pi070-AD-IQ2-Quality-v3-00002-of-00002.gguf",
+          "bytes": 5760129216,
+          "sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb",
+          "source": "Qwen4-35B-A3B-AD-IQ2-Quality-v3-00002-of-00002.gguf",
+          "source_sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb"
+        }
+      ],
+      "private_revision": "a859bd0d55d04fdc0b971fc848ef45991f48c0b3",
+      "public_revision": "6610697f7595ba9cd22b89457f05e882ce841cb5",
+      "elapsed_s": 181.9091432094574
+    },
+    {
+      "layout": "Qwen4-35B-A3B-AD-IQ4_XS",
+      "files": [
+        {
+          "name": "Qwen4-35B-A3B-Pi070-AD-IQ4_XS.gguf",
+          "bytes": 34799927584,
+          "sha256": "6bbed7e6c522b220be5c0f08b6d0e929b0a64f7e266fe40babebf94edd0c4ca3",
+          "source": "Qwen4-35B-A3B-AD-IQ4_XS.gguf",
+          "source_sha256": "e2e8b75cd9bec5554d7909adbc1d1f841bff75b6efdc23df19a63f8fa0ed6692"
+        }
+      ],
+      "private_revision": "8c9c53fda4e252e20ac194608c61b90422f32314",
+      "public_revision": "5a494342b40fafbc87b79ffef771ec4b667aa36d",
+      "elapsed_s": 277.7826232910156
+    },
+    {
+      "layout": "Qwen4-35B-A3B-AD-Q4-Quality",
+      "files": [
+        {
+          "name": "Qwen4-35B-A3B-Pi070-AD-Q4-Quality-00001-of-00002.gguf",
+          "bytes": 24401666336,
+          "sha256": "13939dfb2e91fda173b68e7ac533427ce95621cae222b547a109460221f0af61",
+          "source": "Qwen4-35B-A3B-AD-Q4-Quality-00001-of-00002.gguf",
+          "source_sha256": "2ecf1c847fbb7a779c0afa53ae93c20a00fb4d5bc5089f2b97145c3060674c9a"
+        },
+        {
+          "name": "Qwen4-35B-A3B-Pi070-AD-Q4-Quality-00002-of-00002.gguf",
+          "bytes": 11520258240,
+          "sha256": "87f93c3fa7af32de696c7d4442e76a193217ffc8ea75f7839930dc4180dc4a13",
+          "source": "Qwen4-35B-A3B-AD-Q4-Quality-00002-of-00002.gguf",
+          "source_sha256": "87f93c3fa7af32de696c7d4442e76a193217ffc8ea75f7839930dc4180dc4a13"
+        }
+      ],
+      "private_revision": "df9baeab87d0fd65e7ef3ed4b09a8c80ca80c6e8",
+      "public_revision": "076817a518a30c9d3185aad67efbde1d2bd942f8",
+      "elapsed_s": 268.522488117218
+    },
+    {
+      "layout": "Qwen4-35B-A3B-AD-Q6_K",
+      "files": [
+        {
+          "name": "Qwen4-35B-A3B-Pi070-AD-Q6_K.gguf",
+          "bytes": 53511885088,
+          "sha256": "13bb7ac62b4c77fc2dad8009cddc21adf891b42968b0b2ee117db2fdc9ac8dc1",
+          "source": "Qwen4-35B-A3B-AD-Q6_K.gguf",
+          "source_sha256": "3f5ee0e0bb06a4e4b5fd20c8e22123bc78d9cd3489068aa910a3efdd2fd0e11a"
+        }
+      ],
+      "private_revision": "722654931daaf39186d9ea57be7a7c4dda703d45",
+      "public_revision": "0e861d58b257741987a1df9ed334e48f44125694",
+      "elapsed_s": 421.73909759521484
+    }
+  ]
+}
