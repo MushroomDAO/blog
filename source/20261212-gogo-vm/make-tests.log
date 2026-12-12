@@ -1,0 +1,111 @@
+go build -o build/gogo ./cmd/gogo
+cc -Iruntime/input -std=c99 -Wall -Wextra -Werror -O2 -g -DGOGO_BUILD_UNIX_MS=1797074625000LL  -Iruntime/vm -Iruntime/net -Iruntime/stream -Iruntime/vm/test -Iruntime/gpio -Iruntime/board -Iruntime/dist -Iplatform/unix -pthread -o build/test_c runtime/vm/test/test_main.c runtime/vm/test/test_host.c runtime/vm/test/test_term.c runtime/vm/test/test_alloc.c runtime/vm/test/test_image.c runtime/vm/test/test_heap.c runtime/vm/test/test_identity.c runtime/vm/test/test_msg.c runtime/vm/test/test_interp.c runtime/vm/test/test_signals.c runtime/vm/test/test_timer.c runtime/vm/test/test_call.c runtime/vm/test/test_names.c runtime/vm/test/test_out.c runtime/vm/test/test_evq.c runtime/vm/test/test_port.c runtime/vm/test/test_strs.c runtime/vm/test/test_slices.c runtime/vm/test/test_bytes.c runtime/vm/test/test_netlink.c runtime/vm/test/test_module.c runtime/vm/test/test_walltime.c runtime/vm/test/test_step.c runtime/vm/test/test_float.c runtime/vm/test/test_params.c runtime/board/params.c runtime/vm/actor.c runtime/vm/alloc.c runtime/vm/bytes.c runtime/vm/evq.c runtime/vm/floats.c runtime/vm/heap.c runtime/vm/host.c runtime/vm/image.c runtime/vm/interp.c runtime/vm/module.c runtime/vm/msg.c runtime/vm/names.c runtime/vm/out.c runtime/vm/port.c runtime/vm/signals.c runtime/vm/strs.c runtime/vm/timer.c runtime/vm/wide.c runtime/floatlib/decimal.c runtime/floatlib/floatlib.c platform/unix/platform_unix.c runtime/gpio/gpio.c platform/unix/gpio_unix.c platform/unix/input_unix.c runtime/net/arp.c runtime/net/eth.c runtime/net/icmp.c runtime/net/ip.c runtime/net/ports.c runtime/net/tcp.c runtime/net/udp.c runtime/stream/stream.c
+cc -Iruntime/input -std=c99 -Wall -Wextra -Werror -O2 -g -DGOGO_BUILD_UNIX_MS=1797074625000LL  -DGOGO_DEFAULT_MAX_WORDS=4096u -DGOGO_TABLE_CAP=1024u -DGOGO_ARENA_BYTES=163840u -Iruntime/vm -Iruntime/net -Iruntime/stream -Iruntime/vm/test -Iruntime/gpio -Iruntime/board -Iruntime/dist -Iplatform/unix -pthread -o build/test_c_mcu runtime/vm/test/test_main.c runtime/vm/test/test_host.c runtime/vm/test/test_term.c runtime/vm/test/test_alloc.c runtime/vm/test/test_image.c runtime/vm/test/test_heap.c runtime/vm/test/test_identity.c runtime/vm/test/test_msg.c runtime/vm/test/test_interp.c runtime/vm/test/test_signals.c runtime/vm/test/test_timer.c runtime/vm/test/test_call.c runtime/vm/test/test_names.c runtime/vm/test/test_out.c runtime/vm/test/test_evq.c runtime/vm/test/test_port.c runtime/vm/test/test_strs.c runtime/vm/test/test_slices.c runtime/vm/test/test_bytes.c runtime/vm/test/test_netlink.c runtime/vm/test/test_module.c runtime/vm/test/test_walltime.c runtime/vm/test/test_step.c runtime/vm/test/test_float.c runtime/vm/test/test_params.c runtime/board/params.c runtime/vm/actor.c runtime/vm/alloc.c runtime/vm/bytes.c runtime/vm/evq.c runtime/vm/floats.c runtime/vm/heap.c runtime/vm/host.c runtime/vm/image.c runtime/vm/interp.c runtime/vm/module.c runtime/vm/msg.c runtime/vm/names.c runtime/vm/out.c runtime/vm/port.c runtime/vm/signals.c runtime/vm/strs.c runtime/vm/timer.c runtime/vm/wide.c runtime/floatlib/decimal.c runtime/floatlib/floatlib.c platform/unix/platform_unix.c runtime/gpio/gpio.c platform/unix/gpio_unix.c platform/unix/input_unix.c runtime/net/arp.c runtime/net/eth.c runtime/net/icmp.c runtime/net/ip.c runtime/net/ports.c runtime/net/tcp.c runtime/net/udp.c runtime/stream/stream.c
+cc -Iruntime/input -std=c99 -Wall -Wextra -Werror -O2 -g -DGOGO_BUILD_UNIX_MS=1797074625000LL   -DGOGO_BOARD_PORTS=1 -DEMBED_HOST_PORTS=8 -DEMBED_BOARD_PORTS_MAX=32 -DGOGO_BOARD_POST_BYTES=1048576u -Iruntime/include -Iruntime/ble -pthread -DGOGO_FS_ASYNC=1 -DGOGO_MAX_SOURCES=5u -Iruntime/vm -Iruntime/net -Iruntime/vfs -Iruntime/input -Iruntime/stream -Iruntime/screen -Iruntime/console -Iruntime/embed -Iruntime/gpio -Iruntime/board -Iruntime/dist -Iplatform/unix -o build/gogovm runtime/vm/actor.c runtime/vm/alloc.c runtime/vm/bytes.c runtime/vm/evq.c runtime/vm/floats.c runtime/vm/heap.c runtime/vm/host.c runtime/vm/image.c runtime/vm/interp.c runtime/vm/module.c runtime/vm/msg.c runtime/vm/names.c runtime/vm/out.c runtime/vm/port.c runtime/vm/signals.c runtime/vm/strs.c runtime/vm/timer.c runtime/vm/wide.c runtime/floatlib/decimal.c runtime/floatlib/floatlib.c platform/unix/platform_unix.c runtime/gpio/gpio.c platform/unix/gpio_unix.c platform/unix/input_unix.c runtime/net/arp.c runtime/net/eth.c runtime/net/icmp.c runtime/net/ip.c runtime/net/ports.c runtime/net/tcp.c runtime/net/udp.c runtime/stream/stream.c platform/unix/main.c platform/unix/iohelper_unix.c platform/unix/screen_unix.c platform/unix/hostnet.c platform/unix/sockopts.c runtime/ble/ble.c platform/unix/ble_unix.c runtime/board/board_main.c runtime/board/params.c runtime/embed/fs_dir.c runtime/vfs/builtin.c runtime/vfs/exec.c runtime/vfs/exec_io.c runtime/vfs/path.c runtime/vfs/vfs.c runtime/input/audio.c runtime/input/imu.c runtime/input/ir.c runtime/input/kbd.c runtime/input/keymap.c runtime/input/power.c runtime/input/source.c runtime/screen/screen.c runtime/screen/screen_port.c runtime/console/console.c runtime/console/font.c runtime/dist/dist.c runtime/dist/hmac.c runtime/board/board_ports.c runtime/embed/hostport.c runtime/embed/inbox.c runtime/embed/poster.c runtime/embed/version.c runtime/server/inbox_posix.c runtime/server/budget_posix.c runtime/server/poller_posix.c runtime/server/reactor_posix.c  
+cc -Iruntime/input -std=c99 -Wall -Wextra -Werror -O2 -g -DGOGO_BUILD_UNIX_MS=1797074625000LL  -I/opt/homebrew/Cellar/openssl@4/4.0.3/include -DGOGO_PEER_TLS=1 -DGOGO_EMBED -DGOGO_FS_ASYNC=1 -Iruntime/server -Iruntime/include -Iruntime/embed -Iruntime/vm -Iruntime/vfs -Iruntime/stream -Iruntime/board -Iruntime/net -Iruntime/dist -Iplatform/unix -pthread -DGOGO_MAX_SOURCES=8u -Iruntime/input -Iruntime/gpio -Iruntime/screen -Iruntime/console -Iplatform/linux -DGOGO_WIDE_IDENTITY=1 -o build/gogo-server platform/unix/server_main.c platform/unix/hostnet.c platform/unix/sockopts.c runtime/board/params.c runtime/dist/dist.c runtime/dist/hmac.c runtime/dist/peer/dispatch.c runtime/dist/peer/heartbeat.c runtime/dist/peer/protocol.c runtime/dist/peer/registry.c runtime/dist/peer/session.c runtime/dist/peer/value.c runtime/dist/peer/vm.c runtime/embed/fs_dir.c runtime/embed/gogo.c runtime/embed/host_posix.c runtime/embed/hostport.c runtime/embed/inbox.c runtime/embed/poster.c runtime/embed/version.c runtime/floatlib/decimal.c runtime/floatlib/floatlib.c runtime/server/blocking_posix.c runtime/server/budget_posix.c runtime/server/fs_posix.c runtime/server/inbox_posix.c runtime/server/peer_bridge_posix.c runtime/server/peer_config_posix.c runtime/server/peer_host_posix.c runtime/server/peer_mux.c runtime/server/peer_network_posix.c runtime/server/poller_posix.c runtime/server/reactor_posix.c runtime/server/resolve_posix.c runtime/server/worker_posix.c runtime/stream/stream.c runtime/vfs/builtin.c runtime/vfs/exec.c runtime/vfs/exec_io.c runtime/vfs/path.c runtime/vfs/vfs.c runtime/vm/actor.c runtime/vm/alloc.c runtime/vm/bytes.c runtime/vm/evq.c runtime/vm/floats.c runtime/vm/heap.c runtime/vm/host.c runtime/vm/image.c runtime/vm/interp.c runtime/vm/module.c runtime/vm/msg.c runtime/vm/names.c runtime/vm/out.c runtime/vm/port.c runtime/vm/signals.c runtime/vm/strs.c runtime/vm/timer.c runtime/vm/wide.c platform/unix/server_local.c platform/unix/screen_unix.c platform/unix/input_unix.c platform/unix/gpio_unix.c runtime/gpio/gpio.c platform/linux/boards_gen.c runtime/input/audio.c runtime/input/imu.c runtime/input/ir.c runtime/input/kbd.c runtime/input/keymap.c runtime/input/power.c runtime/input/source.c runtime/screen/screen.c runtime/screen/screen_port.c runtime/console/console.c runtime/console/font.c  runtime/server/peer_tls_openssl.c runtime/server/peer_discovery.c runtime/dist/peer/members.c -L/opt/homebrew/Cellar/openssl@4/4.0.3/lib -lssl -lcrypto
+build/test_c
+cc -Iruntime/input -std=c99 -Wall -Wextra -Werror -O2 -g -DGOGO_BUILD_UNIX_MS=1797074625000LL  -DGOGO_DEFAULT_MAX_WORDS=4096u -DGOGO_TABLE_CAP=1024u -DGOGO_ARENA_BYTES=163840u -DGOGO_BOARD_PORTS=1 -DEMBED_HOST_PORTS=8 -DEMBED_BOARD_PORTS_MAX=32 -DGOGO_BOARD_POST_BYTES=1048576u -Iruntime/include -Iruntime/ble -pthread -DGOGO_FS_ASYNC=1 -DGOGO_MAX_SOURCES=5u -DGOGO_HOST_PORTS=16 -DGOGO_HOST_LINKS=8  -Iruntime/vm -Iruntime/net -Iruntime/vfs -Iruntime/input -Iruntime/stream -Iruntime/screen -Iruntime/console -Iruntime/embed -Iruntime/gpio -Iruntime/board -Iruntime/dist -Iplatform/unix -o build/gogovm_mcu runtime/vm/actor.c runtime/vm/alloc.c runtime/vm/bytes.c runtime/vm/evq.c runtime/vm/floats.c runtime/vm/heap.c runtime/vm/host.c runtime/vm/image.c runtime/vm/interp.c runtime/vm/module.c runtime/vm/msg.c runtime/vm/names.c runtime/vm/out.c runtime/vm/port.c runtime/vm/signals.c runtime/vm/strs.c runtime/vm/timer.c runtime/vm/wide.c runtime/floatlib/decimal.c runtime/floatlib/floatlib.c platform/unix/platform_unix.c runtime/gpio/gpio.c platform/unix/gpio_unix.c platform/unix/input_unix.c runtime/net/arp.c runtime/net/eth.c runtime/net/icmp.c runtime/net/ip.c runtime/net/ports.c runtime/net/tcp.c runtime/net/udp.c runtime/stream/stream.c platform/unix/main.c platform/unix/iohelper_unix.c platform/unix/screen_unix.c platform/unix/hostnet.c platform/unix/sockopts.c runtime/ble/ble.c platform/unix/ble_unix.c runtime/board/board_main.c runtime/board/params.c runtime/embed/fs_dir.c runtime/vfs/builtin.c runtime/vfs/exec.c runtime/vfs/exec_io.c runtime/vfs/path.c runtime/vfs/vfs.c runtime/input/audio.c runtime/input/imu.c runtime/input/ir.c runtime/input/kbd.c runtime/input/keymap.c runtime/input/power.c runtime/input/source.c runtime/screen/screen.c runtime/screen/screen_port.c runtime/console/console.c runtime/console/font.c runtime/dist/dist.c runtime/dist/hmac.c runtime/board/board_ports.c runtime/embed/hostport.c runtime/embed/inbox.c runtime/embed/poster.c runtime/embed/version.c runtime/server/inbox_posix.c runtime/server/budget_posix.c runtime/server/poller_posix.c runtime/server/reactor_posix.c 
+cp build/gogovm build/gogo-sim
+build/test_c_mcu
+344 passed, 0 failed
+344 passed, 0 failed
+tools/examples.sh build
+GOGO_CMD=/Users/jason/.heinu1-bot/jobs/b226ffcb-fd99-4f26-ac94-bfc972b1f471/research/upstream/gogo-1631ad0ed5888735ae137a7a28454ad67f76f83f/build/gogo GOGO_SERVER=/Users/jason/.heinu1-bot/jobs/b226ffcb-fd99-4f26-ac94-bfc972b1f471/research/upstream/gogo-1631ad0ed5888735ae137a7a28454ad67f76f83f/build/gogo-server GOGO_SIM=/Users/jason/.heinu1-bot/jobs/b226ffcb-fd99-4f26-ac94-bfc972b1f471/research/upstream/gogo-1631ad0ed5888735ae137a7a28454ad67f76f83f/build/gogo-sim docs/book/examples/run.sh
+ok   02-first-actor
+ok   02-hello
+ok   03-arrays
+ok   03-bitops
+ok   03-capture
+ok   03-control
+ok   03-defer
+ok   03-embed
+ok   03-errors
+ok   03-floats
+ok   03-fmt
+ok   03-funcs
+ok   03-globals
+ok   03-interfaces
+ok   03-json
+ok   03-labels
+ok   03-maps
+ok   03-methods
+ok   03-packages
+ok   03-pointers
+ok   03-print-slices
+ok   03-range-int
+ok   03-sized
+ok   03-slices
+ok   03-strings
+ok   03-structs
+ok   03-switch
+ok   03-types
+ok   03-unsupported
+ok   03-variadic
+ok   04-call
+ok   04-counter
+ok   04-names
+ok   04-spawn-copy
+ok   04-timers
+ok   04-typeswitch
+ok   05-exit-reasons
+ok   05-giveup
+ok   05-isolation
+ok   05-link
+ok   05-monitor
+ok   05-supervisor
+ok   05-trap-exit
+ok   06-bytes
+ok   06-deep-copy
+ok   06-idle
+ok   06-mailbox
+ok   06-memory-limit
+ok   07-blink
+ok   07-button
+ok   07-handoff
+ok   07-owner-exit
+ok   08-battery
+ok   08-line-editor
+ok   09-files
+ok   09-fs-errors
+ok   09-journal
+ok   09-kv-boot
+ok   09-ringlog
+ok   09-sd
+ok   09-server-writer
+ok   10-clock
+ok   10-http-client
+ok   10-http-server
+ok   10-net-events
+ok   10-tcp-echo
+ok   10-udp-echo
+ok   11-config
+ok   14-load
+ok   14-upgrade
+ok   15-imu-gestures
+ok   15-imu-level
+ok   15-ir-learn
+ok   16-play
+ok   16-record
+ok   17-https-get
+ok   17-keepalive
+ok   17-upload
+ok   19-hello-screen
+ok   19-menu
+ok   19-raw-port
+ok   21-acks
+ok   21-board-limit
+ok   21-bytes-cost
+ok   21-call-cycle
+ok   21-late-reply
+ok   21-line-server
+ok   21-pipeline
+ok   21-restart
+ok   21-retry
+ok   21-shared-state
+skip 23-ble-chunks (tests/ble plays its phone)
+skip 23-ble-status (tests/ble plays its phone)
+ok   24-counter
+ok   24-isolation
+ok   24-resolve
+94 passed, 0 failed
+examples: 41 built, 16 run, 0 failed

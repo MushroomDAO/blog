@@ -1,0 +1,23 @@
+package main
+
+import "gogo/actor"
+
+type Packet struct {
+    Reply actor.PID
+    Values []int
+}
+
+func worker() {
+    switch p := actor.Receive().(type) {
+    case Packet:
+        actor.Send(p.Reply, p.Values[0])
+    }
+}
+
+func main() {
+    values := []int{7}
+    pid := actor.Spawn(worker)
+    actor.Send(pid, Packet{Reply: actor.Self(), Values: values})
+    values[0] = 99
+    println(actor.Receive(), values[0])
+}
