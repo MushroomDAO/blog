@@ -1,0 +1,55 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=atomic-qwen4-pi-lora-training-recipe-audit
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Atomic Pi：训练参数与权重核对」(19 字)
+  ✓ frontmatter OK (tags=6, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.642 seconds
+  ✓ route built: /blog/atomic-qwen4-pi-lora-training-recipe-audit/
+[3/5] committing article to git…
+[main 770f179d] feat(blog): publish atomic-qwen4-pi-lora-training-recipe-audit
+ 5 files changed, 353 insertions(+)
+ create mode 100644 src/assets/images/atomic-qwen4-pi-lora-training-recipe-audit-banner.jpg
+ create mode 100644 src/assets/images/atomic-qwen4-pi-lora-training-recipe-audit-fig-01.png
+ create mode 100644 src/assets/images/atomic-qwen4-pi-lora-training-recipe-audit-fig-02.png
+ create mode 100644 src/assets/images/atomic-qwen4-pi-lora-training-recipe-audit-fig-03.png
+ create mode 100644 src/content/blog/atomic-qwen4-pi-lora-training-recipe-audit.md
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   bfb7e90c..770f179d  main -> main
+  ✓ 已进 origin/main @ 770f179d
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1103 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 770f179d
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://f9863d15.blog-mushroom.pages.dev
+✅ 部署完成 @ 770f179d
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/atomic-qwen4-pi-lora-training-recipe-audit/ → 200
+[4.7] updating semantic search index for atomic-qwen4-pi-lora-training-recipe-audit…
+checking 1 article(s) (atomic-qwen4-pi-lora-training-recipe-audit)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + atomic-qwen4-pi-lora-training-recipe-audit [zh]
+  + atomic-qwen4-pi-lora-training-recipe-audit [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/atomic-qwen4-pi-lora-training-recipe-audit/

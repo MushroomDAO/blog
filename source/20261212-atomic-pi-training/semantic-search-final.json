@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "atomic-qwen4-pi-lora-training-recipe-audit",
+    "query": "Atomic Qwen4 Pi LoRA 训练 参数",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "atomic-qwen4-pi-lora-training-recipe-audit",
+          "title": "Atomic Pi LoRA：训练参数与权重公开到哪一步？",
+          "url": "/blog/atomic-qwen4-pi-lora-training-recipe-audit/",
+          "language": "zh",
+          "excerpt": "Atomic Pi LoRA：训练参数与权重公开到哪一步？ 核对Atomic Chat为Qwen4和Pi训练的step070适配器：整理SFT、同步GRPO、LoRA参数、权重下载与评测条件，实际校验102400个参数及F16导出，复算四任务耗时与办公任务区间，并明确完整训练脚本、SFT数据和优化器状态等缺失材料。 AI Agent LoRA GRPO 模型后训练 Pi 本地模型 先确认：哪些东西真的公开了？ 训练流程怎样从公开说明中复原？ Atomic 已披露的训练参数 权重究竟有多小？怎样下载？ 42 分钟变 28 分钟，数据支持什么？ 有没有可供研",
+          "score": 0.744203
+        },
+        {
+          "article_id": "btl-3-lora-adapter-qwen-programming-agent-tool-calling-training",
+          "title": "934MB 适配器，27B 基座，95% 代码通过率——BTL-3 的 LoRA 炼成路",
+          "url": "/blog/btl-3-lora-adapter-qwen-programming-agent-tool-calling-training/",
+          "language": "zh",
+          "excerpt": "934MB 适配器，27B 基座，95% 代码通过率——BTL-3 的 LoRA 炼成路 BTL-3 用 rank-32 LoRA 在 Qwen3.6-27B 上做强化学习后训练，用不到 1GB 的适配器权重，在编程智能体和结构化工具调用上打出 88.5% BFCL / 95% HumanEval 的成绩。本文深入 adapter_config.json 和训练设计，拆解 LoRA 怎么让一个 27B 模型变成专职 Agent。 LoRA PEFT Agent Tool Use Fine-tuning Qwen RL LoRA 的数学基础 BTL-3 的",
+          "score": 0.6069126
+        },
+        {
+          "article_id": "ktransformers-v071-moe-lora-finetune-qwen-vlm-kimi-rawint4",
+          "title": "KTransformers v0.7.1：用 CPU+GPU 异构执行微调 Qwen VLM 和 Kimi 这类超大 MoE",
+          "url": "/blog/ktransformers-v071-moe-lora-finetune-qwen-vlm-kimi-rawint4/",
+          "language": "zh",
+          "excerpt": "KTransformers v0.7.1：用 CPU+GPU 异构执行微调 Qwen VLM 和 Kimi 这类超大 MoE kvcache-ai/ktransformers v0.7.1（Apache-2.0，19.5K stars）新增两项微调能力：Qwen3-VL-30B 图文 BF16 LoRA（覆盖视觉/语言/路由专家），以及 Kimi K2.5/K2.6 RAWINT4 原权重 LoRA（不需要先反量化成 BF16）。异构执行：CPU 承载路由专家权重，GPU 跑注意力和共享专家，通过 LLaMA-Factory 统一训练接口。 fine-t",
+          "score": 0.5853682
+        },
+        {
+          "article_id": "kairic-edge-iu4-strix-halo-native-4bit-lane-qwen38-27b",
+          "title": "The IU4 Native 4-Bit Lane: On AMD Strix Halo, Making Quantization a Compute Win, Not Just a Memory Win",
+          "url": "/blog/kairic-edge-iu4-strix-halo-native-4bit-lane-qwen38-27b/",
+          "language": "en",
+          "excerpt": "The IU4 Native 4-Bit Lane: On AMD Strix Halo, Making Quantization a Compute Win, Not Just a Memory Win jcbtc/Qwen3.8-27B-IU4-Kairic-Edge is the first known LLM running an accelerated IU4 lane on AMD gfx1151, under Apache-2.0. Most '4-bit' releases store four bits but widen the we",
+          "score": 0.5475873
+        },
+        {
+          "article_id": "harness-adapters-in-loop-rl-tool-governance",
+          "title": "Harness Adapters：让模型在真实Agent里学会少走弯路",
+          "url": "/blog/harness-adapters-in-loop-rl-tool-governance/",
+          "language": "zh",
+          "excerpt": "Harness Adapters：让模型在真实Agent里学会少走弯路 Hugging Face在Pi、OpenCode和Hermes真实运行时里训练Qwen3.8-27B的LoRA。本文核对成功率、工具调用降幅、合并适配器和任务验证方法，分析代理记录真实token为何重要，以及分布外迁移、推理泄漏与工具治理的边界，区分官方实验与本地有限检查，给工程师提供从验收器到部署评估的实践路线。 Harness Adapters Reinforcement Learning LoRA OpenEnv Tool Governance 为什么要在真实harness里训",
+          "score": 0.5470241
+        },
+        {
+          "article_id": "qora-voca-zh-small-offline-mandarin-tts-guide",
+          "title": "qora-voca-zh：450万参数普通话TTS，先检查有没有少读",
+          "url": "/blog/qora-voca-zh-small-offline-mandarin-tts-guide/",
+          "language": "zh",
+          "excerpt": "qora-voca-zh：450万参数普通话TTS，先检查有没有少读 qora-voca-zh 是只有450万参数、三种固定音色的本地普通话语音合成模型。本文核对代码、模型卡、训练数据和许可，并在Mac CPU上实际运行发布版PyTorch与ONNX权重，检查语音输出、文件大小和中文前端。重点揭示混合英文与数字被省略、训练耗时口径和部署依赖差异，帮助团队判断离线朗读场景是否适合采用。 qora-voca-zh 语音合成 本地AI ONNX 普通话 450 万参数，为什么能直接输出语音？ 不加载预训练权重，是否等于不依赖大模型？ 发布权重在 Mac CPU",
+          "score": 0.5331403
+        },
+        {
+          "article_id": "kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora",
+          "title": "Kev: Jared Palmer's Open-Source Local Decision Model — One Forward Pass, Many Questions",
+          "url": "/blog/kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora/",
+          "language": "en",
+          "excerpt": "Kev: Jared Palmer's Open-Source Local Decision Model — One Forward Pass, Many Questions Apache-2.0 local decision model: LoRA + block-causal masking, one document encoding fans out across multiple question branches simultaneously, pure probability distributions, no text generatio",
+          "score": 0.5317557
+        },
+        {
+          "article_id": "longstraw-million-token-rl-training-gpu",
+          "title": "LongStraw：在固定 GPU 预算下，把 RL 训练推到 200 万 token",
+          "url": "/blog/longstraw-million-token-rl-training-gpu/",
+          "language": "zh",
+          "excerpt": "LongStraw：在固定 GPU 预算下，把 RL 训练推到 200 万 token 推理已经支持百万 token，但 RL 后训练卡在 256K 以下。LongStraw 用驻留状态 + 响应回放 + 分布式原生执行三项技术，在 8 张 H20 上完成 2M token 的精确 GRPO 训练。arXiv 2607.14952，已开源。 RL训练 长上下文 GRPO 大模型 AI Agent GPU 分布式训练 后训练 LLM 一、一个越来越大的差距 二、三项核心技术 1. Resident State（驻留状态） 2. Response Repla",
+          "score": 0.5300657
+        },
+        {
+          "article_id": "arle-local-llm-distillation-guide",
+          "title": "arle 实战指南：普通笔记本一键跑本地大模型，再用蒸馏让 4B 模型追上 35B 的推理能力",
+          "url": "/blog/arle-local-llm-distillation-guide/",
+          "language": "zh",
+          "excerpt": "arle 实战指南：普通笔记本一键跑本地大模型，再用蒸馏让 4B 模型追上 35B 的推理能力 arle 是纯 Rust 编写的本地 LLM 运行时，一个二进制文件搞定 OpenAI 兼容服务、本地 Agent 和在线蒸馏训练。MacBook M4 Pro 上 35B MoE 跑出 85 tok/s；用 OPD 蒸馏后 4B 模型在 MATH-500 上提升 27 个百分点。本文从模型玩家视角梳理完整上手流程。 本地大模型 模型蒸馏 Rust Apple Silicon AI推理 OPD Qwen3 开源工具 为什么是 arle？ 第一步：确认你的硬件能",
+          "score": 0.52916497
+        },
+        {
+          "article_id": "neohorse-1-recursive-self-improvement-agentic-post-training",
+          "title": "NeoHorse-1：第一个认真搭递归自我改进原型的开源小模型",
+          "url": "/blog/neohorse-1-recursive-self-improvement-agentic-post-training/",
+          "language": "zh",
+          "excerpt": "NeoHorse-1：第一个认真搭递归自我改进原型的开源小模型 TokenRhythm 用 Routing Harness 让 4B/9B 模型自己观察执行轨迹、估算能力缺口、把反馈注回训练混合——十项基准平均 +5.93 vs Qwen3.5-4B。这不只是一次后训练，是一个闭环的雏形。 LLM post-training recursive-self-improvement agent open-source Qwen3.5 递归自我改进：为什么这个方向重要 Routing Harness：核心机制 训练方法：两个核心组件 测评结果 4B 档（对比 ",
+          "score": 0.5271886
+        }
+      ]
+    }
+  }
+]
