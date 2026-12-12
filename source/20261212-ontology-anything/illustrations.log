@@ -1,0 +1,828 @@
+Reading additional input from stdin...
+2026-12-12T05:08:52.833285Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-12T05:08:52.833326Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-12T05:08:52.833331Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-12T05:08:52.833335Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a268a7-6c36-7390-8a69-f6bf1997bdb7
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/ontology-anything-schema-provenance-knowledge-graph-guide.md. Generate exactly three separate 16:9 pure-white handdrawn body illustrations using image generation, with Little M red spotted mushroom cap and cream stem actively doing the main task. Fig01: Little M sorts different source materials into cards tied to their original snippets, then passes cards to a separate graph storage shelf. Fig02: Little M holds a magnifier over a source snippet but notices a relation label needs a separate meaning check; no claim that all relations fail, no numbers or benchmark charts. Fig03: Little M inspects a small sample of linked cards at a review desk, and sends approved ones into a durable graph archive. Minimal short Chinese handwritten labels, generous white margins, no top titles, no collage, no banner. MUST copy actual generated files in this turn to src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png, -fig-02.png, -fig-03.png. Compress each below 90KB using ImageMagick palette reduction/resolution reduction. Inspect images for legibility, white background and safe margins. Do not edit the article, deploy, run source tests or modify other files.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill and read the article before generating the three scenes. Then I’ll compress each PNG and inspect the final files for legibility, white backgrounds, and safe margins.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+exec
+/bin/zsh -lc 'cat src/content/blog/ontology-anything-schema-provenance-knowledge-graph-guide.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Ontology Anything：知识图谱有出处，还要验关系"
+titleEn: "Ontology Anything: Provenance Needs Semantic Checks"
+description: "Ontology Anything把多种输入抽取成符合schema、保留出处的实体与关系。本文核对Rust CLI与HTTP/gRPC服务，实际运行离线中文CSV、三种输出格式与缓存，并用一个工程师表格案例说明：verified和置信度1.0不等于原文证明了关系。"
+descriptionEn: "Test Ontology Anything's offline CSV extraction, provenance and HTTP cache, and inspect why schema-valid verified edges still need semantic review."
+wechatTitle: "Ontology Anything：有出处还要验关系"
+wechatDigest: "离线表格与出处定位已跑通，但verified关系仍可能超出原文表达。"
+pubDate: "2026-12-12"
+updatedDate: "2026-12-12"
+category: "Tech-News"
+tags: ["知识图谱", "RAG", "Rust", "Ontology", "数据治理", "AI Agent"]
+heroImage: "../../assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-banner.jpg"
+---
+> **一句话结论**：Ontology Anything 能把抽取、schema 校验和出处定位接成一条管线；我们的离线测试也表明，关系有出处仍需要检查语义。
+
+它把文档和媒体中的信息整理成实体与关系，供后续知识图谱使用。Goyo Drive 的开源仓库是 `gogoymh/ontology-anything`，代码采用 Apache 2.0，提供 Rust CLI、HTTP 和 gRPC 接口。
+
+2026 年 12 月 12 日，我们固定提交 `e4c69a7e466f44643c89ba9fac4d21e98277798a`，在本机编译并运行离线测试。下面会分开说明项目的功能、我们实际跑通的部分，以及一个值得注意的关系生成案例。
+
+官方仓库：https://github.com/gogoymh/ontology-anything
+
+## 它在知识图谱流程中负责哪一段？
+
+输入端可以接收文本、常见办公文档、图片、音频和视频。引擎先转换、分段，再走结构化解析或模型抽取，最后做实体合并、schema 校验与序列化。输出可以选择属性图 JSON、JSON-LD 或适配 auto-ontology-mcp 的格式。
+
+schema 决定允许哪些类型、属性、关系端点及约束。`strict` 强调遵循给定模型，`hybrid` 可以附带建议扩展，`auto` 则允许推导 schema。无法通过部分检查的信息可以进入 `held`，并携带原因，方便后续复核。
+
+provenance 用来回答“这条信息来自哪里”：文本字符范围、文档页码、幻灯片、工作表或媒体时间位置。具体定位能力取决于输入路径，不能把一种文本测试推及所有媒体。
+
+它没有替你提供持久图数据库和查询工作台。图的存储、跨文档更新、权限和查询仍属于下游系统。无状态服务也不是完全没有运行状态：LRU 缓存、异步任务、临时磁盘文件都存在，只是这些不能替代持久知识库。
+
+![小M把不同素材整理成带出处的小卡片，再交给下游图谱保存](../../assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png)
+
+## 我们实际跑通了什么？
+
+本次没有提供云端模型密钥，也没有调用付费模型。我们运行了四个现有测试目标：`cli`、`api_http_grpc`、`plugin_strategy` 和 `e2e_multimodal`，合计 36 项通过。这些测试中的多模态和模型相关环节使用模拟提供者，不能当作真实音视频理解成绩。
+
+此外，我们直接运行编译出来的二进制，做了以下检查：
+
+| 检查 | 本次观察 |
+|---|---|
+| 官方 team.csv，strict + offline | 输出 11 个实体、8 条关系，AI 调用为 0 |
+| 自建两行中文 CSV | 合并为 4 个实体、3 条关系，字符位置可回指实体名称 |
+| 三种输出格式 | 均成功输出，保留 provenance 或定位信息 |
+| 普通段落使用 offline | 明确拒绝需要模型的步骤 |
+| 本地 HTTP 健康、就绪、策略接口 | 均返回 200 |
+| 同一表格连续抽取两次 | 首次未命中缓存，第二次命中；均为 0 次 AI 调用 |
+
+服务只绑定本机回环地址，检查后已停止。这是功能 smoke test，没有做负载、吞吐、峰值内存或真实多模态准确率测试。HTTP 首次请求因我们把参数名误写成 `schema` 而返回 400；改为接口要求的 `ontology_schema` 后成功，原始失败与修正记录都已保存。
+
+## 为什么 verified 的关系仍可能超出原文？
+
+我们给程序一张很小的表：
+
+```csv
+person,role,project,language,organization
+林舟,工程师,知识地图,Rust,菌丝团队
+林舟,工程师,证据索引,Rust,菌丝团队
+```
+
+schema 定义了 Person、Project、Organization 三种实体，以及 Person→Project 的 `LEADS`、Person→Organization 的 `WORKS_AT`、Project→Organization 的 `OWNED_BY` 关系。
+
+在默认 `grounded_v17`、strict、offline 条件下，输出包含：
+
+```text
+林舟 ──LEADS──▶ 知识地图
+林舟 ──LEADS──▶ 证据索引
+```
+
+其中一条关系的 `confidence` 为 1.0，provenance 的 `verified` 为 true，证据字段为“林舟 | 知识地图”。但输入只提供工程师身份与项目关联，没有明确表达他领导这两个项目。
+
+源码中的表格关系匹配会检查 schema 中连接两种实体类型的候选关系。这让程序可以零模型调用地把表格变成边，也把一个重要前提交给了使用者：你给出的列与关系映射，是否确实表达了业务含义？
+
+**这个案例说明，结构合法、来源可定位，与关系被原文语义支持，是不同层次的检查。** 它不是所有策略的普遍失败率，也不意味着每条 verified 关系都有问题；它是当前版本、这张表和这个 schema 下可复现的具体行为。
+
+![小M用放大镜找到原文位置，却发现关系标签还需要另一个语义检查](../../assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png)
+
+我的建议是，字段只表达“参与项目”时，就定义贴合这个事实的关系；需要表达“领导”时，应有明确的负责人字段或证据。不要因为 schema 只允许一条边，就把它当成原始数据已经说出的事实。
+
+这对后续 Agent 很重要。图中的错误关系会变成检索条件、负责人名单或自动化路由。带出处能让问题被追查，但不能撤销已经基于错误关系执行的动作。
+
+## 如何从可检查的小输入开始？
+
+先用仓库提供的表格与 schema 建立基线。以下安装命令固定本文检查的版本；我们本次使用的是任务目录中的编译产物，没有全局安装，也没有安装 Agent 插件。
+
+```sh
+cargo install --git https://github.com/gogoymh/ontology-anything \
+  --rev e4c69a7e466f44643c89ba9fac4d21e98277798a --locked
+ontology-anything doctor
+```
+
+进入对应版本的源码目录后，可以运行我们实际检查过的表格路径：
+
+```sh
+ontology-anything extract examples/team.csv \
+  --schema examples/team.schema.yaml -m strict --offline
+```
+
+`--offline` 需要 schema，因为没有模型替你推导它。它适合确定性解析可处理的结构化内容，不能让普通段落、图片和视频自动获得离线理解能力。
+
+选择一种最终输出格式，并在下游保留出处：
+
+```sh
+ontology-anything extract examples/team.csv \
+  --schema examples/team.schema.yaml --offline -f json_ld -o team.json
+```
+
+部署 HTTP 时，请求中的 schema 字段是 `ontology_schema`。不要把健康检查成功或 `readyz` 返回 200 当作云端模型和每种输入格式都已验证可用；它们与一次完整抽取验收不是同一个测试。
+
+对于新业务，我会先建立十几条人工确认的样本：哪些实体应该合并，哪些关系必须出现，哪些不应该出现，冲突该进入什么复核队列。再检查 `held`、关系方向和出处。只有这些约定稳定后，才值得批量接入材料。
+
+## 本地 Rust 服务是否意味着数据不出机器？
+
+默认配置接入 OpenRouter，非结构化内容与媒体可能进入外部模型。视频预处理还需要 ffmpeg。虽然提供者接口可扩展，但“可以接本地推理后端”不等于仓库已经附带了经过验证的本地多模态模型。
+
+应把数据流分成两步验收：先确认文件转换、表格解析和输出能否在本地完成，再决定哪些剩余内容允许发送到模型端点。我们的零调用表格测试，只能证明这条具体路径没有调用模型。
+
+README 的公开评测也需要保留边界：基准调优路径与自定义 schema 路径的表现不同，held-out 结果弱于开发中可见的测试集。它主动披露了自定义 schema 的关系 F1 约 0.25～0.30，不能把特定数据集上的“零 unsupported facts”写成任意业务输入都零幻觉。
+
+同样，仓库中的部分运行时微基准使用确定性模拟提供者。缓存命中快，说明重复计算被跳过，并不说明真实多模态模型推理有同等速度。本次没有复测这些性能数字。
+
+![小M先在小批样本上检查关系与出处，再把批准的结果送进持久图谱](../../assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png)
+
+## 常见问题
+
+### 它是一个开箱即用的图数据库吗？
+
+不是。它负责抽取、校验和输出，持久存储与图查询需要下游系统。运行缓存和临时任务不等于一套可长期查询的知识库。
+
+### 没有模型 API 密钥能用吗？
+
+可以使用适合确定性解析的离线结构化路径，并提供 schema。本文跑通了 CSV；普通段落需要模型时，offline 模式会明确拒绝。
+
+### verified 为 true 可以直接进入自动化决策吗？
+
+不能只看这个字段。我们的工程师表格案例生成了原文未明确陈述的领导关系；关键关系还需要业务语义验收、来源复核与适当的人工审核。
+
+## 来源与验证范围
+
+Mycelium Protocol 固定源码版本，保存了自建 CSV、schema、原始输出、HTTP 记录和可重跑脚本。36 项现有离线/模拟测试通过，实际 CLI 与本地 HTTP 表格路径通过；没有执行真实云模型、多模态语义质量、持久图数据库集成或性能基准。
+
+源码关系匹配：https://github.com/gogoymh/ontology-anything/blob/e4c69a7e466f44643c89ba9fac4d21e98277798a/src/pipeline/grounded_v2/structured.rs
+
+相关背景：企业数据本体与下游应用的区别，可参阅我们此前对 Helix Foundry 的分析：
+https://blog.mushroom.cv/blog/helix-foundry-company-ontology/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+> **TL;DR**: Ontology Anything connects extraction, schema checks and provenance. Our offline tests also show why a traceable, schema-valid edge still needs semantic review.
+
+Goyo Drive's Ontology Anything organizes information into entities and relations for downstream graph systems. The Apache 2.0 Rust project offers a CLI, HTTP and gRPC. We pinned commit e4c69a7e466f44643c89ba9fac4d21e98277798a on December 12, 2026, compiled it locally and separated actual offline behavior from model-dependent claims.
+
+Repository: https://github.com/gogoymh/ontology-anything
+
+## Which part of the graph pipeline does it cover?
+
+The engine accepts documents and media, preprocesses them, extracts through deterministic or model-assisted paths, resolves entities and serializes the result. A supplied schema controls types, properties, endpoints and constraints. Strict, hybrid and auto modes differ in how that schema is enforced or extended. Some rejected candidates become held items with reasons.
+
+Provenance answers where an item came from. Locator types depend on the input path; a successful text locator test does not establish correct timestamps or OCR across every medium. Persistent graph storage, queries, permissions and cross-document updates belong downstream. The service still has temporary job files and an LRU cache; those are not durable graph storage.
+
+![Little M turns source materials into traceable cards before handing them to downstream graph storage](../../assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png)
+
+## What did we actually run?
+
+Four upstream test targets passed: cli, api_http_grpc, plugin_strategy and e2e_multimodal, totaling 36 tests. Model-related and multimodal stages use mock providers. This does not measure real audio or image understanding.
+
+We also directly exercised the compiled binary without a cloud API key:
+
+| Check | Observation |
+|---|---|
+| Official team.csv, strict and offline | 11 entities, eight relations, zero model calls |
+| Our two-row Chinese CSV | Four entities, three relations; entity character locators checked |
+| Three serializers | Valid output retaining provenance or locator information |
+| Offline prose | Explicit refusal when a model was required |
+| Loopback HTTP health, readiness and strategies | 200 responses |
+| Repeated table extraction | Cold request then cache hit, both with zero model calls |
+
+The service was stopped after testing. We did not measure throughput, memory or real multimodal accuracy. Our first HTTP request used the wrong field schema and received 400; using the required ontology_schema field succeeded. Both attempts are retained.
+
+## Why can a verified edge exceed what the input says?
+
+Our fixture lists a person, an engineer role, two projects and an organization:
+
+```csv
+person,role,project,language,organization
+林舟,工程师,知识地图,Rust,菌丝团队
+林舟,工程师,证据索引,Rust,菌丝团队
+```
+
+The supplied schema contains Person, Project and Organization, with LEADS, WORKS_AT and OWNED_BY relations. Under the default grounded_v17 strategy in strict offline mode, the output includes LEADS edges from the engineer to both projects. One edge has confidence 1.0 and verified provenance, with the evidence field joining the person's name and project name. The input does not explicitly state project leadership.
+
+The source's structured matching checks candidate relations connecting entity types. That enables zero-call table extraction while leaving an important assumption with the caller: do the columns and supplied relationship actually encode the intended business meaning?
+
+![Little M locates the source but still has to inspect the meaning of the relationship label](../../assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png)
+
+This is a specific, reproducible behavior of our fixture, schema and pinned version. It is not a measured failure rate for all strategies. Structural validity, source traceability and semantic support are separate checks.
+
+If a table only establishes project participation, name the relation accordingly. Require explicit responsibility evidence before labeling an edge as leadership. A wrong edge can later become an agent's routing rule or owner list. Provenance helps investigate that mistake; it does not prevent consequences by itself.
+
+## How should a team start?
+
+The following installation command pins the reviewed version. We used a private task-local build rather than installing globally or modifying agent plugins:
+
+```sh
+cargo install --git https://github.com/gogoymh/ontology-anything \
+  --rev e4c69a7e466f44643c89ba9fac4d21e98277798a --locked
+ontology-anything doctor
+```
+
+From a source checkout containing the examples, the tested table path is:
+
+```sh
+ontology-anything extract examples/team.csv \
+  --schema examples/team.schema.yaml -m strict --offline
+ontology-anything extract examples/team.csv \
+  --schema examples/team.schema.yaml --offline -f json_ld -o team.json
+```
+
+Offline mode needs a schema because no model is available to induce one. It does not turn general prose or media understanding into a fully local model. For HTTP requests, the schema option is ontology_schema. Successful health probes do not validate every provider or modality.
+
+Before bulk ingestion, build a small manually reviewed set with expected merges, required edges, prohibited edges and conflict handling. Inspect held items, direction and provenance. Define acceptance around the business statement, rather than only whether the serializer produced valid JSON.
+
+## Does a local Rust service keep all data local?
+
+The default non-structured path uses OpenRouter. Local processing and external inference should be evaluated separately. Extensible provider interfaces do not constitute a bundled, validated local multimodal model. Video preprocessing also depends on ffmpeg.
+
+The README distinguishes benchmark-tuned extraction from arbitrary schemas and discloses weaker held-out performance. Its custom-schema relation F1 range of approximately 0.25–0.30 is particularly relevant to deployments. A zero unsupported-fact count on selected evaluation data is not a universal zero-hallucination guarantee.
+
+Some runtime microbenchmarks use a deterministic simulated provider. A fast cached response shows that work was avoided, rather than establishing equivalent model inference speed. We did not rerun those performance measurements.
+
+![Little M checks a small reviewed batch before sending accepted results into persistent graph storage](../../assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png)
+
+## FAQ
+
+### Is this a complete graph database?
+
+No. It extracts, checks and serializes. Persistent storage and queries require a downstream system; temporary cache and jobs are not a durable knowledge base.
+
+### Can it work without an API key?
+
+Yes, for supported deterministic structured paths with a supplied schema. We tested CSV. Offline mode explicitly refuses prose stages requiring a model.
+
+### Is a verified edge ready for automatic decisions?
+
+That field alone is insufficient. Our fixture produces leadership edges without explicit leadership statements. Important relationships need domain-specific semantic acceptance and appropriate review.
+
+## Sources and verification scope
+
+Mycelium Protocol retained the fixture, schema, outputs, HTTP records and rerunnable script. The 36 offline/mock tests and direct local CLI/HTTP table checks passed. No paid model inference, real multimodal semantic evaluation, persistent graph integration or performance benchmark was performed.
+
+Structured matching source: https://github.com/gogoymh/ontology-anything/blob/e4c69a7e466f44643c89ba9fac4d21e98277798a/src/pipeline/grounded_v2/structured.rs
+
+Related company-ontology background:
+https://blog.mushroom.cv/blog/helix-foundry-company-ontology/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'ontology-anything-schema-provenance-knowledge-graph-guide*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+All three scenes are generated. Figure 2 pairs the source words “工程师” and “知识地图” with the question “领导？”, keeping the uncertainty specific to that relation. I’ll now check how the labels and linework hold up after compression.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp /Users/jason/.codex/generated_images/01a268a7-6c36-7390-8a69-f6bf1997bdb7/exec-840b902f-467f-43c8-af17-6f9d4c53af5c.png src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png && magick src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png -background white -alpha remove -alpha off -fuzz 4% -fill white -opaque white -fuzz 0% -trim +repage -resize 1080x530 -gravity center -extent 1280x720 +dither -colors 64 -fuzz 1% -fill white -opaque white -strip -define png:compression-level=9 PNG8:src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png && stat -f '%z bytes %N' src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "cp /Users/jason/.codex/generated_images/01a268a7-6c36-7390-8a69-f6bf1997bdb7/exec-7271b794-457e-4ffa-991b-5b3a84e60ee5.png src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png && magick src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png -background white -alpha remove -alpha off -fuzz 4% -fill white -opaque white -fuzz 0% -trim +repage -resize 1080x530 -gravity center -extent 1280x720 +dither -colors 64 -fuzz 1% -fill white -opaque white -strip -define png:compression-level=9 PNG8:src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png && stat -f '%z bytes %N' src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "cp /Users/jason/.codex/generated_images/01a268a7-6c36-7390-8a69-f6bf1997bdb7/exec-96438c1e-dd4a-4c9b-b68c-533ba82bfdab.png src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png && magick src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png -background white -alpha remove -alpha off -fuzz 4% -fill white -opaque white -fuzz 0% -trim +repage -resize 1080x530 -gravity center -extent 1280x720 +dither -colors 64 -fuzz 1% -fill white -opaque white -strip -define png:compression-level=9 PNG8:src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png && stat -f '%z bytes %N' src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 240ms:
+60622 bytes src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png
+
+hook: PostToolUse
+ succeeded in 245ms:
+76808 bytes src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png
+
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 275ms:
+86574 bytes src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h, content %[@], corner %[pixel:p{0,0}], colors %k\\n' src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 425ms:
+ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png 1280x720, content 1080x497+100+111, corner srgb(255,255,255), colors 64
+ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png 1280x720, content 1080x394+100+163, corner srgb(255,255,255), colors 63
+ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png 1280x720, content 1080x490+100+115, corner srgb(255,255,255), colors 63
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a268a7-6c36-7390-8a69-f6bf1997bdb7/exec-96438c1e-dd4a-4c9b-b68c-533ba82bfdab.png -background white -alpha remove -alpha off -fuzz 2% -fill white -opaque white -fuzz 3% -trim +repage -resize 1080x530 -gravity center -extent 1280x720 +dither -colors 64 -fuzz 1% -fill white -opaque white -strip -define png:compression-level=9 PNG8:src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png && magick identify -format '%wx%h, content %[@], corner %[pixel:p{0,0}], %b' src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 233ms:
+1280x720, content 1080x394+100+163, corner srgb(255,255,255), 60857B
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated and inspected exactly three **1280 × 720** PNGs. Each has a pure-white background, legible Chinese labels, and at least 100 px of clear margin on every side. All three are under 90 KB after ImageMagick palette reduction.
+
+| File | Scene | Size |
+|---|---|---:|
+| [Fig 01](/Users/jason/Dev/mycelium/blog/src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png) | Little M ties a card to its source snippet and passes a finished card to the separate graph shelf. | 76.8 KB |
+| [Fig 02](/Users/jason/Dev/mycelium/blog/src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png) | Little M examines the source row and questions one proposed relation, “领导？” | 60.9 KB |
+| [Fig 03](/Users/jason/Dev/mycelium/blog/src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png) | Little M checks a sample of linked cards and files an approved pair in the graph archive. | 86.6 KB |
+hook: Stop
+hook: Stop Completed
+tokens used
+71,953
+Generated and inspected exactly three **1280 × 720** PNGs. Each has a pure-white background, legible Chinese labels, and at least 100 px of clear margin on every side. All three are under 90 KB after ImageMagick palette reduction.
+
+| File | Scene | Size |
+|---|---|---:|
+| [Fig 01](/Users/jason/Dev/mycelium/blog/src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png) | Little M ties a card to its source snippet and passes a finished card to the separate graph shelf. | 76.8 KB |
+| [Fig 02](/Users/jason/Dev/mycelium/blog/src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png) | Little M examines the source row and questions one proposed relation, “领导？” | 60.9 KB |
+| [Fig 03](/Users/jason/Dev/mycelium/blog/src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png) | Little M checks a sample of linked cards and files an approved pair in the graph archive. | 86.6 KB |

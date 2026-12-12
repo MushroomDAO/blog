@@ -1,0 +1,55 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=ontology-anything-schema-provenance-knowledge-graph-guide
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Ontology Anything：有出处还要验关系」(26 字)
+  ✓ frontmatter OK (tags=6, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.468 seconds
+  ✓ route built: /blog/ontology-anything-schema-provenance-knowledge-graph-guide/
+[3/5] committing article to git…
+[main 378b3050] feat(blog): publish ontology-anything-schema-provenance-knowledge-graph-guide
+ 5 files changed, 262 insertions(+)
+ create mode 100644 src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-banner.jpg
+ create mode 100644 src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-01.png
+ create mode 100644 src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-02.png
+ create mode 100644 src/assets/images/ontology-anything-schema-provenance-knowledge-graph-guide-fig-03.png
+ create mode 100644 src/content/blog/ontology-anything-schema-provenance-knowledge-graph-guide.md
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   68203531..378b3050  main -> main
+  ✓ 已进 origin/main @ 378b3050
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1102 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 378b3050
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://9cfbb112.blog-mushroom.pages.dev
+✅ 部署完成 @ 378b3050
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/ontology-anything-schema-provenance-knowledge-graph-guide/ → 200
+[4.7] updating semantic search index for ontology-anything-schema-provenance-knowledge-graph-guide…
+checking 1 article(s) (ontology-anything-schema-provenance-knowledge-graph-guide)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + ontology-anything-schema-provenance-knowledge-graph-guide [zh]
+  + ontology-anything-schema-provenance-knowledge-graph-guide [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/ontology-anything-schema-provenance-knowledge-graph-guide/
