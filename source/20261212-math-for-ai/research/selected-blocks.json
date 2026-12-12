@@ -1,0 +1,72 @@
+[
+  {
+    "chapter": 2,
+    "block": 0,
+    "sourceFile": "chapters/ch02-derivatives-and-gradients/ch02-derivatives-and-gradients.tex",
+    "code": "import numpy as np\n\ndef sigmoid(x):\n    return 1 / (1 + np.exp(-x))\n\ndef forward_diff(f, x, h):\n    return (f(x + h) - f(x)) / h\n\ndef central_diff(f, x, h):\n    return (f(x + h) - f(x - h)) / (2 * h)\n\nx = 1.0\nexact = sigmoid(x) * (1 - sigmoid(x))   # 0.196611933...\nfor h in [1e-1, 1e-3, 1e-5]:\n    print(h, abs(forward_diff(sigmoid, x, h) - exact),\n             abs(central_diff(sigmoid, x, h) - exact))\n# 0.1     4.6e-03  5.9e-05\n# 0.001   4.5e-05  5.9e-09\n# 1e-05   4.5e-07  1.8e-12\n",
+    "sha256": "515163b75ad632bdbbd9e22415fdc7d4f1ef98fc63ce46ca3eb77dd4bbe1fab5"
+  },
+  {
+    "chapter": 2,
+    "block": 1,
+    "sourceFile": "chapters/ch02-derivatives-and-gradients/ch02-derivatives-and-gradients.tex",
+    "code": "import numpy as np\n\ndef g(x):\n    return x[0]**2 * x[1] + np.exp(x[1])\n\ndef grad_g(x):                        # from Example 2.3\n    return np.array([2 * x[0] * x[1], x[0]**2 + np.exp(x[1])])\n\ndef numerical_grad(f, x, h=1e-5):\n    grad = np.zeros_like(x)\n    for j in range(len(x)):\n        e = np.zeros_like(x)\n        e[j] = h                      # move only coordinate j\n        grad[j] = (f(x + e) - f(x - e)) / (2 * h)\n    return grad\n\nx = np.array([1.0, 0.5])\ngrad_g(x)                             # [1.0, 2.6487]\nnumerical_grad(g, x)                  # [1.0, 2.6487]\nnp.abs(grad_g(x) - numerical_grad(g, x)).max()   # about 1e-11\n",
+    "sha256": "f15b539f05b0bef7f2271381e0c4870bc5ec797449e597fe946b1b18f6e4f7cb"
+  },
+  {
+    "chapter": 2,
+    "block": 2,
+    "sourceFile": "chapters/ch02-derivatives-and-gradients/ch02-derivatives-and-gradients.tex",
+    "code": "import numpy as np\n\ndef gradient_descent(grad, x0, lr, tol=1e-6, max_iters=10_000):\n    x = np.array(x0, dtype=float)\n    for k in range(max_iters):\n        g = grad(x)\n        if np.linalg.norm(g) < tol:     # flat enough: done\n            return x, k\n        x = x - lr * g                  # step downhill\n    return x, max_iters\n",
+    "sha256": "03b59b7c11930a26eb64c923af1fef70e41f7ab13fcecc0112cefa80e3a1e5ac"
+  },
+  {
+    "chapter": 2,
+    "block": 3,
+    "sourceFile": "chapters/ch02-derivatives-and-gradients/ch02-derivatives-and-gradients.tex",
+    "code": "grad = lambda x: 2 * (x - 3)            # f(x) = (x - 3)^2 + 1\ngradient_descent(grad, [0.0], lr=0.25)  # x = 2.9999996, after 23 steps\n",
+    "sha256": "cba3b63f55551afd7b11a01bda2ecde4a753879cb590ec5853bb365d2ab862fe"
+  },
+  {
+    "chapter": 4,
+    "block": 0,
+    "sourceFile": "chapters/ch04-matrix-decompositions/ch04-matrix-decompositions.tex",
+    "code": "import numpy as np\n\nA = np.array([[2.0, 1.0],\n              [1.0, 2.0]])\n\neigvals, eigvecs = np.linalg.eig(A)\neigvals                    # [3., 1.]\neigvecs                    # [[0.7071, -0.7071],\n                           #  [0.7071,  0.7071]]\n\nv = eigvecs[:, 0]          # column 0, not row 0\nA @ v                      # [2.1213, 2.1213]\neigvals[0] * v             # [2.1213, 2.1213]: A v = 3 v\n\nnp.allclose(A @ eigvecs, eigvecs * eigvals)   # True: all pairs at once\neigvals.sum(), eigvals.prod()   # 4.0, 3.0: trace and determinant\n",
+    "sha256": "b80b66511267ca9849186d39b250381d402fe64a5d13f619dd5dbf6ee50009fe"
+  },
+  {
+    "chapter": 4,
+    "block": 1,
+    "sourceFile": "chapters/ch04-matrix-decompositions/ch04-matrix-decompositions.tex",
+    "code": "eigvals, V = np.linalg.eigh(A)\neigvals                    # [1., 3.]: ascending\nV                          # [[-0.7071, 0.7071],\n                           #  [ 0.7071, 0.7071]]\nnp.allclose(V.T @ V, np.eye(2))   # True: orthonormal columns\n",
+    "sha256": "23a9e09ee133e05c2dd8eb8bae1fd4c028197a4d4789f7c1e14f1cb4c75b01e1"
+  },
+  {
+    "chapter": 4,
+    "block": 5,
+    "sourceFile": "chapters/ch04-matrix-decompositions/ch04-matrix-decompositions.tex",
+    "code": "A = np.array([[2.0, -1.0],\n              [1.0,  1.0]])\n\nU, S, Vt = np.linalg.svd(A)\nS                          # [2.3028, 1.3028]: sorted, largest first\nU                          # [[-0.9571, -0.2898],\n                           #  [-0.2898,  0.9571]]\nVt                         # [[-0.9571,  0.2898],   rows are v1, v2\n                           #  [ 0.2898,  0.9571]]\n\nnp.allclose(U @ np.diag(S) @ Vt, A)        # True: A = U Sigma V^T\nnp.allclose(A @ Vt[0], S[0] * U[:, 0])     # True: A v1 = sigma1 u1\n",
+    "sha256": "eec6beedd273b37057b017be8c00f3c711d69861eedba26e87ff1691fad75d4e"
+  },
+  {
+    "chapter": 4,
+    "block": 9,
+    "sourceFile": "chapters/ch04-matrix-decompositions/ch04-matrix-decompositions.tex",
+    "code": "def pca(X, k):\n    mu = X.mean(axis=0)\n    Xc = X - mu                                   # center the data\n    U, S, Vt = np.linalg.svd(Xc, full_matrices=False)\n    W = Vt[:k].T                                  # components as columns\n    var = S**2 / (len(X) - 1)                     # variance per component\n    return mu, W, var\n",
+    "sha256": "d0e7e41be1c0e1b63494fc6eef3632249af422b650b538c82c1e204c33b1d877"
+  },
+  {
+    "chapter": 7,
+    "block": 0,
+    "sourceFile": "chapters/ch07-information-theory/ch07-information-theory.tex",
+    "code": "import numpy as np\n\np = np.array([0.5, 0.25, 0.125, 0.125])\n-np.sum(p * np.log2(p))           # 1.75 bits\n-np.sum(p * np.log(p))            # 1.213 nats\n",
+    "sha256": "168385451250db5ac55b255634fedca5f97a6c37e4c3ac48ee93fc9efd5a6d7e"
+  },
+  {
+    "chapter": 7,
+    "block": 8,
+    "sourceFile": "chapters/ch07-information-theory/ch07-information-theory.tex",
+    "code": "import torch\nimport torch.nn.functional as F\n\nZt, yt = torch.tensor(Z, dtype=torch.float32), torch.tensor(y)\nF.cross_entropy(Zt, yt)                       # 1.366: same as above\nF.cross_entropy(Zt, yt, label_smoothing=0.1)  # 1.384\n\nz = torch.tensor([2.0, 1.0, 0.5, -1.0], requires_grad=True)\nloss = F.cross_entropy(z.unsqueeze(0), torch.tensor([0]))\nloss.backward()\nz.grad                  # [-0.391  0.224  0.136  0.030] = q - y\n",
+    "sha256": "3493dfd09d455db25ae15400cca9511aff6496398843acb2cb6949ea5dedf398"
+  }
+]
