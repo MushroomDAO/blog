@@ -1,0 +1,816 @@
+Reading additional input from stdin...
+2026-12-12T01:02:40.665496Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-12T01:02:40.665521Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-12T01:02:40.665525Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-12T01:02:40.665528Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a267c6-05fb-7491-a2f2-142dad8dfb24
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/math-for-ai-python-learning-guide.md. Generate exactly three separate 16:9 white hand-drawn Little M body illustrations. Character red cap white spots cream stalk black outline dot eyes, core action subject. Fig01 Little M aligns a formula card, tiny numeric example and code card; minimal labels 公式/数字/代码, no dense equations. Fig02 Little M measures a small matrix reconstruction and a gradient-check slope with a ruler, unchecked pages aside, minimal labels 已核对/未覆盖, do not imply fullbook certified. Fig03 Little M predicts a small experiment then runs/checks and returns a note to a real code notebook, minimal labels 预测/运行/解释. No banner, no collage, no article edits. Generate each using image generation then in same turn copy and rename to src/assets/images/math-for-ai-python-learning-guide-fig-01.png, -fig-02.png, -fig-03.png. Compress each under90KB with magick colors/resize. Report actual paths.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll read the article and the Little M illustration skill, generate each scene separately, then check the artwork, dimensions, and file sizes before handing over the PNGs.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,prompt-template,qa-checklist,composition-patterns}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+
+exec
+/bin/zsh -lc 'cat src/content/blog/math-for-ai-python-learning-guide.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick -version' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+Version: ImageMagick 7.1.2-32 Q16-HDRI aarch64 68f8d115a:20260926 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI Modules 
+Delegates (built-in): bzlib freetype heic jng jpeg lcms ltdl lzma png tiff webp xml zlib zstd
+Compiler: clang (21.0.0)
+
+ succeeded in 0ms:
+---
+title: "Math-for-AI：把梯度、矩阵与损失函数跑明白"
+titleEn: "Math-for-AI: Learn Gradients, Matrices and Losses"
+description: "Math-for-AI是Jiangbo Qiu面向转向AI的软件工程师编写的开放数学教材，七章覆盖函数、梯度、线性代数、概率、估计和信息论。本文核对固定提交的LaTeX章节，实际运行8组NumPy与PyTorch数值检查，给出从公式到代码的学习路线，同时说明示例依赖、构建条件及有限验证范围。"
+descriptionEn: "Explore Math-for-AI's seven chapters with eight selected NumPy and PyTorch numerical checks, a practical study route, and clear limits on what was verified."
+wechatTitle: "Math-for-AI：用代码读懂AI数学"
+wechatDigest: "核对七章教材并运行八组数值检查，给出适合软件工程师的学习路径。"
+pubDate: "2026-12-12"
+updatedDate: "2026-12-12"
+category: "Tech-News"
+tags: ["AI Research", "Python", "机器学习", "数学", "开源教材"]
+heroImage: "../../assets/images/math-for-ai-python-learning-guide-banner.jpg"
+---
+
+> **一句话结论**：Math-for-AI把常见AI数学概念连到小规模、可运行的代码，适合软件工程师补齐公式与实现之间的理解；本文核对七章源码并通过8组数值检查，验证范围限于选定示例。
+
+Practical Math for AI 是 Jiangbo Qiu 编写的英文教材，仓库名为 Math-for-AI。它把数学符号、直觉解释和Python代码放在同一章里，目标读者是已经能写程序、希望读懂模型与训练代码的工程师。
+
+源码：https://github.com/jiangboq/Math-for-AI
+
+本文固定核对提交：cb6a0f10d46dd3f26b42e21a4e6a810eeeb075e6。后续章节与示例可能变化，运行结果应与版本一起阅读。
+
+## 七章具体覆盖什么？
+
+我们检查了主文件的章节引用、七个章节文件和代码清单。这个版本包含3个部分、7章、68个内嵌代码清单；数量来自源码结构统计，不代表68项测试全部通过。示例写在LaTeX的代码环境中，仓库没有为每个清单提供独立Python脚本。
+
+| 部分 | 章节 | 对工程问题的帮助 |
+|---|---|---|
+| 函数与导数 | 1.凸函数；2.导数与梯度 | 理解函数形状、更新方向与学习率 |
+| 线性代数 | 3.向量与矩阵；4.特征分解、SVD与PCA | 读懂维度、线性变换和低秩表达 |
+| 概率与统计 | 5.概率基础；6.MLE与MAP估计；7.信息论 | 解释似然、先验、熵、交叉熵与KL散度 |
+
+前言明确把重点放在AI工作中反复出现的数学概念上。读者仍需愿意慢慢读公式、手算小例子，再运行代码；Adam、泛化与Transformer架构等主题需要继续学习机器学习材料。这里更适合作为阅读这些材料时的数学参照。
+
+![小M把同一问题的公式、小数字和Python代码逐个对齐](../../assets/images/math-for-ai-python-learning-guide-fig-01.png)
+
+## 它为什么适合工程师补基础？
+
+我更看重它把概念变成了可以反问的问题。看到梯度时，可以检查“某个坐标微小移动，函数值如何变化”；看到SVD时，可以检查“分解后的矩阵乘回去，还能否得到原矩阵”。这种反馈比记住一个函数名更接近实际调试。
+
+例如，源码第2章使用中心差分检查梯度。读者既能看到解析表达式，也能改变步长，观察近似误差。它让“导数”从公式符号变成可比较的两个计算结果，但数值接近仍只说明这些输入与精度条件下相符。
+
+第4章则把特征向量、奇异值分解和PCA放在一起。对读模型代码的人来说，一个有用的练习是先标注每个矩阵的形状，再解释为什么某个乘法成立。不要只比较库函数打印出的向量是否与书中同号：特征向量和奇异向量存在符号自由，应该检查重建或残差关系。
+
+## 实际运行了哪些检查？
+
+本次使用已有本地环境，Python 3.12.15、NumPy 2.5.3、PyTorch 2.14.0，运算在CPU执行。我们从固定版本抽出选定清单，保留来源路径与内容哈希，并另加数值断言。没有用输出注释代替实际运行结果。
+
+| 检查 | 实际结果 | 这项结果说明什么 |
+|---|---|---|
+| Sigmoid中心差分，x=1、h=0.001 | 与解析导数绝对误差约5.89×10⁻⁹ | 该输入下近似结果吻合 |
+| 二元函数梯度 | 最大绝对误差约1.48×10⁻¹¹ | 坐标差分与解析梯度吻合 |
+| 一元二次函数梯度下降 | 23步到x≈2.999999642 | 指定初值与学习率下接近极小点3 |
+| 对称矩阵特征分解 | 最大残差0 | 检查Av=λv关系 |
+| SVD重建 | 最大绝对误差约4.44×10⁻¹⁶ | 分解后乘回得到原矩阵 |
+| PCA函数 | 秩一小样本重建误差约8.88×10⁻¹⁶ | 原函数对本文构造的数据工作正常 |
+| 离散熵 | 1.75 bits | 指定分布的熵值吻合 |
+| 交叉熵反向传播 | 与softmax减one-hot梯度最大误差约1.49×10⁻⁸ | 核对指定logits的梯度关系 |
+
+PCA使用本文构造的四行秩一数据，并未复跑书中的手写数字数据集。PyTorch清单原本承接前一段SciPy示例的批量变量；我们提供了一个小批量输入，清单自身的单样本logits与反向传播代码保持原样。它们应当被理解为有限函数检查。
+
+源码也提醒了一个很有工程价值的细节：计算交叉熵时，先求概率再取对数可能遇到数值下溢。读者可以沿第7章追踪稳定计算方式。本次验证的是上述PyTorch梯度关系，没有把整个SciPy数值稳定性示例也列为已通过。
+
+![小M用尺子核对矩阵重建与梯度，旁边留下没有检查的章节清单](../../assets/images/math-for-ai-python-learning-guide-fig-02.png)
+
+## 怎样开始阅读和运行？
+
+最省事的入口是仓库已有的main.pdf，下载后即可阅读。想修改教材或参与排版，再准备MacTeX或TeX Live等TeX环境以及latexmk。项目Makefile提供：
+
+```bash
+make        # 构建 main.pdf
+make watch  # 保存后重新构建
+make clean  # 清理构建产物
+```
+
+本机没有latexmk，因此没有重建PDF。上面的构建方法来自仓库说明与Makefile，不是本次成功执行的构建记录。
+
+只想学数学，可以先把一个完整代码清单复制到临时脚本或Notebook单元中。后面的清单可能依赖前面的导入、函数与变量，最好保持该节的执行顺序。若只复制一个末尾表达式，出现变量未定义，并不直接说明数学例子有问题。
+
+不同示例涉及NumPy、SciPy、scikit-learn和PyTorch。本次选用环境只有其中的NumPy与PyTorch，因此范围限制在相应代码；没有为了测试修改全局依赖。读者可以为学习单独建立环境，并记录自己实际使用的版本。
+
+## 一条能用于工作的学习路线
+
+下面是我的学习建议。教材原有顺序是函数与导数、线性代数、概率与统计；若工作中已有具体问题，可以先定位相关章节，再回补前置知识。
+
+1. **先写清形状与变量含义。** 一个向量代表样本、特征还是类别？矩阵的行列分别是什么？尺寸对上之后，再解释公式。
+2. **为公式准备小输入。** 先用二元函数、2×2矩阵或四类分布手算；如果小例子都解释不清，直接扩大规模通常只会增加排查成本。
+3. **检查不依赖外观的关系。** 梯度看差分误差，矩阵分解看残差与重建，概率看归一化与支持集，避免只对照四舍五入后的打印文本。
+4. **改变一个条件并解释结果。** 换步长、学习率、矩阵秩或类别概率，先预测变化再运行。如果结果不同，记录假设和实际输出。
+5. **回到一个真实代码位置。** 例如解释训练循环里的loss，或模型里一次矩阵乘法。把读过的概念写成几句自己的说明，再决定是否继续下一章。
+
+对于“训练为什么发散”，我会先查第2章的梯度下降与第4章的矩阵性质；对于“为什么分类使用负对数似然”，再连读第5—7章。这样的阅读任务应当能够以解释一段代码结束，而不是以看完页数结束。
+
+![小M在小样本上预测、运行、核对，再带着解释回到真实训练代码](../../assets/images/math-for-ai-python-learning-guide-fig-03.png)
+
+## 可以怎样向项目反馈？
+
+作者提供了GitHub Discussions入口。若准备反馈，我建议给出固定提交、章节和具体清单、运行环境、预期结果与实际输出；涉及数值误差时，还应说明数据类型与容差。这样的材料比一句“代码跑不通”更容易复现。
+
+讨论入口：https://github.com/jiangboq/Math-for-AI/discussions
+
+本次只读取资料，没有代替用户在Discussions发帖。教材的MIT许可在README中明确覆盖文字、图和示例代码，使用与分发时应保留相应作者和许可声明；本文保存的抽样代码也附带原LICENSE。
+
+## 常见问题
+
+### 零基础读者可以直接把它当完整数学课程吗？
+
+前言面向愿意动手的软件工程师，按AI需求组织数学内容。若代数、函数等前置概念仍陌生，建议结合基础课程使用；本文没有评估所有读者的学习效果。
+
+### 8组检查通过，是否说明全书没有错误？
+
+不能。它们覆盖选定数值例子和输入，未覆盖全部68个清单、所有证明、SciPy/scikit-learn示例及PDF构建，也没有进行模型训练或性能测试。
+
+### 仓库没有独立Python文件，怎么跟着练？
+
+代码嵌在章节LaTeX中，也会显示在已有PDF里。按节复制完整清单、保留前置变量，再把自己检查的数值关系写成断言，是一个可行的起点。
+
+## 来源与核验范围
+
+仓库与现成PDF：https://github.com/jiangboq/Math-for-AI
+
+固定版本：https://github.com/jiangboq/Math-for-AI/tree/cb6a0f10d46dd3f26b42e21a4e6a810eeeb075e6
+
+教材作者为Jiangbo Qiu，原文、图与代码许可按仓库MIT声明处理；本文评论与自制配图另见文末授权。
+
+本次未找到agent-reach skill或命令，无法运行doctor；Jina Reader请求返回403，随后直接抓取固定版本GitHub原文件成功。assets只有占位文件，没有独立源配图可下载；本文使用自制配图。数值记录、抽样代码、许可与核验脚本保存在随文研究记录中。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Math-for-AI connects common AI mathematics to small executable examples. We inspected seven chapters and passed eight selected numerical checks; this supports a practical learning route, not a claim that the entire book was validated.
+
+Practical Math for AI is an English book by Jiangbo Qiu for software engineers moving into AI. It connects notation and intuition to Python examples and applications.
+
+Repository: https://github.com/jiangboq/Math-for-AI
+
+Inspected revision: cb6a0f10d46dd3f26b42e21a4e6a810eeeb075e6. Results should be read with that version, since later material may change.
+
+## What do the seven chapters cover?
+
+We checked the chapter includes, all seven chapter files and their listings. The snapshot has three parts and 68 inline code listings. That count is a structural inventory, not a count of passing tests. Examples live inside LaTeX rather than separate Python scripts.
+
+| Part | Chapters | Engineering connection |
+|---|---|---|
+| Functions and derivatives | Convex functions; derivatives and gradients | Function shape, update direction and learning rates |
+| Linear algebra | Vectors and matrices; eigenvalues, SVD and PCA | Dimensions, transformations and low-rank representations |
+| Probability and statistics | Probability; MLE and MAP; information theory | Likelihood, priors, entropy, cross-entropy and KL |
+
+The preface focuses on mathematics that recurs in AI work. Readers still need to read formulas patiently, calculate small examples and execute code. Topics such as Adam, generalization and Transformer architectures require further machine-learning study; this book supplies mathematical context for that reading.
+
+![Little M aligns a formula, small numbers and Python code for the same question](../../assets/images/math-for-ai-python-learning-guide-fig-01.png)
+
+## Why is this useful for engineers?
+
+I value the way concepts become testable questions. A gradient can be checked by moving one coordinate and observing the function. A decomposition can be checked by multiplying its factors back together. Those questions are useful debugging habits.
+
+Chapter 2's central-difference example makes analytic derivatives comparable with a numerical approximation. Agreement still applies to the chosen inputs and precision. Chapter 4 similarly makes it useful to annotate matrix dimensions before interpreting a decomposition. Eigenvectors and singular vectors have sign freedom: residuals and reconstruction matter more than reproducing the exact signs in printed output.
+
+## What actually ran?
+
+The existing local environment used Python 3.12.15, NumPy 2.5.3 and PyTorch 2.14.0 on CPU. Selected source listings were extracted with file locations and hashes, then checked with additional numerical assertions. Printed comments were not treated as execution evidence.
+
+| Check | Observed result | Scope |
+|---|---|---|
+| Sigmoid central difference, x=1, h=0.001 | Absolute error about 5.89×10⁻⁹ | Approximation against analytic derivative |
+| Two-variable gradient | Maximum error about 1.48×10⁻¹¹ | Coordinate differences against analytic gradient |
+| Quadratic gradient descent | 23 steps to x≈2.999999642 | Specified initialization and learning rate |
+| Symmetric eigenpairs | Maximum residual 0 | Av=λv relationship |
+| SVD reconstruction | Maximum error about 4.44×10⁻¹⁶ | Factors reconstruct the input |
+| Source PCA function | Error about 8.88×10⁻¹⁶ | Our four-row rank-one fixture |
+| Discrete entropy | 1.75 bits | The specified distribution |
+| Cross-entropy backward | Maximum gradient error about 1.49×10⁻⁸ | Specified logits against softmax minus one-hot |
+
+The PCA fixture was constructed for this review; we did not rerun the book's digits dataset. The PyTorch listing expects batch variables from a preceding SciPy listing. We supplied a small batch fixture while keeping its own single-example logits and backward code unchanged.
+
+Chapter 7 also discusses numerical underflow when probabilities are computed before logarithms. Our check covered the PyTorch gradient relationship above; it does not establish that the full SciPy stability example was executed.
+
+![Little M measures gradient and matrix reconstruction checks while leaving unchecked material visible](../../assets/images/math-for-ai-python-learning-guide-fig-02.png)
+
+## How can readers start?
+
+Read the existing main.pdf in the repository first. Editing and building the book requires a TeX distribution such as MacTeX or TeX Live, plus latexmk. The Makefile provides:
+
+```bash
+make        # build main.pdf
+make watch  # rebuild on save
+make clean  # remove build artifacts
+```
+
+latexmk was unavailable locally, so we did not rebuild the PDF. These commands were inspected in the source, not successfully executed here.
+
+For numerical practice, copy a complete listing into a scratch script or notebook. Later listings may depend on earlier imports, functions and variables. An undefined variable after copying only a trailing expression does not establish a mathematical error.
+
+Examples across the book use NumPy, SciPy, scikit-learn and PyTorch. The chosen environment had NumPy and PyTorch, so our execution scope was limited accordingly. No global dependencies were changed. A separate learning environment with recorded versions is a sensible starting point.
+
+## A study route tied to real work
+
+The following is my recommendation. The book's sequence is functions and derivatives, linear algebra, then probability and statistics. A reader with a concrete problem can locate the relevant chapter and revisit prerequisites.
+
+1. Identify shapes and meanings: sample, feature, coordinate or class.
+2. Choose inputs small enough to calculate by hand.
+3. Check meaningful invariants: gradient differences, reconstruction residuals, normalization and support.
+4. Change one condition, predict the outcome, then execute and explain any discrepancy.
+5. Return to an actual loss calculation or matrix operation and explain it in your own words.
+
+For divergent training, I would begin with gradient descent and matrix properties. For negative log-likelihood in classification, I would connect Chapters 5–7. Finish each reading task with an explanation of a real code location, rather than a page count.
+
+![Little M predicts, executes and checks a small example before returning to real training code](../../assets/images/math-for-ai-python-learning-guide-fig-03.png)
+
+## How can readers contribute feedback?
+
+The repository offers Discussions. My recommendation is to include the commit, chapter and listing, environment, expected output and observed output. For numerical disagreements, include dtype and tolerance. We did not post a discussion on the user's behalf.
+
+Discussions: https://github.com/jiangboq/Math-for-AI/discussions
+
+The README explicitly applies MIT licensing to the book's text, figures and code. Preserve the required notices when using or distributing material; our saved listing excerpts include the original LICENSE.
+
+## FAQ
+
+### Is this a complete mathematics course for absolute beginners?
+
+The preface addresses engineers willing to work through examples and selects mathematics for AI needs. Readers unfamiliar with prerequisites may benefit from a foundational course alongside it. We did not evaluate learning outcomes across readers.
+
+### Do eight passing checks establish that the book is error-free?
+
+No. They cover selected examples and inputs, not all 68 listings, proofs, SciPy/scikit-learn examples or PDF builds. No model training or performance benchmark was performed.
+
+### How do I practice without separate Python files?
+
+Listings are embedded in chapter LaTeX and appear in the existing PDF. Copy complete listings in section order, retain prerequisites and add assertions for the relationship you are checking.
+
+## Sources and verification limits
+
+Repository and existing PDF: https://github.com/jiangboq/Math-for-AI
+
+Pinned revision: https://github.com/jiangboq/Math-for-AI/tree/cb6a0f10d46dd3f26b42e21a4e6a810eeeb075e6
+
+Original textbook material is by Jiangbo Qiu under the repository's MIT terms. Our commentary and generated illustrations use the license below.
+
+agent-reach's skill and command were not found, so its doctor could not run. Jina Reader returned HTTP 403; direct retrieval of pinned GitHub source files succeeded. The assets directory contains only a placeholder, so no separate source illustrations were downloaded. Illustrations here were created for this article. Source inventory, selected listings, license, execution results and checks are saved with the research records.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden src/assets/images -g 'math-for-ai-python-learning-guide*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/math-for-ai-python-learning-guide-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The three scenes are generated. I checked the Chinese labels and the visual distinction between the measured samples and unchecked pages in Fig02. I’ll now compress the PNGs and verify their final sizes.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/mathguide-figures.XXXXXX' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/private/tmp/mathguide-figures.OjFdgs
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a267c6-05fb-7491-a2f2-142dad8dfb24/exec-bba7f0ce-2809-4846-b5fd-7cd9510fadf3.png -background white -alpha remove -alpha off -resize 1120x630 -level 0%,98% +dither -colors 48 -gravity center -extent 1280x720 -strip -define png:compression-level=9 PNG8:/private/tmp/mathguide-figures.OjFdgs/math-for-ai-python-learning-guide-fig-03.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a267c6-05fb-7491-a2f2-142dad8dfb24/exec-8d29db46-6808-4133-a9a8-5f38ac3dd57f.png -background white -alpha remove -alpha off -resize 1120x630 -level 0%,98% +dither -colors 48 -gravity center -extent 1280x720 -strip -define png:compression-level=9 PNG8:/private/tmp/mathguide-figures.OjFdgs/math-for-ai-python-learning-guide-fig-02.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a267c6-05fb-7491-a2f2-142dad8dfb24/exec-db3931fb-4281-42c5-b2e6-58f94c3c506c.png -background white -alpha remove -alpha off -resize 1120x630 -level 0%,98% +dither -colors 48 -gravity center -extent 1280x720 -strip -define png:compression-level=9 PNG8:/private/tmp/mathguide-figures.OjFdgs/math-for-ai-python-learning-guide-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 127ms:
+hook: PostToolUse
+ succeeded in 130ms:
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 138ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %b %[pixel:p{0,0}]\\n' /private/tmp/mathguide-figures.OjFdgs/*.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+math-for-ai-python-learning-guide-fig-01.png 1280x720 61868B srgb(255,255,255)
+math-for-ai-python-learning-guide-fig-02.png 1280x720 68295B srgb(255,255,255)
+math-for-ai-python-learning-guide-fig-03.png 1280x720 77190B srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /private/tmp/mathguide-figures.OjFdgs/math-for-ai-python-learning-guide-fig-0{1,2,3}.png src/assets/images/' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%i %wx%h %b\\n' src/assets/images/math-for-ai-python-learning-guide-fig-0{1,2,3}.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/math-for-ai-python-learning-guide-fig-01.png 1280x720 61868B
+src/assets/images/math-for-ai-python-learning-guide-fig-02.png 1280x720 68295B
+src/assets/images/math-for-ai-python-learning-guide-fig-03.png 1280x720 77190B
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated and verified three separate Little M illustrations. Each PNG is **1280 × 720 (16:9)** and under **90 KB** after ImageMagick compression.
+
+| Saved file | Scene | Size |
+|---|---|---:|
+| [src/assets/images/math-for-ai-python-learning-guide-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/math-for-ai-python-learning-guide-fig-01.png) | Little M aligns `x²`, `3×3=9`, and `x*x`. | 61,868 bytes |
+| [src/assets/images/math-for-ai-python-learning-guide-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/math-for-ai-python-learning-guide-fig-02.png) | Little M checks a matrix reconstruction and measures a slope. Unchecked pages sit aside under “未覆盖”. | 68,295 bytes |
+| [src/assets/images/math-for-ai-python-learning-guide-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/math-for-ai-python-learning-guide-fig-03.png) | Little M compares a prediction with the run output and places an explanation beside `loss.backward()`. | 77,190 bytes |
+hook: Stop
+hook: Stop Completed
+tokens used
+40,048
+Generated and verified three separate Little M illustrations. Each PNG is **1280 × 720 (16:9)** and under **90 KB** after ImageMagick compression.
+
+| Saved file | Scene | Size |
+|---|---|---:|
+| [src/assets/images/math-for-ai-python-learning-guide-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/math-for-ai-python-learning-guide-fig-01.png) | Little M aligns `x²`, `3×3=9`, and `x*x`. | 61,868 bytes |
+| [src/assets/images/math-for-ai-python-learning-guide-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/math-for-ai-python-learning-guide-fig-02.png) | Little M checks a matrix reconstruction and measures a slope. Unchecked pages sit aside under “未覆盖”. | 68,295 bytes |
+| [src/assets/images/math-for-ai-python-learning-guide-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/math-for-ai-python-learning-guide-fig-03.png) | Little M compares a prediction with the run output and places an explanation beside `loss.backward()`. | 77,190 bytes |
