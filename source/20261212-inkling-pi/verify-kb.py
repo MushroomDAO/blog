@@ -4,4 +4,5 @@ r=Path(__file__).parent;x=json.loads((r/'publication-result.json').read_text());
 if not rows:rows=[v[0]for v in c.execute(f'select string_value from embedding_fulltext_search where rowid in({q})',ids)]
 s='\n'.join(rows)
 for m in [x['mediaId'],x['blogUrl'],x['checkedAt'],x['deployment'],x['sourceCommit'],x['validationScope']]:assert m in s,m
+assert '"semanticStatus": "verified"' in s and '"kbStatus": "verified"' in s
 out={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceFile':p,'rowsRead':len(rows),'currentPublicationAndScopeVerified':True};(r/'kb-readback.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))

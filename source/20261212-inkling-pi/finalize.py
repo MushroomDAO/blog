@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,datetime,re,shutil
+r=Path(__file__).parent;s='inkling-pi-adapter-local-agent-evaluation-guide';j=Path('/Users/jason/.heinu1-bot/jobs/4b5bbf57-e517-4bec-b5f2-27b81ef78152');w=json.loads((r/'wechat-verification.json').read_text());p=json.loads((r/'public-verification.json').read_text());sem=json.loads((r/'semantic-status.json').read_text());v=json.loads((r/'research/source-version.json').read_text());assert w['status']=='draft' and p['articles'][0]['slug']==s
+d=re.findall(r'https://([a-z0-9]+)\.[a-z0-9-]+\.pages\.dev',(j/'publish.log').read_text());assert d
+x={'slug':s,'blogUrl':'https://blog.mushroom.cv/blog/'+s+'/','mediaId':w['mediaId'],'archivedMediaId':'','wechatStatus':'draft','wechatError':'','checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'wechatVerifiedAt':w['checkedAt'],'kbStatus':'pending-readback','semanticStatus':sem['status'],'deployment':d[-1],'sourceUrl':v['sourceUrl'],'sourceCommit':v['sourceCommit'],'ggufRevision':v['ggufRevision'],'banner':'../../assets/images/'+s+'-banner.jpg','localInference':False,'validationScope':'Adapter file structure, finite tensor values and pinned source metadata only; no full model load, tool execution, task success, latency or peak memory benchmark.'};(r/'publication-result.json').write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+m=Path('/Users/jason/.claude/projects/-Users-jason-Dev-mycelium-blog/memory/project_'+s+'.md');m.write_text(m.read_text()+'\n\n## Verified publication receipts\n'+json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+for n in ['publish.log','m2.log','illustrations.log']:shutil.copy2(j/n,r/n)
+print(json.dumps(x,ensure_ascii=False))

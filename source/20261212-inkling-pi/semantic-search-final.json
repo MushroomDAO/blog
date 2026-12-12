@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "inkling-pi-adapter-local-agent-evaluation-guide",
+    "query": "Inkling Pi LoRA 本地 任务 效率",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "inkling-pi-adapter-local-agent-evaluation-guide",
+          "title": "Inkling Pi Adapter: Local Setup and Evaluation Limits",
+          "url": "/blog/inkling-pi-adapter-local-agent-evaluation-guide/",
+          "language": "en",
+          "excerpt": "Inkling Pi Adapter: Local Setup and Evaluation Limits Inspect Inkling's Pi adapter, benchmark budgets and LoRA files; follow the GGUF setup while separating model storage, runtime memory and offline tool use. AI Agent 本地模型 Pi LoRA 强化学习 MoE What improved under the deadline? Why do",
+          "score": 0.6678848
+        },
+        {
+          "article_id": "kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora",
+          "title": "Kev：Jared Palmer 开源本地决策模型，一次前向传播回答多个问题",
+          "url": "/blog/kev-jaredpalmer-local-decision-model-jev-open-source-qwen-lora/",
+          "language": "zh",
+          "excerpt": "Kev：Jared Palmer 开源本地决策模型，一次前向传播回答多个问题 Apache-2.0，LoRA + 块因果掩码，文档编码一次、多个问题并发出概率分布，不生成文字。4B 版 OOD 准确率 0.790，比 Jev 低 6~7 个点，上限 8192 token，本地 Mac 可跑。 decision-model local-ai qwen lora classification open-source 核心设计：一次编码，多路分支 三种问题类型 四个模型变体 训练细节 不足之处（文档已明写，不是挖出来的） 本地运行 横向对比 怎么看这件事",
+          "score": 0.5650974
+        },
+        {
+          "article_id": "train-character-lora-local-flux-mac",
+          "title": "在 Mac 上训练一个「专属角色」：用本地 FLUX + LoRA 让 AI 每次都画出同一个人",
+          "url": "/blog/train-character-lora-local-flux-mac/",
+          "language": "zh",
+          "excerpt": "在 Mac 上训练一个「专属角色」：用本地 FLUX + LoRA 让 AI 每次都画出同一个人 AI 画画有个老毛病：同一个卡通角色，画十张脸长得十个样。本文用大白话讲清「角色 LoRA」是怎么训练的——它到底在学什么、训练过程在干嘛、为什么不是「找到一句咒语」而是「悄悄改模型的脑子」。全程在一台 Mac 上跑，零云成本，附真实训练演变图。 LoRA FLUX 本地AI Apple Silicon AI绘画 角色一致性 mflux 一、先说痛点：AI 画画「记不住脸」 二、LoRA 是什么？用大白话讲 三、训练过程到底在干嘛？（重点：纠正一个常见误解）",
+          "score": 0.5576297
+        },
+        {
+          "article_id": "gepa-reflective-prompt-evolution-vs-reinforcement-learning",
+          "title": "GEPA：让 LLM 阅读自己的执行轨迹进化 Prompt，比 GRPO 少用 35x rollout 却赢 20%",
+          "url": "/blog/gepa-reflective-prompt-evolution-vs-reinforcement-learning/",
+          "language": "zh",
+          "excerpt": "GEPA：让 LLM 阅读自己的执行轨迹进化 Prompt，比 GRPO 少用 35x rollout 却赢 20% 来自 UC Berkeley、Stanford、MIT、Databricks 的 ICLR 2026 口头报告论文：GEPA 让 LLM 通过阅读自己的执行轨迹，自动反思、进化并合并 prompt 经验，在 HotpotQA 等任务上比 GRPO 平均高 10%，比 MIPROv2 高 12%，同时只需不到 3% 的 rollout 数量。 GEPA Prompt优化 强化学习 LLM GRPO 进化算法 AI Agent ICLR 20",
+          "score": 0.5572933
+        },
+        {
+          "article_id": "linger-polystrata-local-moe-agent-engineering-guide",
+          "title": "Linger与PolyStrata：12GB显卡跑125B，代价转移到了哪里？",
+          "url": "/blog/linger-polystrata-local-moe-agent-engineering-guide/",
+          "language": "zh",
+          "excerpt": "Linger与PolyStrata：12GB显卡跑125B，代价转移到了哪里？ Linger把个人Agent、记忆和桌面操作放到本机，PolyStrata让MoE模型跨显存、内存与磁盘运行。本文核对两个官方仓库及许可，拆解CPU与GPU专家分工，追查RTX3060的45.5tokens每秒、长上下文首字延迟和模拟硬件条件，并报告50项服务层测试，说明本地部署、量化质量和完整任务体验的边界。 Linger PolyStrata MoE 本地AI Personal Agent 先把两个仓库分清楚 125B为什么不需要125B参数都放显存？ 45.5和179 ",
+          "score": 0.55640054
+        },
+        {
+          "article_id": "ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda",
+          "title": "Ferrum: One Rust Binary for Local LLM Inference, Sharing One Runtime Across Metal and CUDA",
+          "url": "/blog/ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda/",
+          "language": "en",
+          "excerpt": "Ferrum: One Rust Binary for Local LLM Inference, Sharing One Runtime Across Metal and CUDA sizzlecar/ferrum-infer-rs is a pure-Rust local inference engine: one binary, no Python runtime, with Apple Silicon Metal and NVIDIA CUDA served by the same runtime behind OpenAI-compatible ",
+          "score": 0.55035794
+        },
+        {
+          "article_id": "llmconfig-local-inference-yaml-llama-cpp-whisper-cpp",
+          "title": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp",
+          "url": "/blog/llmconfig-local-inference-yaml-llama-cpp-whisper-cpp/",
+          "language": "zh",
+          "excerpt": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp 调研本地推理配置工具 llmconfig：一份 YAML + 一个 CLI，统一管理文本(llama.cpp)、图像(stable-diffusion.cpp)、语音(whisper.cpp)三套本地推理后端的下载/启动/停止/重启/监控。硬件感知，NVIDIA/Apple Silicon/AMD/Intel GPU/CPU 运行时自动选配置。跑起来的模型是 OpenAI API 的直接替代品，可选 gateway ",
+          "score": 0.54999536
+        },
+        {
+          "article_id": "opensquilla-token-efficient-ai-agent-squilla-router",
+          "title": "OpenSquilla 0.5.2：同等预算，9× token 成本降低，靠的是本地 Agent 路由器",
+          "url": "/blog/opensquilla-token-efficient-ai-agent-squilla-router/",
+          "language": "zh",
+          "excerpt": "OpenSquilla 0.5.2：同等预算，9× token 成本降低，靠的是本地 Agent 路由器 OpenSquilla 把「这一步用哪个模型」的决策内化到 Agent 本身：SquillaRouter 是一个在设备上运行的 LightGBM+ONNX 分类器，每个 turn 评估复杂度后路由到最便宜的胜任模型，prompt 从不离开本机做这个决策。PinchBench 结果：分数持平（0.9251 vs 0.9255），成本从 $6.23 降到 $0.69，减少 89%。6535 stars，Apache 2.0，v0.5.2 稳定版。 AI ",
+          "score": 0.54721504
+        },
+        {
+          "article_id": "apodex-1-1-mini-working-capability-local-agent-guide",
+          "title": "Apodex 1.1 Mini 调研：训「持续干活的能力」，不是训「聊得更像」，35B 本地可跑",
+          "url": "/blog/apodex-1-1-mini-working-capability-local-agent-guide/",
+          "language": "zh",
+          "excerpt": "Apodex 1.1 Mini 调研：训「持续干活的能力」，不是训「聊得更像」，35B 本地可跑 调研 Apodex/Apodex-1.1-mini：Qwen3.5-35B-A3B（256 专家/8 激活，约 3B 激活参数）的 Agent 微调版，Apache-2.0，图文输入文本输出，中英双语。配套论文 arXiv:2608.23283 提出「working capability」概念——不是比谁推理更强，而是比谁能在文件/搜索/代码环境里持续干活、失败后能恢复、最终交付可验证的结果。训练分两条线：Environment Scaling（扩展可验证的",
+          "score": 0.5409896
+        },
+        {
+          "article_id": "arle-local-llm-distillation-guide",
+          "title": "arle 实战指南：普通笔记本一键跑本地大模型，再用蒸馏让 4B 模型追上 35B 的推理能力",
+          "url": "/blog/arle-local-llm-distillation-guide/",
+          "language": "zh",
+          "excerpt": "arle 实战指南：普通笔记本一键跑本地大模型，再用蒸馏让 4B 模型追上 35B 的推理能力 arle 是纯 Rust 编写的本地 LLM 运行时，一个二进制文件搞定 OpenAI 兼容服务、本地 Agent 和在线蒸馏训练。MacBook M4 Pro 上 35B MoE 跑出 85 tok/s；用 OPD 蒸馏后 4B 模型在 MATH-500 上提升 27 个百分点。本文从模型玩家视角梳理完整上手流程。 本地大模型 模型蒸馏 Rust Apple Silicon AI推理 OPD Qwen3 开源工具 为什么是 arle？ 第一步：确认你的硬件能",
+          "score": 0.54088885
+        }
+      ]
+    }
+  }
+]
