@@ -1,0 +1,62 @@
+test_joint_boundary_removes_only_parallel_component (src.tests.test_loop_depth.LoopConfiguration.test_joint_boundary_removes_only_parallel_component) ... ERROR
+test_joint_target_only_uses_drafts_with_matching_taps (src.tests.test_loop_depth.LoopConfiguration.test_joint_target_only_uses_drafts_with_matching_taps) ... ok
+test_supported_depths_and_default (src.tests.test_loop_depth.LoopConfiguration.test_supported_depths_and_default) ... ok
+test_lm_prompt (unittest.loader._FailedTest.test_lm_prompt) ... ERROR
+test_encoding (unittest.loader._FailedTest.test_encoding) ... ERROR
+test_bridge_blends_all_256_frames_while_dit_rewrites_only_16 (src.tests.test_timeline.TimelineTests.test_bridge_blends_all_256_frames_while_dit_rewrites_only_16) ... ok
+test_fixed_windows_preserve_hop_and_trim_tail (src.tests.test_timeline.TimelineTests.test_fixed_windows_preserve_hop_and_trim_tail) ... ok
+test_live_sequence_and_finish (src.tests.test_timeline.TimelineTests.test_live_sequence_and_finish) ... ok
+test_terminal_odd_frame_and_retake (src.tests.test_timeline.TimelineTests.test_terminal_odd_frame_and_retake) ... ok
+
+======================================================================
+ERROR: test_joint_boundary_removes_only_parallel_component (src.tests.test_loop_depth.LoopConfiguration.test_joint_boundary_removes_only_parallel_component)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/src/tests/test_loop_depth.py", line 59, in test_joint_boundary_removes_only_parallel_component
+    from acemusic.backend.pytorch.loop_boundary import inject
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/backend/__init__.py", line 12, in <module>
+    from ..host.logging_setup import get_logger
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/host/logging_setup.py", line 16, in <module>
+    from loguru import logger
+ModuleNotFoundError: No module named 'loguru'
+
+======================================================================
+ERROR: test_lm_prompt (unittest.loader._FailedTest.test_lm_prompt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lm_prompt
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/src/tests/test_lm_prompt.py", line 10, in <module>
+    from acemusic.lm.stages import LMStages
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/lm/stages.py", line 18, in <module>
+    from ..host.loading import WarmupTimer, model_load, report_model_loads
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/host/loading.py", line 8, in <module>
+    from .logging_setup import get_logger
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/host/logging_setup.py", line 16, in <module>
+    from loguru import logger
+ModuleNotFoundError: No module named 'loguru'
+
+
+======================================================================
+ERROR: test_encoding (unittest.loader._FailedTest.test_encoding)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_encoding
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/src/tests/test_encoding.py", line 12, in <module>
+    from acemusic.process import Worker
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/process.py", line 12, in <module>
+    from .host.logging_setup import get_logger
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/host/logging_setup.py", line 16, in <module>
+    from loguru import logger
+ModuleNotFoundError: No module named 'loguru'
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.847s
+
+FAILED (errors=3)

@@ -1,0 +1,57 @@
+test_joint_boundary_removes_only_parallel_component (src.tests.test_loop_depth.LoopConfiguration.test_joint_boundary_removes_only_parallel_component) ... skipped 'torch is not installed'
+test_joint_target_only_uses_drafts_with_matching_taps (src.tests.test_loop_depth.LoopConfiguration.test_joint_target_only_uses_drafts_with_matching_taps) ... ok
+test_supported_depths_and_default (src.tests.test_loop_depth.LoopConfiguration.test_supported_depths_and_default) ... ok
+test_lm_prompt (unittest.loader._FailedTest.test_lm_prompt) ... ERROR
+test_a_narrow_code_page_still_writes_every_character (src.tests.test_encoding.Streams.test_a_narrow_code_page_still_writes_every_character) ... ok
+test_a_stream_without_reconfigure_is_left_alone (src.tests.test_encoding.Streams.test_a_stream_without_reconfigure_is_left_alone) ... ok
+test_the_child_environment_adds_utf8_without_losing_anything (src.tests.test_encoding.Streams.test_the_child_environment_adds_utf8_without_losing_anything) ... ok
+test_a_child_prints_a_plan_and_the_log_keeps_it (src.tests.test_encoding.WorkerEncoding.test_a_child_prints_a_plan_and_the_log_keeps_it) ... ok
+test_a_gbk_parent_still_reads_a_utf8_child (src.tests.test_encoding.WorkerEncoding.test_a_gbk_parent_still_reads_a_utf8_child) ... ok
+test_a_plan_with_a_flat_sign_crosses_a_gbk_parent (src.tests.test_encoding.WorkerEncoding.test_a_plan_with_a_flat_sign_crosses_a_gbk_parent) ... ERROR
+test_timeline (unittest.loader._FailedTest.test_timeline) ... ERROR
+
+======================================================================
+ERROR: test_lm_prompt (unittest.loader._FailedTest.test_lm_prompt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lm_prompt
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/src/tests/test_lm_prompt.py", line 9, in <module>
+    from acemusic.lm import contract
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/lm/contract.py", line 9, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+
+======================================================================
+ERROR: test_a_plan_with_a_flat_sign_crosses_a_gbk_parent (src.tests.test_encoding.WorkerEncoding.test_a_plan_with_a_flat_sign_crosses_a_gbk_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/src/tests/test_encoding.py", line 79, in test_a_plan_with_a_flat_sign_crosses_a_gbk_parent
+    worker.wait_ready()
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/process.py", line 132, in wait_ready
+    reply = self.read()
+            ^^^^^^^^^^^
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/acemusic/process.py", line 119, in read
+    raise RuntimeError(f"model worker exited: {code}{reason} (see {self.log.name}); the next song starts it again")
+RuntimeError: model worker exited: 1 (see /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/tmp8id216om/lm.log); the next song starts it again
+
+======================================================================
+ERROR: test_timeline (unittest.loader._FailedTest.test_timeline)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_timeline
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609/research/upstream/src/tests/test_timeline.py", line 5, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.074s
+
+FAILED (errors=3, skipped=1)

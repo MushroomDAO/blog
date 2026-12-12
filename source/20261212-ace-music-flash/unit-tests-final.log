@@ -1,0 +1,24 @@
+test_joint_boundary_removes_only_parallel_component (src.tests.test_loop_depth.LoopConfiguration.test_joint_boundary_removes_only_parallel_component) ... ok
+test_joint_target_only_uses_drafts_with_matching_taps (src.tests.test_loop_depth.LoopConfiguration.test_joint_target_only_uses_drafts_with_matching_taps) ... ok
+test_supported_depths_and_default (src.tests.test_loop_depth.LoopConfiguration.test_supported_depths_and_default) ... ok
+test_a_chosen_length_keeps_the_automatic_floor (src.tests.test_lm_prompt.PromptTest.test_a_chosen_length_keeps_the_automatic_floor)
+Without a requested length, a plan under 30 s is still raised to 30 s, as before. ... ok
+test_a_requested_length_under_30_seconds_stays_in_the_plan (src.tests.test_lm_prompt.PromptTest.test_a_requested_length_under_30_seconds_stays_in_the_plan)
+The DiT is told the length it renders: 20 s requested is 20 s in the plan and the condition. ... ok
+test_requested_values_set_the_plan (src.tests.test_lm_prompt.PromptTest.test_requested_values_set_the_plan) ... ok
+test_system_message_as_trained (src.tests.test_lm_prompt.PromptTest.test_system_message_as_trained) ... ok
+test_a_narrow_code_page_still_writes_every_character (src.tests.test_encoding.Streams.test_a_narrow_code_page_still_writes_every_character) ... ok
+test_a_stream_without_reconfigure_is_left_alone (src.tests.test_encoding.Streams.test_a_stream_without_reconfigure_is_left_alone) ... ok
+test_the_child_environment_adds_utf8_without_losing_anything (src.tests.test_encoding.Streams.test_the_child_environment_adds_utf8_without_losing_anything) ... ok
+test_a_child_prints_a_plan_and_the_log_keeps_it (src.tests.test_encoding.WorkerEncoding.test_a_child_prints_a_plan_and_the_log_keeps_it) ... ok
+test_a_gbk_parent_still_reads_a_utf8_child (src.tests.test_encoding.WorkerEncoding.test_a_gbk_parent_still_reads_a_utf8_child) ... ok
+test_a_plan_with_a_flat_sign_crosses_a_gbk_parent (src.tests.test_encoding.WorkerEncoding.test_a_plan_with_a_flat_sign_crosses_a_gbk_parent) ... ok
+test_bridge_blends_all_256_frames_while_dit_rewrites_only_16 (src.tests.test_timeline.TimelineTests.test_bridge_blends_all_256_frames_while_dit_rewrites_only_16) ... ok
+test_fixed_windows_preserve_hop_and_trim_tail (src.tests.test_timeline.TimelineTests.test_fixed_windows_preserve_hop_and_trim_tail) ... ok
+test_live_sequence_and_finish (src.tests.test_timeline.TimelineTests.test_live_sequence_and_finish) ... ok
+test_terminal_odd_frame_and_retake (src.tests.test_timeline.TimelineTests.test_terminal_odd_frame_and_retake) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.914s
+
+OK

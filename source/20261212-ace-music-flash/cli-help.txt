@@ -1,0 +1,32 @@
+ACE Music V1 Flash: songs on this computer
+
+Usage: acemusic [COMMAND]
+
+Commands:
+  setup       Prepare the shared Python environment with uv; does not start models
+  hardware    Show this computer's GPU and the launch configuration chosen for it
+  download    Download the model files this computer's configuration loads
+  serve       Run the resident service in the foreground
+  service     Start or stop the resident model service
+  run         Make a song and save its audio
+  profile     Benchmark four fixed songs on the selected backend
+  examples    List built-in or saved example prompts
+  prompt      Save or delete a reusable prompt
+  list        List the song library
+  show        Show song details, lyrics and score
+  score       Read, transcribe or export a song's score
+  ps          Show model and task status without starting models
+  pause       Pause a generation from another terminal or script; keep models loaded
+  stop        Stop a song; keep models loaded (use service stop to exit the service)
+  resume      Resume a paused song
+  retake      Keep a prefix and regenerate the rest
+  export      Save a song's audio
+  upload      Add an audio file to the library
+  edit        Change song title or uploaded lyrics/description
+  sheetsage2  Check or configure SheetSage2
+
+Options:
+  -V, --version  
+  -h, --help     Print help
+
+ACEMUSIC_HOST selects the service. ps only checks status. Built-in examples work offline.

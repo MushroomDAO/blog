@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,datetime,shutil
+r=Path(__file__).parent;s='ace-music-v1-flash-local-song-pipeline-guide';j=Path('/Users/jason/.heinu1-bot/jobs/db2657f1-08df-4246-a751-f402aeda6609');w=json.loads((r/'wechat-verification.json').read_text());p=json.loads((r/'public-verification.json').read_text());sem=json.loads((r/'semantic-status.json').read_text());source=json.loads((r/'research/source-version.json').read_text());assert w['status']=='draft';assert p['articles'][0]['slug']==s
+log=(j/'publish.log').read_text();import re
+deploy=re.findall(r'https://([a-z0-9]+)\.[a-z0-9-]+\.pages\.dev',log);assert deploy, 'Missing real deployment URL'
+x={'slug':s,'blogUrl':'https://blog.mushroom.cv/blog/'+s+'/','mediaId':w['mediaId'],'archivedMediaId':'','wechatStatus':'draft','wechatError':'','checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'wechatVerifiedAt':w['checkedAt'],'kbStatus':'pending-readback','semanticStatus':sem['status'],'semanticCheckedAt':sem['checkedAt'],'deployment':deploy[-1],'sourceUrl':source['sourceUrl'],'sourceCommit':source['sourceCommit'],'modelRevision':source['modelRevision'],'modelLicense':source['weightLicense'],'selectedUnitTests':17,'generatedSong':False,'banner':'../../assets/images/'+s+'-banner.jpg','validationScope':'Model-free native CLI/protocol tests and synthetic FLAC export only; no model weights or whole-song inference, quality or latency benchmark.'};(r/'publication-result.json').write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+m=Path('/Users/jason/.claude/projects/-Users-jason-Dev-mycelium-blog/memory/project_'+s+'.md');m.write_text(m.read_text()+'\n\n## Verified publication receipts\n\n'+json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+for f in ['publish.log','m2.log','illustrations.log']:shutil.copy2(j/f,r/f)
+print(json.dumps(x,ensure_ascii=False))
