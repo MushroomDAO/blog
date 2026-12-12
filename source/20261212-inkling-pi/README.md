@@ -1,0 +1,9 @@
+# Inkling Pi adapter source and file audit
+
+Task 4b5bbf57-e517-4bec-b5f2-27b81ef78152. Canonical adapter absent prior Blog/M2/remote drafts/ledger; incoming raw KB only. Prior Inkling EXL3 article concerns base model quantization, not this trained Pi adapter. Published WeChat API 48001, persistent local/KB ledger fallback inspected. agent-reach skill/command not available, so pinned direct Hugging Face raw retrieval used and reported.
+
+Sources pinned in research/source-version.json. Adapter Apache2 metadata, base and GGUF likewise. Model card vLLM/pi1.7 high defaults; 1h avg@3 vs pass@3 distinguished, 4h nonsignificant; efficiency comparisons selected shared-success tasks, not entire task population. GGUF has no repeated benchmark. Base3.4Bactive +3loop passes yields5.4Beffectivecompute, not3.4Bweightmemory.
+
+Actual small-file audit: root F32 Safetensors53,507,400B and F16GGUF26,752,000B downloaded private job research. 192 tensors each,13,369,344params,24layers,r32,alpha64, validranges/finitevalues. GGUFarchitectureinkling2_loop, typeadapter. FullQ8 metadata27,820,099,264B (25.91GiB), NOTdownloaded. No llama binaries present, no base loading, runtime tool call, quantization quality, task, speed, peak memory or business workflow benchmark. No inference capability inferred from structural checks. Replay: python3 source/20261212-inkling-pi/audit-adapter.py /absolute/private/adapter-files-directory . Requires downloaded two small files, no dependencies or base model. Original downloads retained in bot job private research, not git.
+
+Model source images saved to bot media as inkling-pi-official-banner.png and inkling-pi-official-efficiency.png. Official banner text-heavy, not adopted as cover. Generated matching local FLUX banner121223 passed1200x630/92479B/noOCR/nofaces/framing, viewed. Three LittleM illustrations generated separately per publisher skill. KB curated source written/mined and SQLite source readback before article.
