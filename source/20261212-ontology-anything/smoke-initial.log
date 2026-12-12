@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/jason/Dev/mycelium/blog/source/20261212-ontology-anything/smoke.py", line 40, in <module>
+    st,b=req('/v1/ontology/extract',body,'multipart/form-data; boundary='+boundary);(r/f'http-extract-{i}.json').write_bytes(b);assert st==200,(st,b[:1000]);o=json.loads(b);assert o['meta']['ai_calls']==0;reports.append({'path':'/v1/ontology/extract','attempt':i,'status':st,'meta':o['meta']})
+                                                                                                                                       ^^^^^^^
+AssertionError: (400, b'{"error":{"code":"BAD_REQUEST","message":"bad request: invalid options JSON: unknown field `schema`, expected one of `schema_mode`, `output_format`, `extraction_strategy`, `provider`, `ontology_schema`, `source_title`, `source_author`, `pin_models`, `base_iri` at line 1 column 9"}}')

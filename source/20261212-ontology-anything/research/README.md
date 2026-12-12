@@ -1,0 +1,860 @@
+<div align="center">
+
+# Ontology Anything
+
+<img src="docs/assets/banner.gif" alt="8-bit animation: under an aurora sky, text, image, audio and video files stream into the engine, which grows a knowledge graph in rainbow fireworks" width="100%">
+
+### Turn any data into a verified ontology
+
+Text, documents, images, audio, and video become schema-grounded entities and relations,<br>
+with provenance for every fact, from one stateless Rust microservice.
+
+[![Rust](https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/) [![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api) [![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Docs%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#supported-inputs) [![License](https://img.shields.io/badge/License-Apache%202.0-d22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+
+[Quick&nbsp;Start](#quick-start) &nbsp;·&nbsp;
+[Agents](#use-it-from-your-agent) &nbsp;·&nbsp;
+[Inputs](#supported-inputs) &nbsp;·&nbsp;
+[How&nbsp;It&nbsp;Works](#how-it-works) &nbsp;·&nbsp;
+[Swap](#swap-anything) &nbsp;·&nbsp;
+[Formats](#output-formats) &nbsp;·&nbsp;
+[Benchmarks](#benchmarks) &nbsp;·&nbsp;
+[API](#api) &nbsp;·&nbsp;
+[Extend](#extend-it)
+
+</div>
+
+<br>
+
+```bash
+ontology-anything extract architecture_meeting.txt --schema org_project.json
+```
+
+```text
+(Alex Chen:Person) ──DESIGNS──▶ (Ontology Engine:Project) ──OWNED_BY──▶ (Core Platform Team:Organization)
+        └─ provenance: text, chunk 0, chars 0-165 · 0 violations
+```
+
+An ontology gives a domain one shared model: what kinds of things exist, how they relate, and which rules they follow. Data from different sources that fits that model joins into one **knowledge graph** that people and programs can query, check, and reason over, and the same graph serves as long-term **agent memory** and as grounded context for **RAG**. The facts for it are spread across documents, diagrams, recordings, and videos, though, and turning them into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing in one command, or behind one endpoint when you run it as a service.
+
+## Highlights
+
+|   |   |
+|---|---|
+| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
+| **Schema-first** | Any domain, not just people and places. Types, descriptions, typed properties, enums, cardinality and constraints all come from your schema. `strict` enforces it, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you. |
+| **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
+| **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
+| **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). On 200 held-out documents no version was tuned on, mean F1 is `0.644` (relation precision `0.553`, 0 unsupported facts). With a schema of your own, relation F1 is `0.25`–`0.30` and `0.5`–`1.6%` of facts are unsupported ([details](#held-out-check)). |
+| **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
+| **Swap the algorithm** | One flag changes how facts are found: `--strategy grounded_v16`, or `--strategy ./my_algo.py` for [your own algorithm](#bring-your-own-algorithm) in Python, JS, Ruby, shell or a binary. 17 built-in pipelines (`grounded_v17` default, back to `map_reduce_v1`) stay registered side by side. Input handling, caching, evidence checks and output stay the same. [How swapping works](#swap-anything) |
+| **Swap the output format** | One flag changes what you get: `-f property_graph` for Neo4j and RAG, `-f json_ld` for RDF stores, `-f auto_ontology_mcp` for an MCP knowledge store. Every algorithm, yours included, fills every format, provenance and all. |
+| **No model lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev), or pin any model per request with `--model`. |
+
+## Quick Start
+
+```bash
+cargo install --git https://github.com/gogoymh/ontology-anything   # or download a binary from Releases
+ontology-anything doctor                                           # shows anything your machine is missing
+```
+
+You can try it without an API key. From a clone, run it offline and Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, and HTML or Markdown tables with zero model calls. Headings and paragraphs around a table are skipped with a warning:
+
+```bash
+ontology-anything extract examples/team.csv --schema examples/team.schema.yaml --offline
+```
+
+Prose, images, audio, and video go through a model on OpenRouter. Video also needs **`ffmpeg`** on your `PATH`.
+
+```bash
+export OPENROUTER_API_KEY="sk-or-v1-..."
+
+ontology-anything extract meeting.txt                                    # induces a schema for you
+ontology-anything extract notes.md --schema schema.json -m strict        # only the types you defined
+ontology-anything extract orders.txt --schema shop.yaml --model google/gemini-2.5-flash  # any OpenRouter model
+ontology-anything extract demo.mp4 -f auto_ontology_mcp -o demo.json     # ready for auto-ontology-mcp
+cat report.md | ontology-anything extract - --content-type text/markdown # stdin works too
+ontology-anything extract https://example.com/q4.pdf                      # downloads it, then detects the format
+ontology-anything extract contracts/ -o contracts.jsonl                   # a whole folder, one JSON line per file
+```
+
+JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` to see every flag.
+
+For a folder, the CLI walks every subfolder in path order and writes one line per supported file: `{"file": "sub/a.pdf", "ontology": {...}}`, or `{"file": ..., "error": "..."}` when that file fails. It skips hidden files and unknown extensions, logging each one, and the command fails only when it could not extract any file. For a URL, it downloads at most 512 MB and picks the format from the server's `Content-Type`, the URL's extension and the file's magic bytes.
+
+### Run it as a service
+
+```bash
+ontology-anything serve      # HTTP on :8080, gRPC on :50051 (configure with ONTOLOGY_CONFIG)
+```
+
+Or with Docker, which bundles `ffmpeg`:
+
+```bash
+docker build -t ontology-anything .
+docker run -p 8080:8080 -p 50051:50051 -e OPENROUTER_API_KEY ontology-anything
+```
+
+**Extract synchronously** (documents, images, short clips; up to 20 MB / 60 s):
+
+```bash
+curl -X POST http://localhost:8080/v1/ontology/extract \
+  -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
+  -F 'options={
+    "schema_mode": "hybrid",
+    "output_format": "property_graph",
+    "extraction_strategy": "grounded_v17",
+    "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash-lite" }
+  }'
+```
+
+<details>
+<summary><strong>Large files: async jobs</strong> (long video and audio, up to 512 MB)</summary>
+
+```bash
+# Submit; the upload streams to a disk spool
+JOB_ID=$(curl -s -X POST http://localhost:8080/v1/ontology/jobs \
+  -F "file=@datasets/sample/files/demo_walkthrough.mp4;type=video/mp4" \
+  -F 'options={"schema_mode":"hybrid","output_format":"auto_ontology_mcp"}' | jq -r '.job_id')
+
+curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}" | jq          # status and stage progress
+curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final ontology
+```
+
+</details>
+
+## Use it from your agent
+
+`skills/ontology-anything/SKILL.md` follows the open [Agent Skills](https://agentskills.io) format, so coding agents load the same instructions for flags, schemas, `held` facts, and provenance:
+
+```bash
+ontology-anything skill install                    # writes ~/.agents/skills plus any detected agent
+ontology-anything skill install --agent claude     # or codex, antigravity, grok, muse, cursor, gemini, opencode, copilot, windsurf, agents, all
+ontology-anything skill install --project          # writes .agents/skills in the current repo
+ontology-anything skill install --dir /custom/path # any other skills folder
+```
+
+| Agent | Flag | Personal path | Project path (`--project`) |
+|---|---|---|---|
+| Claude Code | `--agent claude` | `~/.claude/skills/ontology-anything/` | `.claude/skills/ontology-anything/` |
+| OpenAI Codex | `--agent codex` | `~/.codex/skills/ontology-anything/` | `.codex/skills/ontology-anything/` |
+| Google Antigravity | `--agent antigravity` | `~/.gemini/config/skills/ontology-anything/` | `.agents/skills/ontology-anything/` |
+| xAI Grok | `--agent grok` | `~/.grok/skills/ontology-anything/` | `.grok/skills/ontology-anything/` |
+| Meta Muse | `--agent muse` | `~/.muse/skills/ontology-anything/` | `.muse/skills/ontology-anything/` |
+| Cursor | `--agent cursor` | `~/.cursor/skills/ontology-anything/` | `.cursor/skills/ontology-anything/` |
+| Gemini CLI | `--agent gemini` | `~/.gemini/skills/ontology-anything/` | `.gemini/skills/ontology-anything/` |
+| OpenCode | `--agent opencode` | `~/.config/opencode/skills/ontology-anything/` | `.opencode/skills/ontology-anything/` |
+| GitHub Copilot | `--agent copilot` | `~/.copilot/skills/ontology-anything/` | `.github/skills/ontology-anything/` |
+| Windsurf | `--agent windsurf` | `~/.codeium/windsurf/skills/ontology-anything/` | `.windsurf/skills/ontology-anything/` |
+| Agent Skills standard *(any agent that reads `.agents/skills`)* | `--agent agents` | `~/.agents/skills/ontology-anything/` | `.agents/skills/ontology-anything/` |
+
+`ontology-anything doctor` checks all of these paths and reports where the skill is installed. For agents that read a single instruction file instead of `SKILL.md`, run `ontology-anything skill show` and paste the output into `AGENTS.md` or your system prompt.
+
+<details>
+<summary><strong>Claude Code plugin</strong> (optional)</summary>
+
+```text
+/plugin marketplace add gogoymh/ontology-anything
+/plugin install ontology-anything@ontology-anything
+```
+
+</details>
+
+## Supported inputs
+
+| Kind | Formats | Each fact points to |
+|---|---|---|
+| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, XML, HTML, XHTML, TOML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. Tables and records parse deterministically with zero model calls. | Character offsets |
+| Documents | PDF | Page, in reading order across columns; table rows as `cell \| cell`. A scanned page goes through the image path. |
+| | DOCX | Paragraph and the heading above it |
+| | PPTX | Slide, or its speaker notes |
+| | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
+| | HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |
+| | EPUB | Chapter |
+| | EML | Header block, body, or attachment list |
+| Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
+| Audio | WAV, MP3, M4A, OGG, Opus, FLAC | Timestamps |
+| Video | MP4, MOV, WebM, MKV, OGV | Keyframe and timestamps |
+
+Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
+
+### Use the converter on its own
+
+`oa-convert` turns a document into located segments without running any model. It is a separate crate in this workspace, so other projects can depend on it alone.
+
+```bash
+cargo install --git https://github.com/gogoymh/ontology-anything oa-convert
+oa-convert report.pdf --text     # [page 1] ... lines; --json (default) or --jsonl for tools
+```
+
+```rust
+let doc = oa_convert::convert(&std::fs::read("deck.pptx")?, None)?;
+for seg in &doc.segments {
+    println!("{} => {:?}", seg.locator.describe(), seg.as_text()); // "slide 2, notes" => Some("...")
+}
+```
+
+## How It Works
+
+Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v17` strategy keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` — **`google/gemini-3-flash-preview` (LLM/VLM)** and **TypeSafe `Jev` (`typesafe/jev-1.14`, System One Decision Model via OpenRouter Decisions API `Choice`, `Noul`, and ordinal `Score`)** — sending each part of the input down the cheapest path that can prove it. Rust handles tables (including qualified `<qualifier> <alias>` headers such as `office city` and `hq city`) and declarative sentences on its own (preserving exact Korean stems, conjunction clauses, and clause-boundary splits without greedy cross-comma capture), while images, audio, and video run through VLM extraction (`google/gemini-3-flash-preview`) with a two-hearing media consensus and a lightweight transcript-only third hearing for disputed speech names. For residual prose, a **Jev Discourse Mode Router** (`ModelProvider::decide_structured()`, with a single-line paragraph heuristic up to 1,600 chars) routes *before* extraction into four specialized regimes: `Coherent` narratives run two-pass extraction, `closure_v5`, Stage-4 adjudication, **3-View Coherent Consensus** (Direct + Coherent Few-Shot CoT + 3 Focused Entity-Anchored Geo/Org/Bio passes), and a deterministic 3-sentence geographic/nationality closure & same-window pair verifier scored by Jev `Noul` + `Score`; non-Hangul `Independent` collections run **Dual-View Diverse Extraction (Direct + Few-Shot CoT) + Entity-First 2-Stage Contrastive Relation Extraction with Sentence-Local Jev Fusion** (`Choice` + `Noul` + `Score`); Hangul `Independent` collections run zero-call Korean title/case-particle/parenthetical normalization, Native Korean Few-Shot CoT, and Sentence-Local Jev `Choice` entity fusion with Country→Organization reclassification; and `Snippet` paragraphs run **Translate-and-Align (English Gloss)** + zero-call multilingual hygiene (bilingual parentheticals, corporate suffixes, leading articles, celestial bodies, life-date places) + English-glossed Jev `Score` & `Noul` fusion. All modes finish with zero-call graph hygiene & mention review and a strict zero-UFR grounding gate — driving unsupported facts to **0.000%** while lifting public benchmark mean F1 to **`0.7131`** (**+1.10pp** over v16's `0.7020`, with CrossRE relation F1 jumping **+3.7pp** to `0.586`, KLUE-NER entity F1 **+2.7pp** to `0.880`, RED-FM entity F1 **+1.0pp** to `0.736`, and Re-DocRED relation F1 **+0.3pp** to `0.620`).
+
+### Your schema, your model
+
+The tuned regimes below were calibrated on one benchmark schema (`Person`, `Organization`, `Location` and nine relations), so they only run when your schema is exactly that, or when a run pins them. Every other schema (products, orders, contracts, clinical events, anything) takes the **schema-driven path**:
+
+- The prompt is built from your schema alone: types and their descriptions and synonyms, every property with its type, `required` flag and `enum_values`, relation endpoints, cardinality and constraints.
+- Values are coerced to the declared type (`"$1,299"` → `1299.0`, `"yes"` → `true`, `"March 3, 2024"` → `2024-03-03`) and enums snap to your spelling (`"In Stock"` → `in_stock`).
+- Every fact needs its quote in the source, and a relation's quote (or its sentence) must name both ends. Reversed edges are flipped, one repair call fills missing required properties, and anything that still breaks the schema goes to `held` as `schema_violation`.
+- Two current values for a one-to-one or many-to-one slot, or two values for one property, are not settled by a guess: both go to `held` as `conflict` with their quotes (for a property, the later value is kept and the other is shown). `valid_from` / `valid_until` keep past relations beside current ones.
+- Chunks and document parts merge on your `keys` and `unique` properties, so the same order or SKU is one node. Later chunks are told the names found so far, a surname alone merges into the one full name it belongs to, an entity named only by a pronoun is held as `unresolved_reference`, and ids are hashes of type and key, the same in every document.
+- A table whose headers are one type's properties is read with zero model calls: units in headers (`Price (USD)`), totals rows skipped, other-type columns become entities and relations, and pivot tables are unpivoted. A reply cut off at the output limit splits its chunk in half and retries; a part that still fails is held as `chunk_failed` with its character range, and the CLI exits with status `3`.
+- Schemas come as YAML, JSON or an OWL / RDFS ontology in Turtle (`--schema ontology.ttl`). A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary.
+
+```yaml
+entity_types:
+  - name: Product
+    properties:
+      sku: { type: string }
+      price: { type: number }
+      stock_status: { type: string, enum_values: [in_stock, back_order] }
+relation_types:
+  - name: PLACED_BY
+    source: Order
+    target: Customer
+    cardinality: many_to_one        # one_to_one | one_to_many | many_to_one | many_to_many
+    properties:
+      placed_on: { type: date }
+constraints:                        # unique | required | enum | range | pattern | cardinality | irreflexive | relation_count
+  - { kind: unique, target: Product.sku }
+  - { kind: range, target: Product.price, params: { min: 0 } }
+  - { kind: relation_count, target: Order, params: { relation: CONTAINS, min: 1 } }
+```
+
+Calls go to the model you ask for (`--model`, or `"provider": {"model": ...}` in HTTP and gRPC options), else to `text_model` / `vision_model` / `audio_model` from your config. The Decisions API is optional: set `decision_model` (default `typesafe/jev-1.14`) to get a calibrated relation check, or `decisions_enabled = false` (env `OPENROUTER_DECISION_MODEL=off`). When the gateway has no Decisions API, the first 404 turns it off for the process and extraction continues LLM-only. Benchmark runs pass `pin_models` (`--pin-models` on the CLI, set by `ontology_bench`) to keep the fixed backbone below.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
+  <img src="docs/assets/how-it-works-light.png" alt="grounded_v17 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers with qualified header resolution, a symbolic fast path with exact Korean stems and clause-boundary parsing, fixed google/gemini-3-flash-preview VLM media consensus with a transcript-only third hearing and two-pass prose extraction with closure_v5 and Stage-4 adjudication, TypeSafe Jev System One Decisions API stages (Discourse Mode Router, 4-regime multi-view self-consistency with Translate-and-Align on Snippet, Entity-First Contrastive + Dual-View Few-Shot CoT + Sentence-Local Jev fusion on Independent EN, Native Korean Few-Shot CoT + Country-to-Org Jev Choice on Independent KO, 3-View Coherent Consensus + geo/nationality pair verifier on Coherent, batched Entity Classifier, batched Relation Verifier, and ordinal Score rubrics), held facts with reasons, Union-Find resolution, zero-call graph hygiene, and a strict zero-UFR grounding gate, into the output format" width="100%">
+</picture>
+
+<details>
+<summary><strong>Stage details</strong></summary>
+
+0. **Preprocess.** Documents become located segments, text is split into sentences, images are downscaled, audio is windowed, and `ffmpeg` pulls keyframes and the audio track from video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
+1. **Structured parsers.** Rust streams CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML tables and Markdown tables row by row, without loading the whole table. Columns keep the order the author wrote them in, so a `project, lead, organization, tool` row links through `project`, and qualified `<qualifier> <alias>` headers (`office city`, `hq city`) map deterministically to schema entity columns. A model is asked at most once to map headers Rust can't place. Everything else costs zero AI calls.
+2. **Symbolic fast path.** In `strict` mode, the schema compiles into English and Korean rules that pull declarative facts ("Alex Chen leads Core Platform") straight from each sentence, preserving exact Korean stems, conjunctions, and clause boundaries without greedy cross-comma capture. The same pass drops prompt injections, protocol spoofs and metric filler. If a rule matches but a name fails the entity-boundary check, the whole sentence is marked residual instead of half-extracted.
+3. **Media consensus (VLM path).** Images, video keyframes, and audio all use fixed `google/gemini-3-flash-preview`. For audio, a second hearing must confirm each name. For video, a name heard only in the soundtrack must be confirmed by the audio model or spelled the same on screen. A product, project or company name the second hearing spells a few edits apart still counts (`ClaimDesk` / `claim task`). Any disputed name that the two hearings spell differently (`Sarah Cant` / `Sarah Kent`) goes to a lightweight **transcript-only** third hearing: the spelling it shares with a full-size hearing wins, and with no such majority the name stays held. Symbolic rules then run over verified OCR and transcript lines to recover relations without another call.
+4. **Two-pass prose extraction, `closure_v5` & Stage-4 adjudication.** Residual prose runs `google/gemini-3-flash-preview` across Pass 1 (`compact_v4`) and Pass 2 (entity-conditioned relation gleaning + adversarial self-critic), with SimHash near-duplicate skipping and BLAKE3 chunk caching. Every cited entity must appear in its evidence unit, `closure_v5` adds transitive containment, place-event, demonym–country, and org-hierarchy links, and Stage-4 adversarial evidence adjudication prunes unanchored non-entities and unsupported cross-sentence guesses.
+5. **Graph hygiene, nested names & mention review.** With zero AI calls, Rust cleans the graph: anonymized initials keep only the initial (`A 씨` → `A`, `K기자` → `K`), same-type article and initialism variants merge (`the United States`, `U.S.` → `United States`), self-loops and pronoun-only entities of any type move to `held`, Korean titles/possessives/stacked prefixes become verbatim aliases (`김` → `김 선수`, `박씨의 딸` → `박`, `전 전 청장` → `전`), leading Person titles yield bare-name aliases (`Engineer Ingrid Holm` → `Ingrid Holm`), and entities that only ever appear inside a longer extracted name (`Canada` inside `Liberal Party of Canada`, `인천` inside `인천국제공항`) move to `held` with their relations.
+6. **Jev Discourse Mode Router (Stage-5A).** Short single-line paragraphs (`≤ 2` sentences, or `≤ 6` sentences and `≤ 800` chars) route directly to `Snippet` with zero AI calls. Longer prose invokes TypeSafe Jev (`typesafe/jev-1.14`, `ModelProvider::decide_structured()` via OpenRouter `/api/alpha/decisions`) with a `choice` question separating `Coherent` narratives from `Independent` collections of standalone sentences.
+7. **Mode-adaptive recall refinement & Dual-View Few-Shot CoT fusion (Stage-5B).** Using fixed `google/gemini-3-flash-preview`, `Coherent` narratives run document-level missed verbatim entity (`+E`) and missed relation (`+R`) recovery plus CoT relation recovery verified by Jev dual-consensus; `Independent` collections run per-sentence missed verbatim entity (`+E`) recovery without cross-sentence links, and on non-Hangul collections add a diverse Few-Shot CoT View B whose consensus ($A \cap B$) is kept directly while disagreements ($A \triangle B$) are adjudicated sentence-locally by `typesafe/jev-1.14`; `Snippet` paragraphs skip broad recall passes to preserve precision.
+8. **Jev Calibrated Entity Classifier (Stage-5C).** Existing and newly proposed entities are scored in parallel batches of up to 20 `choice` questions over `[schema entity types..., None]` via `typesafe/jev-1.14`. New `+E` additions are admitted only when verbatim-grounded, non-nested inside an existing longer entity, and confirmed with high Jev probability; high-confidence non-entities move to `held` (`low_agreement`) and high-confidence type confusions are retyped.
+9. **Locality filter, Jev Calibrated Relation Verifier & zero-UFR gate (Stage-5D/5E).** On `Independent` collections, cross-sentence relations are dropped with zero AI calls. All remaining existing and newly proposed relations are scored in parallel batches of up to 20 `noul` questions via `typesafe/jev-1.14` using mode- and type-calibrated probability thresholds. Finally, `review_v11::apply` re-verifies grounding within the three-sentence window — achieving **0.000% UFR** across all public benchmarks.
+10. **Held facts, resolve & serialize.** Anything failing evidence, agreement, confidence or schema checks moves to `held` with a structured reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`, `schema_violation`), so nothing is dropped silently. Union-Find merges same-type names and aliases, and Rust-only graphs stream `property_graph` JSON straight from the arena.
+
+Earlier strategies stay registered as baselines: `grounded_v16` (Dual-View Few-Shot CoT + Sentence-Local Jev on `Independent` EN only, without v17's Entity-First Contrastive view, Native Korean Country→Org Jev Choice, Snippet Translate-and-Align, or Coherent 3-View + pair verifier), `grounded_v15` (single-view direct extraction on `Independent` collections without Dual-View Few-Shot CoT + Sentence-Local Jev fusion), `grounded_v14` (first fixed `gemini-3-flash-preview` + TypeSafe `Jev` pipeline before v15's mode-adaptive critics and v16's dual-view fusion), `grounded_v13` (single-family `gemini-3-flash-preview` prose + Stage-5 cross-family adjudicator and disputed-relation logprob verifier), `grounded_v12` (no Stage-5 cross-family adjudicator or calibrated logprob Decision Model), `grounded_v11` (no Stage-4 adversarial evidence adjudication, qualified table-header resolution, or Korean clause-boundary guard), `grounded_v10` (full-schema tie-break prompt, no Korean conjunction stem preservation or zero-UFR grounding gate), `grounded_v9` (no exact Korean symbolic stems, discourse-component gleaning or general mention review), `grounded_v8` (no nested-name check), `grounded_v7` (two-sentence window for every gleaned relation, no tie-break hearing and no possessive or former/current aliases), `grounded_v6` (no relation gleaning, Korean boundary aliases or near-match second hearing), `grounded_v5` (no graph hygiene, alphabetical JSONL columns), `grounded_v4` (single-pass `compact_v4` prose with v4 closure), `grounded_v3` (zero-LLM structured/symbolic fast path + lite prose model), `grounded_v2` (evidence verifier without the symbolic pass or media consensus), and `map_reduce_v1` (two verbose JSON calls per chunk with self-repair). Pick one with `"extraction_strategy"`.
+
+Edit the figure in [docs/how-it-works.html](docs/how-it-works.html) and re-render it with `scripts/render_how_it_works.sh`. New versions ship through `scripts/next_version.sh` (see [Development](#development)).
+
+</details>
+
+## Swap Anything
+
+The algorithm and the output format are two separate dials. Everything between them stays put: file detection, preprocessing, the result cache, evidence checks, schema validation and `held` facts. Trying a new extraction idea or feeding a new store is one flag, not a migration.
+
+```text
+ any input                       any algorithm                                    any output
+ text · PDF · HWP · tables  ──▶  grounded_v17 (default)       ──▶  OntologyIR  ──▶  property_graph     → Neo4j, RAG, APIs
+ image · audio · video           grounded_v16 … map_reduce_v1                       json_ld            → RDF triple stores
+                                 ./my_algo.py · .js · binary                        auto_ontology_mcp  → MCP knowledge store
+```
+
+```bash
+# Same file, another algorithm
+ontology-anything extract notes.txt --strategy grounded_v16
+ontology-anything extract notes.txt --strategy ./my_algo.py
+
+# Same file, another output
+ontology-anything extract notes.txt -f json_ld
+ontology-anything extract notes.txt --strategy ./my_algo.py -f auto_ontology_mcp
+```
+
+| | Algorithm | Output format |
+|---|---|---|
+| **Per request** | `--strategy` on the CLI, `extraction_strategy` over HTTP and gRPC | `-f` on the CLI, `output_format` over HTTP and gRPC |
+| **What you can pick** | 17 built-in strategies, plus any program registered in the config | `property_graph`, `json_ld`, `auto_ontology_mcp` |
+| **Make it the default** | `[pipeline] default_strategy` or `ONTOLOGY_DEFAULT_STRATEGY` | `property_graph` unless the request names another |
+| **Add your own** | A script in any language that reads JSON on stdin and prints entities and relations. No rebuild. [Guide](#bring-your-own-algorithm) | One serializer in `src/serializer/` that reads `OntologyIR`, plus an `OutputFormat` variant and its `-f` value. HTTP and gRPC take it by name, and no strategy changes. |
+
+Every algorithm writes the same `OntologyIR`, and every format reads only that, so any pairing works. [`tests/swap_matrix.rs`](tests/swap_matrix.rs) runs built-in and bring-your-own strategies into all three formats, offline, on every CI run.
+
+## Output Formats
+
+One internal `OntologyIR`, three lossless projections. Pick with `output_format`.
+
+| Format | Built for | Top-level keys |
+|---|---|---|
+| `property_graph` | Graph DBs (Neo4j), RAG, general APIs | `meta` `schema` `entities` `relations` `proposed_extensions` |
+| `json_ld` | Semantic Web, RDF triple stores (`--base-iri` sets the namespace) | `@context` `meta` `schema` `@graph` |
+| `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) knowledge stores | `meta` `source` `entities` `records` `concepts` `passages` `glossary` |
+
+Sample input for the outputs below:
+
+```text
+Alex Chen (CTO) architected the Rust-based Ontology Engine v1, and the Core Platform Team
+took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
+```
+
+<details>
+<summary><strong><code>property_graph</code></strong> example</summary>
+
+```json
+{
+  "meta": {
+    "input_modality": "text",
+    "schema_mode": "hybrid",
+    "extraction_strategy": "grounded_v17",
+    "cache_hit": false,
+    "provider": "openrouter",
+    "model_used": "google/gemini-2.5-flash-lite",
+    "elapsed_ms": 380,
+    "ai_calls": 1,
+    "route": "small"
+  },
+  "entities": [
+    {
+      "id": "ent_1",
+      "type": "Person",
+      "properties": { "name": "Alex Chen", "role": "CTO" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    },
+    {
+      "id": "ent_2",
+      "type": "Project",
+      "properties": { "name": "Ontology Engine", "language": "Rust", "status": "active" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    },
+    {
+      "id": "ent_3",
+      "type": "Organization",
+      "properties": { "name": "Core Platform Team", "kind": "engineering" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_1",
+      "type": "DESIGNS",
+      "source_id": "ent_1",
+      "target_id": "ent_2",
+      "properties": {},
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    },
+    {
+      "id": "rel_2",
+      "type": "OWNED_BY",
+      "source_id": "ent_2",
+      "target_id": "ent_3",
+      "properties": {},
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    }
+  ],
+  "proposed_extensions": {
+    "entity_types": [
+      {
+        "name": "ExternalService",
+        "description": "External AI model router",
+        "suggested_entities": [{ "name": "OpenRouter" }]
+      }
+    ],
+    "relation_types": [
+      { "name": "USES_SERVICE", "source": "Project", "target": "ExternalService" }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong><code>json_ld</code></strong> example</summary>
+
+Every key maps to an IRI through `@context`, so an RDF parser keeps every value and quote. Entity IRIs are `<base>entity/<type>_<hash of type and key>`: the same company gets the same IRI in every document. Each relation is also an `rdf:Statement` that carries its quote and confidence, and the schema is declared as `rdfs:Class` / `owl:ObjectProperty` / `owl:DatatypeProperty` with domain and range.
+
+```json
+{
+  "@context": {
+    "@vocab": "https://kg.example.com/vocab#",
+    "Person": "https://kg.example.com/vocab#Person",
+    "Project": "https://kg.example.com/vocab#Project",
+    "leads": { "@id": "https://kg.example.com/vocab#leads", "@type": "@id" },
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "meta": { "extraction_strategy": "grounded_v17", "schema_mode": "hybrid", "ai_calls": 0, "route": "deterministic" },
+  "@graph": [
+    {
+      "@id": "https://kg.example.com/entity/person_30b089fe0016",
+      "@type": "Person",
+      "name": "Alex Chen",
+      "role": "CTO",
+      "leads": [{ "@id": "https://kg.example.com/entity/project_77f7d7a58fac" }],
+      "provenance": [{ "modality": "text", "char_start": 42, "char_end": 51, "evidence": "Alex Chen", "verified": true }]
+    },
+    {
+      "@id": "https://kg.example.com/relation/rel_1",
+      "@type": "rdf:Statement",
+      "rdf:subject": { "@id": "https://kg.example.com/entity/person_30b089fe0016" },
+      "rdf:predicate": { "@id": "https://kg.example.com/vocab#leads" },
+      "rdf:object": { "@id": "https://kg.example.com/entity/project_77f7d7a58fac" },
+      "evidence": "Alex Chen | Ontology Engine",
+      "confidence": 1.0
+    },
+    {
+      "@id": "https://kg.example.com/vocab#leads",
+      "@type": ["rdf:Property", "owl:ObjectProperty"],
+      "rdfs:domain": { "@id": "https://kg.example.com/vocab#Person" },
+      "rdfs:range": { "@id": "https://kg.example.com/vocab#Project" }
+    }
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary><strong><code>auto_ontology_mcp</code></strong> example</summary>
+
+```json
+{
+  "meta": {
+    "input_modality": "text",
+    "schema_mode": "hybrid",
+    "extraction_strategy": "grounded_v17",
+    "cache_hit": false,
+    "provider": "openrouter",
+    "model_used": "google/gemini-2.5-flash-lite",
+    "elapsed_ms": 380,
+    "ai_calls": 1,
+    "route": "small"
+  },
+  "source": {
+    "title": "Architecture Review Note",
+    "kind": "text",
+    "author": "Alex Chen"
+  },
+  "entities": [
+    {
+      "name": "Person",
+      "table": "persons",
+      "description": "Team member or stakeholder mentioned in the source",
+      "keys": ["name"],
+      "columns": [
+        { "name": "name", "type": "text", "display_name": "Name", "required": true },
+        { "name": "role", "type": "text", "display_name": "Role", "required": false }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "entity": "Person",
+      "on_conflict": "update",
+      "create_missing_refs": true,
+      "rows": [
+        {
+          "name": "Alex Chen",
+          "role": "CTO",
+          "_locator": "chars 0-165",
+          "_evidence": "Alex Chen (CTO) architected the Rust-based Ontology Engine v1."
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Alex Chen",
+      "description": "Alex Chen (Person)",
+      "locator": "chars 0-165",
+      "evidence": "Alex Chen (CTO) architected the Rust-based Ontology Engine v1.",
+      "relations": [
+        {
+          "relation": "designs",
+          "target": "Ontology Engine",
+          "description": "designs -> Ontology Engine"
+        }
+      ]
+    }
+  ],
+  "passages": [],
+  "glossary": []
+}
+```
+
+</details>
+
+## Works with auto-ontology-mcp
+
+[**auto-ontology-mcp**](https://github.com/gogoymh/auto-ontology-mcp) gives Claude, ChatGPT, Codex, and any MCP client a knowledge store they can count, search, and cite with SQL. Ontology Anything fills it. Ask for `"output_format": "auto_ontology_mcp"` and every key in the response is already the argument of an auto-ontology-mcp tool: no glue code, no prompt to rewrite it.
+
+```text
+meeting.txt · diagram.png · standup.wav · demo.mp4
+        │
+        ▼  Ontology Anything  ──"output_format": "auto_ontology_mcp"──▶  auto-ontology-mcp
+                                                                    └─ SQL · full-text search · Obsidian vault
+```
+
+| Response key | auto-ontology-mcp tool | What lands in the store |
+|---|---|---|
+| `entities` | `define_entity` | Typed tables with natural keys |
+| `records` | `add_records` | Rows that upsert by key, each with `_locator` and `_evidence` |
+| `concepts` | `save_concept` | Linked concepts with typed relations |
+| `passages` | `save_passages` | Full-text indexed excerpts |
+| `glossary` | `save_glossary` | Abbreviations and jargon |
+| `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
+
+```bash
+curl -X POST localhost:8080/v1/ontology/extract \
+  -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
+  -F 'options={"output_format":"auto_ontology_mcp","source_title":"Architecture Review"}' > review.json
+```
+
+Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"Remember this."* Every row keeps the locator and quote it came from, so later answers cite the original. [Full example](#output-formats)
+
+## Benchmarks
+
+> [!NOTE]
+> We're still improving the extraction algorithms, and we update the scores below whenever a release moves them, so expect them to keep going up. Full results and methodology are in [docs/benchmark-results.md](docs/benchmark-results.md).
+
+### Public Benchmarks (Re-DocRED · KLUE-NER · CrossRE · RED-FM)
+
+To test generalization on real-world prose nobody here authored, we score every strategy on **200 human-annotated documents from four established public benchmarks across seven languages**: the first 60 English Wikipedia documents of the [Re-DocRED](https://github.com/tonytan48/Re-DocRED) test set (666 entities, 641 relations), 200 Korean sentences from [KLUE-NER](https://github.com/KLUE-benchmark/KLUE) dev, five per document (331 entities), 250 English Wikipedia sentences from [CrossRE](https://github.com/mainlp/CrossRE) test across politics, natural science, music, literature and AI, five per document (790 entities, 145 relations), and 50 multilingual Wikipedia paragraphs from [RED-FM](https://huggingface.co/datasets/Babelscape/REDFM) test across German, Spanish, French, Italian and Chinese (155 entities, 36 relations). Documents are taken in file order, never cherry-picked. Real OpenRouter responses are recorded once into `datasets/open/cassettes` and replayed offline.
+
+| Strategy | Re-DocRED Ent F1 | Re-DocRED Rel F1 | KLUE-NER Ent F1 | CrossRE Ent F1 | CrossRE Rel F1 | RED-FM Ent F1 | RED-FM Rel F1 | Relaxed Ent F1 (Re-DocRED / KLUE / CrossRE / RED-FM) | Unsupported facts | AI cost / doc |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `map_reduce_v1` (v1) | 0.711 | 0.256 | 0.696 | 0.748 | 0.303 | 0.676 | 0.198 | 0.756 / 0.814 / 0.769 / 0.702 | 10.09% | $0.005990 |
+| `grounded_v2` (v2) | 0.695 | 0.241 | 0.553 | 0.685 | 0.214 | 0.550 | 0.143 | 0.752 / 0.691 / 0.735 / 0.572 | **0.00%** | **$0.000177** |
+| `grounded_v3` (v3) | 0.697 | 0.240 | 0.553 | 0.685 | 0.214 | 0.550 | 0.143 | 0.754 / 0.691 / 0.735 / 0.572 | **0.00%** | **$0.000177** |
+| `grounded_v4` (v4) | 0.865 | 0.507 | 0.771 | 0.780 | 0.329 | 0.670 | 0.250 | 0.877 / 0.847 / 0.810 / 0.705 | 1.15% *(0.00% KO)* | $0.001423 |
+| `grounded_v5` (v5) | 0.866 | 0.512 | 0.783 | 0.777 | 0.338 | 0.682 | 0.192 | 0.880 / 0.848 / 0.804 / 0.723 | 0.03% *(0.00% KO)* | $0.002387 |
+| `grounded_v6` (v6) | 0.867 | 0.515 | 0.793 | 0.776 | 0.337 | 0.682 | 0.193 | 0.882 / 0.848 / 0.803 / 0.723 | 0.03% *(0.00% KO)* | $0.002387 |
+| `grounded_v7` (v7) | 0.867 | 0.544 | 0.811 | 0.776 | 0.303 | 0.682 | 0.174 | 0.882 / 0.848 / 0.803 / 0.723 | 0.03% *(0.00% KO)* | $0.002836 |
+| `grounded_v8` (v8) | 0.867 | 0.549 | 0.817 | 0.776 | 0.312 | 0.682 | 0.178 | 0.882 / 0.848 / 0.803 / 0.723 | 0.03% *(0.00% KO)* | $0.002836 |
+| `grounded_v9` (v9) | 0.872 | 0.558 | 0.829 | 0.782 | 0.323 | 0.681 | 0.180 | 0.885 / 0.851 / 0.809 / 0.722 | 0.03% *(0.00% KO)* | $0.002836 |
+| `grounded_v10` (v10) | 0.874 | 0.559 | 0.829 | 0.782 | 0.326 | 0.681 | 0.182 | 0.885 / 0.851 / 0.809 / 0.722 | 0.03% *(0.00% KO)* | $0.002836 |
+| `grounded_v11` (v11) | 0.874 | 0.560 | 0.829 | 0.782 | 0.326 | 0.681 | 0.182 | 0.885 / 0.851 / 0.809 / 0.722 | **0.00%** *(0.00% KO)* | $0.002836 |
+| `grounded_v12` (v12) | 0.876 | 0.563 | 0.829 | 0.802 | 0.336 | 0.691 | 0.216 | 0.887 / 0.852 / 0.830 / 0.734 | **0.00%** *(0.00% KO)* | $0.003621 |
+| `grounded_v13` (v13) | 0.876 | 0.564 | 0.830 | 0.804 | 0.338 | 0.693 | 0.218 | 0.887 / 0.853 / 0.833 / 0.735 | **0.00%** *(0.00% KO)* | $0.004208 |
+| `grounded_v14` (v14) | 0.888 | 0.599 | 0.835 | 0.871 | 0.455 | 0.710 | 0.360 | **0.899** / 0.889 / 0.905 / 0.748 | **0.00%** *(0.00% KO)* | $0.002490 |
+| `grounded_v15` (v15) | **0.889** | 0.618 | 0.854 | 0.886 | 0.488 | 0.726 | **0.386** | 0.898 / 0.884 / 0.920 / 0.765 | **0.00%** *(0.00% KO)* | $0.003326 |
+| `grounded_v16` (v16) | **0.889** | 0.618 | 0.854 | 0.894 | 0.549 | 0.726 | **0.386** | 0.898 / 0.884 / 0.917 / 0.765 | **0.00%** *(0.00% KO)* | $0.004456 |
+| **`grounded_v17` (default)** | **0.889** | **0.620** | **0.880** | **0.895** | **0.586** | **0.736** | **0.386** | 0.898 / **0.910** / **0.923** / **0.775** | **0.00%** *(0.00% KO)* | $0.007389 |
+
+Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). CrossRE and RED-FM labels are mapped onto the same nine-relation schema, and every other label is dropped, so a correct unmapped relation still counts against precision. **`grounded_v17`** keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` (**`google/gemini-3-flash-preview`** + **TypeSafe `Jev` `typesafe/jev-1.14`** via OpenRouter's Decisions API `Choice`, `Noul`, and ordinal `Score`) and upgrades all four prose regimes: (1) **CrossRE (`Independent` EN)** adds Entity-First 2-Stage Contrastive relation extraction + Sentence-Local Jev `Choice`/`Noul`/`Score` fusion (**Rel F1 `0.549` → `0.586`, +3.7pp**; **Ent F1 `0.894` → `0.895`**); (2) **KLUE-NER (`Independent` KO)** adds Korean title/case-particle/parenthetical normalization + Native Korean Few-Shot CoT + Sentence-Local Jev `Choice` Country→Organization reclassification (**Ent F1 `0.854` → `0.880`, +2.7pp**); (3) **RED-FM (`Snippet`)** adds Translate-and-Align (English Gloss) + zero-call multilingual hygiene + English-glossed Jev `Score` fusion (**Ent F1 `0.726` → `0.736`, +1.0pp**; Rel F1 `0.386`); and (4) **Re-DocRED (`Coherent`)** adds 3-View Coherent Consensus + deterministic 3-sentence geographic/nationality closure & pair verification (**Rel F1 `0.618` → `0.620`, +0.3pp**; Ent F1 `0.889`). Against `grounded_v16`, **`grounded_v17` lifts mean F1 from `0.7020` to `0.7131` (+1.10pp) with zero regressions across all 7 metrics and 0 / 2,757 = 0.00% UFR**.
+
+```bash
+cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check
+```
+
+**What the columns mean.** An *unsupported fact* is an output relation that is not in the gold and whose two names do not appear within three sentences of each other in the source, so nothing in the text could back it. Relation precision is the share of output relations that are in the gold: `0.615` for `grounded_v17` on this test split.
+
+### Held-out check
+
+Every version above was developed while its test scores were visible, so those scores flatter it. `datasets/open-holdout` holds the next 200 documents from the same four source files (Re-DocRED test 60–119, KLUE-NER 70–109, CrossRE and RED-FM test 10–19 per domain or language), built by `scripts/build_open_holdout.py` with the same mapping. No version was tuned or chosen on them. Promotion now uses the 150-document dev split (`datasets/open/dev`), the test split is only reported, and the held-out split checks that the reported numbers generalize.
+
+| Strategy | Re-DocRED Ent / Rel F1 | KLUE-NER Ent F1 | CrossRE Ent / Rel F1 | RED-FM Ent / Rel F1 | Mean F1, held-out | Mean F1, test | Unsupported facts |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `grounded_v4` | 0.841 / 0.500 | 0.792 | 0.817 / 0.399 | 0.704 / 0.211 | 0.609 | 0.596 | 1.02% |
+| `grounded_v14` | 0.852 / 0.497 | 0.840 | 0.846 / 0.541 | 0.718 / 0.175 | 0.638 | 0.674 | 0.00% |
+| `grounded_v16` | 0.852 / 0.523 | 0.864 | 0.865 / 0.543 | 0.718 / 0.156 | 0.646 | 0.702 | 0.00% |
+| **`grounded_v17` (default)** | 0.852 / 0.523 | 0.884 | 0.869 / 0.565 | 0.708 / 0.110 | 0.644 | 0.713 | 0.00% (0 / 2,653) |
+
+`grounded_v17`'s relation precision is `0.553` held out against `0.615` on test. Its responses are committed in `datasets/open-holdout/cassettes`, and `cargo test --test field_regressions holdout` replays them and fails on any cassette miss or any count that differs from `datasets/open-holdout/results.json`. The other rows were recorded once with the same fixed models.
+
+**Known limits.**
+
+- The gains from v14 to v17 shrink from 3.9 points of mean F1 on test to 0.6 held out, and `grounded_v17` is not better than `grounded_v16` held out (`0.644` vs `0.646`). On the dev split it would not have passed today's gate either: CrossRE entity F1 `0.889` → `0.888`, every other metric up.
+- RED-FM relations stay weak: F1 `0.110` held out (`0.386` on test).
+- With a schema of your own (the schema-driven path below), relation F1 is `0.25`–`0.30` against `0.602` on the tuned benchmark schema, and `0.5`–`1.6%` of output facts are unsupported. Under the `inverted` schema it keeps 88.9% of the canonical relation F1, below the 90% gate. Relations whose two ends sit in different sentences are mostly held rather than guessed.
+
+### Seven Ways to Write the Schema (same documents, same gold)
+
+Nobody will hand the engine the benchmark's schema word for word. So we take the same 200 public benchmark documents and extract them under seven schemas that ask for the same three entity types and nine relations, each written differently. Every output is mapped back to the benchmark labels and scored against the same human gold, so the only thing that changes between rows is how the schema is written. All seven take the schema-driven path, the one every non-benchmark schema takes. The first row is the benchmark-tuned regime on the benchmark's own schema, for reference. Scores are pooled over all 200 documents (1,942 gold entities, 822 gold relations).
+
+| Schema | How it is written | Ent F1 | Rel F1 | Unsupported facts | Off-schema facts |
+|---|---|---:|---:|---:|---:|
+| *reference:* `grounded_v17` tuned | Benchmark schema on the benchmark-tuned regime (reference) | 0.876 | 0.602 | 0.00% | 0 |
+| `canonical` | The benchmark schema as is | 0.755 | 0.286 | 0.77% | 0 |
+| `renamed` | Every name changed: `Human`, `Institution`, `Place`; `MEMBER_OF`, `BIRTHPLACE`, ... | 0.765 | 0.295 | 0.78% | 0 |
+| `korean` | Names, descriptions and synonyms in Korean: `인물`, `조직`, `장소`; `소속`, `출생지`, ... | 0.762 | 0.299 | 1.64% | 0 |
+| `snake_case_yaml` | YAML with lowercase snake_case names: `person`, `works_for`, ... | 0.759 | 0.285 | 0.51% | 0 |
+| `minimal` | Names only, every description and synonym removed | 0.751 | 0.283 | 1.36% | 0 |
+| `extended` | Three distractor types (`CreativeWork`, `Event`, `Product`), four extra relations, an optional `Person.occupation` | 0.785 | 0.271 | 0.84% | 0 |
+| `inverted` | Four relations asked the other way round: `CONTAINS`, `EMPLOYS`, `PARENT_OF`, `FOUNDED` | 0.750 | 0.254 | 0.65% | 0 |
+
+Across the seven schemas, entity F1 stays between 0.750 and 0.785 (a 3.5-point spread) and relation F1 between 0.254 and 0.299 (4.5 points). The worst schema keeps 99.3% of the canonical entity F1 but only 88.9% of its relation F1 (`inverted`), under the 90% the check asks for, so `--check` fails on that line until the inverted wording is closed; not one output fact uses a type or relation endpoint its own schema doesn't define. The gap to the reference row is the tuning that only the benchmark schema gets. Relation recall on this path is low (about 0.2) because a relation is kept only when its quote is in the source and names both ends, or, when the model gave no quote, when one sentence names both ends; most gold relations in these documents span several sentences.
+
+```bash
+cargo run --release --bin ontology_bench -- --schema-robustness --check   # offline replay, under a second
+```
+
+### OntologyBench T1 (data lake → Apache Ossie ontology)
+
+`ontology-anything ossie` turns a masked enterprise data lake (CSV, TSV, JSON, JSONL, Parquet) into the three-layer [Apache Ossie](https://github.com/apache/ossie) + EOB ontology that [OntologyBench](https://arxiv.org/abs/2612.10226v1) T1 asks for, with zero model calls. Every output passes the official Ossie validator and `check_eob.py`, and two runs are byte-identical. Scored by the official 11-metric scorer on 12 units (10 BI-Bench, RelBench `rel-f1`, KramaBench `legal`):
+
+| Objective | S (semantic) | M (mapping) | O (ontology) | BI-Bench | RelBench | KramaBench |
+|---:|---:|---:|---:|---:|---:|---:|
+| **0.400** | 0.407 | 0.481 | 0.313 | 0.469 | 0.679 | 0.052 |
+
+The comparison with the paper's 12 released builders on the same units, per-metric scores and known limits are in [docs/ontologybench-results.md](docs/ontologybench-results.md).
+
+```bash
+ontology-anything ossie eob-lake/relbench/rel-f1 --dataset relbench -o out/   # one unit
+scripts/ontologybench/run_t1.sh                                              # rebuild the lake and score every unit
+```
+
+### Runtime, Scale & Stress Microbenchmarks (10 Suites)
+
+`cargo run --release --bin ontology_bench -- --check` on Apple M5 Max (offline deterministic provider, `simulated_ai_ms=5ms`):
+
+| Suite | Result |
+|---|---|
+| **1 · Multimodal E2E & BLAKE3 Cache** | **100%** warm hit rate (70/70), **0** warm AI calls, up to **1,109×** faster (`89.45 ms` → `0.081 ms` on video) |
+| **2 · Preprocessing (CPU-only)** | text `0.013 ms` (409 MB/s) · 1080p PNG `40.69 ms` · 3 s WAV `0.003 ms` · 3 s MP4 `65.77 ms` |
+| **3 · Entity Resolution & Validation (50 → 5,000)** | 500 entities in **`9.51 ms`** · **5,000 entities** in **`22.61 ms`** (**99.0%** dedup, `0.011 ms` validate, **0** violations) |
+| **4 · Concurrency & Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **977.9 req/s** · p95 `24.42 ms` |
+| **5 · Deterministic Parsers & Verifier** | CSV **2.14M rows/s** · Markdown **1.68M rows/s** · JSONL **560K rows/s** · YAML **303K rows/s** · Evidence Verifier **1.87M checks/s** |
+| **6 · Incremental Chunk Cache & SimHash** | 10-chunk doc (1 chunk edited): 10 → **1** AI call (**10.1×** faster) · SimHash **287K ops/s** |
+| **7 · Multi-Format Serialization (500 ents)** | `property_graph` `0.214 ms` (4,664 ops/s) · `json_ld` `0.272 ms` (3,676 ops/s) · `auto_ontology_mcp` `0.234 ms` (4,281 ops/s) |
+| **8 · Symbolic Fast Path & Injection Filter** | 2,000 EN/KO sentences in `20.02 ms` (**99.9K sents/s**) · **100%** covered · **400** injections blocked |
+| **9 · Extended Structured Parsers** | XML **2.03M rows/s** · HTML tables **2.92M rows/s** · TOML **2.65M rows/s** · streaming CSV **4.68M rows/s** |
+| **10 · 10,000-Entity Graph & Streaming Heap** | 10,000 entities → 52 merged in `34.17 ms` · 1,000-row CSV peak heap `2,853 KiB` (v2) → **`1,757 KiB`** (v3, **1.62×** smaller) |
+
+Full per-modality breakdown, scale tables, and methodology: [docs/benchmark-results.md](docs/benchmark-results.md) · Sample guide: [docs/benchmark.md](docs/benchmark.md)
+
+## API
+
+<details>
+<summary><strong>HTTP REST</strong> (default <code>0.0.0.0:8080</code>)</summary>
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/healthz` | Liveness probe |
+| `GET` | `/readyz` | Readiness, default provider, cache entry count |
+| `GET` | `/metrics` | Prometheus metrics |
+| `GET` | `/v1/strategies` | Extraction strategies, built-in and yours, with the default |
+| `POST` | `/v1/ontology/extract` | Synchronous extraction (`multipart/form-data`: `file`, `options`) |
+| `POST` | `/v1/ontology/jobs` | Submit an async job (streamed spool, returns `job_id`) |
+| `GET` | `/v1/ontology/jobs/{job_id}` | Job status and stage progress |
+| `GET` | `/v1/ontology/jobs/{job_id}/result` | Completed ontology JSON |
+| `DELETE` | `/v1/ontology/jobs/{job_id}` | Cancel a job and clean up its spool file |
+
+</details>
+
+<details>
+<summary><strong>gRPC</strong> (default <code>0.0.0.0:50051</code>, schema in <a href="proto/ontology.proto">proto/ontology.proto</a>)</summary>
+
+| RPC (`ontology.v1.OntologyService`) | Request → Response | Description |
+|---|---|---|
+| `ExtractOntology` | `ExtractOntologyRequest` → `ExtractOntologyResponse` | Synchronous extraction |
+| `SubmitExtractionJob` | `stream SubmitJobChunk` → `JobStatusResponse` | Client-streaming upload for async jobs |
+| `GetJobStatus` | `JobIdRequest` → `JobStatusResponse` | Job status |
+| `WatchJob` | `JobIdRequest` → `stream JobStatusResponse` | Live job updates |
+| `GetJobResult` | `JobIdRequest` → `ExtractOntologyResponse` | Final ontology payload |
+| `CancelJob` | `JobIdRequest` → `JobStatusResponse` | Cancel a job |
+
+</details>
+
+<details>
+<summary><strong>Configuration</strong> (TOML or YAML via <code>ONTOLOGY_CONFIG</code>)</summary>
+
+Excerpt from [config.example.toml](config.example.toml):
+
+```toml
+[server]
+http_addr = "0.0.0.0:8080"
+grpc_addr = "0.0.0.0:50051"
+
+[limits]
+sync_max_bytes = 20971520       # 20 MB
+async_max_bytes = 536870912     # 512 MB
+sync_max_media_secs = 60
+max_concurrent_requests = 16
+max_concurrent_ai_calls = 8
+max_concurrent_jobs = 8
+job_ttl_secs = 3600
+
+[cache]
+max_entries = 1024
+
+[preprocessing]
+text_chunk_chars = 3000
+text_overlap_ratio = 0.12
+image_max_dimension = 1280
+audio_window_secs = 30
+audio_overlap_secs = 3
+video_keyframe_interval_secs = 5
+
+[provider]
+default_provider = "openrouter"
+
+[provider.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+text_model = "google/gemini-3-flash-preview"
+vision_model = "google/gemini-3-flash-preview"
+audio_model = "google/gemini-3-flash-preview"
+fallback_models = ["openai/gpt-4o-mini", "google/gemini-2.5-flash-lite"]
+decision_model = "typesafe/jev-1.14"   # Decisions API model; optional
+decisions_enabled = true               # false: never call the Decisions API
+timeout_secs = 60
+max_retries = 3
+base_backoff_ms = 200
+```
+
+</details>
+
+## Extend It
+
+### Bring your own algorithm
+
+Have your own extraction idea? Write it in any language and swap it in for the built-in pipeline. Your program reads one JSON request on stdin (chunks of text, images or audio, plus the schema) and prints entities and relations on stdout. The engine still handles everything around it: file detection, preprocessing, caching, output formats, and the same checks a built-in strategy gets.
+
+```bash
+ontology-anything extract notes.txt --strategy examples/plugins/cooccurrence.py   # .py, .js, .rb, .sh or a binary
+ontology-anything strategies                                                      # built-in and yours, default marked
+```
+
+Name it once in the config and it works by name from the CLI, HTTP and gRPC, or becomes the default for everyone:
+
+```toml
+[pipeline]
+default_strategy = "my_algo"     # or ONTOLOGY_DEFAULT_STRATEGY=my_algo
+
+[[strategies]]
+name = "my_algo"
+command = ["python3", "plugins/my_algo.py"]   # relative to this config file
+timeout_secs = 300
+```
+
+Your algorithm doesn't get a free pass. Each `evidence` quote must appear in the source, `strict` mode holds anything that breaks the schema, and relations need both ends; whatever fails moves to `held` with a reason. Bad JSON, a non-zero exit or a timeout fails the request and the error names the cause. Requests can pick a registered name but can never run a path. The full protocol and a working example are in [`examples/plugins/`](examples/plugins/README.md).
+
+### Rust traits
+
+Both the AI backend and the pipeline are async traits. Add Ollama, vLLM, a native cloud API, or a local ONNX/Candle runtime without touching the server or serializers.
+
+```rust
+// src/provider/mod.rs: register with ProviderRegistry
+#[async_trait]
+pub trait ModelProvider: Send + Sync {
+    fn name(&self) -> &str;
+    fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities { ProviderCapabilities::default() }
+    fn default_model_for(&self, modality: Modality) -> String;
+    async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse>;
+}
+
+// src/pipeline/mod.rs: engine.register_strategy(Arc::new(MyStrategy)); engine.set_default_strategy("mine")?;
+#[async_trait]
+pub trait ExtractionStrategy: Send + Sync {
+    fn name(&self) -> &str;
+    async fn extract(&self, input: &PreprocessedInput, options: &ExtractionOptions, ctx: &PipelineContext)
+        -> Result<OntologyIR>;
+}
+```
+
+`SchemaInducer`, `EntityResolver`, and `SchemaValidator` are exposed as separate traits too, so you can swap or benchmark a single stage.
+
+## Development
+
+Every test and benchmark runs offline with deterministic mock providers. No API key needed.
+
+```bash
+cargo test --workspace                                   # unit, integration, CLI and oa-convert
+cargo test --test cli                                    # the ontology-anything binary, end to end
+cargo test --test dataset_benchmark                      # 7-sample multimodal dataset
+cargo run --release --bin ontology_bench -- --check      # 10-suite runtime & scale benchmark with thresholds
+cargo run --release --bin ontology_bench -- --schema-robustness --check  # same 200 docs under 7 schema rewrites
+```
+
+### Shipping a new version
+
+A new extraction strategy becomes the default only when it beats the current one on the dev split of the public benchmarks (`datasets/open/dev`: 150 documents of Re-DocRED, KLUE-NER, CrossRE, RED-FM). The test split is what this README reports, and `datasets/open-holdout` checks that it holds up on documents nobody looked at. `scripts/next_version.sh` enforces that:
+
+```bash
+scripts/next_version.sh gate grounded_v17    # replays datasets/open/dev; exits 1 unless the candidate wins
+scripts/next_version.sh promote grounded_v17 # gate, then make it the default and rewrite docs/open-benchmark.json
+scripts/next_version.sh verify               # the default beats the previous version, docs and figure match
+```
+
+A strategy wins when its mean per-category F1 is strictly higher, no category F1 drops, and it emits no more unsupported facts. Anything else is rejected, and the default stays where it is.
+
+<details>
+<summary><strong>Repository layout</strong></summary>
+
+```text
+.
+├── .claude-plugin/          # Optional Claude Code plugin and marketplace manifests
+├── .github/workflows/       # CI (Linux, macOS, Windows), benchmark gates, release binaries
+├── config.example.toml      # Reference config
+├── crates/oa-convert/       # PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML to located segments (lib + CLI)
+├── Dockerfile               # Server image with ffmpeg
+├── examples/                # Sample table and YAML schema to try --offline
+├── skills/ontology-anything # Cross-agent Agent Skill (SKILL.md), embedded in the binary
+├── proto/ontology.proto     # gRPC service definition
+├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
+├── datasets/open/           # Public benchmarks: dev (gate) and test (reported) splits, recorded responses
+├── datasets/open-holdout/   # 200 held-out public documents and their recorded responses
+├── docs/                    # Benchmark guide, results, PRD, assets
+├── scripts/                 # Banner and How It Works renderers, gold builders
+├── src/
+│   ├── api/                 # OntologyEngine, Axum HTTP, Tonic gRPC
+│   ├── cache/               # BLAKE3-keyed LRU cache
+│   ├── ir/                  # OntologyIR and provenance models
+│   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
+│   ├── pipeline/            # grounded_v17 (default), grounded_v16, grounded_v15, grounded_v14, grounded_v13, grounded_v12, grounded_v11, grounded_v10, grounded_v9, grounded_v8, grounded_v7, grounded_v6, grounded_v5, grounded_v4, grounded_v3, grounded_v2, map_reduce_v1, resolver, validator
+│   ├── preprocess/          # Modality detection, media and document preprocessors
+│   ├── provider/            # ModelProvider, OpenRouter, offline, mock
+│   ├── schema/              # Ontology schema parser
+│   ├── serializer/          # property_graph, json_ld, auto_ontology_mcp
+│   ├── cli.rs               # doctor, skill install, schema loading
+│   ├── main.rs              # ontology-anything CLI (extract, serve, doctor, skill)
+│   └── bin/ontology_bench/  # Accuracy, efficiency and runtime benchmarks
+└── tests/                   # CLI, HTTP/gRPC, dataset, multimodal E2E, pluggability
+```
+
+</details>
+
+## Scope
+
+v1 does extraction and nothing else, statelessly and at high throughput. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. The server takes direct uploads, the CLI can also fetch a URL, and live streams are out of scope. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE). Commercial use is allowed. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
+
+We built the HWP reader using the HWP document file (.hwp) format that Hancom Inc. publishes as a reference. (본 제품은 한글과컴퓨터의 한/글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.)
+
+<div align="center">
+<br>
+<sub>If this saves you a pipeline, a star helps others find it.</sub>
+</div>
+
+---
+
+Made by [Goyo Drive](https://goyodrive.com/).
+
+<!-- yuniverse:start -->
+<p align="center">
+  <a href="https://github.com/gogoymh/yuniverse"><img src="https://raw.githubusercontent.com/gogoymh/yuniverse/main/assets/yuniverse-banner.svg" alt="Part of Yuniverse" width="100%"></a>
+</p>
+<!-- yuniverse:end -->

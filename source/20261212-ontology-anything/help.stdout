@@ -1,0 +1,21 @@
+Turn text, documents (PDF, Office, EPUB, e-mail), images, audio and video into schema-grounded entities and relations with provenance for every fact.
+
+Run without a subcommand to start the server.
+
+Usage: ontology-anything [COMMAND]
+
+Commands:
+  extract     Extract an ontology from a file, folder or URL and print it as JSON
+  serve       Run the HTTP (:8080) and gRPC (:50051) server
+  doctor      Check the config, API key, ffmpeg and agent skill
+  strategies  List the extraction strategies you can pass to `extract --strategy`
+  skill       Install or print the agent skill (SKILL.md) for coding agents
+  ossie       Build an Apache Ossie + EOB ontology (OntologyBench T1) from a data-lake folder
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version

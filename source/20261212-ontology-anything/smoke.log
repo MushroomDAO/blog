@@ -1,0 +1,93 @@
+{
+  "checkedAt": "2026-12-12T05:05:19.859062+00:00",
+  "binary": "/Users/jason/.heinu1-bot/jobs/3355a957-a87e-402e-8ec0-caab2ef81156/research/cargo-target/debug/ontology-anything",
+  "officialSampleEntities": 11,
+  "officialSampleRelations": 8,
+  "ownEntities": 4,
+  "ownRelations": [
+    {
+      "source": "林舟",
+      "relation": "LEADS",
+      "target": "知识地图"
+    },
+    {
+      "source": "林舟",
+      "relation": "WORKS_AT",
+      "target": "菌丝团队"
+    },
+    {
+      "source": "林舟",
+      "relation": "LEADS",
+      "target": "证据索引"
+    }
+  ],
+  "ownUtf8CharacterLocatorsVerified": true,
+  "ambiguousLeadershipEdges": [
+    {
+      "source": "林舟",
+      "relation": "LEADS",
+      "target": "知识地图"
+    },
+    {
+      "source": "林舟",
+      "relation": "LEADS",
+      "target": "证据索引"
+    }
+  ],
+  "inputRole": "工程师",
+  "inputExplicitlyStatesLeadership": false,
+  "http": [
+    {
+      "path": "/healthz",
+      "status": 200
+    },
+    {
+      "path": "/readyz",
+      "status": 200
+    },
+    {
+      "path": "/v1/strategies",
+      "status": 200
+    },
+    {
+      "path": "/v1/ontology/extract",
+      "attempt": 0,
+      "status": 200,
+      "meta": {
+        "input_modality": "text",
+        "schema_mode": "strict",
+        "extraction_strategy": "grounded_v17",
+        "cache_hit": false,
+        "provider": "openrouter",
+        "model_used": "deterministic",
+        "elapsed_ms": 0,
+        "cost_usd": 0.0,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ai_calls": 0,
+        "route": "deterministic"
+      }
+    },
+    {
+      "path": "/v1/ontology/extract",
+      "attempt": 1,
+      "status": 200,
+      "meta": {
+        "ai_calls": 0,
+        "cache_hit": true,
+        "cost_usd": 0.0,
+        "elapsed_ms": 0,
+        "extraction_strategy": "grounded_v17",
+        "input_modality": "text",
+        "model_used": "deterministic",
+        "provider": "openrouter",
+        "route": "deterministic",
+        "schema_mode": "strict",
+        "tokens_in": 0,
+        "tokens_out": 0
+      }
+    }
+  ],
+  "serverStopped": true,
+  "scope": "Actual offline CLI/table extraction, three output formats, explicit offline prose refusal, loopback HTTP endpoints and table extraction; no cloud model inference or actual image/audio/video semantic accuracy test."
+}
