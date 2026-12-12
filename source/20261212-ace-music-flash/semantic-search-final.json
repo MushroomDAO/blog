@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "ace-music-v1-flash-local-song-pipeline-guide",
+    "query": "ACE Music Flash 本地 歌曲 FLAC 流式",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "ace-music-v1-flash-local-song-pipeline-guide",
+          "title": "ACE Music Flash：48kHz人声歌曲怎样在本地生成",
+          "url": "/blog/ace-music-v1-flash-local-song-pipeline-guide/",
+          "language": "zh",
+          "excerpt": "ACE Music Flash：48kHz人声歌曲怎样在本地生成 ACE Music v1 Flash把歌词与风格描述转成48kHz立体声歌曲，采用循环语言模型、DiT与音频解码器管线。本文核对固定源码和模型许可，实际编译原生CLI、运行17项无权重测试，并检查合成信号的FLAC导出。说明ABC乐谱、流式窗口、M4内存配置估计与整曲生成实测之间的区别。 本地推理 Apple Silicon 音乐生成 AI Research ACE Music 从歌词到声音，三阶段各做什么？ 流式窗口的30.72秒，是什么时间？ 本地运行，先看哪些硬件条件？ 安装完成后，",
+          "score": 0.6934785
+        },
+        {
+          "article_id": "ace-step-15-local-music-generation-suno-alternative",
+          "title": "本地跑、带人声、免费开源：ACE-Step 1.5 是目前最像产品的本地音乐 AI",
+          "url": "/blog/ace-step-15-local-music-generation-suno-alternative/",
+          "language": "zh",
+          "excerpt": "本地跑、带人声、免费开源：ACE-Step 1.5 是目前最像产品的本地音乐 AI ACE-Step 1.5 + ace-step-ui 组合，正在成为 Suno 的本地开源替代方案：免费、完全本地、支持带人声完整歌曲生成，配套 UI 让普通人也能上手。本地 AI 音乐生成终于开始长出产品体验了。 AI Music ACE-Step 本地部署 开源 Suno替代 音乐生成 Local AI 说真的，谁懂啊 是什么项目？三个地址 四个值得认真看的点 🖥️ 不是云端订阅，是本地跑 🎤 能做带人声的完整歌曲 ⏱️ 往长时长完整歌曲方向走 🎛️ 重点不只是模型，",
+          "score": 0.56303066
+        },
+        {
+          "article_id": "deepseek-mac-studio-dwarfstar-ds4-local-inference-guide",
+          "title": "DwarfStar：Mac Studio 跑 DeepSeek V4 Flash/PRO，从安装到 SSD 流式推理",
+          "url": "/blog/deepseek-mac-studio-dwarfstar-ds4-local-inference-guide/",
+          "language": "zh",
+          "excerpt": "DwarfStar：Mac Studio 跑 DeepSeek V4 Flash/PRO，从安装到 SSD 流式推理 antirez 用纯 C 写了一个专为 Apple Silicon 优化的 DeepSeek V4 本地推理引擎 DwarfStar（ds4）。本文详解硬件选型、模型下载、SSD 流式推理、KV cache 磁盘化和双机 Thunderbolt 分布式推理，帮你把这头大模型跑在自己的机器上。 DeepSeek 本地推理 Mac Studio DwarfStar Metal SSD流式 开源 这是什么 硬件要求：按 RAM 选模型 编译与基",
+          "score": 0.5115706
+        },
+        {
+          "article_id": "specialized-inference-engines-rise-hardware-specific-llm-optimization",
+          "title": "Splash 1.4.0 更新：Mac 推理加速与六引擎对照",
+          "url": "/blog/specialized-inference-engines-rise-hardware-specific-llm-optimization/",
+          "language": "zh",
+          "excerpt": "Splash 1.4.0 更新：Mac 推理加速与六引擎对照 Splash 1.4.0 为 Apple Silicon 增加 Qwen3.8-Flash-Next、专家与 PLE 的 SSD 流式加载及长上下文支持。本文复核官方同机 Q2_0 对照，区分解码、预填充、缓存首字延迟和并发总吞吐，核对120tok/s的来源，并说明量化精度、内存预算、磁盘读写及可重复性的代价。 推理引擎 LLM WASM 性能优化 Apple Silicon NVIDIA AMD 开源工具 Splash 1.4.0 的速度数字，到底测了什么？ 为什么要把专家、PLE 和 KV",
+          "score": 0.4928294
+        },
+        {
+          "article_id": "mage-vl-local-mac-apple-silicon-image-video",
+          "title": "Mage-VL 跑在 Mac 上：微软视觉大模型的本地化部署，图片视频实时流式注释",
+          "url": "/blog/mage-vl-local-mac-apple-silicon-image-video/",
+          "language": "zh",
+          "excerpt": "Mage-VL 跑在 Mac 上：微软视觉大模型的本地化部署，图片视频实时流式注释 karlazx 发布了 mage-vl-local-mac，一个让 Microsoft Mage-VL 视觉语言模型在 Apple Silicon 上本地运行的社区项目。双击 setup.command 完成一键安装，FastAPI + React 浏览器界面，支持图片问答、视频问答（DCVC-RT 神经编解码器）和实时分段流式注释，全程本地推理，数据不出 Mac。 Mage-VL 微软 Apple Silicon 本地推理 视频理解 多模态 MPS Mycelium 它",
+          "score": 0.48694572
+        },
+        {
+          "article_id": "freetoken-flashml-edge-moe-290b-gaming-pc-deepseek-local-inference",
+          "title": "freetoken-flashml-edge-moe-290b-gaming-pc-deepseek-local-inference",
+          "url": "/blog/freetoken-flashml-edge-moe-290b-gaming-pc-deepseek-local-inference/",
+          "language": "en",
+          "excerpt": "freetoken-flashml-edge-moe-290b-gaming-pc-deepseek-local-inference FlashML-org/FreeToken is an edge-native MoE inference engine — Apache 2.0, Python, 2,105 stars. Core: run 290B+ MoE models (DeepSeek-V4-Flash, Qwen3.6-35B, GLM-5.2) locally on consumer GPUs (RTX 30/40/50) at inter",
+          "score": 0.48690748
+        },
+        {
+          "article_id": "yue2-3b-open-source-song-generation-editable-score",
+          "title": "YuE2-3B：先写谱再唱歌的开源音乐模型，和 ACE-Step 1.5 差在哪",
+          "url": "/blog/yue2-3b-open-source-song-generation-editable-score/",
+          "language": "zh",
+          "excerpt": "YuE2-3B：先写谱再唱歌的开源音乐模型，和 ACE-Step 1.5 差在哪 YuE2-3B 开源歌曲生成：歌词+风格先出可编辑 ABC 乐谱再合成 48kHz 立体声，Agent 可改和弦改旋律再生成；RTX 4090 上 3.6 分钟歌 71 秒。本文对比 ACE-Step 1.5，拆解「超过 Suno v5」的自家基准与 best-of-8 前提、云上每首歌边际成本估算、CC BY-NC 非商用协议和 Mac 现状。 AI Music YuE2 音乐生成 开源模型 ACE-Step Suno替代 Agentic Editing 本地部署 一句话",
+          "score": 0.48131424
+        },
+        {
+          "article_id": "deepseek-v4-flash-local-inference-guide",
+          "title": "在本地跑 DeepSeek V4-Flash：硬件选型与部署手册",
+          "url": "/blog/deepseek-v4-flash-local-inference-guide/",
+          "language": "zh",
+          "excerpt": "在本地跑 DeepSeek V4-Flash：硬件选型与部署手册 DeepSeek V4-Flash 284B MoE 模型本地推理完全指南：为什么「13B 激活参数」不等于 13B 内存需求，四档硬件方案对比，以及 Mac M4 Ultra、多卡 GPU、vLLM 的实操步骤。 DeepSeek V4 本地推理 MoE vLLM Mac M4 Ultra GPU推理 量化 llama.cpp AI部署 一、先搞清楚：MoE 的内存陷阱 \"激活参数\" ≠ \"推理内存\" V4-Flash 的实际内存占用 额外内存开销 二、四档硬件方案 方案 A：Mac A",
+          "score": 0.47970074
+        },
+        {
+          "article_id": "flint-local-coding-rec-engine",
+          "title": "Flint Local Coding: MoE, rec and the Speed Claims",
+          "url": "/blog/flint-local-coding-rec-engine/",
+          "language": "en",
+          "excerpt": "Flint Local Coding: MoE, rec and the Speed Claims A source-checked guide to Recursive Flint: 40B MoE weights, rec hardware requirements, coding evaluations, context limits and practical local agent deployment. Flint Recursive MoE 本地编程 Apple Silicon What does 40B-A2.5B mean for me",
+          "score": 0.4767944
+        },
+        {
+          "article_id": "ling-3-0-flash-inclusionai-moe-coding-model-mac-openrouter-guide",
+          "title": "Ling 3.0 Flash 初测：让人意外的编程模型——124B MoE，每 token 只激活 5B 参数",
+          "url": "/blog/ling-3-0-flash-inclusionai-moe-coding-model-mac-openrouter-guide/",
+          "language": "zh",
+          "excerpt": "Ling 3.0 Flash 初测：让人意外的编程模型——124B MoE，每 token 只激活 5B 参数 蚂蚁集团 inclusionAI 于 7 月 23 日发布 Ling 3.0 Flash：124B MoE 架构，每 token 激活 5.1B 参数，256K 上下文，在 OpenRouter 永久免费。编程性能超预期，可通过 MLX 在 Mac 统一内存上本地运行。本文整理模型规格、技术架构、Mac 本地部署和 API 接入方式。 一、模型规格 二、背后的公司：蚂蚁集团 inclusionAI 三、为什么编程能力超预期 四、在 Mac 上运",
+          "score": 0.47576687
+        }
+      ]
+    }
+  }
+]
