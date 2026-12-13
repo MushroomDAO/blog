@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,datetime,re,shutil
+r=Path(__file__).parent;s='gear-rsi-agent-harness-feedback-optimization-review';j=Path('/Users/jason/.heinu1-bot/jobs/3dc79a82-154d-41fb-a73f-d79e9a8e4e5b');w=json.loads((r/'wechat-verification.json').read_text());p=json.loads((r/'public-verification.json').read_text());sem=json.loads((r/'semantic-status.json').read_text());v=json.loads((r/'research/source-version.json').read_text());assert w['status']=='draft' and p['articles'][0]['slug']==s
+d=re.findall(r'https://([a-z0-9]+)\.[a-z0-9-]+\.pages\.dev',(j/'publish.log').read_text());assert d
+x={'slug':s,'blogUrl':'https://blog.mushroom.cv/blog/'+s+'/','mediaId':w['mediaId'],'archivedMediaId':'','wechatStatus':'draft','wechatError':'','checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'wechatVerifiedAt':w['checkedAt'],'kbStatus':'pending-readback','semanticStatus':sem['status'],'deployment':d[-1],'sourceUrl':v['sourceUrl'],'sourceCommit':v['sourceCommit'],'banner':'../../assets/images/'+s+'-banner.jpg','liveModelInference':False,'validationScope':'32 upstream offline Python tests, six historical harness artifact checks and three owned local request-helper cases; no Target/Meta model calls, Hitch/Docker benchmark, Refine Skill installation, training or performance reproduction.'};(r/'publication-result.json').write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+m=Path('/Users/jason/.claude/projects/-Users-jason-Dev-mycelium-blog/memory/project_'+s+'.md');m.write_text(m.read_text()+'\n\n## Verified publication receipts\n'+json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+for n in ['publish.log','m2.log','illustrations.log']:shutil.copy2(j/n,r/n)
+print(json.dumps(x,ensure_ascii=False))

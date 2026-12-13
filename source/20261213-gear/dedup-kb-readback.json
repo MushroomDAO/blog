@@ -1,0 +1,14 @@
+[
+  {
+    "id": 6620,
+    "text": "# Gear：开源的递归自我改进（RSI）项目\n\n**Summary**: Gear：开源的递归自我改进（RSI）项目\nGear是一个用任务反馈自动进化 AI Agent 的“外壳”（提示词、工具、技能、工作流）的开源框架，MIT 协议。\n\t\n项目分内外两环。内环让 Agent 在基准任务上跑出轨迹和分数；\n外环由 Meta agent 分析失败、提出改动，按目标函数筛选保留最优版本，进入下一轮。模型训练仍是实验性功能。\n\t\n内置算法：GEPA、RandomSearch、\n**Type**: text\n**User**: o9cq80z30ipqL618q3w61ZHvGNF0@im.wechat\n**Workspace**: blog\n\n---\n\nGear：开源的递归自我改进（RSI）项目\nGear是一个用任务反馈自动进化 AI Agent 的“外壳”（提示词、工具、技能、工作流）的开源框架，MIT 协议。\n\t\n项目分内外两环。内环让 Agent 在基准任务上跑出轨迹和分数；\n外环由 Meta agent 分析失败、提出改动，按目标函数筛选保留最优版本，进入下一轮。模型训练仍是实验性功能。\n\t\n内置算法：GEPA、RandomSearch、OPRO、ACE、RRSI、DarwinX、Harness2 七种，可自由替换组件。\n\t\n效果同模型同算力下都有所提升，Luna 在 Gear 优化后 Marketing 通过率 27%→40%，Terminal-Bench 52.8%→62.9%；\nAstra 换用优化外壳后也有提升。同外壳下 Luna 每任务成本约 $0.057，比 Astra 低约 95%。\n\t\n装好 Gear、Hitch 和 DSH，建一个带任务和评分标准的基准项目，配好目标模型和 Meta 模型，再选一种算法跑几轮优化即可。也能在 Codex、Claude Code 里装 Refine Skill，用自然语言驱动即可。\n\t\nrsi-gear/gear",
+    "metadata": {
+      "added_by": "heinu1",
+      "chroma:document": "# Gear：开源的递归自我改进（RSI）项目\n\n**Summary**: Gear：开源的递归自我改进（RSI）项目\nGear是一个用任务反馈自动进化 AI Agent 的“外壳”（提示词、工具、技能、工作流）的开源框架，MIT 协议。\n\t\n项目分内外两环。内环让 Agent 在基准任务上跑出轨迹和分数；\n外环由 Meta agent 分析失败、提出改动，按目标函数筛选保留最优版本，进入下一轮。模型训练仍是实验性功能。\n\t\n内置算法：GEPA、RandomSearch、\n**Type**: text\n**User**: o9cq80z30ipqL618q3w61ZHvGNF0@im.wechat\n**Workspace**: blog\n\n---\n\nGear：开源的递归自我改进（RSI）项目\nGear是一个用任务反馈自动进化 AI Agent 的“外壳”（提示词、工具、技能、工作流）的开源框架，MIT 协议。\n\t\n项目分内外两环。内环让 Agent 在基准任务上跑出轨迹和分数；\n外环由 Meta agent 分析失败、提出改动，按目标函数筛选保留最优版本，进入下一轮。模型训练仍是实验性功能。\n\t\n内置算法：GEPA、RandomSearch、OPRO、ACE、RRSI、DarwinX、Harness2 七种，可自由替换组件。\n\t\n效果同模型同算力下都有所提升，Luna 在 Gear 优化后 Marketing 通过率 27%→40%，Terminal-Bench 52.8%→62.9%；\nAstra 换用优化外壳后也有提升。同外壳下 Luna 每任务成本约 $0.057，比 Astra 低约 95%。\n\t\n装好 Gear、Hitch 和 DSH，建一个带任务和评分标准的基准项目，配好目标模型和 Meta 模型，再选一种算法跑几轮优化即可。也能在 Codex、Claude Code 里装 Refine Skill，用自然语言驱动即可。\n\t\nrsi-gear/gear",
+      "filed_at": "2026-12-13T10:00:16.314241",
+      "idempotency_key": "3dc79a82-154d-41fb-a73f-d79e9a8e4e5b",
+      "room": "text",
+      "wing": "heinu1"
+    }
+  }
+]
