@@ -11,3 +11,9 @@ Actual selected offline test modules: objective, builtin_algorithms, algorithm_p
 LocalFLUX model missing; no large replacement model downloaded. Source images are predominantly text-heavy performance charts. Reused existing matching RSI luminous-loop banner with intact localFLUX provenance,94706B,1200x630, gatepass with right-edge darknesswarning visually confirmed integral background/noletterbox. It is illustrative. Original source charts copied to botmedia. Three bespoke LittleM body images requested through nestedCodex per publisher.
 
 Canonical publisher will perform one Blog build/deploy and one semantic upsert. New WeChat draft only after liveURL/images/list verified. Receipts and preservation checks will be added here.
+
+## Verified deployed artifact
+
+Deployment6329f903, source article commit0dae5d91. HTTP200, blog list1/carousel1; all5renderedimagevariants200,6FAQentities. Body and4localimages match frozen hashes. Prior1098articleinputs and live sitemap routes preserved; current1099posts. One semantic upsert accepted the two changed language records; propagation readback is tracked separately. Source archive commit0f597601. Three body images1280x720 at81717,72816,80893B, visually inspected.
+
+Final WeChat draft/get verified all fields, cover, normalized body and3remoteimages. Two current zh/en Vectorize IDs and public semantic search verified at 2026-12-13T03:12:05.977248+00:00. Curated source/publication SQLite readback verified. No group send, no second deployment or duplicate draft creation. Final receipts alongside.

@@ -1,0 +1,835 @@
+Reading additional input from stdin...
+2026-12-13T03:06:13.727451Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-13T03:06:13.727481Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-13T03:06:13.727487Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-13T03:06:13.727490Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a26d5d-7beb-7e80-98fe-27f9df75762a
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/gear-rsi-agent-harness-feedback-optimization-review.md and the skill references. Generate exactly three separate 16:9 white-background hand-drawn body illustrations with Little M as the main actor, minimal accurate Chinese labels, no top-left title, roomy margins. Figure 1: two loops, Target task evidence and Meta fitting editable harness pieces, clearly model weights unchanged. Figure 2: candidates pass through evidence checks, regressing candidate rejected, keep champion; do not put performance numbers in the image. Figure 3: representative tasks and explicit score/budget limits, held-out tasks kept separate from optimization. Use image_generation tooling; do not create a banner, do not edit article or any other files. After generation in this same turn, copy actual outputs to src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-01.png, -fig-02.png, -fig-03.png. Compress each PNG below 90KB using ImageMagick palette reduction and resize to 1280x720 if needed. Inspect generated images. Report paths and sizes. Do not publish, install anything, touch git, or run models.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the `mycelium-mushroom-illustrations` skill and read the article and its visual references first. Then I’ll generate each figure separately, compress the three PNGs, and inspect the saved files for legibility and accuracy.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+exec
+/bin/zsh -lc 'cat src/content/blog/gear-rsi-agent-harness-feedback-optimization-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Gear：用任务反馈改进Agent外壳，RSI效果该怎么看？"
+titleEn: "Gear RSI: Evolving Agent Harnesses with Task Feedback"
+description: "Gear是MIT开源的Agent外壳优化框架，通过任务执行和Meta提案两层循环，改进提示词、工具与工作流。本文核对七种主要算法、公开Marketing实验、成本口径与实验性训练边界，并运行32项离线测试、校验历史外壳及本地请求助手，说明哪些结果来自作者、哪些行为由本机验证，以及如何从小型基准开始。"
+descriptionEn: "Review Gear's two-loop agent harness optimization, seven recipes, public benchmark and cost limits, with offline tests and a practical evaluation starting point."
+wechatTitle: "Gear：用任务反馈改进Agent外壳"
+wechatDigest: "核对Gear的双环机制、七种算法与成本口径，用离线检查区分框架能力和性能宣称。"
+pubDate: "2026-12-13"
+updatedDate: "2026-12-13"
+category: "Tech-News"
+tags: ["AI", "Agent", "RSI", "开源", "Harness"]
+heroImage: "../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-banner.jpg"
+---
+
+> **一句话结论**：Gear 把任务失败变成 Agent 提示词、工具和工作流的改进候选，再用评估决定是否保留；公开成绩值得研究，但不等于无需预算、自动泛化的模型升级。
+
+Gear 解决的是一个常见问题：模型已经能做事，Agent 却总在查资料、调用工具或组织步骤时犯相似的错。开发者通常手动修改提示词和脚本，Gear 则把这一过程组织成可记录、可比较、可恢复的实验。
+
+项目仓库是 rsi-gear/gear，采用 MIT 许可。本次以 2026 年 12 月 13 日抓取的 0.2.5 源码为依据，固定提交 `f3304c0a624d7b7c23f13f8ecca50417ec0a0bae`。性能数字来自作者报告，本机验证集中在离线算法行为和已导出的工具实现。
+
+源码：https://github.com/rsi-gear/gear
+
+当前上手文档：https://rsigear.xyz/docs/gear/quickstart
+
+## Gear 的内外两环分别做什么？
+
+内环固定一个模型与外壳，让 Target Agent 执行任务，留下输出、轨迹和评分。Hitch 承担评估运行器的角色；任务和评分器定义什么叫完成，Gear 的目标函数再组合已声明的质量、成本或 Token 指标。
+
+外环由 Meta Agent 阅读允许暴露的失败证据，提出候选修改，再根据配置的任务范围、约束和预算评估候选。通过筛选的版本才能进入后续迭代。Meta 与 Target 可以使用不同模型，外壳只改动被授权的资源。
+
+![小M把任务轨迹送入内环评分，再从外环试穿不同工具外壳](../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-01.png)
+
+可修改对象包括提示词、工具与钩子、技能、执行流程和上下文管理。这里的“自我改进”有具体边界：当前成熟入口是外壳优化；模型权重训练及完整联合迭代仍标为实验性，不能把它写成已经跑通的自动模型训练闭环。
+
+## 七种算法，入口与反馈也不同
+
+| 算法 | 当前实现的主要思路 |
+| --- | --- |
+| GEPA | 局部、桥接、全局三个范围分阶段评估与晋级 |
+| RandomSearch | 随机选父版本，提出探索性修改并评估 |
+| OPRO | 根据带分数的历史迭代提示词 |
+| ACE | 增量更新有稳定条目 ID 的操作手册 |
+| RRSI | 先检查编辑并由 Meta 评审，再决定是否执行任务评估 |
+| DarwinX | 在提示词搜索基础上增加新采样确认 |
+| Harness2 | 从有序任务的输出与轨迹持续积累指令，分数对学习算法隐藏 |
+
+这七种都提供 Python 类入口，但当前 CLI/YAML 内置短名是 `gepa` 与 `random-search`，不能把所有类名直接当成 CLI 算法选项。0.2.5 还新增 `ReflectiveSearch` 和失败驱动练习生成组件；“七种”是主要配方表，并非源码只导出七个类。
+
+Harness2 尤其需要单独理解：它可以使用运行器私有评分作报告，但算法与 Meta 看不到分数、答案和验证反馈。发布一版指令库也不等于完成冠军晋级。因此，“每种算法都看分数并保留最优版本”并不准确。
+
+算法说明：https://github.com/rsi-gear/gear/blob/f3304c0a624d7b7c23f13f8ecca50417ec0a0bae/docs/guide/en/algorithms.md
+
+## Marketing 27%→40%，是什么条件下的提升？
+
+README 给出的同模型、同推理 effort 对比如下，均为作者报告：
+
+| 模型与配置 | 外壳变化 | Marketing 通过率 | Support 通过率 | Terminal-Bench 2.1 |
+| --- | --- | --- | --- | --- |
+| GPT 5.6 Luna medium | DSH 基础版 → DSH + Gear | 27% → 40% | 17% → 25% | 52.8% → 62.9% |
+| GPT 6 Astra max | Codex → DSH + Gear | 57% → 61% | 35% → 39% | 86.7% → 87.6% |
+
+Luna 的 Marketing 提升是 13 个百分点，Terminal-Bench 是 10.1 个百分点。同模型、同 effort 有助于比较，但不能改写成“总算力和成本完全相同”：外环搜索本身消耗资源，运行时、Token 用量也可能不同。Astra 那组还同时更换了外壳运行环境。
+
+公开的 Marketing 历史记录提供了比终点数字更有用的细节。前五轮实验从 27/100 走到保留版本 36/100，第五轮候选只有 34/100，因此被拒绝。之后的另一段分阶段搜索才得到 40/100；最终晋级还包含无效评分槽位补全与人工授权，不能概括为“一次全自动运行稳定得到 40%”。
+
+![小M检查候选分支，只让证据完整的改动通过，较差分支被退回](../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-02.png)
+
+更关键的是，这 100 个公开 Marketing 任务同时用于研究与优化，没有独立留出集。README 另列 Luna max 的 53% Marketing、84.3% Terminal-Bench 成绩，但 effort 已改变，不能全归因于外壳。项目也明确区分本地任务平均部分得分与官方榜单的目标完成率口径，不能直接拼成一个排名。
+
+历史数据与限定：https://github.com/rsi-gear/gear/blob/f3304c0a624d7b7c23f13f8ecca50417ec0a0bae/docs/guide/assets/marketing-results.json
+
+## 每任务约0.057美元，省在哪里？
+
+成本文档比较两个模型在相同优化外壳 `a0740800`、max effort、各 100 次有效 Marketing 任务运行上的平均用量：
+
+| 平均每任务 | Luna max | Astra max |
+| --- | ---: | ---: |
+| 总 Token | 1,230,874.82 | 450,295.58 |
+| API 等价估算 | $0.0568 | $1.1858 |
+
+按文档列出的 2026 年 9 月 18 日单价重算，结果约为 $0.05684 与 $1.18579，差约 95.21%。Luna 实际使用约 2.73 倍 Token，便宜主要来自模型单价，而非“更少 Token”。
+
+这些运行走的是 Codex 订阅，金额是按 API 价格折算，并非真实账单。它包含记录到的子 Agent 用量，但排除了外壳优化、历史无效尝试、会话标题与基础设施成本。用于实际业务时，还应比较验收质量、重试和人工复核，而不只看每次调用价格。
+
+成本方法：https://github.com/rsi-gear/gear/blob/f3304c0a624d7b7c23f13f8ecca50417ec0a0bae/docs/marketing-token-cost.md
+
+## 本机究竟验证了什么？
+
+Mycelium Protocol 在独立 Python 环境中运行了五个上游测试模块，合计 32 项全部通过，覆盖目标函数、候选约束、算法恢复、阶段晋级和生成预算。这些测试使用合成证据或替代运行结果，验证的是控制逻辑，不能当成模型任务通过率。
+
+我们还执行了官方 Marketing 外壳检查器，确认历史保留版本的六个文件与清单摘要一致。该校验只证明导出物完整，没有重新执行历史任务。
+
+最后，实际启动外壳中的结构化请求助手，用本机 Python 回显程序作为接收端：中文、引号、换行与嵌套 JSON 保持一致；缺失字段和编码器返回错误正文时，请求被拒绝。这个小测试说明了外壳优化的一个具体落点：把脆弱的格式传输交给程序处理。它没有验证业务规则正确性，也没有向真实业务系统写入。
+
+本次没有调用目标或 Meta 模型，没有运行 Hitch/Docker 基准，没有安装 Refine Skill，也没有训练权重。上面的性能表因此全部保留“作者报告”的标记。
+
+## 如何开始一次有意义的 Gear 实验？
+
+先准备一小组真实、可验收的任务，并保留不参与优化的测试任务。固定任务版本、评分规则、Target 模型、effort 和外壳基线；再明确哪些文件可改，以及质量、成本与预算之间的取舍。
+
+当前文档要求兼容 Node 22.19 起的 22.x 或 24+，Python 3.10+。Gear 与 Python SDK 应使用匹配源码构建；Harbor 任务还需要 Hitch、Docker 和相应运行环境。Codex Meta 要检查 Hitch 的 `isolated_agent_run` 与 `generation_budget` 能力。DSH 是一种目标运行时，当前指南也支持 Pi，不是所有项目都必须使用 DSH。
+
+配置与预算完成后，DSH 项目的 Python 示例是：
+
+```python
+from gear import Project
+from gear.algorithms import OPRO
+
+project = Project.open("./my-benchmark")
+recipe = OPRO(prompt_path="prompts/system.md")
+print(project.plan_refine(algorithm=recipe, rounds=2))
+run = project.refine(algorithm=recipe, rounds=2)
+print(run.id, run.report.summary)
+```
+
+Pi 的提示词路径一般改为 `AGENTS.md`。`plan_refine` 不调用模型，但真正 `refine` 会消耗配置的执行预算；两轮是上限，不保证一定完成两轮或接受两次修改。Refine Skill 提供自然语言入口，仍依赖同一套任务、运行环境和预算。
+
+![小M先把任务与评分放上秤，再给优化次数和调用费用设上限](../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-03.png)
+
+Gear 最值得借鉴的是让每次修改都有可追溯的理由与比较证据。对团队来说，先建立可信评分和独立测试集，通常比立即挑选最复杂的搜索算法更有价值。它与面向特定 Agent 的模型后训练是互补路径；后者可参考我们此前的审计：https://blog.mushroom.cv/blog/atomic-qwen4-pi-lora-training-recipe-audit/
+
+## 常见问题
+
+### Gear 会自动训练一个更强的模型吗？
+
+当前可直接使用的主要能力是外壳优化。仓库有训练模块和实验工作流，但完整模型训练、评估及联合迭代仍在开发，不能把外壳的收益当成权重训练收益。
+
+### 95%的成本下降能直接套到我的业务吗？
+
+不能。该数字来自相同外壳下两种模型的特定任务与历史 API 标价估算，未包含优化和基础设施成本。你的任务质量要求、模型价格、缓存与重试策略都会影响结果。
+
+### 不调用模型，也能先检查 Gear 吗？
+
+可以先检查基准、规划预算和运行离线算法测试，但这些不会证明模型可访问或优化有效。之后仍需小规模真实运行，并在未参与优化的任务上评估保留版本。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Gear proposes changes to agent instructions, tools and workflows from task feedback, then evaluates candidates before retaining them. Its reported gains are useful evidence, subject to task, effort, cost and validation limits.
+
+Gear turns manual harness tuning into a recorded experiment. A capable model may repeatedly mishandle source discovery, tool arguments or task order. Instead of editing its instructions by intuition alone, developers can evaluate proposed changes against a declared objective and budget.
+
+The MIT-licensed repository is rsi-gear/gear. We inspected version 0.2.5 at commit `f3304c0a624d7b7c23f13f8ecca50417ec0a0bae` on December 13, 2026. Performance numbers below are the authors' reports; our checks cover offline control logic and exported helper behavior.
+
+Source: https://github.com/rsi-gear/gear
+
+Current setup guide: https://rsigear.xyz/docs/gear/quickstart
+
+## How do Gear's two loops work?
+
+In the inner loop, a Target agent executes tasks using a fixed model and harness. Hitch runs evaluations; the task and scorer define success. Gear's objective aggregates declared quality, cost or token measurements and constraints.
+
+In the outer loop, a Meta agent reads permitted evidence, proposes changes and evaluates candidates within configured task scopes and budgets. Meta and Target can use different models. Changes are limited to authorized resources.
+
+![Little M connects scored task evidence to an outer loop of candidate harness changes](../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-01.png)
+
+Editable components include instructions, tools, hooks, skills, workflows and context management. Harness optimization is supported today. Model-weight training and the complete joint training/evaluation loop remain experimental; they should not be presented as a finished autonomous training system.
+
+## Seven principal recipes, with different feedback rules
+
+| Recipe | Implemented approach |
+| --- | --- |
+| GEPA | Local, bridge and global evaluation stages |
+| RandomSearch | Random parent selection and exploratory proposals |
+| OPRO | Prompt iteration from scored history |
+| ACE | Incremental playbook updates with stable entry IDs |
+| RRSI | Edit validation and Meta criticism before task evaluation |
+| DarwinX | Prompt search with additional fresh-sample confirmation |
+| Harness2 | Instruction learning from ordered outputs and trajectories, with scores hidden |
+
+All seven have Python class entrypoints. Current built-in CLI/YAML short names are `gepa` and `random-search`, so class names are not universally interchangeable with CLI options. Version 0.2.5 also exports `ReflectiveSearch` and adds failure-driven practice operators; the principal recipe table is not an exhaustive count of classes.
+
+Harness2 deserves special treatment. Operator-side reports may use private scoring, while the algorithm and Meta cannot see scores, expected answers or verifier feedback. Publishing a learned instruction library is separate from champion promotion. Not every recipe is simply a scored best-version loop.
+
+Recipe details: https://github.com/rsi-gear/gear/blob/f3304c0a624d7b7c23f13f8ecca50417ec0a0bae/docs/guide/en/algorithms.md
+
+## What does the reported 27% to 40% gain mean?
+
+The README reports these comparisons with model and reasoning effort held fixed within each row:
+
+| Model and effort | Harness change | Marketing pass rate | Support pass rate | Terminal-Bench 2.1 |
+| --- | --- | --- | --- | --- |
+| GPT 5.6 Luna medium | Base DSH → DSH + Gear | 27% → 40% | 17% → 25% | 52.8% → 62.9% |
+| GPT 6 Astra max | Codex → DSH + Gear | 57% → 61% | 35% → 39% | 86.7% → 87.6% |
+
+The Luna gains are 13 and 10.1 percentage points for Marketing and Terminal-Bench. Fixed model and effort do not establish equal total compute, token consumption or optimization cost. The Astra comparison also changes the runtime environment.
+
+The published Marketing history is more informative than its endpoint. Five initial rounds raised the retained version from 27/100 to 36/100. The fifth candidate scored 34/100 and was rejected. A separate staged search subsequently reached 40/100; final promotion included completion of invalid evidence slots and explicit operator authorization. This is not evidence that one unattended run reliably reaches 40%.
+
+![Little M retains an evidence-backed candidate and sends a regressing branch back](../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-02.png)
+
+These 100 public Marketing tasks were used for optimization and research, without an independent held-out set. Luna max's separately reported 53% Marketing and 84.3% Terminal-Bench results change effort, so their improvement cannot be attributed entirely to harness changes. Local per-task partial credit and official objective-completion metrics also have different definitions and should not be merged into a ranking.
+
+Historical evidence: https://github.com/rsi-gear/gear/blob/f3304c0a624d7b7c23f13f8ecca50417ec0a0bae/docs/guide/assets/marketing-results.json
+
+## Why is the estimated cost about 95% lower?
+
+The cost document compares 100 valid Marketing runs per model at max effort using the same optimized DSH harness, `a0740800`:
+
+| Average per task | Luna max | Astra max |
+| --- | ---: | ---: |
+| Total tokens | 1,230,874.82 | 450,295.58 |
+| API-equivalent estimate | $0.0568 | $1.1858 |
+
+Recalculating the supplied token categories using the document's September 18, 2026 prices gives approximately $0.05684 and $1.18579, a 95.21% reduction. Luna consumed approximately 2.73 times as many tokens. The lower estimate primarily reflects model pricing, rather than fewer tokens.
+
+The runs used Codex subscriptions; these figures are API-equivalent estimates, not actual invoices. Recorded subagent usage is included. Harness optimization, historical invalid attempts, session-title generation and infrastructure are excluded. A business comparison also needs acceptance quality, retries and human review.
+
+Cost methodology: https://github.com/rsi-gear/gear/blob/f3304c0a624d7b7c23f13f8ecca50417ec0a0bae/docs/marketing-token-cost.md
+
+## What did we actually verify locally?
+
+Mycelium Protocol ran five upstream Python test modules: all 32 tests passed. They cover objectives, candidate constraints, recovery, staged promotion and generation budgets using synthetic evidence or substitute outcomes. They validate control logic, not model success rates.
+
+The official Marketing inspector verified six exported harness artifacts against their historical manifest and provenance. This confirms artifact integrity without rerunning the historical experiment.
+
+We also executed the structured-request helper with owned local Python echo and encoder processes. Chinese text, quotes, newlines and nested JSON survived the round trip. A missing field and an encoder returning different plaintext were rejected before reaching the destination. This demonstrates one concrete improvement mechanism: delegate fragile serialization to code. It does not establish business-rule correctness or exercise a real business API.
+
+No Target or Meta model was called. We did not run Hitch/Docker benchmarks, install the Refine Skill or train weights. All performance figures remain explicitly attributed to the authors.
+
+## How should a team start?
+
+Prepare representative, verifiable tasks and reserve separate tasks from optimization. Freeze task versions, scoring rules, Target model, effort and baseline. Define editable resources and budgets before searching.
+
+Current documentation requires compatible Node 22.x from 22.19, or 24+, and Python 3.10+. Build matching Gear and Python SDK sources. Harbor evaluations also require Hitch, Docker and their runtime. Codex Meta requires the Hitch `isolated_agent_run` and `generation_budget` capabilities. DSH is one Target runtime; the guide also supports Pi.
+
+For a configured DSH project, the SDK example is:
+
+```python
+from gear import Project
+from gear.algorithms import OPRO
+
+project = Project.open("./my-benchmark")
+recipe = OPRO(prompt_path="prompts/system.md")
+print(project.plan_refine(algorithm=recipe, rounds=2))
+run = project.refine(algorithm=recipe, rounds=2)
+print(run.id, run.report.summary)
+```
+
+Pi generally uses `AGENTS.md` instead. Planning makes no model calls; actual refinement consumes configured budgets. Two rounds is a limit, not a promise of two completed or accepted changes. The Refine Skill supplies a natural-language entrypoint to the same requirements.
+
+![Little M balances task scoring against explicit optimization and spending limits](../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-03.png)
+
+Gear's practical contribution is traceable modification and comparison evidence. Reliable scoring and a held-out test set usually deserve attention before choosing a complex search algorithm. Harness optimization also complements model post-training; our earlier audit covers the latter: https://blog.mushroom.cv/blog/atomic-qwen4-pi-lora-training-recipe-audit/
+
+## FAQ
+
+### Does Gear automatically train a better model?
+
+Its supported primary workflow improves the harness. Training modules and experimental workflows exist, but the full model training, evaluation and joint iteration lifecycle remains under development. Harness gains are not weight-training gains.
+
+### Will the 95% reduction transfer to my workload?
+
+Not automatically. It compares specific models, tasks, a shared harness and historical API prices, excluding optimization and infrastructure. Your quality requirements, cache behavior, retries and current prices determine actual economics.
+
+### Can I inspect Gear without calling a model?
+
+Yes. Benchmark validation, planning and offline algorithm tests can precede model calls. They do not establish model access or optimization quality. Follow them with small real runs and evaluate the retained harness on tasks excluded from optimization.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'gear-rsi-agent-harness-feedback-optimization-review*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-banner.jpg
+
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+All three figures are generated. I checked the labels and the figure-specific details, including the rejected candidate in Figure 2 and the separate held-out tasks in Figure 3. I’ll now add consistent white margins and check the compressed files at their final size.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg --files /Users/jason/.codex/generated_images/01a26d5d-7beb-7e80-98fe-27f9df75762a -g '*.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a26d5d-7beb-7e80-98fe-27f9df75762a/exec-c580aa84-4aaa-4d4a-9849-0b8981c25fa0.png
+/Users/jason/.codex/generated_images/01a26d5d-7beb-7e80-98fe-27f9df75762a/exec-2ef8fd39-61f5-41c7-8f47-aa6db9bcc2aa.png
+/Users/jason/.codex/generated_images/01a26d5d-7beb-7e80-98fe-27f9df75762a/exec-8fc07132-80c0-4183-8193-7281a83da48c.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from io import BytesIO
+from pathlib import Path
+import subprocess
+
+root = Path('/Users/jason/.codex/generated_images/01a26d5d-7beb-7e80-98fe-27f9df75762a')
+source_ids = ['8fc07132-80c0-4183-8193-7281a83da48c','c580aa84-4aaa-4d4a-9849-0b8981c25fa0','2ef8fd39-61f5-41c7-8f47-aa6db9bcc2aa']
+for number, source_id in enumerate(source_ids, 1):
+    original = root / f'exec-{source_id}.png'
+    target = Path('src/assets/images') / f'gear-rsi-agent-harness-feedback-optimization-review-fig-{number:02}.png'
+    for colors in [96, 80, 64, 48, 32, 24, 16]:
+        args = ['magick', str(original), '-background', 'white', '-alpha', 'remove', '-alpha', 'off', '-resize', '1080x608', '-fuzz', '3%', '-fill', 'white', '-opaque', 'white', '-gravity', 'center', '-extent', '1280x720', '+dither', '-colors', str(colors), '-fuzz', '2%', '-fill', 'white', '-opaque', 'white', '-type', 'Palette', '-depth', '8', '-strip', '-define', 'png:compression-level=9', 'PNG8:-']
+        data = subprocess.check_output(args)
+        if len(data) < 90000:
+            with target.open('xb') as out:
+                out.write(data)
+            print(f'{target}: {len(data)} bytes')
+            break
+    else:
+        raise SystemExit(f'{target} exceeds budget')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 805ms:
+src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-01.png: 81717 bytes
+src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-02.png: 72816 bytes
+src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-03.png: 80893 bytes
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %b %[pixel:p{0,0}]\\n' /Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-01.png /Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-02.png /Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+gear-rsi-agent-harness-feedback-optimization-review-fig-01.png 1280x720 81717B srgb(255,255,255)
+gear-rsi-agent-harness-feedback-optimization-review-fig-02.png 1280x720 72816B srgb(255,255,255)
+gear-rsi-agent-harness-feedback-optimization-review-fig-03.png 1280x720 80893B srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated and visually inspected all three Little M illustrations. Each PNG is **1280 × 720**, has a white background with roomy margins, and is under **90 KB** after ImageMagick palette reduction.
+
+| File in `src/assets/images/` | Illustration | Size |
+|---|---|---:|
+| [gear-rsi-agent-harness-feedback-optimization-review-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-01.png) | The Target loop produces task evidence. Little M uses it in the Meta loop to fit an editable harness piece around a fixed model. | 81,717 bytes |
+| [gear-rsi-agent-harness-feedback-optimization-review-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-02.png) | Little M checks the evidence, rejects a regressing candidate, and keeps the champion. Checkmarks and a cross show the comparison without performance figures. | 72,816 bytes |
+| [gear-rsi-agent-harness-feedback-optimization-review-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-03.png) | Little M sets a score threshold and budget ceiling for representative tasks. A separate envelope holds tasks reserved for final evaluation. | 80,893 bytes |
+hook: Stop
+hook: Stop Completed
+tokens used
+36,936
+Generated and visually inspected all three Little M illustrations. Each PNG is **1280 × 720**, has a white background with roomy margins, and is under **90 KB** after ImageMagick palette reduction.
+
+| File in `src/assets/images/` | Illustration | Size |
+|---|---|---:|
+| [gear-rsi-agent-harness-feedback-optimization-review-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-01.png) | The Target loop produces task evidence. Little M uses it in the Meta loop to fit an editable harness piece around a fixed model. | 81,717 bytes |
+| [gear-rsi-agent-harness-feedback-optimization-review-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-02.png) | Little M checks the evidence, rejects a regressing candidate, and keeps the champion. Checkmarks and a cross show the comparison without performance figures. | 72,816 bytes |
+| [gear-rsi-agent-harness-feedback-optimization-review-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/gear-rsi-agent-harness-feedback-optimization-review-fig-03.png) | Little M sets a score threshold and budget ceiling for representative tasks. A separate envelope holds tasks reserved for final evaluation. | 80,893 bytes |
