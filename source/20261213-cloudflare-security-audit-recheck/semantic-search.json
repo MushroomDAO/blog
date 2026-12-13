@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "article_id": "cloudflare-security-audit-skill-claude-code-six-phase-vulnerability-hunt",
+      "title": "cloudflare/security-audit-skill：20 个 Markdown 文件怎么成了 Cloudflare 内部漏洞扫描器",
+      "url": "/blog/cloudflare-security-audit-skill-claude-code-six-phase-vulnerability-hunt/",
+      "language": "zh",
+      "excerpt": "cloudflare/security-audit-skill：20 个 Markdown 文件怎么成了 Cloudflare 内部漏洞扫描器 Cloudflare 开源安全审计 Skill，MIT，22K 星。本质是 ~300KB 结构化提示词，六阶段对抗验证流程，发现者不验证自己的漏洞，覆盖 13 个攻击域含 AI/LLM 安全。内部 Project Glasswing：145 仓库，30K 行代码约 80 个 bug，14 小时完成。 安全 AI Agent Claude Code Cloudflare 漏洞扫描 开源拆解 项目背景 第一个反直觉结",
+      "score": 0.6828754
+    },
+    {
+      "article_id": "claude-bughunter-skills-evidence-scope-review",
+      "title": "Claude-BugHunter：把安全研究写成技能，别把门禁当证明",
+      "url": "/blog/claude-bughunter-skills-evidence-scope-review/",
+      "language": "zh",
+      "excerpt": "Claude-BugHunter：把安全研究写成技能，别把门禁当证明 Claude-BugHunter 将授权安全研究的方法、检查项和报告流程整理为代理技能包。本文固定源码核对 84 个技能、15 个命令与代码和内容的许可差异，运行 65 项本地测试，分析七问门禁的文本信号检查、授权范围导入及报告证据边界，区分作者整理的案例模式、示范对话与真实漏洞发现率，帮助团队判断如何开展内部验证。 Claude-BugHunter AI Agent Security Research Open Source Evidence Claude-BugHunter 实际交",
+      "score": 0.633167
+    },
+    {
+      "article_id": "tencent-ai-infra-guard-red-team-platform-mcp-skill-vulnerability-scan",
+      "title": "AI-Infra-Guard：腾讯朱雀实验室的 AI 红队平台——MCP 扫描、Skill 审计、2000+ CVE 规则一体化",
+      "url": "/blog/tencent-ai-infra-guard-red-team-platform-mcp-skill-vulnerability-scan/",
+      "language": "zh",
+      "excerpt": "AI-Infra-Guard：腾讯朱雀实验室的 AI 红队平台——MCP 扫描、Skill 审计、2000+ CVE 规则一体化 腾讯朱雀实验室开源的 AI 红队平台 A.I.G（AI-Infra-Guard），整合 AI 基础设施漏洞扫描（2000+ CVE 规则）、MCP Server 安全检测、Agent Skill 审计（SkillTrustBench T01-T09 九类风险）、越狱评估五大能力。v4.5.2 新增 .pyc 字节码绕过检测和 SkillJack 研究，Black Hat EU 2025 Arsenal 展出。Docker Co",
+      "score": 0.5957128
+    },
+    {
+      "article_id": "alibaba-skill-up-agent-skill-eval-evolution",
+      "title": "alibaba/skill-up：Agent Skill 的评估与自动进化闭环——Eval + 自修复一键跑通",
+      "url": "/blog/alibaba-skill-up-agent-skill-eval-evolution/",
+      "language": "zh",
+      "excerpt": "alibaba/skill-up：Agent Skill 的评估与自动进化闭环——Eval + 自修复一键跑通 alibaba/skill-up，1,031 stars，Apache-2.0，Go。阿里巴巴出品的 Agent Skill 评估与进化工具，4 个月 1000+ stars。声明式 YAML 测试用例 + rule/script/agent 三种 judge 策略 + skill-upper 自动读取失败报告修复 Skill，形成 Eval → 失败分析 → 自动修复 → 再 Eval 的闭环。支持 Claude Code、Codex、Qwe",
+      "score": 0.5905695
+    },
+    {
+      "article_id": "awesome-agent-skills-cross-vendor-paths-quality-criteria-anti-slop",
+      "title": "「别提交你三小时前刚做的 skill」：一份跨 8 家 agent 的策展清单，和它的四条质量判据",
+      "url": "/blog/awesome-agent-skills-cross-vendor-paths-quality-criteria-anti-slop/",
+      "language": "zh",
+      "excerpt": "「别提交你三小时前刚做的 skill」：一份跨 8 家 agent 的策展清单，和它的四条质量判据 1497 个 agent skill 的人工策展清单，33.8k stars，MIT，明确写着 hand-picked not AI-slop generated。真正有用的是两样东西：一张覆盖 Claude Code、Codex、Cursor、Gemini CLI、Copilot、Windsurf、OpenCode、Antigravity 八家的 skill 目录路径对照表；以及四条具体到能照着改的质量判据——描述要用 agent 能匹配的具体关键词、顶",
+      "score": 0.5857892
+    },
+    {
+      "article_id": "trust-pyramid-agent-quality-gates-evidence-guide",
+      "title": "Trust Pyramid：让编程Agent交证据，别只交一句完成了",
+      "url": "/blog/trust-pyramid-agent-quality-gates-evidence-guide/",
+      "language": "zh",
+      "excerpt": "Trust Pyramid：让编程Agent交证据，别只交一句完成了 Trust Pyramid把编程Agent常犯的错误变成项目专用检查，用静态规则、运行验证、AI审阅和CI门禁形成证据链。本文拆解可信基线、红绿测试、默认轻量配置与升级流程，复跑测试并记录Python兼容问题，说明哪些防绕过机制确有局部证据，哪些仍依赖分支保护、人工批准与真实项目验收，避免把工具包装误读为质量保证。 Trust Pyramid Agent Quality Gates Code Review CI “信任金字塔”到底把信任放在哪里？ 为什么CI不能用这次PR自己带来的规则",
+      "score": 0.58502626
+    },
+    {
+      "article_id": "unlazy-depth-tree-anti-laziness-gate-contract-claude-code",
+      "title": "Unlazy：用 Depth Tree + 可运行验证门，卡住 AI 代理「谎报完成」",
+      "url": "/blog/unlazy-depth-tree-anti-laziness-gate-contract-claude-code/",
+      "language": "zh",
+      "excerpt": "Unlazy：用 Depth Tree + 可运行验证门，卡住 AI 代理「谎报完成」 Unlazy 是一个 Claude Code / Codex 技能包，用 Depth Tree 方法将任务拆成 N 层，每个叶节点都获得整个任务的完整时间预算——努力程度随深度倍增。核心是可运行验证门（GATES.md），只有所有 CHECK 通过、EVIDENCE 记录在案，才允许报告完成。2,300+ Star，创建于 2026-08-09。 开源 Claude Code Agent技能 防偷懒 Depth Tree 验证门 Unlazy AI代理 问题是什么 D",
+      "score": 0.5805919
+    },
+    {
+      "article_id": "cf-workers-checkproxyip-single-file-worker-tcp-tls-probe",
+      "title": "一个 _worker.js 文件就是全部：CF-Workers-CheckProxyIP 在 Workers 上做 TCP/TLS 连通性体检",
+      "url": "/blog/cf-workers-checkproxyip-single-file-worker-tcp-tls-probe/",
+      "language": "zh",
+      "excerpt": "一个 _worker.js 文件就是全部：CF-Workers-CheckProxyIP 在 Workers 上做 TCP/TLS 连通性体检 cmliu/CF-Workers-CheckProxyIP 把页面、DNS 解析、TCP/TLS 探测全塞进一个 _worker.js，复制粘贴进 Cloudflare 控制台就能跑。技术看点是它用 cloudflare:sockets 在 Worker 里真的建 TCP 连接做 TLS 握手，再靠两个固定探针推断候选目标是 ipv4_only 还是双栈。免费套餐的子请求上限逼出了「每批最多 15 个域名、3 秒",
+      "score": 0.57820785
+    },
+    {
+      "article_id": "cloudflare-clef-flash-open-decision-model-jev-api-rl-finetune",
+      "title": "Cloudflare 开源 Clef 决策模型：兼容 Jev API、9B 版 Mac 可跑，榜首成绩是自报的",
+      "url": "/blog/cloudflare-clef-flash-open-decision-model-jev-api-rl-finetune/",
+      "language": "zh",
+      "excerpt": "Cloudflare 开源 Clef 决策模型：兼容 Jev API、9B 版 Mac 可跑，榜首成绩是自报的 Cloudflare 2026-10-01 以 Apache-2.0 开源 Clef（Qwen3.8-27B 底座，273.6 亿参数）和 Clef-flash（Qwen3.5-9B，94.1 亿参数），一次前向给每个选项出概率、零输出 token，兼容 Jev /v1/systemone。Decision Index 上 Clef 61.21 高于 Jev 57.91，但这是 Cloudflare 自己跑的、上游榜单未复现，社区 MLX 抽样",
+      "score": 0.5781585
+    },
+    {
+      "article_id": "gh-copilot-code-review-cli",
+      "title": "亲测可用！用 GitHub CLI 一键呼叫 Copilot Code Review",
+      "url": "/blog/gh-copilot-code-review-cli/",
+      "language": "zh",
+      "excerpt": "亲测可用！用 GitHub CLI 一键呼叫 Copilot Code Review GitHub CLI v2.88.0 新功能实测：在终端直接邀请 Copilot 审查 PR，无需跳转浏览器，附隐私风险提示 github copilot cli code-review developer-tools 核心能力 如何使用 免费吗？ 隐私警告（必读） 能用其他 AI CLI 吗？ 额外优化：大型团队福音 总结",
+      "score": 0.5777591
+    }
+  ]
+}
