@@ -1973,3 +1973,8 @@ Published nvx-openvmm-microvm-agent-sandbox-platform-review; deployment f6da8f71
 ### 2026-12-14 — e-Staff banner alias recovery
 
 Reused idoris-estaff-ai-team-knowledge-base-pilot-review and original remotely verified draft. All banner bytes match d5d63e4fc2f2b9023db1f497ac48896995ca3e4085ba7a745037726dbb61284d; Astro retained the original Bisheng filename, causing filename-only bot rejection. Aligned heroImage to that same existing asset, verified identical built/live og:image and real bot verifier. No new image, draft, production deploy or semantic upsert; no bot code/service changes. Current Blog/list/assets/FAQ, remote draft, vectors/search and KB receipts verified.
+
+
+### 2026-12-14 — NVX banner alias recovery
+
+Reused nvx-openvmm-microvm-agent-sandbox-platform-review and original remotely verified draft. Banner SHA256 8682dad614b8fbab64ad434203f0b530a7c0980aa9997467e0fe3106142fe4c5 matches live/original/source alias; Astro used the original TNK name, causing filename-only bot rejection. Aligned heroImage to that existing asset; local build and actual bot verifier pass. No redeploy, new draft, model/VM/tests or index upsert. Blog/list/FAQ/assets, current draft, source image, two semantic vectors/search and KB receipts rechecked. No bot code/service changes.

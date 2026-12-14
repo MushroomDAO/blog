@@ -1,5 +1,5 @@
 from pathlib import Path
-import urllib.request,re,json,html,datetime
+import urllib.request,re,json,html,datetime,hashlib
 BASE='https://blog.mushroom.cv';slugs=['nvx-openvmm-microvm-agent-sandbox-platform-review'];root=Path(__file__).resolve().parents[2]
 def get(u):
  import subprocess,tempfile,email,types
@@ -15,12 +15,15 @@ for slug in slugs:
  route='/blog/'+slug+'/';r,b=get(BASE+route);s=b.decode();expected=json.loads(re.search(r'^title: (.*)$',(root/'src/content/blog'/f'{slug}.md').read_text(),re.M)[1]);actual=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S)[1]);assert r.status==200 and actual==expected, {"status":r.status,"actualTitle":actual,"expectedTitle":expected}
  assert route in slides and route in links and links.index(route)<10 
  images=set(re.findall(r'/_astro/[^"\s<> ,]*'+slug+r'[^"\s<> ,]*',s));assert len(images)==3
+ local_hero=json.loads(re.search(r'^heroImage: (.*)$',(root/'src/content/blog'/f'{slug}.md').read_text(),re.M)[1]);expected_hero_hash=hashlib.sha256((root/'src/content/blog'/local_hero).read_bytes()).hexdigest()
  og=html.unescape(re.search(r'<meta property="og:image" content="([^"]+)"',s)[1]);assert og.startswith(BASE+'/_astro/');hero=og.removeprefix(BASE);images.add(hero)
  for u in re.findall(r'<img[^>]+src="([^"]+)"',s):
   if u.startswith(hero.rsplit('.',1)[0]):images.add(u)
  assert len(images)>=5
  assets=[]
  for p in sorted(images):
-  a,d=get(BASE+html.unescape(p));assert a.status==200 and a.headers.get('Content-Type','').startswith('image/');assets.append({'url':BASE+p,'status':a.status,'contentType':a.headers['Content-Type'],'bytes':len(d)})
- out['articles'].append({'slug':slug,'url':BASE+route,'title':actual,'listRank':links.index(route)+1,'carouselRank':slides.index(route)+1,'images':assets})
+  a,d=get(BASE+html.unescape(p));
+  if p==hero: assert hashlib.sha256(d).hexdigest()==expected_hero_hash,'Live hero bytes differ from final frontmatter asset'
+  assert a.status==200 and a.headers.get('Content-Type','').startswith('image/');assets.append({'url':BASE+p,'status':a.status,'contentType':a.headers['Content-Type'],'bytes':len(d)})
+ out['articles'].append({'slug':slug,'url':BASE+route,'title':actual,'heroSha256':expected_hero_hash,'liveHeroBytesMatchFinalAsset':True,'listRank':links.index(route)+1,'carouselRank':slides.index(route)+1,'images':assets})
 Path(__file__).with_name('public-verification.json').write_text(json.dumps(out,ensure_ascii=False,indent=2));print(json.dumps(out,ensure_ascii=False))

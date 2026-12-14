@@ -9,7 +9,7 @@ pubDate: "2026-12-14"
 updatedDate: "2026-12-14"
 category: "Tech-News"
 tags: ["AI", "coding agent", "Rust", "微虚拟机", "OpenVMM"]
-heroImage: "../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-banner.jpg"
+heroImage: "../../assets/images/tnk-zero-trust-sandbox-local-llm-agent-banner.jpg"
 lastPublishedAt: "2026-12-14T14:12:32Z"
 ---
 
