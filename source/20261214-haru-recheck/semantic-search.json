@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "article_id": "haru-4b-full-duplex-voice-engineering",
+      "title": "Haru 4B：全双工语音开源了，怎样接进真实对话？",
+      "url": "/blog/haru-4b-full-duplex-voice-engineering/",
+      "language": "zh",
+      "excerpt": "Haru 4B：全双工语音开源了，怎样接进真实对话？ Haru 4B 是 higurashi 开源的全双工语音基座模型，支持边听边说。本文核验 Apache 2.0 代码与权重、四千万小时训练数据声明及七点五赫兹连续音频架构，拆解官方六十五毫秒延迟的测量边界，给出 Mac 与 NVIDIA 部署入口、参考音色和音频队列的接入要点，并区分本地测试与尚未复现的真实通话表现。 Haru Full-Duplex Speech AI MLX Open Source 全双工到底改变了什么？ 65 毫秒，为什么不能直接当用户等待时间？ Mac 与 NVIDIA 各从哪",
+      "score": 0.7577241
+    },
+    {
+      "article_id": "nvidia-voicechat-11b-full-duplex-tool-calling-speech-agent",
+      "title": "NVIDIA VoiceChat 11B：第一个支持工具调用的开源全双工语音 Agent",
+      "url": "/blog/nvidia-voicechat-11b-full-duplex-tool-calling-speech-agent/",
+      "language": "zh",
+      "excerpt": "NVIDIA VoiceChat 11B：第一个支持工具调用的开源全双工语音 Agent NVIDIA NemotronLabs 开源的 11B 端到端全双工语音模型，2026-08-03 发布，OpenMDW 1.1 研究许可。统一架构同时完成流式语音理解和语音生成，转轮延迟约 450ms，VoiceBench #2（开源全双工），史上第一个支持工具调用的开源全双工模型——边说话边触发工具，工具执行期间模型自动播放占位语音保持对话流畅。 语音AI 全双工 工具调用 NVIDIA VoiceAgent 实时语音 Mycelium 核心指标 架构：四个模块",
+      "score": 0.5917599
+    },
+    {
+      "article_id": "nvidia-nemotron-voicechat-11b-full-duplex-speech-tool-calling",
+      "title": "NVIDIA NemotronLabs VoiceChat 11B：首个支持工具调用的开源全双工语音模型，12.5 Hz 帧率，三通道并行输出",
+      "url": "/blog/nvidia-nemotron-voicechat-11b-full-duplex-speech-tool-calling/",
+      "language": "zh",
+      "excerpt": "NVIDIA NemotronLabs VoiceChat 11B：首个支持工具调用的开源全双工语音模型，12.5 Hz 帧率，三通道并行输出 NVIDIA NemotronLabs VoiceChat 11B（HF: nvidia/NVIDIA-NemotronLabs-VoiceChat-11B，442 likes，OpenMDW-1.1）是首个开源、全双工、支持工具调用的端到端语音对话模型。不是 ASR→LLM→TTS 的串联流水线，而是单一模型以 12.5 Hz（80ms/帧）同时输出文本、工具调用标记、声学编码三个通道。基于 Nemotron-",
+      "score": 0.58732736
+    },
+    {
+      "article_id": "microsoft-vibevoice-tts-asr-longform-speech-ai-community-fork",
+      "title": "微软 VibeVoice：54K stars 前沿语音 AI，官方仓库因深度伪造顾虑下架，社区 fork 接棒",
+      "url": "/blog/microsoft-vibevoice-tts-asr-longform-speech-ai-community-fork/",
+      "language": "zh",
+      "excerpt": "微软 VibeVoice：54K stars 前沿语音 AI，官方仓库因深度伪造顾虑下架，社区 fork 接棒 microsoft/VibeVoice，54K stars，MIT，Python。7.5Hz 连续语音 tokenizer + LLM + 扩散头，单次推理 90 分钟 TTS、60 分钟 ASR，4 路说话人。2025-09 官方因深度伪造顾虑主动下架，社区 fork vibevoice-community/VibeVoice 接棒维护，已加 LoRA 微调和 HF Transformers 集成。工程指导：模型选型、API 服务化、BitN",
+      "score": 0.5613796
+    },
+    {
+      "article_id": "conversationalvoice-averalabs-full-duplex-training-data-pipeline",
+      "title": "ConversationalVoice：把真实双人录音变成全双工训练数据的端到端流水线",
+      "url": "/blog/conversationalvoice-averalabs-full-duplex-training-data-pipeline/",
+      "language": "zh",
+      "excerpt": "ConversationalVoice：把真实双人录音变成全双工训练数据的端到端流水线 avera-labs/ConversationalVoice，51 stars，BSL 1.1 许可证（非生产免费，生产环境商用需授权，4年后转 MIT）。AveraLabs 出品，配套 arXiv 2609.08147 论文。一条 9 阶段 Celery 流水线，将真实双人录音自动转成全双工语音模型训练数据，每段对话产出三类数据：分离 / 重建 / 扩写。内部使用 DialogueSidon（说话人分离）、Qwen3-ASR（转写）、Qwen3-TTS（语音合成）。",
+      "score": 0.55420274
+    },
+    {
+      "article_id": "phonon-2-parakeet-2bit-qat-mac-asr-test",
+      "title": "Phonon-2 实测：164MB 的 2.1 比特 Parakeet，英文听写够用，中文完全用不了",
+      "url": "/blog/phonon-2-parakeet-2bit-qat-mac-asr-test/",
+      "language": "zh",
+      "excerpt": "Phonon-2 实测：164MB 的 2.1 比特 Parakeet，英文听写够用，中文完全用不了 Phonon-2 是 Fermion Research 把 NVIDIA Parakeet TDT 0.6B v3 量化感知训练到约 2.1 比特（五值）的英文 ASR，下载 164MB，官方自跑 Open ASR 七集平均 WER 5.21%（原版 4.96%）。我们在 16GB M4 Mac mini 上实测：解码约 100 倍实时，53 秒英文朗读归一化后 163 词错 1 个，但峰值内存 3.8GB 起步，中文输出成乱码拼音。 Phonon-2 ",
+      "score": 0.5504492
+    },
+    {
+      "article_id": "sophon-realtime-full-duplex-local-voice-guide",
+      "title": "Sophon-Realtime v2: Reading the 51.5 Score Carefully",
+      "url": "/blog/sophon-realtime-full-duplex-local-voice-guide/",
+      "language": "en",
+      "excerpt": "Sophon-Realtime v2: Reading the 51.5 Score Carefully Review Sophon-Realtime v2's reported 51.5 score, direct audio input and optional ASR gateway, while preserving the dated v1 deployment and test boundaries. Sophon-Realtime 全双工语音 本地AI 语音克隆 December 9 update: what the 51.5 score ",
+      "score": 0.546165
+    },
+    {
+      "article_id": "rumble-2-flash-small-asr-phone-call-benchmarks",
+      "title": "Rumble-2-Flash：0.5B语音识别接近30B，边界在哪？",
+      "url": "/blog/rumble-2-flash-small-asr-phone-call-benchmarks/",
+      "language": "zh",
+      "excerpt": "Rumble-2-Flash：0.5B语音识别接近30B，边界在哪？ Rumble-2-Flash 是 Reson8 开源的 0.5B 多语言语音识别模型。本文核对 Apache 2.0 权重、Qwen3-ASR 架构、同策略蒸馏与电话测试，解释两款模型错误率差异、H200 满批吞吐和实时延迟的区别，记录模型卡与配置的语言数量不一致，并给出输出控制、接入和业务验收建议。性能均为官方报告。 ASR Reson8 Rumble-2-Flash 语音识别 开源模型 开源仓库在哪里，开放到了哪一层？ 电话识别真的追平 30B 了吗？ 7000 倍实时率，能保证通",
+      "score": 0.5432638
+    },
+    {
+      "article_id": "realtime-venus-fulldup-interactive-dual-loop-local-deploy",
+      "title": "Realtime-Venus：双9B全双工模型、异步Agent与部署核查",
+      "url": "/blog/realtime-venus-fulldup-interactive-dual-loop-local-deploy/",
+      "language": "zh",
+      "excerpt": "Realtime-Venus：双9B全双工模型、异步Agent与部署核查 Realtime-Venus 把持续音视频交互与后台 Agent 执行分开。本文核对 inclusionAI 模型卡、仓库与 arXiv 2609.13814，解释两个9B模型、官方评测、CUDA部署、Mac使用边界及外部任务后端。 Realtime-Venus full-duplex voice-ai agent CUDA open-source 双 Loop 到底解决什么问题？ Omni、Audio、Harness 分别开源了什么？ 官方成绩该怎么看？ 后台做完，不等于用户已经",
+      "score": 0.54325867
+    },
+    {
+      "article_id": "ai-speech-six-frontiers-open-source",
+      "title": "语音 AI 六大方向：开源模型、工程方案与可复现课题地图",
+      "url": "/blog/ai-speech-six-frontiers-open-source/",
+      "language": "zh",
+      "excerpt": "语音 AI 六大方向：开源模型、工程方案与可复现课题地图 梳理语音AI六大方向：全双工对话、语音大模型、直接语音理解、实时端侧推理、情感合成与音色克隆、多语种噪声鲁棒性。依据官方模型卡与仓库，比较Moshi、PersonaPlex、Qwen、SenseVoice等模型与LiveKit、Pipecat、Sherpa-ONNX等工程方案，给出许可边界、硬件选择、评测指标与课题。 语音AI 全双工 开源模型 流式推理 情感语音 多语种 六个方向先看哪些开源起点？ 一、全双工：能边听边说，是否一定要端到端？ 二、语音大模型：token 化之后，还有哪些问题？ 三",
+      "score": 0.5430368
+    }
+  ]
+}

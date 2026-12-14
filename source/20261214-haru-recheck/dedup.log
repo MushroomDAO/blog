@@ -1,0 +1,47 @@
+✅ Access token obtained
+ℹ️  已群发列表读不到（freepublish: 48001 api unauthorized rid: 6b1f85c9-23b9e3fa-2cbee578）
+   草稿箱只反映「还没发的」：发布后草稿会被手工删掉，所以
+   「草稿箱里没有」不等于「没发过」。已发的靠本地发布记录 + MemPalace 兜底。
+账本：blog 1100 篇 + 公众号草稿箱 8 条 + 本地发布记录 1082 条 + MemPalace 5548 抽屉
+
+── 查：https://github.com/higurashi-ai/Haru
+   ❌ [BLOG  ] Haru 4B：全双工语音开源了，怎样接进真实对话？
+      一手源相同: higurashi-ai/haru
+   ❌ [发过 2026-11-14] Haru 4B：全双工语音怎样落地
+      一手源相同: higurashi-ai/haru
+   ❌ [知识库] --- name: Haru 4B description: Primary-source full-duplex sp
+      一手源相同: higurashi-ai/haru
+   ⚠️  [知识库] # Higurashi AI 开源了 4B 参数的 Haru-4  **Summary**: Higurashi AI
+      标题相似度 43%
+
+── 查：https://huggingface.co/higurashi-ai/Haru-4B
+   ❌ [BLOG  ] Haru 4B：全双工语音开源了，怎样接进真实对话？
+      一手源相同: higurashi-ai/haru-4b
+   ❌ [发过 2026-11-14] Haru 4B：全双工语音怎样落地
+      一手源相同: higurashi-ai/haru-4b
+   ❌ [知识库] --- name: Haru 4B description: Primary-source full-duplex sp
+      一手源相同: higurashi-ai/haru-4b
+   ⚠️  [知识库] # Higurashi AI 开源了 4B 参数的 Haru-4  **Summary**: Higurashi AI
+      标题相似度 57%
+
+── 查：Haru-4B
+   ❌ [BLOG  ] Haru 4B：全双工语音开源了，怎样接进真实对话？
+      正文出现实体名「haru-4b」
+   ❌ [发过 2026-11-14] Haru 4B：全双工语音怎样落地
+      正文出现实体名「haru-4b」
+   ❌ [知识库] --- name: Haru 4B description: Primary-source full-duplex sp
+      正文出现实体名「haru-4b」
+   ❌ [知识库] YrZNEKr4u8FNnwI2B3a3jjUUC8Ce3Lf Semantic: verified KB status
+      正文出现实体名「haru-4b」
+   ❌ [知识库] blog/general/project_haru-4b-full-duplex-voice-engine|Haru;B
+      正文出现实体名「haru-4b」
+   ❌ [知识库] # Higurashi AI 开源了 4B 参数的 Haru-4  **Summary**: Higurashi AI
+      正文出现实体名「haru-4b」
+
+```dedup-result
+{"duplicate":true,"localLedgersRead":true,"wechatError":""}
+```
+查到重复或疑似重复 —— 先人工确认再决定写不写。
+注意：
+  · 公众号/发过记录有、blog 没有 ＝ 上次 blog 那步失败了，应该补发 blog 而不是重写。
+  · 几本账不一致本身就是信号，说明上次的发布流程中途断了，先把断的那段补上。
