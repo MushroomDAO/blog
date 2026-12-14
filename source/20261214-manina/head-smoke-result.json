@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-14T02:47:24.009982+00:00",
+  "headBytes": 48688112,
+  "sha256": "bb7b6644b4f44d9f4ce62f529cbbbb7ef197fd5a87402525ddbd5cb15e992855",
+  "weightTensors": 20,
+  "headParameters": 12171522,
+  "allWeightsFinite": true,
+  "strictStateLoad": true,
+  "decoderModesValidated": [
+    "argmax",
+    "support_kl",
+    "support_kl_iou"
+  ],
+  "resizeCases": [
+    {
+      "input": [
+        1170,
+        2532
+      ],
+      "resized": [
+        768,
+        1696
+      ],
+      "visualTokens": 1272
+    },
+    {
+      "input": [
+        2360,
+        1640
+      ],
+      "resized": [
+        1344,
+        928
+      ],
+      "visualTokens": 1218
+    },
+    {
+      "input": [
+        1920,
+        1080
+      ],
+      "resized": [
+        1504,
+        832
+      ],
+      "visualTokens": 1222
+    },
+    {
+      "input": [
+        128,
+        128
+      ],
+      "resized": [
+        256,
+        256
+      ],
+      "visualTokens": 64
+    }
+  ],
+  "scope": "Actual released small spatial-head weights and inspected head mathematics on CPU with synthetic zero hidden states; no Qwen backbone, screenshot inference, phone operation, API call or model quality/speed benchmark."
+}
