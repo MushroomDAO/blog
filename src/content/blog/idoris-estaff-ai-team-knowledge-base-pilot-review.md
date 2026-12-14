@@ -9,7 +9,7 @@ pubDate: "2026-12-14"
 updatedDate: "2026-12-14"
 category: "Tech-News"
 tags: ["AI", "企业知识库", "AI Agent", "工作流", "GTM"]
-heroImage: "../../assets/images/idoris-estaff-ai-team-knowledge-base-pilot-review-banner.jpg"
+heroImage: "../../assets/images/bisheng-enterprise-agent-rag-workflow-deployment-banner.jpg"
 lastPublishedAt: "2026-12-14T13:55:42Z"
 ---
 

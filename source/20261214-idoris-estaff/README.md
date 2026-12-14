@@ -17,3 +17,7 @@ Deployment1e685027, articlecommit43c90317; Blog200/list1/carousel1,5imagevariant
 SEO95/zeroerrors/one151-characterdescription-lengthwarning, not100; earlyprogressclaim corrected. This is a description-length warning, notan articledeploymentfailure.
 
 OneM2draft remotelyverified all fields/cover/normalizedbody/3images. Current2zh/enVectorizeIDs andpublicqueryverified. CuratedKB memory also includesprivate fullJinaReader sourcebody (attributed); publicarchivecontainsownsummary/hashlinks, no unrelateddedupsnippets. No seconddeploy/upsert/duplicatedraftormasssend.
+
+## Banner alias retry reconciliation
+
+Astro deduplicated the reused identical image under its original Bisheng asset name. The bot incorrectly inferred a content mismatch from the filename. Source alias/original/live JPG SHA256 are identical: d5d63e4fc2f2b9023db1f497ac48896995ca3e4085ba7a745037726dbb61284d. Only the frontmatter resource pointer is aligned to that existing canonical asset. A local pnpm build confirmed the same og:image. No body/cover pixels/date changes, production redeploy, new draft, tests/model calls or vector upsert. The real Heinu1 verifier now passes without changing the dirty bot workspace or restarting its service. Existing draft, Blog/list/images/FAQ, semantics and KB are reused with fresh readback receipts.

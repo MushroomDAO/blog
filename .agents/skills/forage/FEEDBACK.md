@@ -1968,3 +1968,8 @@ Published harness-adapters-in-loop-rl-tool-governance from exact official URL; i
 ## 2026-12-14 — Microsoft NVX
 
 Published nvx-openvmm-microvm-agent-sandbox-platform-review; deployment f6da8f71, source dev2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546, MIT/0.2.0-alpha.1. No prior exact topic; bot match was unrelated Microsoft material. Jina Reader fallback because agent-reach absent. 13 Rust1.98 net/CIDR tests and3 Python3.12 CLI documentation checks passed; no VM, containment/security evaluation, agent, model or benchmark. Distinguish Linux/KVM/MSHV and Windows/WHP from Mac portable helpers, enabled-network egress defaults, trusted host, snapshot identity and external attachments. Matching signed sandbox cover reused because FLUX model missing, three new Little M figures. Blog/list/images/6FAQ/1101-prior routes+inputs, remote draft and semantic IDs/search verified; final KB receipts persisted. Source archive:source/20261214-nvx.
+
+
+### 2026-12-14 — e-Staff banner alias recovery
+
+Reused idoris-estaff-ai-team-knowledge-base-pilot-review and original remotely verified draft. All banner bytes match d5d63e4fc2f2b9023db1f497ac48896995ca3e4085ba7a745037726dbb61284d; Astro retained the original Bisheng filename, causing filename-only bot rejection. Aligned heroImage to that same existing asset, verified identical built/live og:image and real bot verifier. No new image, draft, production deploy or semantic upsert; no bot code/service changes. Current Blog/list/assets/FAQ, remote draft, vectors/search and KB receipts verified.
