@@ -1,0 +1,832 @@
+Reading additional input from stdin...
+2026-12-14T14:09:42.331122Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-14T14:09:42.331153Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-14T14:09:42.331157Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-14T14:09:42.331161Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a274e3-49a0-7360-b938-8b2c87c14303
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/nvx-openvmm-microvm-agent-sandbox-platform-review.md and the skill references. Generate exactly three separate 16:9 white-background black-line Little M illustrations using image_generation, red cap white spots and cream stem, sparse orange blue accents, minimal Chinese labels, not slide diagrams. Anchor 1: Little M lowers one task into its own transparent computing compartment; a host outside attaches only selected connectors, no claim of absolute security. Anchor 2: Little M checks three separate physical permission cards at the compartment ports: directory, network, credential; do not imply enabling network blocks all egress. Anchor 3: Little M measures boot, snapshot restore, and a full agent task using three distinct rulers; a fast restore does not imply fast full task. No banner and no article edits, code execution, research, commits or deployment. After EACH image tool call find generated PNG in ~/.codex/generated_images and copy to src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png through -03.png in order in the same turn. Finalize all three copies, then compress each to 1280x720 and under 90KB using magick -strip -colors 48, preserving originals. Only create these images; do not change other files.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读取原文和风格参考，逐张生成、逐张复制。三张都就位后，再压缩并核对尺寸、文件大小和画面内容。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/nvx-openvmm-microvm-agent-sandbox-platform-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "微软 NVX：给 Agent 一个微虚拟机，隔离边界在哪里？"
+titleEn: "Microsoft NVX: MicroVM Isolation for Agent Workloads"
+description: "NVX 是微软基于 OpenVMM 的微虚拟机沙箱，在 Linux 和 Windows 上运行精简 Linux 客体。本文核对宿主支持、快照与网络授权边界，并报告 Mac 上的纯函数测试，不把构建或单元测试当作虚拟机隔离实测。"
+descriptionEn: "A source review of Microsoft's NVX microVM sandbox: Linux and Windows hosts, snapshot limits, explicit resource policies, and tests that do not boot a VM."
+wechatTitle: "微软NVX：Agent微虚拟机的隔离边界"
+wechatDigest: "核对NVX的宿主支持、快照与授权边界，区分纯函数测试和真实虚拟机验证。"
+pubDate: "2026-12-14"
+updatedDate: "2026-12-14"
+category: "Tech-News"
+tags: ["AI", "coding agent", "Rust", "微虚拟机", "OpenVMM"]
+heroImage: "../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-banner.jpg"
+---
+
+> **一句话结论**：NVX 把 Agent 执行代码所需的 Linux 环境放进硬件虚拟化边界，支持 Linux 和 Windows 宿主；它提供运行与恢复机制，宿主授权、业务审批和 Agent 编排仍要由调用方负责。
+
+## NVX 是什么，解决哪一层问题？
+
+NVX 为不可信工作负载提供微虚拟机沙箱，适合被编程 Agent 的执行服务调用。微软研究院 Systems Research Group 与 Azure Research - Systems 共同开发它，基础是 OpenVMM，并借鉴 Nanvix 的研究成果。仓库采用 MIT 协议。
+
+本次阅读锁定默认 `dev` 分支提交 `2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546`，检查日期为 2026 年 12 月 14 日。Rust crate 标记为 `0.2.0-alpha.1`，库文档明确称其为 preview，API 可能随发布变化，集成时应固定精确版本。
+
+源码与 README：https://github.com/microsoft/nvx
+
+架构与职责：https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/design/1-architecture-overview.md
+
+Agent 通常要运行生成的代码、安装依赖、读取工程目录并收集结果。NVX 位于这些操作与宿主之间：由宿主启动 OpenVMM，客体运行 Linux 内核和工作负载。模型推理、任务规划与业务结果评价，都在这层机制之外。
+
+## “跨平台”具体覆盖哪些机器？
+
+| 宿主与后端 | 文档列出的运行路径 | 本次是否实际启动 |
+|---|---|---|
+| Linux / KVM | 需要可读写的 `/dev/kvm` | 否 |
+| Linux / MSHV | 需要可读写的 `/dev/mshv` | 否 |
+| Windows / WHP | 需要启用 Windows Hypervisor Platform | 否 |
+| macOS / Apple Silicon | 本次源码文档未列出微虚拟机运行后端 | 否，仅运行可移植代码测试 |
+
+客体是 x86 Linux；“跨平台”不表示任意 CPU、任意桌面系统都能原生启动。库中某些宿主辅助代码和假 OpenVMM 可以在其他 Unix 系统构建，这也不等于提供了 macOS 虚拟化后端。
+
+发行包包含 Alpine、Ubuntu 和 Azure Linux 用户空间。它们使用 NVX 的专用内核，Ubuntu 路径不是原版 Ubuntu 内核加 systemd 的完整通用虚拟机。文档给出的 Ubuntu 和 Azure Linux 默认内存为 512 MiB；默认容量属于配置，不是我们的内存实测。
+
+## 小机器配置与快照怎样配合？
+
+NVX 把客体看到的 CPU、内存、设备和生命周期约定放进统一的 machine profile。KVM、MSHV 和 WHP 提供执行后端，设备拓扑遵循固定集合；每个微虚拟机承载一个工作负载，根文件系统可以由只读镜像、私有可写层和可选宿主共享组成。
+
+![小M将一个工作负载放入独立微虚拟机舱，宿主只通过选定接口连接](../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png)
+
+不可变快照可以省去一部分重复初始化。恢复时在新进程里重建运行状态，再连接镜像、可写层和本次授权的资源。多个恢复实例对快照内存的写入通过写时复制保持私有；这不代表底层物理页永远不共享，也不替代租户授权。
+
+这里有三个不能省略的限制：文档不支持跨虚拟化后端或 CPU 代际恢复；它不序列化现存网络连接、原生宿主句柄和实时共享目录内容；快照中的内存可能含有已加载的数据，调用方必须管理访问与留存。
+
+库负责运行机制，调用方持有镜像、状态记录、锁、恢复协议与期限。快照恢复成功以后，Agent 仍要重新建立业务会话，核对文件版本和凭证有效期，不能假定自己回到了一个始终在线的外部世界。
+
+## 有硬件隔离以后，还要配置什么？
+
+**宿主允许接入的资源，仍然是工作负载能影响的范围。** NVX 信任宿主控制面；文档把机密计算、VMM 内部租户授权以及多容器编排列在非目标范围。它没有声称保护客体免受恶意宿主读取内存。
+
+文件共享需要明确路径和访问模式。共享宿主工作目录会为结果回传带来便利，也将真实文件交给了工作负载。工程上可以先准备一个脱敏、权限有限的任务目录，执行结束后由外层检查结果，再决定是否写回业务仓库。
+
+![小M在微虚拟机接口处分别检查目录、网络和凭证三张授权卡](../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png)
+
+网络尤其容易被标题掩盖。当前 `sandbox` 文档写明：没有 `--net` 时不挂载网卡；启用网络后，省略的选项采用默认出站允许、入站拒绝，以及工作负载经网关访问宿主 loopback 的设置。因此“用了 microVM”不能直接推导出“默认所有外联都被禁止”。
+
+为任务选择网络目标、共享目录、凭证和资源上限，是部署方的工作。Mycelium Protocol 的判断是：NVX 的价值在于给执行服务一个明确的机器边界；业务权限应由调用方按任务单独授予，并在任务完成后回收。
+
+边界原文：https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/design/1.4-trust-boundaries.md
+
+运行文档：https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/run.md
+
+## 本次实际验证了什么？
+
+在 Apple Silicon Mac 上，我们只执行无需虚拟化后端的检查，未初始化 OpenVMM 子模块、下载客体发行包或启动微虚拟机。
+
+| 本地检查 | 结果 | 能说明什么 |
+|---|---|---|
+| Rust 网络地址与 CIDR 模块测试 | 13 通过，192 项被过滤 | 地址解析、网关、IPv4/IPv6 网段运算等纯函数行为 |
+| Python CLI 文档与客体选择检查 | 3 通过 | Python 开发工具的参数参考、Azure Linux 选项与默认内存说明一致 |
+| 启动、快照、文件隔离、网络设备执行 | 未运行 | 不作隔离有效性或性能结论 |
+
+Rust 使用已安装的 `1.98.0`，而非仓库固定的 `1.97.1`；关闭默认 features，仅筛选 `net::` 库测试。Python 使用 3.12。系统 Python 3.9 首次导入因不支持 `dataclass(slots=True)` 失败，切换到符合项目最低 3.10 要求的解释器后，选定三项测试通过。
+
+可复核的 Rust 命令如下，作用范围限于纯函数测试：
+
+```bash
+cargo +1.98.0 test --locked --no-default-features --lib net:: \
+  --manifest-path nvx/Cargo.toml --target-dir /tmp/nvx-review-target
+```
+
+这些结果不验证真实防逃逸能力，也不验证 Linux 或 Windows 上的启动、快照恢复和资源隔离。测试日志与提交记录已随本文归档。我们没有运行仓库的对抗测试，也没有运行任何真实 Agent 或模型。
+
+## 怎样读它的性能数据？
+
+官方基准文档把冷启动、快照生成与恢复、内存、工作负载和设备操作率分开。当前 CI 在一个 vCPU 下记录 34 个 p50 指标，在 2、4、8 vCPU 下各记录一项 512 MiB shell 快照恢复指标；六组宿主系列合计 222 项值。
+
+这是一套官方测量设计，不是本文跑出的成绩。裸机和虚拟宿主、Intel 和 AMD、机器 ABI 与 vCPU 数量都有各自历史，不能混成一个排名。文档还说明，当前性能套件没有包含 Python 应用快照和 Python Agent console 工作负载。
+
+![小M分别用三把尺子测量启动、恢复和完整Agent任务，避免把结果混为一谈](../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png)
+
+因此，某一条 shell 恢复延迟不能替代完整 Agent 任务耗时。要判断是否值得接入，应在受支持宿主上拿自有的无敏感数据任务，分别测初始化、依赖准备、执行、结果回传与清理，并检查失败后的资源是否按期释放。
+
+基准方法：https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/benchmarks.md
+
+相关阅读：Gogo 讨论的是语言与 actor 虚拟机，NVX 讨论的是硬件虚拟化边界，二者的“VM”含义不同。
+https://blog.mushroom.cv/blog/gogo-actor-vm-go-subset-programming-book-guide/
+
+## 常见问题
+
+### NVX 可以直接在 M 系列 Mac 上启动吗？
+
+截至本次固定提交，官方设置文档只列 Linux/KVM、Linux/MSHV 和 Windows/WHP。Mac 可以运行部分可移植代码测试；本次没有验证或发现官方 macOS 微虚拟机后端。
+
+### NVX 能替代 Agent 的授权和审批系统吗？
+
+不能。NVX 提供机器运行、快照与受控连接等机制。租户授权、宿主资源接入和业务审批仍由调用方负责，已共享的宿主资源不会因为进入虚拟机而失去业务风险。
+
+### 这篇文章证明了它启动快或者隔离安全吗？
+
+没有。本文核对源码文档，并通过13项Rust纯函数测试与3项Python工具检查。未启动虚拟机，未做安全评估，也未测量实际启动、恢复或Agent任务速度。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: NVX places Linux execution environments behind a hardware virtualization boundary on Linux and Windows hosts. It supplies launch and restore mechanisms; callers retain responsibility for resource authorization, business approvals and agent orchestration.
+
+## What is Microsoft NVX?
+
+NVX is a microVM sandbox for untrusted workloads, including code executed by agents. The Microsoft Research Systems Research Group and Azure Research - Systems developed it on OpenVMM, drawing on Nanvix research. Its repository uses the MIT license.
+
+This review pins default branch `dev` at commit `2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546`, checked on December 14, 2026. The Rust crate is `0.2.0-alpha.1`; its library guide calls the API a preview that can change between releases. Integrators should pin an exact version.
+
+Repository: https://github.com/microsoft/nvx
+
+Architecture: https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/design/1-architecture-overview.md
+
+An agent execution service needs somewhere to run generated code, prepare dependencies and collect outputs. NVX supplies the machine environment for that service. Model inference, planning and business evaluation remain outside its scope.
+
+## Which hosts does it support?
+
+| Host | Documented backend | Booted in this review? |
+|---|---|---|
+| Linux | KVM with access to `/dev/kvm` | No |
+| Linux | MSHV with access to `/dev/mshv` | No |
+| Windows | Windows Hypervisor Platform | No |
+| Apple Silicon macOS | No microVM backend listed in the reviewed setup guide | No; portable code tests only |
+
+The architecture uses x86 Linux guests. Cross-platform does not mean every host OS or CPU architecture. Some host helpers and the fake OpenVMM used in tests build on other Unix hosts, including macOS; that does not establish a native macOS virtualization backend.
+
+Alpine, Ubuntu and Azure Linux userlands share the NVX kernel. Ubuntu is not a stock Ubuntu kernel and systemd VM. The documented Ubuntu and Azure Linux defaults are 512 MiB: configuration values, not memory measurements from our machine.
+
+## How do the machine profile and snapshots fit together?
+
+A common machine profile defines the guest-visible CPU, memory, device and lifecycle contracts across KVM, MSHV and WHP. Each microVM runs one workload. Its filesystem can combine immutable image layers, a private writable upper and optional live host shares.
+
+![Little M places one workload inside a microVM compartment connected through selected host interfaces](../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png)
+
+Immutable snapshots let a new process restore initialized state and attach the resources authorized for that run. Copy-on-write keeps a clone's changes private, but clean physical pages may remain shared through the host page cache. Copy-on-write alone supplies neither tenant authorization nor physical-page separation.
+
+The documented limits matter: no restore across hypervisor backends or CPU generations; no serialization of live network flows, native host handles or live host-share contents. Captured memory can contain data, so artifact access and retention require deployment policy.
+
+The library supplies mechanisms. Its caller owns images, records, locks, deadlines and recovery. A restored agent must re-establish business sessions and validate external file versions and credentials rather than assume the external world was frozen with it.
+
+## What must the caller still authorize?
+
+**Resources attached by the host remain resources the workload can affect.** NVX trusts the host control plane. Confidential computing, tenant authorization inside the VMM and multi-container orchestration are explicitly outside the architecture's goals.
+
+Host shares need deliberate paths and access modes. A limited task directory and a reviewed result-import step can keep ordinary code execution separate from writing into a business repository.
+
+![Little M checks separate authorization cards for host directories, network access and credentials](../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png)
+
+The current sandbox documentation says that omitting `--net` attaches no NIC. Once networking is enabled, omitted settings use defaults that allow egress, deny ingress and permit workload access to host loopback through its gateway. A microVM label alone therefore does not imply denied outbound access.
+
+Mycelium Protocol's assessment is that NVX gives an execution service an explicit machine boundary. The caller must grant the task's network, files and credentials, then reclaim them when work ends. Business approvals remain a separate responsibility.
+
+Trust boundaries: https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/design/1.4-trust-boundaries.md
+
+Run guide: https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/run.md
+
+## What did we actually test?
+
+We ran checks on an Apple Silicon Mac without initializing the OpenVMM submodule, downloading guest release packages or booting a VM.
+
+| Check | Observed result | Scope |
+|---|---|---|
+| Rust network and CIDR library tests | 13 passed; 192 filtered out | Pure address, gateway and network-set calculations |
+| Python developer CLI documentation checks | 3 passed | CLI reference, Azure Linux selection and documented guest memory defaults |
+| Boot, snapshots, filesystem and network-device enforcement | Not run | No operational isolation or performance conclusion |
+
+Rust used installed toolchain `1.98.0`, rather than the repository's pinned `1.97.1`, with default features disabled and only `net::` library tests selected. Python used 3.12. An initial import under system Python 3.9 failed because `dataclass(slots=True)` requires a newer interpreter; the selected three tests passed after switching to a supported version. The project requires Python 3.10 or newer.
+
+```bash
+cargo +1.98.0 test --locked --no-default-features --lib net:: \
+  --manifest-path nvx/Cargo.toml --target-dir /tmp/nvx-review-target
+```
+
+These checks do not establish escape resistance, actual policy enforcement, boot correctness or snapshot behavior on Linux or Windows. Logs and source identity are archived with this review. We ran no adversarial campaign, live agent or model.
+
+## How should its performance figures be read?
+
+The official benchmark methodology separates cold start, snapshot generation and restore, memory, workloads and device operation rates. Current CI records 34 p50 metrics at one vCPU and one 512 MiB shell-restore metric at each of two, four and eight vCPUs: 222 values across six host series.
+
+These are the project's measurement design, not our results. Bare-metal and nested virtual hosts, Intel and AMD, machine ABI and vCPU count have separate histories. The documented performance suite excludes Python application snapshots and the Python-agent console workload.
+
+![Little M measures boot, restore and the complete agent task with separate rulers](../../assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png)
+
+A shell-restore latency cannot stand in for end-to-end agent task duration. An integration trial on a supported host should use an owned, nonsensitive task and measure initialization, dependency preparation, execution, result transfer and cleanup separately, including resource release after failure.
+
+Benchmark methodology: https://github.com/microsoft/nvx/blob/2b8fbf7bee4c724a2fdf2d6bdd82727b3571b546/doc/benchmarks.md
+
+Related reading: Gogo's language and actor VM uses “VM” in a different sense from NVX's hardware virtualization boundary.
+https://blog.mushroom.cv/blog/gogo-actor-vm-go-subset-programming-book-guide/
+
+## FAQ
+
+### Can NVX boot directly on an Apple Silicon Mac?
+
+The pinned setup guide lists Linux/KVM, Linux/MSHV and Windows/WHP. Portable tests can run on a Mac; this review neither found an officially documented macOS microVM backend nor booted a VM there.
+
+### Does NVX replace authorization and business approvals?
+
+No. It supplies machine launch, snapshots and controlled connections. Tenant authorization, host-resource attachments and business approvals remain the caller's responsibilities.
+
+### Did this review prove fast boot or secure isolation?
+
+No. We reviewed source documentation and passed 13 Rust pure-function tests plus three Python tool checks. We did not boot a VM, conduct a security assessment or measure boot, restore or agent performance.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'command -v magick' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden /Users/jason/.codex/generated_images src/assets/images | rg '(/ig_["'^/]+'"\\.png"'$|nvx-openvmm-microvm-agent-sandbox-platform-review-fig-0[123]'"\\.png"'$)'"' | tail -6" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -lat /Users/jason/.codex/generated_images | head -10' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+total 0
+drwxr-xr-x@ 52 jason  staff  1664 Dec 14 21:03 ..
+drwxr-xr-x@  5 jason  staff   160 Dec 14 20:54 01a274d3-e584-7741-8d3e-ab252622fcac
+drwxr-xr-x@ 96 jason  staff  3072 Dec 14 20:53 .
+drwxr-xr-x@  5 jason  staff   160 Dec 14 09:51 01a27274-e5c0-78e2-8444-83fc50f6f18e
+drwxr-xr-x@  5 jason  staff   160 Dec 13 10:08 01a26d5d-7beb-7e80-98fe-27f9df75762a
+drwxr-xr-x@  5 jason  staff   160 Dec 12 18:30 01a26a03-3af8-77b3-8f5d-04ada2f30fe0
+drwxr-xr-x@  5 jason  staff   160 Dec 12 13:25 01a268eb-39ff-7ff3-9dfb-c1f605a5dd2b
+drwxr-xr-x@  5 jason  staff   160 Dec 12 12:10 01a268a7-6c36-7390-8a69-f6bf1997bdb7
+drwxr-xr-x@  5 jason  staff   160 Dec 12 09:18 01a26809-a30f-76c2-ad5f-7361c3187e2a
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "date '+%s %F %T'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+1797257397 2026-12-14 21:09:57
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -l /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-fd09b241-4e0a-4e63-ae43-4dbebd9a992f.png && cp /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-fd09b241-4e0a-4e63-ae43-4dbebd9a992f.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png && cmp /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-fd09b241-4e0a-4e63-ae43-4dbebd9a992f.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+-rw-r--r--@ 1 jason  staff  878857 Dec 14 21:10 /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-fd09b241-4e0a-4e63-ae43-4dbebd9a992f.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -l /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-90ddbe30-fdf4-4e88-80e1-dd399eb13299.png && cp /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-90ddbe30-fdf4-4e88-80e1-dd399eb13299.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png && cmp /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-90ddbe30-fdf4-4e88-80e1-dd399eb13299.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+-rw-r--r--@ 1 jason  staff  1273224 Dec 14 21:11 /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-90ddbe30-fdf4-4e88-80e1-dd399eb13299.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+前两张已按顺序复制。第一张画出了一个已接通、两个留空的接口；第二张的「目录」「网络」「凭证」各占一张卡。第三张会用三把独立的尺子区分测量对象，避免画出原文没有的跑分。
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -l /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-740b5e24-5820-44c8-bced-217f18c9d3af.png && cp /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-740b5e24-5820-44c8-bced-217f18c9d3af.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png && cmp /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-740b5e24-5820-44c8-bced-217f18c9d3af.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+-rw-r--r--@ 1 jason  staff  939913 Dec 14 21:11 /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-740b5e24-5820-44c8-bced-217f18c9d3af.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick mogrify -resize 1280x720 -background white -gravity center -extent 1280x720 -alpha remove -alpha off -fuzz 3% -fill white -opaque white +dither -strip -colors 48 -define png:compression-level=9 src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 402ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "stat -f '%z bytes %N' src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-{01,02,03}.png /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/*.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+34782 bytes src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png
+64228 bytes src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png
+45362 bytes src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png
+939913 bytes /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-740b5e24-5820-44c8-bced-217f18c9d3af.png
+1273224 bytes /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-90ddbe30-fdf4-4e88-80e1-dd399eb13299.png
+878857 bytes /Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303/exec-fd09b241-4e0a-4e63-ae43-4dbebd9a992f.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %k colors corner=%[pixel:p{0,0}]\\n' src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-{01,02,03}.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 358ms:
+nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png 1280x720 47 colors corner=srgb(255,255,255)
+nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png 1280x720 47 colors corner=srgb(255,255,255)
+nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png 1280x720 47 colors corner=srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已生成三张独立的小 M 正文配图，均已核验为 **1280 × 720 PNG**，每张小于 90 KB。
+
+| 配图 | 画面 | 文件大小 |
+|---|---|---:|
+| [图 1 · 任务入舱](/Users/jason/Dev/mycelium/blog/src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png) | 小 M 将一个任务放入透明舱，宿主接通一个选定接口，另外两个留空。 | 34.8 KB |
+| [图 2 · 逐项授权](/Users/jason/Dev/mycelium/blog/src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png) | 小 M 在舱口逐张核对目录、网络和凭证三张实体授权卡。 | 64.2 KB |
+| [图 3 · 分别计量](/Users/jason/Dev/mycelium/blog/src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png) | 冷启动、快照恢复和完整任务各用一把尺，小 M 将长折尺展开到任务交付处。 | 45.4 KB |
+
+三张全尺寸原图均已保存在[原始 PNG 目录](/Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303)。
+hook: Stop
+hook: Stop Completed
+tokens used
+35,131
+已生成三张独立的小 M 正文配图，均已核验为 **1280 × 720 PNG**，每张小于 90 KB。
+
+| 配图 | 画面 | 文件大小 |
+|---|---|---:|
+| [图 1 · 任务入舱](/Users/jason/Dev/mycelium/blog/src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-01.png) | 小 M 将一个任务放入透明舱，宿主接通一个选定接口，另外两个留空。 | 34.8 KB |
+| [图 2 · 逐项授权](/Users/jason/Dev/mycelium/blog/src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-02.png) | 小 M 在舱口逐张核对目录、网络和凭证三张实体授权卡。 | 64.2 KB |
+| [图 3 · 分别计量](/Users/jason/Dev/mycelium/blog/src/assets/images/nvx-openvmm-microvm-agent-sandbox-platform-review-fig-03.png) | 冷启动、快照恢复和完整任务各用一把尺，小 M 将长折尺展开到任务交付处。 | 45.4 KB |
+
+三张全尺寸原图均已保存在[原始 PNG 目录](/Users/jason/.codex/generated_images/01a274e3-49a0-7360-b938-8b2c87c14303)。

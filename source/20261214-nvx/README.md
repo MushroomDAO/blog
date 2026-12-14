@@ -19,3 +19,9 @@ The benchmark's34 one-vCPU p50 metrics and37 per-series/222 six-series values ar
 Local FLUX model missing (attempt log retained). Matching signed photorealistic sandbox/server cover reused from tnk-zero-trust-sandbox-local-llm-agent-banner.jpg; original generation provenance intact. Root visually inspected it; fresh banner gate has zero errors/warnings,1200x630,91789bytes. No model reload/download and no claim of a newly generated cover. Three bespoke Little M body illustrations are handled separately.
 
 Production, WeChat, KB and semantic receipts follow in this archive after readback.
+
+## Verified publication
+
+Production deployment f6da8f71, article commit9c0259da. Blog200, carousel rank1/list rank3; all1101 prior article inputs and routes preserved,1102 articles after publish. Six live FAQ entities and six image variants checked. Initial cache propagation caused early list/FAQ readback failures; subsequent ordinary canonical URL reads passed, without a second deploy.
+
+One WeChat draft created and remotely compared across full normalized body, metadata, cover, comments and three image URLs. Two current language vectors and public search verified. Final source body and publication receipts read back from MemPalace. A supported prescanned-file list to MemPalace.miner.mine refreshes only this curated source file for final receipts. SEO100/zero warnings.

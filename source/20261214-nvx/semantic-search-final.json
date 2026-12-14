@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "nvx-openvmm-microvm-agent-sandbox-platform-review",
+    "query": "微软 NVX OpenVMM microVM Agent 沙箱",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "nvx-openvmm-microvm-agent-sandbox-platform-review",
+          "title": "微软 NVX：给 Agent 一个微虚拟机，隔离边界在哪里？",
+          "url": "/blog/nvx-openvmm-microvm-agent-sandbox-platform-review/",
+          "language": "zh",
+          "excerpt": "微软 NVX：给 Agent 一个微虚拟机，隔离边界在哪里？ NVX 是微软基于 OpenVMM 的微虚拟机沙箱，在 Linux 和 Windows 上运行精简 Linux 客体。本文核对宿主支持、快照与网络授权边界，并报告 Mac 上的纯函数测试，不把构建或单元测试当作虚拟机隔离实测。 AI coding agent Rust 微虚拟机 OpenVMM NVX 是什么，解决哪一层问题？ “跨平台”具体覆盖哪些机器？ 小机器配置与快照怎样配合？ 有硬件隔离以后，还要配置什么？ 本次实际验证了什么？ 怎样读它的性能数据？ 常见问题 NVX 可以直接在 M ",
+          "score": 0.7020173
+        },
+        {
+          "article_id": "smolvm-ai-agent-sandbox-vm-firecracker-browser-claude-codex",
+          "title": "SmolVM：给 AI Agent 配一台一次性虚拟机，毫秒级启动、硬件级隔离",
+          "url": "/blog/smolvm-ai-agent-sandbox-vm-firecracker-browser-claude-codex/",
+          "language": "zh",
+          "excerpt": "SmolVM：给 AI Agent 配一台一次性虚拟机，毫秒级启动、硬件级隔离 SmolVM 是开源的 AI Agent 沙箱基础设施，统一封装 Firecracker、QEMU、libkrun 三种 VMM，让 Agent 在 ~500ms 内获得一台独立虚拟机。支持硬件级隔离、网络出口白名单、浏览器沙箱（CDP + VNC）、主机目录挂载、快照、以及一键启动预装 Claude Code / Codex / Pi 的编程 Agent 环境。785 Star，Apache 2.0。 开源 AI Agent 沙箱 虚拟机 Firecracker Claud",
+          "score": 0.7011509
+        },
+        {
+          "article_id": "kimi-agentenv-firecracker-sandbox-rl-training-infrastructure-kimi-k3",
+          "title": "Kimi AgentENV：驱动 Kimi K3 RL 训练的 Firecracker 沙箱基础设施深度拆解",
+          "url": "/blog/kimi-agentenv-firecracker-sandbox-rl-training-infrastructure-kimi-k3/",
+          "language": "zh",
+          "excerpt": "Kimi AgentENV：驱动 Kimi K3 RL 训练的 Firecracker 沙箱基础设施深度拆解 kvcache-ai 开源的 AgentENV（AENV）是 Kimi K3 Agentic RL 训练的底层沙箱平台，基于 Firecracker microVM + overlaybd + ublk，实现 50ms 启动/恢复、100ms 快照和运行时 Fork，并提供 E2B 兼容 API。MIT 开源，Rust 实现，可自托管替代 E2B。 一、AgentENV 解决的问题 二、技术架构：四层设计 1. Firecracker micro",
+          "score": 0.58462137
+        },
+        {
+          "article_id": "tnk-zero-trust-sandbox-local-llm-agent",
+          "title": "tnk：给本地 LLM 和 AI Coding Agent 配一个零信任沙箱，而不是又一个推理引擎",
+          "url": "/blog/tnk-zero-trust-sandbox-local-llm-agent/",
+          "language": "zh",
+          "excerpt": "tnk：给本地 LLM 和 AI Coding Agent 配一个零信任沙箱，而不是又一个推理引擎 调研开源项目 tnk（tappunk/tnk）：Rust 写的每项目零信任沙箱 VM，用 Lima 给本地 LLM 和 AI coding agent 提供隔离，只挂载项目工作区、屏蔽宿主密钥。MIT 协议，目前 3 star，标注为 experimental。它自己不管推理引擎（不是 Ollama/llama.cpp 的替代品），只解决\"agent 跑 shell 命令、装包、连网络时，宿主机能不能不被牵连\"这一个问题——这正是本站之前写本地 agent",
+          "score": 0.58044714
+        },
+        {
+          "article_id": "nvidia-openshell-agent-runtime",
+          "title": "NVIDIA OpenShell：给自主 Agent 配上可执行的权限边界",
+          "url": "/blog/nvidia-openshell-agent-runtime/",
+          "language": "zh",
+          "excerpt": "NVIDIA OpenShell：给自主 Agent 配上可执行的权限边界 NVIDIA OpenShell采用Apache-2.0开源，通过沙箱、独立Supervisor、网络策略和凭证代理约束Agent。本文介绍0.1.x架构、Mac与Linux部署条件、OpenCode接入流程，并实测v0.1.5策略验证器的通过、越界和无法验证三种结果，同时区分策略检查与真实运行安全的边界。 NVIDIA OpenShell AI Agent 沙箱 权限策略 开源工具 OpenShell解决的是哪一层问题？ Gateway、Sandbox与Supervisor怎样",
+          "score": 0.5784389
+        },
+        {
+          "article_id": "moemail-nextjs-cloudflare-temp-email-mcp-cli-agent-first",
+          "title": "MoeMail：可爱的临时邮箱服务，NextJS + Cloudflare 免费自托管，自带 MCP Server 和 Agent CLI",
+          "url": "/blog/moemail-nextjs-cloudflare-temp-email-mcp-cli-agent-first/",
+          "language": "zh",
+          "excerpt": "MoeMail：可爱的临时邮箱服务，NextJS + Cloudflare 免费自托管，自带 MCP Server 和 Agent CLI MoeMail 是一个基于 NextJS + Cloudflare 全家桶（Pages + D1 + Email Workers + KV）构建的开源临时邮箱服务，免费自托管零成本。特色功能：RBAC 角色权限系统（皇帝/公爵/骑士/平民）、Resend 收发邮件、Webhook 推送、OpenAPI + API Key、Agent-first CLI（@moemail/cli）、MCP Server（@moemai",
+          "score": 0.55161804
+        },
+        {
+          "article_id": "compai-crm-agentic-first-open-source-eve-vercel",
+          "title": "Comp AI CRM：CRM 不是产品，是 AI Agent 的笔记本",
+          "url": "/blog/compai-crm-agentic-first-open-source-eve-vercel/",
+          "language": "zh",
+          "excerpt": "Comp AI CRM：CRM 不是产品，是 AI Agent 的笔记本 Trycompai/crm，7.9k stars，MIT，TypeScript。一个设计哲学完全颠倒的 CRM：不是给人用、在里面配 AI 的，而是给 Agent 用、人去里面看 Agent 记了什么的。基于 Vercel 的 eve 框架（持久化 Agent 运行时），18个工具、4个 skill、1个调度器，自己决定下一步看谁、记什么、什么时候回来复查。核心原则：Agent 永远不猜——工具只报告观察到的，不接受置信度评分。 CRM AI Agent 开源 TypeScript",
+          "score": 0.54469144
+        },
+        {
+          "article_id": "omni-open-source-company-ai-agent-permission-aware",
+          "title": "Omni 调研：企业级开源 Agent，权限跟着数据走，不是搜到什么就给看什么",
+          "url": "/blog/omni-open-source-company-ai-agent-permission-aware/",
+          "language": "zh",
+          "excerpt": "Omni 调研：企业级开源 Agent，权限跟着数据走，不是搜到什么就给看什么 调研自托管开源公司级 AI Agent Omni：接入 Google Drive、Gmail、Slack、Confluence、Jira、HubSpot 等企业常用工具，核心设计是「权限感知的公司上下文」——索引信息的可见范围严格继承自源系统的权限，不会因为被索引过就绕开原本的访问控制。混合检索（BM25全文+pgvector语义）全部收在一个 Postgres 里，不需要额外的 Elasticsearch 或专用向量库。沙箱代码执行走隔离 Docker 网络+只读根文件系统",
+          "score": 0.5399915
+        },
+        {
+          "article_id": "open-connector-saas-auth-gateway-ai-agents",
+          "title": "OpenConnector：让AI Agent一次接入1000+个SaaS，不再操心OAuth",
+          "url": "/blog/open-connector-saas-auth-gateway-ai-agents/",
+          "language": "zh",
+          "excerpt": "OpenConnector：让AI Agent一次接入1000+个SaaS，不再操心OAuth oomol-lab 开源了 OpenConnector，一个 AI Agent 专用的认证网关，Composio 的开源替代。接 1000+ SaaS 提供者、10000+ 预制 Action，凭据永远留在网关边界内，Agent 只能拿到执行结果。支持 SDK/CLI/MCP/HTTP 多接入方式，可部署到 Docker、Cloudflare Workers 或 Fly.io。 AI Agent OAuth SaaS集成 MCP Cloudflare 开源工具",
+          "score": 0.5372522
+        },
+        {
+          "article_id": "osaurus-native-macos-ai-harness-swift-cryptographic-identity",
+          "title": "Osaurus: Own Your AI on Mac — Cryptographic Identity, Sandbox VM, Privacy Filter, Pure Swift",
+          "url": "/blog/osaurus-native-macos-ai-harness-swift-cryptographic-identity/",
+          "language": "en",
+          "excerpt": "Osaurus: Own Your AI on Mac — Cryptographic Identity, Sandbox VM, Privacy Filter, Pure Swift osaurus-ai/osaurus, 7,295 stars, MIT. Pure Swift native macOS AI harness. secp256k1 cryptographic identity, Alpine Linux sandbox VM, three-layer memory, on-device PII privacy filter befor",
+          "score": 0.5350177
+        }
+      ]
+    }
+  }
+]
