@@ -14,7 +14,11 @@ out={'orderingNote':'New article must appear in current carousel and first ten b
 for slug in slugs:
  route='/blog/'+slug+'/';r,b=get(BASE+route);s=b.decode();expected=json.loads(re.search(r'^title: (.*)$',(root/'src/content/blog'/f'{slug}.md').read_text(),re.M)[1]);actual=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S)[1]);assert r.status==200 and actual==expected, {"status":r.status,"actualTitle":actual,"expectedTitle":expected}
  assert route in slides and route in links and links.index(route)<10 
- images=set(re.findall(r'/_astro/[^"\s<> ,]*'+slug+r'[^"\s<> ,]*',s));assert len(images)>=4
+ images=set(re.findall(r'/_astro/[^"\s<> ,]*'+slug+r'[^"\s<> ,]*',s));assert len(images)==3
+ og=html.unescape(re.search(r'<meta property="og:image" content="([^"]+)"',s)[1]);assert og.startswith(BASE+'/_astro/');hero=og.removeprefix(BASE);images.add(hero)
+ for u in re.findall(r'<img[^>]+src="([^"]+)"',s):
+  if u.startswith(hero.rsplit('.',1)[0]):images.add(u)
+ assert len(images)>=5
  assets=[]
  for p in sorted(images):
   a,d=get(BASE+html.unescape(p));assert a.status==200 and a.headers.get('Content-Type','').startswith('image/');assets.append({'url':BASE+p,'status':a.status,'contentType':a.headers['Content-Type'],'bytes':len(d)})
