@@ -1,0 +1,48 @@
+ Downloading crates ...
+  Downloaded rand_xorshift v0.5.0
+  Downloaded proptest v1.12.0
+   Compiling libc v0.2.191
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.5
+   Compiling autocfg v1.5.1
+   Compiling bitflags v2.13.2
+   Compiling rustix v1.1.6
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling rand_xorshift v0.5.0
+   Compiling chacha20 v0.10.2
+   Compiling memchr v2.8.3
+   Compiling regex-syntax v0.8.12
+   Compiling num-traits v0.2.19
+   Compiling unarray v0.1.4
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling core_detect v1.0.0
+   Compiling errno v0.3.15
+   Compiling rand v0.10.4
+   Compiling tempfile v3.27.0
+   Compiling proptest v1.12.0
+   Compiling nvx v0.2.0-alpha.1 (/Users/jason/.heinu1-bot/jobs/eac7d8a0-fb4e-41c2-b533-bff032a5581d/repo/nvx)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.90s
+     Running unittests src/lib.rs (/Users/jason/.heinu1-bot/jobs/eac7d8a0-fb4e-41c2-b533-bff032a5581d/rust-target/debug/deps/nvx-f973be693ef2427e)
+
+running 13 tests
+test net::cidr::tests::containment_is_family_aware ... ok
+test net::cidr::tests::parsing_requires_canonical_networks ... ok
+test net::cidr::tests::masked_parsing_clears_host_bits_as_openvmm_does ... ok
+test net::tests::guest_addresses_keep_their_address_and_prefix_through_every_form ... ok
+test net::cidr::tests::family_width_bounds_the_prefix_length_of_each_family ... ok
+test net::tests::guest_addresses_refuse_what_openvmm_refuses ... ok
+test net::cidr::tests::ipv6_subtraction_covers_exactly_the_remainder ... ok
+test net::tests::guest_networks_follow_openvmm_rules ... ok
+test net::tests::the_gateway_is_the_first_address_of_the_guest_network ... ok
+test net::cidr::tests::subtraction_covers_exactly_the_remainder ... ok
+test net::tests::hostnames_are_lowercase_labels ... ok
+test net::cidr::tests::subtraction_stops_once_the_remainder_exceeds_its_limit ... ok
+test net::cidr::tests::partitioned_subtraction_matches_the_direct_recursion ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 192 filtered out; finished in 0.03s
+
