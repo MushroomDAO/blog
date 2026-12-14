@@ -11,3 +11,9 @@ Actualreleasedpredictionrecount1272point-in-GT checks allmatchauthorflags:485/50
 Downloaded48,688,112Bspatialhead, actualSHA/LFS match,20finitetensors/12,171,522parameters strictload. OnlyinspectedASTdefinitions(head/resize/Fourier) executedwithtorch2.14CPU/syntheticzerohiddenstates; no loader/backbone/networkentrypoint. Threeheaddecode modes checked shapes/finiteness/ranges;4resizecaseschecked32alignment/1280budget. Notfull4Bmodelinference, nofullmodel/GGUFdownload, phoneconnections/actions, paidAPIcalls, modelquality/throughput/memorybenchmarks or globalinstallations.
 
 Officialphone/deviceconceptart downloaded andadopted asstitched1200x630cover77265B; gatepass/no warnings, visually inspected. Conceptnature/waitlistandnotlocaltestphotoexplicitinarticle. Three bespoke LittleM body illustrations via publishernestedCodex. FinalSEO/deploy/remoteM2/KB/semantic receipts follow.
+
+## Deployment readback
+
+Production8f1d859b, articlec4110556; direct PagesAPI lookup with registrar-scopedtoken was403, read-only Wrangler deploymentlist with its existing credentials verified matching production/main sourcec411055 instead. DeploymentconsoleURLwasmaskedbythepublisher'stail4npmnoticelines, notadeployfailure. No redeployment. Live Blog200/list1/carousel1,5imagevariants200,6FAQ;1099priorinputs/routespreserved,1100currentposts. Finalbody/4imagehashesunchanged.
+
+OneM2draft remotelyverified title/author/digest/source/cover/commentsettings/normalizedbody/3images. CuratedKBsourceandfinalSQLite readback verified;2currentzh/enVectorizeIDs andpublicqueryverified at 2026-12-14T02:55:21.183030+00:00. No seconddeploy/newupsert/duplicate draft, no masssend.

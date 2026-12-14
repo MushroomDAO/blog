@@ -1,0 +1,1326 @@
+Reading additional input from stdin...
+2026-12-14T02:49:53.374419Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-14T02:49:53.374447Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-14T02:49:53.374452Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-14T02:49:53.374455Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a27274-e5c0-78e2-8444-83fc50f6f18e
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/manina-phone-ai-hd-grounding-lite-agent-model-guide.md and skill references. Generate exactly three separate 16:9 pure white hand-drawn Little M body illustrations, clear roomy margins and few accurate Chinese labels. Fig1: Little M locates a button on a generic phone screenshot; distinct planner and executor complete actions, showing locating is only one component. Fig2: Little M hits a target on a single screenshot while a separate complete-task path has multiple checkpoints; no numerical benchmark claims on image. Fig3: Little M assembles separate model, vision-projector and executor pieces; label research-only permission as distinct from file download. Do not portray full4B neural computation running in tinyESP32hardware. Use image_generation. In this same turn copy actual generated images to src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png, -fig-02.png, -fig-03.png. Compress each PNG below90KB with palette reduction and resize1280x720 if needed, inspect. No banner, article edits, global installation, device interaction, publishing or git actions.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations and imagegen skills, read the article and visual references, then generate each figure separately. I’ll check the Chinese labels and diagrams on the compressed PNGs.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+ succeeded in 0ms:
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+
+exec
+/bin/zsh -lc pwd in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat src/content/blog/manina-phone-ai-hd-grounding-lite-agent-model-guide.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+ succeeded in 0ms:
+/Users/jason/Dev/mycelium/blog
+
+ succeeded in 0ms:
+---
+title: "Manina手机AI模型：HD定位、Lite动作与本地部署边界"
+titleEn: "Manina Phone AI: HD Grounding, Lite Actions and Local Use"
+description: "Manina AI让模型从手机截图中定位控件，并通过不同产品路径输出动作。本文区分HD研究权重与Lite托管API，核对HD1.0外部定位头、HD1.1原生GGUF、非商业研究许可，以及96.81%定位成绩与完整任务成功率的区别；另复算公开预测并运行小型定位头检查，说明本地验证范围。"
+descriptionEn: "Understand Manina HD versus Lite, research-only licensing, HD 1.1 GGUF support and benchmark limits, with prediction recounts and a small spatial-head check."
+wechatTitle: "Manina：手机AI的定位与动作之别"
+wechatDigest: "区分HD研究权重和Lite动作API，核对GGUF版本、许可与定位成绩的真实含义。"
+pubDate: "2026-12-14"
+updatedDate: "2026-12-14"
+category: "Tech-News"
+tags: ["AI", "GUI Agent", "视觉模型", "手机自动化", "本地部署"]
+heroImage: "../../assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-banner.jpg"
+---
+
+> **一句话结论**：Manina 是面向手机界面的 AI 模型与工具体系；HD 开放权重负责定位，Lite 托管 API 可返回下一步动作，开放下载、实际操作与商业许可需要分别判断。
+
+你说的“manina，操作手机的 AI 模型”，对应的是 Manina AI。它让模型看手机截图、找出目标控件，并与规划器和执行端配合完成操作。项目还提供手机应用、CLI 和 ESP32 硬件路径，这些与模型权重不是同一件产品。
+
+本次核对日期为 2026 年 12 月 14 日。我们读取了官方模型卡、论文和产品文档，检查了已发布预测与小型定位头，没有连接或控制真实手机。
+
+官网：https://manina.ai
+
+论文：Henry Yuan，Manina-4B-HD-1.0，https://arxiv.org/abs/2612.00985
+
+*封面采用官方设备概念图，作为手机交互主题配图；它不是本机实测照片。该即插即用设备仍在候补名单阶段，不能据此理解为已上市或能在小设备上运行完整4B模型。*
+
+## Manina HD 与 Lite，究竟差在哪里？
+
+| 路线 | 提供什么 | 还缺什么 |
+| --- | --- | --- |
+| Manina-4B-HD | 根据截图和一个可见目标，输出框、点等定位结果 | 多步任务规划、执行端和结果验证 |
+| Manina-4B-Lite 托管 API | 定位，以及点击、滑动、输入、等待、完成等下一步动作输出 | 客户端仍需执行动作并反馈新截图 |
+| 手机应用、CLI、硬件 | 获取画面、传递动作、组织交互 | 具体模型、权限、连接环境与验收规则 |
+
+HD 基于 Qwen/Qwen3.5-4B。它回答的是“这个按钮在哪里”，不是独立完成“帮我处理所有待办”。Lite 的 `/v1/act` 更接近操作决策，但服务器返回动作，不代表它绕过客户端直接接管手机。
+
+![小M用放大镜找到按钮，另一侧的规划与执行模块把定位变成动作](../../assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png)
+
+官方模型与 API 说明：https://manina.ai/docs/api
+
+## HD 1.0 与1.1，本地加载方式不能混用
+
+HD 1.0 通过额外的 `locator.safetensors` 空间读出头得到坐标，不依赖逐个生成坐标数字。模型卡明确提醒：把1.0直接转换成普通 GGUF，不能期待标准聊天推理自动保留这套定位行为。
+
+新发布的 HD 1.1 同时保留空间头路径，并增加标准聊天输出 `bbox_2d` JSON 的路径，坐标范围为0–1000。官方提供1.1 GGUF，用于支持相应架构与多模态输入的 llama.cpp 等工具。不同路径的输出结构和成绩要分别看。
+
+| 作者报告的移动定位成绩 | 命中/样本 | 比例 |
+| --- | ---: | ---: |
+| HD1.0，空间头 `support_kl` | 485/501 | 96.81% |
+| HD1.1，空间头 `support_kl` | 483/501 | 96.41% |
+| HD1.1，原生聊天路径 Q4_K_M GGUF | 470/501 | 93.81% |
+
+这里同时改变了解码路径与权重表示，不能把差距全叫作“四位量化损失”。同样，1.0论文的96.81%不能直接贴到1.1 GGUF上。
+
+官方 GGUF 卡列出 Q4_K_M 文本模型约2.62GB，推荐配套的 `mmproj-F16.gguf` 约641MB。视觉投影文件是图片输入所需组件；磁盘文件大小也不是运行峰值内存。本次没有下载完整4B模型或GGUF，也没有验证具体Mac内存门槛。
+
+HD1.0：https://huggingface.co/manina-ai/Manina-4B-HD-1.0
+
+HD1.1：https://huggingface.co/manina-ai/Manina-4B-HD-1.1
+
+官方GGUF：https://huggingface.co/manina-ai/Manina-4B-HD-1.1-GGUF
+
+## 96.81%，为什么不是手机任务成功率？
+
+ScreenSpot-v2 的这项指标检查：给定一张截图和一个目标，预测点击点是否命中标注区域。移动子集是501个项目；这不包含从启动应用、理解目标到多步操作完成的整条链路。
+
+论文另有完整任务评估：在133项原生 iOSWorld 任务、纯视觉观察条件下，GPT-4o 规划器搭配 HD1.0，作者报告完整任务通过率26.3%，评分条目满足率65.5%。这个结果属于组合系统，不能归给HD单个定位模型。
+
+![小M在单张截图上命中靶心，完整任务还要经过多道不同关卡](../../assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-02.png)
+
+我们复算了模型仓库公开的1,272条预测：移动485/501、桌面317/334、网页396/437，总计1,198/1,272。用发布点坐标和标注框重新判断，统计一致。这是对已发布结果的检查，没有重新运行模型，也不能独立证明训练数据与评测数据没有重叠。
+
+一个额外观察是：移动子集中，有134条命中的结果，其 `confidence` 低于0.5。官方1.0实现把这个字段组合自目标存在概率与区域质量估计；它不能直接当成“点对的概率”，也不宜未经校准就套统一阈值。
+
+## 本机检查覆盖了哪些部分？
+
+Mycelium Protocol 下载并核对了48,688,112字节的小型定位头，SHA-256与仓库LFS记录一致。20个权重张量均为有限值，12,171,522个参数严格加载成功。
+
+随后，我们只执行经过检查的读出头数学定义，用合成的零隐藏状态在CPU上检查三种解码模式的输出形状、有限性和范围；另对四种图像尺寸检查32像素对齐及1,280视觉Token预算约束。
+
+这不是完整模型的截图推理。Qwen视觉/语言骨干没有加载，检查也没有评价“看懂按钮”的能力。完整4B推理、Lite调用、GGUF效果、手机任务和速度/峰值内存均未实测。相关复算脚本、范围说明与文件摘要已保存，原始模型材料保留其原许可。
+
+## 开放权重能直接拿来商用吗？
+
+HD1.0、1.1及官方GGUF标注的是 Manina Research License1.0，而非MIT或Apache2.0。其条款限定非商业研究用途，并对商业部署、企业内部业务用途，以及利用材料或输出进行商业训练等作出限制；量化或格式转换也不会自动换掉原许可。
+
+这与底座Qwen的Apache2.0许可要分开理解。若目标是产品集成，应查具体授权或托管API条款，不能仅凭“能下载权重”判断用途。
+
+模型许可原文：https://huggingface.co/manina-ai/Manina-4B-HD-1.1/blob/main/LICENSE
+
+## 真正操作手机，还需要什么？
+
+官方DIY路线使用ESP32-S3传递屏幕与鼠标/键盘动作；它承担连接和执行工作，4B神经模型并不运行在这块小板上。当前CLI文档还提供无板卡路线，支持情况取决于手机、电脑和连接方式，不应把旧的硬件流程当成唯一入口。
+
+使用云端模型时，截图需要送给所选服务；使用HD本地权重也仍需自己配置规划器和执行器。实际评估应从你自己的无敏感数据页面开始，分别记录定位、动作执行和任务验收，便于知道失败发生在哪一层。
+
+![小M把模型、视觉投影和执行器分别装入系统，研究许可单独核对](../../assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-03.png)
+
+官方页面的延迟口径也有变化：模型卡提到A100上的84/113ms，而当前API介绍列L4上的280/410ms。它们不是同一硬件条件，也不是你的手机端到端耗时。本次没有把任一数字写成本机性能。
+
+硬件与链路：https://manina.ai/how-it-works
+
+如果关注手机自动化测试，另一个维度是任务编排与设备运行器，可对照此前的拆解：https://blog.mushroom.cv/blog/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review/
+
+## 常见问题
+
+### Manina能直接离线完成所有手机操作吗？
+
+HD权重可供获许可的本地研究，但主要输出控件位置。完整任务仍需要规划、设备执行与反馈验证；Lite托管API则需要网络。本次没有验证离线手机闭环。
+
+### 在Ollama或LM Studio中该看哪个版本？
+
+应查看支持标准坐标文本输出的HD1.1及对应官方GGUF，并准备所需视觉投影与兼容运行时。不要把1.0外部空间头的成绩直接套到普通聊天转换版本。
+
+### 96.81%能证明它比某个手机Agent更强吗？
+
+不能直接证明。这是特定版本在静态移动控件定位集上的成绩，和完整任务、不同数据集或不同解码路径不可直接横比；本文的预测复算也不是独立推理复测。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Manina combines phone-oriented AI models and tools. Open-weight HD models localize controls; the hosted Lite API returns next actions. Grounding accuracy, device execution and commercial permission are separate questions.
+
+Manina AI is the project behind the phone-use model you mentioned. A screenshot provides visual input; localization, planning and a device executor together make an action happen. Its apps, CLI and ESP32 route are separate from the model weights.
+
+We reviewed the official cards, technical report and product documentation on December14,2026. We recounted released predictions and checked a small spatial head, without connecting or controlling a phone.
+
+Website: https://manina.ai
+
+Technical report by Henry Yuan: https://arxiv.org/abs/2612.00985
+
+*The cover uses official concept-device artwork, not our test photography. The plug-and-play device remains a waitlist product; the image does not establish availability or imply that its small hardware runs the complete4B model.*
+
+## HD grounding versus Lite actions
+
+| Route | Provides | Still requires |
+| --- | --- | --- |
+| Manina-4B-HD | Location of one visible target as a box, point and related scores | Planning, execution and outcome validation |
+| Hosted Manina-4B-Lite | Localization and next-step actions such as tapping, swiping or typing | A client to execute actions and return new screenshots |
+| Apps, CLI and hardware | Screen transport, action delivery and interaction orchestration | Compatible models, permissions and device connections |
+
+HD builds on Qwen/Qwen3.5-4B. It answers where a control is. Lite's action endpoint adds decision outputs; returning an operation does not mean that the server directly controls a phone without a client.
+
+![Little M separates finding a control from planning and executing its action](../../assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png)
+
+Official API overview: https://manina.ai/docs/api
+
+## HD1.0 and1.1 use different loading paths
+
+HD1.0 predicts coordinates through an external `locator.safetensors` spatial head, rather than ordinary autoregressive coordinate text. Its card warns that a straightforward GGUF conversion does not preserve this behavior in a standard chat runtime.
+
+HD1.1 adds native `bbox_2d` JSON generation with0–1000 coordinates while retaining the spatial-head path. Official GGUFs support compatible multimodal runtimes. Scores must remain attached to the correct version and decoding path.
+
+| Author-reported mobile grounding | Hits/items | Rate |
+| --- | ---: | ---: |
+| HD1.0 spatial head, `support_kl` | 485/501 | 96.81% |
+| HD1.1 spatial head, `support_kl` | 483/501 | 96.41% |
+| HD1.1 native-chat Q4_K_M GGUF | 470/501 | 93.81% |
+
+These comparisons change decoding as well as weight representation. The gap is not an isolated measurement of4-bit quantization loss, and the original96.81% does not transfer automatically to GGUF.
+
+The official card lists the Q4_K_M text model at approximately2.62GB and the recommended F16 vision projector at641MB. The projector is required for image input. Disk size is not peak runtime memory. We did not download the complete model or validate a Mac memory threshold.
+
+HD1.0: https://huggingface.co/manina-ai/Manina-4B-HD-1.0
+
+HD1.1: https://huggingface.co/manina-ai/Manina-4B-HD-1.1
+
+Official GGUFs: https://huggingface.co/manina-ai/Manina-4B-HD-1.1-GGUF
+
+## What does96.81% measure?
+
+ScreenSpot-v2 checks whether a predicted click point hits an annotated target in a static screenshot. Its mobile subset has501 items. It does not measure a complete sequence from opening an app to satisfying a multi-step goal.
+
+The paper separately reports26.3% full-task success and65.5% rubric satisfaction on133 native iOSWorld tasks under vision-only observation, using GPT-4o as planner with HD1.0. That result belongs to the combined system, rather than the grounding model alone.
+
+![A single screenshot hit and a multi-stage phone task have different success criteria](../../assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-02.png)
+
+We recounted the repository's1,272 released predictions:485/501 mobile,317/334 desktop and396/437 web, totaling1,198/1,272. Rechecking the published points against ground-truth boxes reproduced those totals. This verifies the published artifact's arithmetic, not new inference or the absence of training/evaluation overlap.
+
+Among correct mobile predictions,134 had `confidence` below0.5. The1.0 implementation combines presence and region-quality estimates for this field. It is not simply the probability of a correct tap, and an uncalibrated universal threshold can discard valid locations.
+
+## What did we check locally?
+
+Mycelium Protocol downloaded the48,688,112-byte spatial-head artifact and matched its SHA-256 against the repository LFS record. All20 tensors were finite;12,171,522 parameters loaded strictly.
+
+We executed only inspected head mathematics on CPU with synthetic zero hidden states, checking output shapes, finite values and ranges for three decoding modes. Four image-size cases also satisfied32-pixel alignment and the1,280-visual-token budget.
+
+The Qwen backbone was not loaded. This was not screenshot understanding or complete4B inference. We did not test Lite, GGUF quality, phone tasks, throughput or peak memory. Verification scripts, scope notes and hashes are retained; original model materials keep their own license.
+
+## Are the downloadable weights commercially permissive?
+
+HD1.0,1.1 and official GGUFs use Manina Research License1.0, rather than MIT or Apache2.0. Its terms limit use to non-commercial research and restrict commercial deployment, internal business uses and commercial training using the materials or outputs. Quantization or conversion does not replace that license.
+
+The Qwen base model's Apache2.0 license is a separate layer. Product integration requires checking the relevant authorization or hosted API terms; download availability alone does not grant commercial use.
+
+License: https://huggingface.co/manina-ai/Manina-4B-HD-1.1/blob/main/LICENSE
+
+## What makes the phone actually move?
+
+The DIY ESP32-S3 route transports screen information and mouse/keyboard actions. It is not the computer running the4B neural model. Current CLI documentation also describes boardless routes, whose availability depends on phone, computer and connection method.
+
+A hosted model receives screenshots through the chosen service. Local HD research still needs a planner and executor. Start evaluation with your own non-sensitive pages and record localization, execution and final acceptance separately so failures can be attributed to the right layer.
+
+![Little M keeps model, vision projector, executor and research-license checks distinct](../../assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-03.png)
+
+Published latency conditions also differ: cards cite84/113ms on A100, while the current API overview lists280/410ms on L4. Neither is our measurement or end-to-end phone latency.
+
+Hardware and transport: https://manina.ai/how-it-works
+
+For task orchestration and device runners, compare our earlier mobile-testing review: https://blog.mushroom.cv/blog/mobile-agent-testers-ai-mobile-qa-emulator-evidence-review/
+
+## FAQ
+
+### Does Manina provide a complete offline phone agent?
+
+HD weights enable licensed local research, primarily producing control locations. Complete tasks still need planning, device execution and feedback. Hosted Lite requires a network. We did not verify an offline phone-control loop.
+
+### Which version should local chat runtimes use?
+
+Check HD1.1 and its official GGUFs, with the required vision projector and compatible runtime. Do not transfer HD1.0 external-head scores to a generic chat conversion.
+
+### Does96.81% establish superiority over another phone agent?
+
+No. It measures static mobile control localization for a specific version and decoding path. Complete tasks, other datasets and other paths need separate comparisons; our prediction recount is not an independent inference evaluation.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+
+ succeeded in 0ms:
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse Completed
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'manina-phone-ai-hd-grounding-lite-agent-model-guide*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'which -a magick pngquant oxipng sips python3' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+/opt/homebrew/bin/magick
+/usr/bin/sips
+/Users/jason/.pyenv/shims/python3
+/usr/bin/python3
+
+exec
+/bin/zsh -lc "sed -n '1,135p' /Users/jason/.codex/skills/.system/imagegen/SKILL.md" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The three images are generated. I checked the labels on the originals, including “仅限非商业研究” on the separate license slip. I’ll now reduce the palettes, add white margins where needed, and inspect the saved files.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick identify -ping /Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-7a689d80-acc5-4dab-9cc6-590ba49103f5.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick identify -ping /Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-19431c0f-80d2-404c-af25-b78d2006909b.png' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'magick identify -ping /Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-19b9fd1f-e46d-4075-9729-8d259bb69545.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-19431c0f-80d2-404c-af25-b78d2006909b.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.0366MiB 0.000u 0:00.001
+
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-7a689d80-acc5-4dab-9cc6-590ba49103f5.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.11855MiB 0.010u 0:00.001
+
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-19b9fd1f-e46d-4075-9729-8d259bb69545.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.16717MiB 0.000u 0:00.001
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-19431c0f-80d2-404c-af25-b78d2006909b.png -background white -alpha remove -alpha off -fuzz 3% -fill white -opaque white -resize '1136x600>' -gravity center -extent 1280x720 +dither -colors 64 -fuzz 1.4% -fill white -opaque white -strip -define png:compression-level=9 PNG8:src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 136ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-19b9fd1f-e46d-4075-9729-8d259bb69545.png -background white -alpha remove -alpha off -fuzz 3% -fill white -opaque white -resize '1136x600>' -gravity center -extent 1280x720 +dither -colors 64 -fuzz 1.4% -fill white -opaque white -strip -define png:compression-level=9 PNG8:src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-02.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 118ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a27274-e5c0-78e2-8444-83fc50f6f18e/exec-7a689d80-acc5-4dab-9cc6-590ba49103f5.png -background white -alpha remove -alpha off -fuzz 3% -fill white -opaque white -resize '1136x600>' -gravity center -extent 1280x720 +dither -colors 64 -fuzz 1.4% -fill white -opaque white -strip -define png:compression-level=9 PNG8:src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 134ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %b %k colors %[pixel:p{0,0}]\\n' src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-02.png src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 352ms:
+manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png 1280x720 52607B 64 colors srgb(255,255,255)
+manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-02.png 1280x720 39547B 64 colors srgb(255,255,255)
+manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-03.png 1280x720 69466B 64 colors srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated and visually inspected exactly three Little M illustrations. Each PNG is **1280×720**, uses a 64-color palette, and has a pure white background with roomy margins.
+
+| File | Illustration | Size |
+|---|---|---:|
+| [Fig. 1](/Users/jason/Dev/mycelium/blog/src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png) | Little M locates the button, the planner chooses a tap, and the executor presses it. | 52.6 KB |
+| [Fig. 2](/Users/jason/Dev/mycelium/blog/src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-02.png) | A single screenshot hit sits beside a complete task with three checkpoints. | 39.5 KB |
+| [Fig. 3](/Users/jason/Dev/mycelium/blog/src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-03.png) | Little M assembles the model, vision projector, and executor. Separate labels read “文件下载” and “仅限非商业研究”. | 69.5 KB |
+hook: Stop
+hook: Stop Completed
+tokens used
+39,024
+Generated and visually inspected exactly three Little M illustrations. Each PNG is **1280×720**, uses a 64-color palette, and has a pure white background with roomy margins.
+
+| File | Illustration | Size |
+|---|---|---:|
+| [Fig. 1](/Users/jason/Dev/mycelium/blog/src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-01.png) | Little M locates the button, the planner chooses a tap, and the executor presses it. | 52.6 KB |
+| [Fig. 2](/Users/jason/Dev/mycelium/blog/src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-02.png) | A single screenshot hit sits beside a complete task with three checkpoints. | 39.5 KB |
+| [Fig. 3](/Users/jason/Dev/mycelium/blog/src/assets/images/manina-phone-ai-hd-grounding-lite-agent-model-guide-fig-03.png) | Little M assembles the model, vision projector, and executor. Separate labels read “文件下载” and “仅限非商业研究”. | 69.5 KB |
