@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-15T07:06:40.964Z",
+  "expression": "Math.max(6, Math.min(14, 6 + Math.round(item.shapes / 36)))",
+  "checksPassed": 3,
+  "samples": [
+    {
+      "shapes": 0,
+      "seconds": 6
+    },
+    {
+      "shapes": 36,
+      "seconds": 7
+    },
+    {
+      "shapes": 403,
+      "seconds": 14
+    }
+  ],
+  "categoryCounts": {
+    "nature": 13,
+    "scenes": 11,
+    "people": 10,
+    "calligraphy": 7,
+    "science": 11,
+    "architecture": 10,
+    "charts": 12,
+    "cad": 13
+  },
+  "galleryCases": 87,
+  "scope": "Only the inspected gallery playback-duration expression executed in a VM context; not a browser session, model latency or output quality evaluation."
+}
