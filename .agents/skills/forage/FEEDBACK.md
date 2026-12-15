@@ -1978,3 +1978,8 @@ Reused idoris-estaff-ai-team-knowledge-base-pilot-review and original remotely v
 ### 2026-12-14 — NVX banner alias recovery
 
 Reused nvx-openvmm-microvm-agent-sandbox-platform-review and original remotely verified draft. Banner SHA256 8682dad614b8fbab64ad434203f0b530a7c0980aa9997467e0fe3106142fe4c5 matches live/original/source alias; Astro used the original TNK name, causing filename-only bot rejection. Aligned heroImage to that existing asset; local build and actual bot verifier pass. No redeploy, new draft, model/VM/tests or index upsert. Blog/list/FAQ/assets, current draft, source image, two semantic vectors/search and KB receipts rechecked. No bot code/service changes.
+
+
+## 2026-12-15 — Unlimited-SVG
+
+Published unlimited-svg-image-to-vector-deployment-review, deployment d666311d, Gitce85aa4c17bd2f2fa52a6f0e1d862223bbe407cb/HFcc45db73d62f570bc36e40fbee094ef09b132a2f, MIT. Exact source had only rawKB; initial bot false positives were generic HuggingFace. Four sources fetched viaJina fallback; six original images saved; official input-photo banner adopted and verified,3newLittleM figures,SEO100.25AST/Python checks plus3gallery-expression checks; no fullweights/model/CUDA/MPS/hosted generation or performance/quality benchmark. Separate0.5Bactive from3.336Btotal/6.67GBtensorpayload; gallery6..14sec replay is not modellatency; official nestedSVG parses but both example regexes truncate it. Blog/list/assets/6FAQ/1102prior routes+inputs, remote full draft, currentvectors/search, KB and actual robot verifier confirmed. Archive:source/20261215-unlimited-svg.

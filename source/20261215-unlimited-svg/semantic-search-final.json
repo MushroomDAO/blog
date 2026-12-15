@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "unlimited-svg-image-to-vector-deployment-review",
+    "query": "百度 Unlimited-SVG 图片 可编辑矢量 权重",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "unlimited-svg-image-to-vector-deployment-review",
+          "title": "Unlimited-SVG：图片变矢量，0.5B指什么？",
+          "url": "/blog/unlimited-svg-image-to-vector-deployment-review/",
+          "language": "zh",
+          "excerpt": "Unlimited-SVG：图片变矢量，0.5B指什么？ 百度Unlimited-SVG把图片重绘为可编辑SVG，基于DeepSeek-OCR与稀疏MoE。核对0.5B激活参数、约3.34B总参数、6.67GB权重数据与CUDA部署要求，并用离线检查区分前端回放时长、模型生成耗时以及SVG格式与实际质量。 AI 多模态 SVG 开源模型 图像生成 Unlimited-SVG 怎样把图片变成可编辑图形？ 0.5B 激活参数，为什么权重还有 6.67GB？ 本地部署先看哪几项？ 页面上的十几秒，是模型生成耗时吗？ 本次离线检查发现了什么？ 常见问题 Unli",
+          "score": 0.72143006
+        },
+        {
+          "article_id": "deepseek-v4-flash-vision-exp-multimodal-agent-dspark",
+          "title": "DeepSeek-V4-Flash-Vision-Exp：加了视觉塔，文本 agent 能力反而涨了",
+          "url": "/blog/deepseek-v4-flash-vision-exp-multimodal-agent-dspark/",
+          "language": "zh",
+          "excerpt": "DeepSeek-V4-Flash-Vision-Exp：加了视觉塔，文本 agent 能力反而涨了 DeepSeek-V4 家族第一个实验性多模态模型，8 月 31 日上线，五天 18.4 万下载、651 likes，MIT。在 DeepSeek-V4-Flash 架构上加视觉模块并继续训练：多模态 agent 能力大幅提升，而七项文本 agent 基准里六项不降反升。三项超过 Opus-4.8（DeepSWE 59.3、Agents' Last Exam 27.3、ZeroBench 35.0）。DSpark 推测解码的 draft 权重和 targ",
+          "score": 0.5288876
+        },
+        {
+          "article_id": "moss-image-openmoss-layout-generation-review",
+          "title": "MOSS-Image：OpenMOSS的文字生图、布局控制与部署边界",
+          "url": "/blog/moss-image-openmoss-layout-generation-review/",
+          "language": "zh",
+          "excerpt": "MOSS-Image：OpenMOSS的文字生图、布局控制与部署边界 MOSS-Image是OpenMOSS开源图像模型，提供Base与SFT权重，支持中英文字和JSON布局。本文核对5B骨干、文本编码器与VAE，解释两种坐标格式、提示词增强、ComfyUI及Mac路线，通过19项辅助检查和实际布局编译，区分官方画质报告、内存记录与本次未测能力，帮助建立从结构化输入到结果校对的流程。 MOSS-Image OpenMOSS 图像生成 布局控制 ComfyUI 本地部署 Base、SFT和社区版本，应该怎样区分？ 5B背后是一条怎样的生成链路？ Layou",
+          "score": 0.5261815
+        },
+        {
+          "article_id": "sensenova-u15-unified-image-understand-generate-edit-mot",
+          "title": "SenseNova U1.5：看图、生图、改图，一个模型全搞定",
+          "url": "/blog/sensenova-u15-unified-image-understand-generate-edit-mot/",
+          "language": "zh",
+          "excerpt": "SenseNova U1.5：看图、生图、改图，一个模型全搞定 商汤 SenseNova-U1.5-8B-MoT 把图像理解、图像生成、图像编辑三项能力统一进同一个 8B 参数模型，基于自研 NEO-unify 架构与 MoT（Mixture of Tokens）范式，在不增加推理开销的前提下原生支持 4K 输出，Apache 2.0 开源，GitHub 5.4k Star。 开源 多模态 图像生成 图像编辑 MoT NEO-unify SenseNova 商汤 一句话理解 这件事为什么难 U1.5 比 U1 改了什么 MoT：混合 Token 如何工作",
+          "score": 0.513237
+        },
+        {
+          "article_id": "inkling-2-mini-exl3-quants-runtime-memory-guide",
+          "title": "Inkling 2 Mini EXL3：六档量化上架，先核对加载器与显存",
+          "url": "/blog/inkling-2-mini-exl3-quants-runtime-memory-guide/",
+          "language": "zh",
+          "excerpt": "Inkling 2 Mini EXL3：六档量化上架，先核对加载器与显存 Inkling 2 Mini的EXL3量化已由turboderp上架，提供六档SC分支。本文核对原模型与量化发布方、循环MoE结构、各分支权重文件大小及ExLlamaV3的main和dev源码，说明为何文件体积不等于显存、激活参数不等于全部权重，并区分配置检查与尚未完成的推理、视觉、长上下文及速度实测。 Inkling 2 Mini EXL3 Thinking Machines Lab 量化 本地推理 MoE 六档量化，实际要下载多大的权重？ 为什么3.4B激活参数，不等于3.4B",
+          "score": 0.502127
+        },
+        {
+          "article_id": "wemm-embedding-tencent-multimodal-mrl",
+          "title": "WeMM-Embedding-9B：腾讯统一多模态嵌入模型，同尺寸全面超越 Qwen3-VL-Embedding",
+          "url": "/blog/wemm-embedding-tencent-multimodal-mrl/",
+          "language": "zh",
+          "excerpt": "WeMM-Embedding-9B：腾讯统一多模态嵌入模型，同尺寸全面超越 Qwen3-VL-Embedding 腾讯微信视觉团队开源的多模态嵌入模型，基于 Qwen3.5-9B，把文本、图像、视频、视觉文档统一映射到同一个 4096 维向量空间，支持 MRL 弹性降维（可截断到 256 维甚至更小而不用重新计算）。2B 和 9B 两个尺寸在 MMEB-v2 上都超过同尺寸的 Qwen3-VL-Embedding，Apache 2.0 协议。 多模态 Embedding 腾讯 MRL 开源 语义检索 一句话定位 为什么不用分开的图文 embedding ",
+          "score": 0.49839732
+        },
+        {
+          "article_id": "qwen-image-2-1-dit-rgba-local-deploy-guide",
+          "title": "Qwen-Image-2.1 Engineering Guide: 7B DiT with Native RGBA — Alibaba's Open Image Generation Model",
+          "url": "/blog/qwen-image-2-1-dit-rgba-local-deploy-guide/",
+          "language": "en",
+          "excerpt": "Qwen-Image-2.1 Engineering Guide: 7B DiT with Native RGBA — Alibaba's Open Image Generation Model Alibaba Qwen team open-sourced 2026-09-20. 7.1B 32-layer Block-Causal DiT + Qwen3-VL-8B text encoder + 64-channel RGBA VAE, ~15B total. Native transparency layers, multi-reference up",
+          "score": 0.49559817
+        },
+        {
+          "article_id": "lance-bytedance-3b-multimodal-unified",
+          "title": "字节开源 Lance：3B 参数搞定图像视频六合一，VBench 登顶统一模型榜",
+          "url": "/blog/lance-bytedance-3b-multimodal-unified/",
+          "language": "zh",
+          "excerpt": "字节开源 Lance：3B 参数搞定图像视频六合一，VBench 登顶统一模型榜 字节跳动智能创作实验室开源 Lance：3B 激活参数，统一支持图像理解/生成/编辑与视频理解/生成/编辑六项任务。GenEval 0.90 并列第一，VBench 85.11 登顶统一模型，Apache 2.0 开源。 多模态 字节跳动 Lance 图像生成 视频生成 开源 3B 统一模型 六项能力，一个模型 基准成绩 技术要点",
+          "score": 0.4941584
+        },
+        {
+          "article_id": "weight-space-programming-knowledge-editing",
+          "title": "从Weight-Space Programming到知识编辑：小补丁究竟能改变什么？",
+          "url": "/blog/weight-space-programming-knowledge-editing/",
+          "language": "zh",
+          "excerpt": "从Weight-Space Programming到知识编辑：小补丁究竟能改变什么？ Weight-Space Programming让直接改模型权重成为热点，但修复推理循环、更新事实与获得新能力并不是一回事。本文核对原始实验、补丁和评测口径，梳理ROME、MEMIT、MEND、SERAC与AlphaEdit的研究路线，给出工程选型、验证、版本管理和回滚建议，说明免训练、低秩与可靠知识更新的边界。 Knowledge Editing ROME Weight-Space Programming LLM 模型评测 一、先把热点中的三个问题拆开 7.9% 到 ",
+          "score": 0.49384838
+        },
+        {
+          "article_id": "ui-sdk-agent-ui-behaviors-and-permissions",
+          "title": "UI SDK：让Agent既会搭界面，也能按权限操作组件",
+          "url": "/blog/ui-sdk-agent-ui-behaviors-and-permissions/",
+          "language": "zh",
+          "excerpt": "UI SDK：让Agent既会搭界面，也能按权限操作组件 UI SDK是Vercel Labs面向Agent的界面行为库，把焦点、键盘导航、选择和弹层组合成跨框架组件，并通过snapshot、query、act暴露状态与动作。本文核对Apache许可、Beta状态、权限默认值、确认标记与批量操作边界，区分官方设置页基准和本地原始测试，给出适合先试的小范围接入方法。 UI SDK Vercel Agent 前端开发 无障碍 WebMCP 它把界面拆成了什么？ Agent怎样操作这些组件？ 默认权限，哪些地方需要主动配置？ 批量动作失败，会自动回滚吗？ 官网",
+          "score": 0.49383992
+        }
+      ]
+    }
+  }
+]
