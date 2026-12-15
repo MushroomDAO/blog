@@ -14,7 +14,7 @@ out={'orderingNote':'New article must appear in current carousel and first ten b
 for slug in slugs:
  route='/blog/'+slug+'/';r,b=get(BASE+route);s=b.decode();expected=json.loads(re.search(r'^title: (.*)$',(root/'src/content/blog'/f'{slug}.md').read_text(),re.M)[1]);actual=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S)[1]);assert r.status==200 and actual==expected, {"status":r.status,"actualTitle":actual,"expectedTitle":expected}
  assert route in slides and route in links and links.index(route)<10 
- images=set(re.findall(r'/_astro/[^"\s<> ,]*'+slug+r'[^"\s<> ,]*',s));assert len(images)==3
+ images=set(re.findall(r'/_astro/[^"\s<> ,]*'+slug+r'-fig-[^"\s<> ,]*',s));assert len(images)==3
  local_hero=json.loads(re.search(r'^heroImage: (.*)$',(root/'src/content/blog'/f'{slug}.md').read_text(),re.M)[1]);expected_hero_hash=hashlib.sha256((root/'src/content/blog'/local_hero).read_bytes()).hexdigest()
  og=html.unescape(re.search(r'<meta property="og:image" content="([^"]+)"',s)[1]);assert og.startswith(BASE+'/_astro/');hero=og.removeprefix(BASE);images.add(hero)
  for u in re.findall(r'<img[^>]+src="([^"]+)"',s):
