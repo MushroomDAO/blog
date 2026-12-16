@@ -165,13 +165,15 @@ iDoris-ai/Sin90「耳机里的日报」：用户没设偏好时直接播 `genera
 
 | 领域 | 环境变量 | 默认源站 |
 |---|---|---|
-| world | `WORLD_NEWS_BOT_URL` | 无。**站建好后必须显式设置**：不给默认值，防止有人抢注 `world-news-bot.pages.dev` 后内容被当成头条播出 |
-| ai-coding-agents | `BRIEFING_AI_CODING_AGENTS_URL` | 无（暂无 bot） |
-| local-llm | `BRIEFING_LOCAL_LLM_URL` | 无（暂无 bot） |
+| world | `WORLD_NEWS_BOT_URL` | `https://topic-research.pages.dev/briefing/world`（2026-12-16 接入；jhfnetboy/topic-research，同一 Cloudflare 账号） |
+| ai-coding-agents | `BRIEFING_AI_CODING_AGENTS_URL` | `https://topic-research.pages.dev/briefing/ai-coding-agents` |
+| local-llm | `BRIEFING_LOCAL_LLM_URL` | `https://topic-research.pages.dev/briefing/local-llm` |
 | agent | `AGENT_RESEARCH_BOT_URL`（与 /agent/ 代理共用） | `https://agent-research-bot.pages.dev` |
 | ethereum | `ETHEREUM_RESEARCH_BOT_URL`（与 /ethereum/ 代理共用） | `https://ethereum-research-bot.pages.dev` |
 
-**怎么设置源站**：写进 `wrangler.toml` 的 `[vars]`（源站地址不是密钥），然后用 `scripts/deploy-site.sh` 部署。
+**源站地址的两种写法**：纯 origin（如 `https://agent-research-bot.pages.dev`）读 `/briefing/latest.json`、`/briefing/YYYY-MM-DD.json`；带路径（如 `https://topic-research.pages.dev/briefing/world`）时，这个路径就是播报目录，读 `<路径>/latest.json`、`<路径>/YYYY-MM-DD.json`。都只接受 https，不能带查询、片段、账号。
+
+**怎么改源站**：写进 `wrangler.toml` 的 `[vars]`（源站地址不是密钥），然后用 `scripts/deploy-site.sh` 部署。
 不要只在 Cloudflare dashboard 里改：这个项目用 `wrangler.toml` 管配置，dashboard 上改的会在下一次部署时被覆盖；
 而且 Pages 的变量改动本来就要重新部署才生效。
 
