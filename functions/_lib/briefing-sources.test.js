@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CACHE_TTL, loadBriefing, loadBriefingWithMeta, resolveSources, secondsUntilCutoff, shiftDate, todayInBeijing, windowClosed } from './briefing-sources.js';
+import { CACHE_TTL, briefingFileUrl, loadBriefing, loadBriefingWithMeta, resolveSources, secondsUntilCutoff, shiftDate, todayInBeijing, windowClosed } from './briefing-sources.js';
 
 // 2026-12-04 10:00 北京时间
 const NOW = Date.parse('2026-12-04T02:00:00Z');
@@ -32,7 +32,10 @@ function fakeFetch(routes) {
 	return { impl, calls };
 }
 
+// 解析不了的值 = 未配置；这两个领域有默认源站（topic-research），测试里显式关掉，只测 world/agent/ethereum
+const OFF = { BRIEFING_AI_CODING_AGENTS_URL: 'off', BRIEFING_LOCAL_LLM_URL: 'off' };
 const ENV = {
+	...OFF,
 	WORLD_NEWS_BOT_URL: 'https://world.test',
 	AGENT_RESEARCH_BOT_URL: 'https://agent.test/',
 	ETHEREUM_RESEARCH_BOT_URL: 'https://eth.test',
@@ -45,8 +48,32 @@ test('resolveSources：环境变量覆盖默认、去尾斜杠、非 https 视�
 	assert.equal(s.ethereum, null);
 	assert.equal(s['ai-coding-agents'], null);
 	assert.equal(resolveSources({}).agent, 'https://agent-research-bot.pages.dev');
-	// world 默认不配置（子域名还没人注册，防抢注投毒）
-	assert.equal(resolveSources({}).world, null);
+	// world / ai-coding-agents / local-llm 默认读 topic-research 的分领域目录
+	const d = resolveSources({});
+	assert.equal(d.world, 'https://topic-research.pages.dev/briefing/world');
+	assert.equal(d['ai-coding-agents'], 'https://topic-research.pages.dev/briefing/ai-coding-agents');
+	assert.equal(d['local-llm'], 'https://topic-research.pages.dev/briefing/local-llm');
+});
+
+test('briefingFileUrl：纯 origin 读 /briefing/，带路径的源站把路径当播报目录（尾斜杠无所谓）', () => {
+	assert.equal(briefingFileUrl('https://agent.test', 'latest.json'), 'https://agent.test/briefing/latest.json');
+	assert.equal(briefingFileUrl('https://t.test/briefing/world', '2026-12-16.json'), 'https://t.test/briefing/world/2026-12-16.json');
+	assert.equal(resolveSources({ WORLD_NEWS_BOT_URL: 'https://t.test/briefing/world/' }).world, 'https://t.test/briefing/world');
+	assert.equal(resolveSources({ WORLD_NEWS_BOT_URL: 'https://t.test/briefing/world?x=1' }).world, null);
+});
+
+test('带路径的源站：latest 和按日期补取都落在它自己的目录下', async () => {
+	const env = { ...ENV, WORLD_NEWS_BOT_URL: 'https://t.test/briefing/world' };
+	const { impl, calls } = fakeFetch({
+		'https://t.test/briefing/world/latest.json': doc('world', '2026-12-03', [item(1)]),
+		'https://t.test/briefing/world/2026-12-04.json': doc('world', '2026-12-04', [item(5)]),
+		'https://agent.test/briefing/latest.json': doc('agent', '2026-12-04', [item(2)]),
+		'https://eth.test/briefing/latest.json': doc('ethereum', '2026-12-04', [item(3)]),
+	});
+	const b = await loadBriefing(env, undefined, { fetchImpl: impl, now: NOW, cache: null });
+	assert.equal(b.date, '2026-12-04');
+	assert.ok(calls.some((c) => c.url === 'https://t.test/briefing/world/2026-12-04.json'));
+	assert.ok(b.items.some((it) => it.domain === 'world'));
 });
 
 test('todayInBeijing / shiftDate', () => {
@@ -270,7 +297,7 @@ test('codex2#2: 缓存命中也检查状态、字节上限和结构；不合格�
 });
 
 test('codex2#3: 畸形源站配置只让该领域缺席，不抛异常', async () => {
-	const env = { ...ENV, WORLD_NEWS_BOT_URL: 'https://bad.test:99999', ETHEREUM_RESEARCH_BOT_URL: 'https://eth.test/some/path' };
+	const env = { ...ENV, WORLD_NEWS_BOT_URL: 'https://bad.test:99999', ETHEREUM_RESEARCH_BOT_URL: 'https://eth.test/some/path?x=1' };
 	const s = resolveSources(env);
 	assert.equal(s.world, null);
 	assert.equal(s.ethereum, null);
@@ -326,7 +353,7 @@ test('codex3: 已配置源站返回 HTML 回退页 → 过去日期也只短缓�
 		// eth 未登记 → 200 + HTML
 	});
 	assert.equal((await loadBriefingWithMeta(ENV, '2026-12-01', { fetchImpl: impl, now: NOW, cache: null })).ttl, 60);
-	const onlyTwo = { WORLD_NEWS_BOT_URL: ENV.WORLD_NEWS_BOT_URL, AGENT_RESEARCH_BOT_URL: ENV.AGENT_RESEARCH_BOT_URL, ETHEREUM_RESEARCH_BOT_URL: 'off' };
+	const onlyTwo = { ...OFF, WORLD_NEWS_BOT_URL: ENV.WORLD_NEWS_BOT_URL, AGENT_RESEARCH_BOT_URL: ENV.AGENT_RESEARCH_BOT_URL, ETHEREUM_RESEARCH_BOT_URL: 'off' };
 	assert.equal((await loadBriefingWithMeta(onlyTwo, '2026-12-01', { fetchImpl: impl, now: NOW, cache: null })).ttl, 3600);
 });
 

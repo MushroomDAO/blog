@@ -1,10 +1,13 @@
 /**
  * 每日通用播报（#320）的取数层：从各领域 Grok bot 的 Cloudflare Pages 源站读
- * `/briefing/YYYY-MM-DD.json` 或 `/briefing/latest.json`，交给 briefing.js 校验、组装。
+ * `<播报目录>/YYYY-MM-DD.json` 或 `<播报目录>/latest.json`，交给 briefing.js 校验、组装。
+ * 源站配成纯 origin 时播报目录是 `/briefing`；配成带路径的 URL 时，那个路径本身就是播报目录
+ * （topic-research 一个站点发三个领域，目录是 `/briefing/<domain>`）。
  *
  * - 源站清单可配置：照 subsite-proxy 的 envKey 做法，环境变量覆盖默认源站。
  *   agent / ethereum 复用边缘代理已有的同一个变量，保证播报和 /agent/、/ethereum/
- *   读的是同一个源站。world、ai-coding-agents、local-llm 目前没有默认源站。
+ *   读的是同一个源站。world、ai-coding-agents、local-llm 默认读 topic-research.pages.dev
+ *   （jhfnetboy/topic-research，和博客同一个 Cloudflare 账号）。
  * - 某个源站取不到 / 不是 JSON / 校验整份不过 / 配置写错：只让那个领域进 `missing`，不整份失败。
  *   每个源站的全部工作（拼 URL、请求、读 body、解析、读写缓存）都在它自己的错误边界里。
  * - 只读 JSON，不解析 HTML（页面排版一改就会静默坏掉）。
@@ -16,11 +19,15 @@
 import { DOMAINS, buildBriefing, isUsableDoc, isValidDate } from './briefing.js';
 
 export const BRIEFING_SOURCES = [
-	// world 默认不配置：world-news-bot.pages.dev 还没建，谁先注册这个子域名，谁的内容就会被当成
-	// verified 头条播出去。jason 建好站后设 WORLD_NEWS_BOT_URL 启用。
-	{ domain: 'world', envKey: 'WORLD_NEWS_BOT_URL', defaultTarget: null },
-	{ domain: 'ai-coding-agents', envKey: 'BRIEFING_AI_CODING_AGENTS_URL', defaultTarget: null },
-	{ domain: 'local-llm', envKey: 'BRIEFING_LOCAL_LLM_URL', defaultTarget: null },
+	// world / ai-coding-agents / local-llm 由 topic-research 仓库每天发布（2026-12-16 接入）。
+	// topic-research.pages.dev 是我们自己账号下的 Pages 项目，不存在被他人抢注后冒充头条的问题。
+	{ domain: 'world', envKey: 'WORLD_NEWS_BOT_URL', defaultTarget: 'https://topic-research.pages.dev/briefing/world' },
+	{
+		domain: 'ai-coding-agents',
+		envKey: 'BRIEFING_AI_CODING_AGENTS_URL',
+		defaultTarget: 'https://topic-research.pages.dev/briefing/ai-coding-agents',
+	},
+	{ domain: 'local-llm', envKey: 'BRIEFING_LOCAL_LLM_URL', defaultTarget: 'https://topic-research.pages.dev/briefing/local-llm' },
 	{ domain: 'agent', envKey: 'AGENT_RESEARCH_BOT_URL', defaultTarget: 'https://agent-research-bot.pages.dev' },
 	{ domain: 'ethereum', envKey: 'ETHEREUM_RESEARCH_BOT_URL', defaultTarget: 'https://ethereum-research-bot.pages.dev' },
 ];
@@ -56,8 +63,10 @@ export function windowClosed(date, now = Date.now()) {
 }
 
 /**
- * domain → 源站 origin 或 null。逐项用 URL 解析，只接受「纯 origin」的 https 地址
- * （不带路径、查询、片段、账号）；端口非法等解析失败的配置视为未配置，不让它在请求时抛异常。
+ * domain → 源站或 null。逐项用 URL 解析，只接受 https 地址，不带查询、片段、账号：
+ * - 纯 origin（`https://x.pages.dev`）→ 返回 origin，播报目录是 `/briefing`；
+ * - 带路径（`https://x.pages.dev/briefing/world/`）→ 返回去掉尾斜杠的 origin+路径，这个路径就是播报目录。
+ * 端口非法等解析失败的配置视为未配置，不让它在请求时抛异常。
  * 本地端到端测试时设 BRIEFING_DEV_ALLOW_HTTP=1，额外允许 http://localhost / http://127.0.0.1。
  */
 export function resolveSources(env = {}) {
@@ -73,10 +82,12 @@ export function resolveSources(env = {}) {
 		} catch {
 			continue;
 		}
-		const pureOrigin = (u.pathname === '/' || u.pathname === '') && !u.search && !u.hash && !u.username && !u.password;
+		const clean = !u.search && !u.hash && !u.username && !u.password;
 		const httpsOk = u.protocol === 'https:';
 		const devOk = allowLocalHttp && u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1');
-		if (pureOrigin && (httpsOk || devOk)) out[domain] = u.origin;
+		if (!clean || !(httpsOk || devOk)) continue;
+		const dir = u.pathname.replace(/\/+$/, '');
+		out[domain] = dir ? u.origin + dir : u.origin;
 	}
 	return out;
 }
@@ -115,6 +126,13 @@ async function defaultCache() {
 	}
 }
 
+/** 源站 + 文件名（latest.json / YYYY-MM-DD.json）→ 完整 URL */
+export function briefingFileUrl(source, file) {
+	const u = new URL(source);
+	const dir = u.pathname === '/' || u.pathname === '' ? '/briefing' : u.pathname.replace(/\/+$/, '');
+	return new URL(`${dir}/${file}`, u.origin).href;
+}
+
 const isTransientStatus = (s) => s === 408 || s === 429 || s >= 500;
 
 /**
@@ -124,14 +142,15 @@ const isTransientStatus = (s) => s === 408 || s === 429 || s >= 500;
  *                                  notFound=源站确认没有（404）
  * 任何异常都在这里收住，不往外抛。
  */
-async function fetchDoc({ origin, path, domain, expectDate, ttl, fetchImpl, cache }) {
+async function fetchDoc({ source, file, domain, expectDate, ttl, fetchImpl, cache }) {
 	let url;
 	let key;
-	let where = `${domain}${path}`;
+	let where = `${domain}/${file}`;
 	try {
-		url = new URL(path, origin).href;
+		url = briefingFileUrl(source, file);
 		key = new Request(url);
-		where = `${new URL(url).host}${path}`;
+		const parsed = new URL(url);
+		where = `${parsed.host}${parsed.pathname}`;
 	} catch (err) {
 		return { error: `bad source URL: ${err?.message || err}`, transient: false };
 	}
@@ -233,12 +252,12 @@ export async function loadBriefingWithMeta(env, date, { fetchImpl = fetch, now =
 			if (r.notFound) sawNotFound = true;
 		}
 	};
-	const get = (d, path, expectDate, ttl) =>
-		fetchDoc({ origin: sources[d], path, domain: d, expectDate, ttl, fetchImpl, cache });
+	const get = (d, file, expectDate, ttl) =>
+		fetchDoc({ source: sources[d], file, domain: d, expectDate, ttl, fetchImpl, cache });
 
 	let target = date;
 	if (!target) {
-		const latest = await Promise.all(configured.map((d) => get(d, '/briefing/latest.json', undefined, CACHE_TTL.recent)));
+		const latest = await Promise.all(configured.map((d) => get(d, 'latest.json', undefined, CACHE_TTL.recent)));
 		const candidates = latest.map((r) => r.doc?.date).filter((x) => x && windowClosed(x, now));
 		target = candidates.sort().at(-1) ?? null;
 		if (!target) {
@@ -262,10 +281,10 @@ export async function loadBriefingWithMeta(env, date, { fetchImpl = fetch, now =
 				lagging.push(d);
 			}
 		});
-		const retry = await Promise.all(lagging.map((d) => get(d, `/briefing/${target}.json`, target, ttlForDate(target, now))));
+		const retry = await Promise.all(lagging.map((d) => get(d, `${target}.json`, target, ttlForDate(target, now))));
 		lagging.forEach((d, i) => take(d, retry[i]));
 	} else {
-		const res = await Promise.all(configured.map((d) => get(d, `/briefing/${target}.json`, target, ttlForDate(target, now))));
+		const res = await Promise.all(configured.map((d) => get(d, `${target}.json`, target, ttlForDate(target, now))));
 		configured.forEach((d, i) => take(d, res[i]));
 	}
 
