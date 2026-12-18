@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "inferrsi-inference-optimization-quality-gates-review",
+    "query": "InferRSI 推理 优化 质量 门禁",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "inferrsi-inference-optimization-quality-gates-review",
+          "title": "InferRSI: Inference Optimization With Quality Gates",
+          "url": "/blog/inferrsi-inference-optimization-quality-gates-review/",
+          "language": "en",
+          "excerpt": "InferRSI: Inference Optimization With Quality Gates InferRSI turns agent-written inference changes into reproducible experiments. We examine quality gates, historical gains and 128 offline control-logic tests. InferRSI 推理优化 AI Agent vLLM 本地推理 RSI What do its two improvement loops",
+          "score": 0.7007777
+        },
+        {
+          "article_id": "openrsi-index-research-agent-benchmark-guide",
+          "title": "OpenRSI Index: Evaluating AI Research Improvement",
+          "url": "/blog/openrsi-index-research-agent-benchmark-guide/",
+          "language": "en",
+          "excerpt": "OpenRSI Index: Evaluating AI Research Improvement Explore OpenRSI Index and RSI Harness: research tasks, isolated judging, compute budgets, reproducibility gaps and practical setup, with scoped CPU tests. OpenRSI Index AI Agents Evaluation Recursive Self Improvement Open Source W",
+          "score": 0.5771704
+        },
+        {
+          "article_id": "ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda",
+          "title": "Ferrum: One Rust Binary for Local LLM Inference, Sharing One Runtime Across Metal and CUDA",
+          "url": "/blog/ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda/",
+          "language": "en",
+          "excerpt": "Ferrum: One Rust Binary for Local LLM Inference, Sharing One Runtime Across Metal and CUDA sizzlecar/ferrum-infer-rs is a pure-Rust local inference engine: one binary, no Python runtime, with Apple Silicon Metal and NVIDIA CUDA served by the same runtime behind OpenAI-compatible ",
+          "score": 0.5513679
+        },
+        {
+          "article_id": "idoris-project-launch--how-an-independent-researcher-builds-",
+          "title": "iDoris 立项思考：一个普通研究者如何构建可持续进化的本地 AI 模型",
+          "url": "/blog/idoris-project-launch--how-an-independent-researcher-builds-/",
+          "language": "zh",
+          "excerpt": "iDoris 立项思考：一个普通研究者如何构建可持续进化的本地 AI 模型 iDoris 是面向「个人→社区→城市」三层场景的本地 AI 模型项目。本文从约束推导出「必须分层+必须联邦」的结论；选定 Qwen3.5/3.6 同基座+分层 LoRA 架构；以 DP-SGD+算法可审计实现「权重可上传+原始数据不出本机」。我们不回避不确定性。 iDoris 本地AI Local AI Federated LoRA Mycelium Aura AI Qwen3 Progress-Report 摘要 §1 起点：一个真实但被忽略的问题 §2 约束：先把限制条件摆",
+          "score": 0.55002975
+        },
+        {
+          "article_id": "awesome-rsi-recursive-self-improvement-curated-survey-godel-agents-benchmarks",
+          "title": "awesome-rsi-recursive-self-improvement-curated-survey-godel-agents-benchmarks",
+          "url": "/blog/awesome-rsi-recursive-self-improvement-curated-survey-godel-agents-benchmarks/",
+          "language": "en",
+          "excerpt": "awesome-rsi-recursive-self-improvement-curated-survey-godel-agents-benchmarks pinkbubblebubble/awesome-rsi is a high-signal curated index of recursive self-improvement (RSI) in AI, covering theoretical foundations, self-modifying agents, evaluation benchmarks, and safety research",
+          "score": 0.54721165
+        },
+        {
+          "article_id": "meta-harness-end-to-end-harness-optimization",
+          "title": "Stop Hand-Crafting Agent Scaffolds: Stanford's Meta-Harness Searches for the Optimal Harness Automatically",
+          "url": "/blog/meta-harness-end-to-end-harness-optimization/",
+          "language": "en",
+          "excerpt": "Stop Hand-Crafting Agent Scaffolds: Stanford's Meta-Harness Searches for the Optimal Harness Automatically Stanford IRIS Lab's Meta-Harness (arXiv:2603.28052; Chelsea Finn, Omar Khattab, et al.) makes the harness code — what to store, retrieve, and present to the model — an autom",
+          "score": 0.54592806
+        },
+        {
+          "article_id": "flashrsi-agent-self-improvement-guide",
+          "title": "FlashRSI解析：让Agent自改进实验可追踪、可比较、可复现",
+          "url": "/blog/flashrsi-agent-self-improvement-guide/",
+          "language": "zh",
+          "excerpt": "FlashRSI解析：让Agent自改进实验可追踪、可比较、可复现 FlashRSI把自改进算法、Agent运行环境和评测任务放进统一实验流程。本文核对人大RUC-NLPIR官方仓库、13种算法与30套基准的支持边界，解释Target、Worker、不可变Snapshot和冻结迁移评测，分析公开成绩中的提升与退步、原始日志待公开的问题，并结合本地离线检查给出团队落地路线。 FlashRSI Agent 递归自我改进 Harness 评测复现 FlashRSI究竟让什么东西“进化”？ 13种算法、30套基准，是否都已经有成绩？ Snapshot怎样提高实验",
+          "score": 0.545518
+        },
+        {
+          "article_id": "unlazy-depth-tree-anti-laziness-gate-contract-claude-code",
+          "title": "Unlazy：用 Depth Tree + 可运行验证门，卡住 AI 代理「谎报完成」",
+          "url": "/blog/unlazy-depth-tree-anti-laziness-gate-contract-claude-code/",
+          "language": "zh",
+          "excerpt": "Unlazy：用 Depth Tree + 可运行验证门，卡住 AI 代理「谎报完成」 Unlazy 是一个 Claude Code / Codex 技能包，用 Depth Tree 方法将任务拆成 N 层，每个叶节点都获得整个任务的完整时间预算——努力程度随深度倍增。核心是可运行验证门（GATES.md），只有所有 CHECK 通过、EVIDENCE 记录在案，才允许报告完成。2,300+ Star，创建于 2026-08-09。 开源 Claude Code Agent技能 防偷懒 Depth Tree 验证门 Unlazy AI代理 问题是什么 D",
+          "score": 0.5435976
+        },
+        {
+          "article_id": "openrsi-frontis-ma1-recursive-self-improvement-ai4ai-mle",
+          "title": "OpenRSI：让「AI 改进 AI」变成可执行、可测量的工程问题",
+          "url": "/blog/openrsi-frontis-ma1-recursive-self-improvement-ai4ai-mle/",
+          "language": "zh",
+          "excerpt": "OpenRSI：让「AI 改进 AI」变成可执行、可测量的工程问题 FrontisAI/OpenRSI，arXiv:2607.28568，CC BY-NC 4.0，Python。把递归自改进（RSI）从哲学概念变成工程实验的开源全栈系统。核心：以机器学习工程（MLE）为首个可执行领域，训练 Frontis-MA1（35B）作为元演化 Agent，用四个原子算子（Draft/Improve/Debug/Crossover）统一后训练和推理。MLE-Bench Lite 上，单张 RTX 4090，Medal Average 从 39.39% 升到 71.2",
+          "score": 0.5421764
+        },
+        {
+          "article_id": "gear-rsi-agent-harness-feedback-optimization-review",
+          "title": "Gear：用任务反馈改进Agent外壳，RSI效果该怎么看？",
+          "url": "/blog/gear-rsi-agent-harness-feedback-optimization-review/",
+          "language": "zh",
+          "excerpt": "Gear：用任务反馈改进Agent外壳，RSI效果该怎么看？ Gear是MIT开源的Agent外壳优化框架，通过任务执行和Meta提案两层循环，改进提示词、工具与工作流。本文核对七种主要算法、公开Marketing实验、成本口径与实验性训练边界，并运行32项离线测试、校验历史外壳及本地请求助手，说明哪些结果来自作者、哪些行为由本机验证，以及如何从小型基准开始。 AI Agent RSI 开源 Harness Gear 的内外两环分别做什么？ 七种算法，入口与反馈也不同 Marketing 27%→40%，是什么条件下的提升？ 每任务约0.057美元，省在",
+          "score": 0.53981584
+        }
+      ]
+    }
+  }
+]

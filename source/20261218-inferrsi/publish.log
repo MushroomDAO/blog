@@ -1,0 +1,54 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Already up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=inferrsi-inference-optimization-quality-gates-review
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「InferRSI：推理变快，也要质量过关」(20 字)
+  ✓ frontmatter OK (tags=6, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 5.788 seconds
+  ✓ route built: /blog/inferrsi-inference-optimization-quality-gates-review/
+[3/5] committing article to git…
+[main 1db7befb] feat(blog): publish inferrsi-inference-optimization-quality-gates-review
+ 4 files changed, 240 insertions(+)
+ create mode 100644 src/assets/images/inferrsi-inference-optimization-quality-gates-review-fig-01.png
+ create mode 100644 src/assets/images/inferrsi-inference-optimization-quality-gates-review-fig-02.png
+ create mode 100644 src/assets/images/inferrsi-inference-optimization-quality-gates-review-fig-03.png
+ create mode 100644 src/content/blog/inferrsi-inference-optimization-quality-gates-review.md
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   9f07c302..1db7befb  main -> main
+  ✓ 已进 origin/main @ 1db7befb
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1111 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 1db7befb
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://bba69966.blog-mushroom.pages.dev
+✅ 部署完成 @ 1db7befb
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/inferrsi-inference-optimization-quality-gates-review/ → 200
+[4.7] updating semantic search index for inferrsi-inference-optimization-quality-gates-review…
+checking 1 article(s) (inferrsi-inference-optimization-quality-gates-review)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + inferrsi-inference-optimization-quality-gates-review [zh]
+  + inferrsi-inference-optimization-quality-gates-review [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/inferrsi-inference-optimization-quality-gates-review/
