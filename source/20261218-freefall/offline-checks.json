@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "2a563a4d4ed8cb9bc462d7e97de3753e4363d534",
+  "module": "tests/test_commands.py",
+  "passed": 8,
+  "command": "PYTHONPATH=src uv run --python 3.12 --with pytest --no-project python -m pytest tests/test_commands.py -q",
+  "failedInitialCollection": "Missing project path, then Pillow dependency for coordinates/open_links modules; not counted as passing. Final scope commands only.",
+  "scope": "Pure parser data tests; no model, screen capture, microphone or input injection",
+  "fullPinnedDependenciesInstalled": false,
+  "pytestVersion": "9.2.0"
+}
