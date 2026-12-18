@@ -1,0 +1,810 @@
+Reading additional input from stdin...
+2026-12-18T00:25:29.367859Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-18T00:25:29.367884Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-18T00:25:29.367888Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-18T00:25:29.367891Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2868a-21fb-7723-b7dc-aadece53e725
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/freefall-voice-screen-desktop-agent-local-review.md. Generate exactly three separate 16:9 pure-white hand-drawn Little M figures for the three existing image anchors: 1 voice/screen planning execution loop, 2 checking three separate local/hosted data pipes, 3 simulated stopwatch versus actual desktop task. Little M has red cap, white spots, cream stem, black thin hand-drawn outline. Very few Chinese labels, orange/blue accents, no title panel, no banner. Use image generation; after each generation copy the output from ~/.codex/generated_images to src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-01.png through -03.png. Copying is mandatory. Then ImageMagick resize to 1280x720, strip and reduce palette until each is below 90000 bytes. Do not edit markdown, do not commit, do not publish. Inspect all three.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill, read the three anchors in context, and generate each figure separately. I’ll copy each original to its requested path, then optimize and inspect the final PNGs.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick -version' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+Version: ImageMagick 7.1.2-32 Q16-HDRI aarch64 68f8d115a:20260926 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI Modules 
+Delegates (built-in): bzlib freetype heic jng jpeg lcms ltdl lzma png tiff webp xml zlib zstd
+Compiler: clang (21.0.0)
+
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'cat src/content/blog/freefall-voice-screen-desktop-agent-local-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Freefall：开口操作桌面的开源 Agent，本地化要查三条链路"
+titleEn: "Freefall: Voice and Screen Agents Beyond the Demo"
+description: "Freefall 用语音与屏幕理解驱动桌面操作，采用规划器、决策器和执行器分工。本文核对 0.3.0 的平台支持、四种交互模式、离线条件与作者基准，并运行命令解析测试，说明为什么本地模型不等于全链路离线，模拟延迟也不等于真实办公成绩。"
+descriptionEn: "Freefall turns voice and screen context into desktop actions. We check platform limits, local routing, fixture benchmarks and offline command-parser behavior."
+wechatTitle: "Freefall：开口操作桌面的开源助手"
+wechatDigest: "从交互模式、本地链路到模拟基准，拆解语音桌面助手的能力与适用边界。"
+pubDate: "2026-12-18"
+updatedDate: "2026-12-18"
+category: "Tech-News"
+tags: ["Freefall", "AI Agent", "apple silicon", "ollama", "mcp", "语音交互"]
+heroImage: "../../assets/images/typeflux-mac-agent-voice-local-cloud-permissions-banner.jpg"
+---
+
+> **一句话结论**：Freefall 把语音、屏幕理解和桌面操作连成闭环；试用价值在于交互与模型可选，但全本地运行和真实任务成功率都需要逐项验证。
+
+Freefall 是一个让你用说话方式操作桌面的助手：它读取画面，规划步骤，再把步骤交给鼠标、键盘或应用内执行通道。项目仓库为 walidboulanouar/freefall，采用 MIT 协议；本次核对版本为 0.3.0，代码固定在 `2a563a4d4ed8cb9bc462d7e97de3753e4363d534`。
+
+想象一个日常请求：“在联系人里找到 Jev。”你不必先把目标翻译成点击顺序，助手会从当前画面寻找入口。作者提供的演示展示了这一过程；我们此次没有在真实联系人或个人桌面上运行它，因此把演示与本地测试分开陈述。
+
+## Freefall 怎样把一句话变成桌面动作？
+
+项目拆开了三种职责。规划模型读取任务和屏幕，输出逐行命令；决策器处理是否在对它说话、请求是否完成等短判断；执行前还有规则与确认环节。执行结果对应的新画面再回到下一轮。
+
+命令按行流式处理，因此不必等一整段长计划输出完才进入后续处理。另一方面，“向下滚动”等短命令可以先匹配本地语法，减少一次规划模型请求。这种快路径的意义是让简单动作少绕路，而复杂任务仍由模型处理。
+
+![小M把语音和画面分给规划与执行通道](../../assets/images/freefall-voice-screen-desktop-agent-local-review-fig-01.png)
+
+代码还支持画面坐标与可访问性元素编号。两者各有前提：坐标需要正确映射到屏幕，元素编号需要当前应用提供可靠的可访问性信息。接口存在并不代表任意软件、任意窗口布局都能稳定操作。
+
+## 四种模式，应该从哪一种开始？
+
+| 模式 | 作者说明的行为 | 适合先验证什么 |
+|---|---|---|
+| Dry-run | 展示计划和动作位置，不实际执行输入 | 模型是否理解画面与目标 |
+| Background | 在目标应用内操作，保留用户指针位置 | 目标应用的后台操作支持 |
+| Drive | 使用真实鼠标和键盘，需要显式开启 | 低风险任务的执行与接管 |
+| Guide | 解释、标注、指引，不代替用户执行 | 教学或人工辅助流程 |
+
+原生 Mac 应用默认采用 Background；命令行默认保持 dry-run。两者的默认值不同，不能看到“命令行不点鼠标”就推断图形应用也只做预览。
+
+截至核对时，Mac 下载面向 macOS 14 及以上的 Apple silicon，Intel Mac 不受支持。Windows MSI 和 Linux AppImage 属于预览版，作者也明确要求更多真机测试。下载尚未完成 Apple Developer ID 签名与公证，Windows 安装包也尚未签名。
+
+初次使用涉及屏幕录制、辅助功能和麦克风授权。权限要授予 Freefall 本身，给终端或编辑器授权不能替代。建议先用 Demo 和 Dry-run 确认交互，再选择一个不涉及真实业务提交的任务。
+
+## 选了本地模型，数据就完全留在电脑上吗？
+
+要核对三条链路：规划、语音和决策。Freefall 可以连接 Ollama、LM Studio、vLLM 或兼容服务，也提供本地语音识别与离线启发式决策选项。远程兼容服务即使接口相同，也不等于在本机运行。
+
+README 的披露表特别有用：默认整屏模式可能把画面、任务和当前应用的可访问性文本交给所选服务；启用托管语音或决策服务时，还可能分别发送音频或动作相关上下文。只切换规划模型不足以证明没有其他出口。
+
+![小M逐一检查规划、语音和决策三条数据管线](../../assets/images/freefall-voice-screen-desktop-agent-local-review-fig-02.png)
+
+Private mode 会把共享范围收窄到指定应用窗口，其他区域置黑；这减少了暴露范围，但相关窗口内容仍会进入所选模型链路。README 还说明，常规本地语音模型启用时 Live 模式保持关闭，因此不能把“全本地语音”与“托管全双工 Live”当作同一配置。
+
+模型可替换是部署自由度。要把这种自由度变成可用方案，还要确认模型能理解截图、服务接口匹配、语音语言适用，以及本地硬件能承受实际工作负载。
+
+## 基准中的“几毫秒”该怎样理解？
+
+作者把速度测试的条件写得很具体：离线、没有真实模型请求、没有真实输入；模拟应用会在设定延迟后确认动作。部分表格将语音转写设为 0 毫秒，模型首 Token 和安全决策时间也可设为 0。
+
+另一组实验给替身模型注入约 1200 毫秒首 Token 延迟、给决策器注入约 400 毫秒延迟。搜索动作的中位数随之从 7 毫秒变为 1194 毫秒，像素点击从 26 毫秒变为 1660 毫秒。这些是作者报告的模拟结果，用来拆解等待时间；它们不包含完整的真实语音转写，也不是我们复测的桌面速度。
+
+模型任务比较同样有范围。作者在 2026-12-15 的局部表格中列出两个规划器各 26/30 成功，安全项各 12/12；另一路为 20/30 和 8/12。文档同时披露 t06 受测试框架干扰而排除。有限夹具、特定服务路由和决策器下的结果，不能直接外推到长时间办公。
+
+![小M将模拟秒表与真实桌面任务分开放在两只托盘](../../assets/images/freefall-voice-screen-desktop-agent-local-review-fig-03.png)
+
+## 我们这次实际验证了什么？
+
+Mycelium Protocol 在固定提交上运行了上游 `tests/test_commands.py` 的 8 项离线测试，全部通过。内容包括基本命令、流式解析、文本截断、坐标范围、无效输入和代码围栏处理。测试只处理数据，没有连接模型、截图、访问麦克风或注入真实输入。
+
+首次尝试同时收集坐标与链接测试时，最小环境缺少项目路径，补上 `PYTHONPATH=src` 后又发现相关测试依赖 Pillow 和更完整的运行环境。最终验证范围收敛为命令解析模块；我们没有安装整套锁定依赖，也没有把未完成的测试收集计为通过。
+
+这组结果能支持“命令解析器在这些输入案例下表现符合测试预期”，不能证明语音识别准确率、跨应用稳定性、数据出口隔离或安全门覆盖完整。此次也没有运行作者的模型排名、速度基准、Swift 应用测试或 Windows/Linux 真机测试。
+
+我的判断是：Freefall 值得关注的地方在于把交互做成了可检查的几个环节。评估时可以先问“它看懂了没有”，再问“它会在哪里动手”，最后才问“这项任务是否值得交给它反复执行”。用一个可回退的真实任务记录失败点，比只看一次流畅演示更有决策价值。
+
+## 常见问题
+
+### Freefall 是一个新的基础模型吗？
+
+不是。Freefall 是桌面助手和运行框架，连接规划模型、语音识别、决策器与执行通道。模型与服务费用取决于你选用的后端。
+
+### Freefall 能完全离线使用吗？
+
+项目提供本地规划、本地语音和离线决策路径，但必须逐项配置并确认模型文件已就绪。Demo 可以离线展示流程，不能据此证明真实任务的本地模型效果。
+
+### 现在能在所有 Mac 上安装吗？
+
+官方 Mac 下载要求 macOS 14 及以上、Apple silicon。Intel Mac 不受支持；Windows 和 Linux 为预览版，不能视作与 Mac 同等成熟。
+
+## 来源与延伸阅读
+
+仓库与 MIT 许可：https://github.com/walidboulanouar/freefall
+
+固定提交 README：https://github.com/walidboulanouar/freefall/blob/2a563a4d4ed8cb9bc462d7e97de3753e4363d534/README.md
+
+基准条件与原始数据入口：https://github.com/walidboulanouar/freefall/blob/2a563a4d4ed8cb9bc462d7e97de3753e4363d534/BENCHMARKS.md
+
+关于语音入口与本地/云端分工，也可阅读本站 TypeFlux 相关文章；本篇测试记录保存在对应 source 归档中。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Freefall connects voice, screen context and desktop actions. Its configurable models and interaction modes are useful, but local operation and real task reliability require separate checks.
+
+Freefall lets people ask for desktop work in ordinary speech. It reads the screen, plans steps and passes commands to mouse, keyboard or application-level execution. The MIT-licensed repository is walidboulanouar/freefall. This review fixes version 0.3.0 at commit `2a563a4d4ed8cb9bc462d7e97de3753e4363d534`.
+
+The author's contact-search demo shows the intended interaction: ask to find Jev, then let the assistant locate the field and enter the name. We did not run it against real contacts or a personal desktop. Demonstrations and our offline checks are described separately.
+
+## How does Freefall turn speech into actions?
+
+A planner consumes the request and screen context, emitting one command per line. A decider handles short judgments such as whether the request addresses the assistant and whether it is complete. Rules and confirmation checks precede execution, and fresh frames close the loop.
+
+Streaming line commands can begin processing before a whole plan is complete. Simple phrases such as “scroll down” can match a local grammar before a planner call. This avoids unnecessary requests for small actions while leaving less structured tasks to the model.
+
+![Little M separates voice and screen inputs into planning and execution](../../assets/images/freefall-voice-screen-desktop-agent-local-review-fig-01.png)
+
+Commands can reference screenshot coordinates or accessibility-element identifiers. Coordinates need correct screen mapping; element identifiers need useful accessibility information from the target app. These interfaces do not establish reliable operation in every application or layout.
+
+## Which mode should you try first?
+
+| Mode | Documented behavior | First evaluation target |
+|---|---|---|
+| Dry-run | Displays plans and action locations without posting input | Screen and task understanding |
+| Background | Acts inside the target app while retaining your pointer position | Support in that specific application |
+| Drive | Uses real mouse and keyboard after explicit opt-in | Execution and takeover on reversible tasks |
+| Guide | Explains and annotates without acting | Human-assisted workflows |
+
+The Mac app defaults to Background, while the CLI defaults to dry-run. These defaults should not be conflated.
+
+The Mac download requires Apple silicon and macOS 14 or later. Intel Macs are unsupported. Windows MSI and Linux AppImage builds are previews, with more real-machine testing requested by the author. The Mac download is not yet Developer ID signed and notarized; the Windows installer is also unsigned.
+
+Screen Recording, Accessibility and Microphone permissions belong to Freefall itself. Granting them to a terminal or editor does not grant them to the app. Begin with Demo and Dry-run, then evaluate a reversible task without real business submissions.
+
+## Does a local planner keep everything local?
+
+Check three routes: planning, speech recognition and decision-making. Freefall supports local or self-hosted endpoints such as Ollama, LM Studio and vLLM, plus local speech and offline heuristic decisions. A remote server with a compatible API is still remote.
+
+The README describes what leaves the machine. Whole-screen mode can send frames, tasks and application accessibility text to the chosen provider. Hosted speech and decision services can receive audio or action-related context through additional routes. Changing the planner alone does not establish an offline configuration.
+
+![Little M checks the planning, speech and decision data routes separately](../../assets/images/freefall-voice-screen-desktop-agent-local-review-fig-02.png)
+
+Private mode limits shared imagery to one application's windows and blacks out the rest. It reduces scope but still shares the selected content with the configured model. The documented local speech-model path also keeps Live mode off; it is a different configuration from hosted full-duplex Live.
+
+Interchangeable backends provide deployment choices. Practical use still depends on screenshot understanding, compatible interfaces, suitable speech-language coverage and enough local compute.
+
+## What do the millisecond benchmarks measure?
+
+The author explicitly labels offline speed tests as having no real model, network or input. A simulated application acknowledges commands after configured delays. Some tables set speech recognition, model time to first token and decision time to zero.
+
+A second experiment injects approximately 1,200 ms of model delay and 400 ms of decision delay. The reported median search action changes from 7 to 1,194 ms, and a pixel click from 26 to 1,660 ms. These author-reported simulation results separate sources of waiting. They exclude complete real speech recognition and are not desktop measurements reproduced by us.
+
+A partial planner comparison dated December 15 reports two routes at 26/30 task successes and 12/12 safety checks, with another at 20/30 and 8/12. It discloses that t06 was excluded after harness interference. Limited fixtures, specific provider routes and one decider cannot establish reliability over extended office work.
+
+![Little M keeps simulated timing separate from real desktop tasks](../../assets/images/freefall-voice-screen-desktop-agent-local-review-fig-03.png)
+
+## What did we actually verify?
+
+Mycelium Protocol ran the upstream `tests/test_commands.py` module at the pinned commit: all eight offline tests passed. They cover basic commands, incremental parsing, truncated text, coordinate bounds, invalid inputs and code fences. They process data without model requests, screen capture, microphone access or real input injection.
+
+An initial attempt to collect coordinate and link tests lacked the project import path. After adding `PYTHONPATH=src`, collection still required Pillow and a fuller runtime environment. The completed scope was narrowed to command parsing. We did not install the complete pinned dependency set or count failed collection as passing tests.
+
+This supports the parser's behavior on those cases. It does not establish speech accuracy, cross-app reliability, data-egress isolation or comprehensive safety coverage. We did not run the planner rankings, speed benchmarks, Swift app tests or Windows/Linux device tests.
+
+The interesting part of Freefall is how its interaction can be inspected in stages: understanding the screen, indicating the intended action and executing a task repeatedly. For evaluation, record failure points on one reversible workflow before relying on a polished demonstration.
+
+## FAQ
+
+### Is Freefall a new foundation model?
+
+No. It is a desktop assistant and execution framework connecting planners, speech recognition, deciders and action channels. Backend choice determines model requirements and service charges.
+
+### Can Freefall work completely offline?
+
+The project supplies local planning, local speech and offline decision paths, but each route must be configured and model files must already be available. Offline Demo proves a scripted flow, not useful real-model task performance.
+
+### Does Freefall support every Mac?
+
+No. The official download requires Apple silicon and macOS 14 or later. Intel Macs are unsupported. Windows and Linux remain previews rather than equally mature alternatives.
+
+## Sources
+
+Repository and MIT license: https://github.com/walidboulanouar/freefall
+
+Pinned README: https://github.com/walidboulanouar/freefall/blob/2a563a4d4ed8cb9bc462d7e97de3753e4363d534/README.md
+
+Benchmark methodology and raw-data links: https://github.com/walidboulanouar/freefall/blob/2a563a4d4ed8cb9bc462d7e97de3753e4363d534/BENCHMARKS.md
+
+For related local/cloud voice routing, see our TypeFlux coverage. Reproducible checks for this review are stored in its source archive.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden -g '*freefall-voice-screen-desktop-agent-local-review*' -g '"'!.git'"'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/content/blog/freefall-voice-screen-desktop-agent-local-review.md
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'ls -lt /Users/jason/.codex/generated_images | head -12' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+total 0
+drwxr-xr-x@ 5 jason  staff  160 Dec 15 14:11 01a27888-b073-7d40-ae65-64eacfc4ab1d
+drwxr-xr-x@ 5 jason  staff  160 Dec 14 21:11 01a274e3-49a0-7360-b938-8b2c87c14303
+drwxr-xr-x@ 5 jason  staff  160 Dec 14 20:54 01a274d3-e584-7741-8d3e-ab252622fcac
+drwxr-xr-x@ 5 jason  staff  160 Dec 14 09:51 01a27274-e5c0-78e2-8444-83fc50f6f18e
+drwxr-xr-x@ 5 jason  staff  160 Dec 13 10:08 01a26d5d-7beb-7e80-98fe-27f9df75762a
+drwxr-xr-x@ 5 jason  staff  160 Dec 12 18:30 01a26a03-3af8-77b3-8f5d-04ada2f30fe0
+drwxr-xr-x@ 5 jason  staff  160 Dec 12 13:25 01a268eb-39ff-7ff3-9dfb-c1f605a5dd2b
+drwxr-xr-x@ 5 jason  staff  160 Dec 12 12:10 01a268a7-6c36-7390-8a69-f6bf1997bdb7
+drwxr-xr-x@ 5 jason  staff  160 Dec 12 09:18 01a26809-a30f-76c2-ad5f-7361c3187e2a
+drwxr-xr-x@ 3 jason  staff   96 Dec 12 08:25 01a267da-ba15-7902-b39e-ce18a7d27a41
+drwxr-xr-x@ 5 jason  staff  160 Dec 12 08:24 01a267d8-8dcb-7ce3-9cf3-7907bdfcc86c
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a2868a-21fb-7723-b7dc-aadece53e725/exec-c1942555-1eba-4491-b634-5e9cf1cbb704.png src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a2868a-21fb-7723-b7dc-aadece53e725/exec-10ba0f11-ce18-40f6-9b56-dd66100d05f0.png src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cp /Users/jason/.codex/generated_images/01a2868a-21fb-7723-b7dc-aadece53e725/exec-c951de12-eb08-4ddb-844c-a7b939679ae5.png src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+All three originals are copied. I’ll now resize them, reduce their palettes, and check that the Chinese labels and linework remain legible in the final files.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+directory = Path('src/assets/images')
+for number in range(1, 4):
+    target = directory / f'freefall-voice-screen-desktop-agent-local-review-fig-{number:02}.png'
+    with tempfile.TemporaryDirectory(dir=directory) as scratch:
+        candidate = Path(scratch) / 'figure.png'
+        for palette in (96, 64, 48, 32, 24, 16):
+            subprocess.run(['magick', str(target), '-background', 'white', '-alpha', 'remove', '-alpha', 'off',
+                            '-resize', '1280x720', '-gravity', 'center', '-extent', '1280x720',
+                            '-fuzz', '2%', '-fill', 'white', '-opaque', 'white',
+                            '+dither', '-colors', str(palette), '-fuzz', '1%', '-fill', 'white', '-opaque', 'white',
+                            '-strip', '-define', 'png:compression-level=9', '-define', 'png:exclude-chunks=date,time',
+                            'PNG8:' + str(candidate)], check=True)
+            if candidate.stat().st_size < 90000:
+                os.replace(candidate, target)
+                break
+        else:
+            raise RuntimeError(f'Size exceeded: {target}')
+    print(target.name, target.stat().st_size)
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 1217ms:
+freefall-voice-screen-desktop-agent-local-review-fig-01.png 41233
+freefall-voice-screen-desktop-agent-local-review-fig-02.png 85949
+freefall-voice-screen-desktop-agent-local-review-fig-03.png 57195
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f  %wx%h  %k colors  background=%[pixel:p{0,0}]  %b\\n' src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-0{1,2,3}.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 411ms:
+freefall-voice-screen-desktop-agent-local-review-fig-01.png  1280x720  94 colors  background=srgb(255,255,255)  41233B
+freefall-voice-screen-desktop-agent-local-review-fig-02.png  1280x720  63 colors  background=srgb(255,255,255)  85949B
+freefall-voice-screen-desktop-agent-local-review-fig-03.png  1280x720  95 colors  background=srgb(255,255,255)  57195B
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated, copied, and visually inspected all three Little M illustrations. Each final PNG is **1280×720**, has a pure-white background and legible Chinese labels, and is under **90,000 bytes**.
+
+| Figure | File size |
+|---|---:|
+| [01 · Voice and screen planning–execution loop](/Users/jason/Dev/mycelium/blog/src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-01.png) | 41,233 bytes |
+| [02 · Checking local and hosted routes for planning, speech, and decisions](/Users/jason/Dev/mycelium/blog/src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-02.png) | 85,949 bytes |
+| [03 · Simulated stopwatch versus an actual desktop contact search](/Users/jason/Dev/mycelium/blog/src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-03.png) | 57,195 bytes |
+
+Only the three requested image assets were added. Nothing was committed or published.
+hook: Stop
+hook: Stop Completed
+tokens used
+37,609
+Generated, copied, and visually inspected all three Little M illustrations. Each final PNG is **1280×720**, has a pure-white background and legible Chinese labels, and is under **90,000 bytes**.
+
+| Figure | File size |
+|---|---:|
+| [01 · Voice and screen planning–execution loop](/Users/jason/Dev/mycelium/blog/src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-01.png) | 41,233 bytes |
+| [02 · Checking local and hosted routes for planning, speech, and decisions](/Users/jason/Dev/mycelium/blog/src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-02.png) | 85,949 bytes |
+| [03 · Simulated stopwatch versus an actual desktop contact search](/Users/jason/Dev/mycelium/blog/src/assets/images/freefall-voice-screen-desktop-agent-local-review-fig-03.png) | 57,195 bytes |
+
+Only the three requested image assets were added. Nothing was committed or published.

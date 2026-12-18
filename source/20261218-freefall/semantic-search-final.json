@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "freefall-voice-screen-desktop-agent-local-review",
+    "query": "Freefall 语音 屏幕 桌面 agent",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "freefall-voice-screen-desktop-agent-local-review",
+          "title": "Freefall：开口操作桌面的开源 Agent，本地化要查三条链路",
+          "url": "/blog/freefall-voice-screen-desktop-agent-local-review/",
+          "language": "zh",
+          "excerpt": "Freefall：开口操作桌面的开源 Agent，本地化要查三条链路 Freefall 用语音与屏幕理解驱动桌面操作，采用规划器、决策器和执行器分工。本文核对 0.3.0 的平台支持、四种交互模式、离线条件与作者基准，并运行命令解析测试，说明为什么本地模型不等于全链路离线，模拟延迟也不等于真实办公成绩。 Freefall AI Agent apple silicon ollama mcp 语音交互 Freefall 怎样把一句话变成桌面动作？ 四种模式，应该从哪一种开始？ 选了本地模型，数据就完全留在电脑上吗？ 基准中的“几毫秒”该怎样理解？ 我们这次实",
+          "score": 0.7589994
+        },
+        {
+          "article_id": "huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local",
+          "title": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道",
+          "url": "/blog/huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local/",
+          "language": "zh",
+          "excerpt": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道 huggingface/speech-to-speech，12,080 stars，Apache-2.0，Python。低延迟、完全模块化的语音 Agent 管道：VAD → STT → LLM → TTS，通过 OpenAI Realtime 兼容的 WebSocket API 暴露。每个组件可独立替换，LLM 槽位支持 OpenAI 兼容协议——可以指向云端提供商、HF Inference Providers，或者本地 vLLM/llama.cpp，",
+          "score": 0.62310755
+        },
+        {
+          "article_id": "proma-local-first-ai-desktop-agent-workspace",
+          "title": "Proma：把 Chat、Agent、Skills、MCP 和微信桥接做进一个本地优先桌面应用",
+          "url": "/blog/proma-local-first-ai-desktop-agent-workspace/",
+          "language": "zh",
+          "excerpt": "Proma：把 Chat、Agent、Skills、MCP 和微信桥接做进一个本地优先桌面应用 ErlichLiu 开源的 Proma 是一个本地优先 AI 桌面工作台：Claude Agent SDK + Pi Agent SDK 双运行时，每个工作区独立配置 Skills 和 MCP，飞书/微信/钉钉桥接让手机触发本机 Agent，AGPL-3.0 开源，1615 Stars。 本地AI 桌面应用 Agent工作台 Claude SDK MCP Skills 微信桥接 开源 Electron Pi Agent 一句话定位 两套 Agent 运行时，按",
+          "score": 0.61502403
+        },
+        {
+          "article_id": "berd-block-square-desktop-agent-workbench-tauri-goose-acp-open-source",
+          "title": "Block 开源桌面 Agent 工作台 Berd：不造新 Agent，把你手里所有 Agent 收编进同一个桌面",
+          "url": "/blog/berd-block-square-desktop-agent-workbench-tauri-goose-acp-open-source/",
+          "language": "zh",
+          "excerpt": "Block 开源桌面 Agent 工作台 Berd：不造新 Agent，把你手里所有 Agent 收编进同一个桌面 block/berd 是 Square 母公司 Block 开源的桌面 Agent 工作台，Tauri 2 + React 19，Apache 2.0，691 stars。核心定位：不是再造一个更强的 Agent，而是把现有 Agent 统一进一个桌面界面——通过 ACP WebSocket 连接 Goose 后端，支持任意模型，内置企业发布通道分离机制（公开源码 + 私有覆盖层），可发布可移植 Agent Skill，第一个官方 Skil",
+          "score": 0.61154103
+        },
+        {
+          "article_id": "thinkterm-multi-agent-terminal",
+          "title": "ThinkTerm：把多机编码 Agent 放进一个终端工作台",
+          "url": "/blog/thinkterm-multi-agent-terminal/",
+          "language": "zh",
+          "excerpt": "ThinkTerm：把多机编码 Agent 放进一个终端工作台 ThinkTerm 是把本机、远程机器与多个编码 Agent 会话集中管理的终端工作台。结合 README、0.2.9 发布记录与固定版本源码，解释服务端会话、文件预览、状态面板和浏览器接入，区分现有 CLI 能力与尚未采纳的协作协议，并给出安装、自有测试目录、权限隔离和分工合并的实践建议，公开十项模块测试范围。 ThinkTerm AI Agent Rust Terminal 开源工具 它是编辑器，还是多 Agent 协调工具？ 会话为什么能在关闭窗口后继续？ Agent 状态面板解决什么",
+          "score": 0.6080986
+        },
+        {
+          "article_id": "freehand-model-managed-context-bash-agent-harness",
+          "title": "FreeHand：单bash与模型自管上下文的边界",
+          "url": "/blog/freehand-model-managed-context-bash-agent-harness/",
+          "language": "zh",
+          "excerpt": "FreeHand：单bash与模型自管上下文的边界 FreeHand 用单个 bash 工具、可由模型编辑的会话上下文与用量计量构建 Agent。我们逐项核对 MIT 源码，实际运行四个离线测试文件，检查循环执行、上下文恢复、MCP 调用和工作区撤销，说明可选自动压缩、默认无沙箱与审批的含义，并将作者在强模型上的评测结果与较弱模型的反向结果一起解读。 coding agent mcp 上下文工程 FreeHand Microsoft FreeHand 是什么，省掉了哪一层？ 一个 bash 怎样承载多种能力？ 模型真的能改自己的上下文吗？ 我们本地验证到",
+          "score": 0.6066855
+        },
+        {
+          "article_id": "voicebox-open-source-ai-voice-studio-mcp-agent-tts-stt-clone",
+          "title": "用开源 Voicebox 给 AI Agent 装上嗓子 — MCP 语音层工程实践",
+          "url": "/blog/voicebox-open-source-ai-voice-studio-mcp-agent-tts-stt-clone/",
+          "language": "zh",
+          "excerpt": "用开源 Voicebox 给 AI Agent 装上嗓子 — MCP 语音层工程实践 jamiepine/voicebox，55K stars，MIT，Tauri+Python 桌面应用，内置 MCP server 直连 Claude Code/Cursor/Windsurf。7 款本地 TTS 引擎（Qwen3-TTS、Chatterbox、Kokoro 等）+ Whisper STT + 零样本声音克隆，全程本地推理，完全私有。一行命令让 Agent 开口说话。 voice-AI TTS MCP AI-Agent Voicebox local-AI ",
+          "score": 0.6051891
+        },
+        {
+          "article_id": "openpanels-local-ai-agent-visual-workspace",
+          "title": "OpenPanels: A Local Visual Workspace for AI Agents, Five Panels from Writing to Publishing",
+          "url": "/blog/openpanels-local-ai-agent-visual-workspace/",
+          "language": "en",
+          "excerpt": "OpenPanels: A Local Visual Workspace for AI Agents, Five Panels from Writing to Publishing mooqii open-sources OpenPanels, a local-first visual workspace for AI agents, written in Rust, MIT license. Five panels cover the full pipeline from knowledge management and document writin",
+          "score": 0.604333
+        },
+        {
+          "article_id": "lilbot-agent-local-coding-trial",
+          "title": "LilBot-agent 试用手记：用 Python 把本地 AI 塞进一个全屏驾驶舱",
+          "url": "/blog/lilbot-agent-local-coding-trial/",
+          "language": "zh",
+          "excerpt": "LilBot-agent 试用手记：用 Python 把本地 AI 塞进一个全屏驾驶舱 LilBot-agent 是纯 Python 开源本地编码 Agent，Windows 优先，原生适配 DeepSeek 等 OpenAI 兼容模型，内置全屏 TUI 驾驶舱、多子代理/Team 协作、五层权限沙箱、持久化记忆、MCP 外部工具对接，153 Stars，本文从开发者试用视角逐层拆解。 本地Agent AI编程 DeepSeek MCP Python 多智能体 Windows 开源工具 为什么会有 LilBot-agent？ 快速安装与第一次启动（Win",
+          "score": 0.6035349
+        },
+        {
+          "article_id": "cliptalk-agentic-video-editing-vlm-ffmpeg-24-skills-face-voice",
+          "title": "ClipTalk：用自然语言剪视频，VLM + 24 个 Skill 驱动的 Agentic 视频编辑系统",
+          "url": "/blog/cliptalk-agentic-video-editing-vlm-ffmpeg-24-skills-face-voice/",
+          "language": "zh",
+          "excerpt": "ClipTalk：用自然语言剪视频，VLM + 24 个 Skill 驱动的 Agentic 视频编辑系统 非商业自定义许可，126 stars。三层架构：Python FastAPI + Node Pi Agent + 浏览器。24 个 SKILL.md 技能，VLM 理解画面，本地 SenseVoice/TalkNet/SFace/YOLOX 识别人脸/声纹/活跃发言人，FFmpeg 执行剪辑。6 步审批门禁，V2 算法比基线慢 14s。仅支持 Linux x86-64/WSL2，不支持 macOS/ARM。 video-editing agent ",
+          "score": 0.599915
+        }
+      ]
+    }
+  }
+]

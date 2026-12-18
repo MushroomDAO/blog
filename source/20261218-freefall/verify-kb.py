@@ -11,4 +11,5 @@ if not texts:
 t='\n'.join(texts)
 for v in [x['sourceCommit'],x['mediaId'],x['blogUrl'],x['deployment'],x['checkedAt'],'Captured first-party README']:
  assert v in t, v
+assert '"kbStatus": "verified"' in t and 'Final verified state' in t
 out={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'kbStatus':'verified','matchingChunks':len(ids),'sourceAndFinalReceiptsVerified':True};(r/'kb-readback.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))
