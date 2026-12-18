@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "5447f12841030335dffa33bcbca83f05c6c9fb88",
+  "tests": [
+    "tests/benchmark/test_benchmark_assessment.py",
+    "tests/harness/test_round_budget.py"
+  ],
+  "passed": 128,
+  "command": "uv run --python 3.12 --with pytest --with PyYAML --with jsonschema --no-project python -m pytest tests/benchmark/test_benchmark_assessment.py tests/harness/test_round_budget.py -o addopts='' -q",
+  "cliCommand": "PYTHONPATH=src uv run --python 3.12 --with PyYAML --no-project python -m inferrsi benchmarks list",
+  "cliTaskCount": 7,
+  "scope": "CPU offline evidence assessment and lane attempt budget tests plus source CLI task discovery. No inference workers, models, GPU/NPU, performance measurements or autonomous campaigns. No wheel/install/source-seal qualification."
+}
