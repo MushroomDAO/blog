@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "rattle-verified-compiler-machine-code-trusted-base-review",
+    "query": "Rattle 形式化验证 MIR 机器码 可信基",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "rattle-verified-compiler-machine-code-trusted-base-review",
+          "title": "Rattle：机器码证明覆盖到哪，可信基又在哪里",
+          "url": "/blog/rattle-verified-compiler-machine-code-trusted-base-review/",
+          "language": "zh",
+          "excerpt": "Rattle：机器码证明覆盖到哪，可信基又在哪里 Anthropic 的 Rattle 研究预览把程序契约与编译后可执行行为连接起来。本文核对 Rattle、AnTT 和 x86 模型的分工，说明证明为何从 MIR 开始、前端与运行环境仍需信任，以及源码示例、编译器自举和生产使用之间的边界。 Rattle 形式化验证 编译器 AnTT ai编程 机器码 Rattle 为什么还需要 AnTT 和 x86 模型？ “证明到机器码”具体连接了什么？ 哪些环节仍属于可信基？ 自举与自托管，证明了什么？ 图像示例为什么也要看最外层契约？ 当前离日常工程使用还有多远",
+          "score": 0.6961248
+        },
+        {
+          "article_id": "anneal-rust-lean4-formal-verification-alpha-guide",
+          "title": "Google Anneal：Rust形式化验证与收据边界",
+          "url": "/blog/anneal-rust-lean4-formal-verification-alpha-guide/",
+          "language": "zh",
+          "excerpt": "Google Anneal：Rust形式化验证与收据边界 Google开源的Anneal用Lean 4核对Rust程序、规格与证明，并输出带范围和假设的验证收据。本文解析MIR捕获、可信计算基与alpha支持边界，在Mac上编译CLI并检查脚手架和拒绝路径，给出Linux尝试流程，说明为何工具通过不等于任意unsafe代码已获生产安全保证。 Rust Lean 形式化验证 开源 AI编程 Anneal验证的究竟是什么？ 为什么用了Lean，仍然需要审计？ 当前alpha能做什么，不能许诺什么？ 本地检查：Mac能构建CLI，不等于跑完证明 在Linux上",
+          "score": 0.61537796
+        },
+        {
+          "article_id": "tare-lossless-context-compression-cache-correct-output-aware",
+          "title": "tare：压缩输入而不是改输出的省 token 方案，无损为默认，还专门绕开前缀缓存",
+          "url": "/blog/tare-lossless-context-compression-cache-correct-output-aware/",
+          "language": "zh",
+          "excerpt": "tare：压缩输入而不是改输出的省 token 方案，无损为默认，还专门绕开前缀缓存 Rust 写的 LLM 上下文压缩工具，MIT，proxy / CLI / MCP / 库四种形态。三条别家没有的约束：无损为默认（有损手段必须显式开启）、cache-correct（识别前缀缓存断点，只压动态后缀，不让一个改动的字节作废 10 倍缓存折扣）、output-aware（压过头模型会用更啰嗦的输出补偿，它监测输出 token 尖峰并自动降低压缩力度）。实测 43.8–73.3%，语料和复现脚本都提交在仓库里。9 个 crates、228 个测试。 上下文压",
+          "score": 0.5726932
+        },
+        {
+          "article_id": "ra-jit-blaze-rust-live-builds",
+          "title": "ra-jit 已更名 blaze：Rust 毫秒重编译与热更新的真实边界",
+          "url": "/blog/ra-jit-blaze-rust-live-builds/",
+          "language": "zh",
+          "excerpt": "ra-jit 已更名 blaze：Rust 毫秒重编译与热更新的真实边界 ra-jit 已更名为 blaze。本文核对官方暖构建基准、常驻编译架构、Apple Silicon 与 Linux 支持，以及 Rust 1.99.0、内存和借用检查限制，并在 M4 Mac 上验证函数修改与测试流程，解释为何局部补丁延迟不能等同于完整构建或画面更新速度，也不能承诺每个项目都快 92 倍。 Rust ra-jit blaze 编译器 热更新 开发工具 blaze 为什么能省掉修改后的大量等待？ “92 倍”和“10–24 倍”应该怎样看？ 毫秒构建与“不重启热更新",
+          "score": 0.5698095
+        },
+        {
+          "article_id": "trust-pyramid-agent-quality-gates-evidence-guide",
+          "title": "Trust Pyramid：让编程Agent交证据，别只交一句完成了",
+          "url": "/blog/trust-pyramid-agent-quality-gates-evidence-guide/",
+          "language": "zh",
+          "excerpt": "Trust Pyramid：让编程Agent交证据，别只交一句完成了 Trust Pyramid把编程Agent常犯的错误变成项目专用检查，用静态规则、运行验证、AI审阅和CI门禁形成证据链。本文拆解可信基线、红绿测试、默认轻量配置与升级流程，复跑测试并记录Python兼容问题，说明哪些防绕过机制确有局部证据，哪些仍依赖分支保护、人工批准与真实项目验收，避免把工具包装误读为质量保证。 Trust Pyramid Agent Quality Gates Code Review CI “信任金字塔”到底把信任放在哪里？ 为什么CI不能用这次PR自己带来的规则",
+          "score": 0.56046546
+        },
+        {
+          "article_id": "officerl-office-editing-verified-rules-dataset-review",
+          "title": "OfficeRL：让办公智能体交付可验证的文件",
+          "url": "/blog/officerl-office-editing-verified-rules-dataset-review/",
+          "language": "zh",
+          "excerpt": "OfficeRL：让办公智能体交付可验证的文件 OfficeRL把办公文档修改拆成可执行规则、任务合成和强化学习训练。本文核对百度开源仓库与OfficeRL-500数据卡，澄清525条训练任务、96条验证任务与675条规则的区别，记录3300项测试和8582个子测试通过，分析文件保真、奖励漏洞、许可与部署边界，说明为何测试通过不等于完整训练复现。 OfficeRL 强化学习 AI编程 办公自动化 开源 OfficeRL是什么：先定义交付，再训练智能体 名称是OfficeRL-500，训练集实际有525条 675条规则解决什么，又没有解决什么？ 本地实测：",
+          "score": 0.55700845
+        },
+        {
+          "article_id": "ontology-anything-schema-provenance-knowledge-graph-guide",
+          "title": "Ontology Anything：知识图谱有出处，还要验关系",
+          "url": "/blog/ontology-anything-schema-provenance-knowledge-graph-guide/",
+          "language": "zh",
+          "excerpt": "Ontology Anything：知识图谱有出处，还要验关系 Ontology Anything把多种输入抽取成符合schema、保留出处的实体与关系。本文核对Rust CLI与HTTP/gRPC服务，实际运行离线中文CSV、三种输出格式与缓存，并用一个工程师表格案例说明：verified和置信度1.0不等于原文证明了关系。 知识图谱 RAG Rust Ontology 数据治理 AI Agent 它在知识图谱流程中负责哪一段？ 我们实际跑通了什么？ 为什么 verified 的关系仍可能超出原文？ 如何从可检查的小输入开始？ 本地 Rust 服务是否",
+          "score": 0.55636054
+        },
+        {
+          "article_id": "paperswithcode-open-research-catalog-engineering",
+          "title": "Papers with Code开源重建：把论文、代码和评测连起来",
+          "url": "/blog/paperswithcode-open-research-catalog-engineering/",
+          "language": "zh",
+          "excerpt": "Papers with Code开源重建：把论文、代码和评测连起来 Hugging Face 的 Papers with Code 仓库把论文、代码、模型、数据集与评测记录关联起来，提供检索、兼容 API 和可选研究助手。本文核对当前源码与 Apache-2.0 许可，直接运行八组仓库 URL 归一化检查，解释 PostgreSQL、数据导入和语义检索的部署条件，以及研究目录为何不能直接等同于可复现的实验结果。 Papers with Code Hugging Face 开源研究 研究工具 可复现性 它比一个论文收藏夹多了什么？ 检索与研究助手分别依赖什",
+          "score": 0.5539971
+        },
+        {
+          "article_id": "alphasift-auditable-stock-screening-agent-guide",
+          "title": "AlphaSift：让选股研究有账可查，先分清评分与收益",
+          "url": "/blog/alphasift-auditable-stock-screening-agent-guide/",
+          "language": "zh",
+          "excerpt": "AlphaSift：让选股研究有账可查，先分清评分与收益 AlphaSift 是 ZhuLinsen 开源的股票研究筛选工具，以 YAML 硬条件、可选模型复核、行业分散和 T+N 纸面跟踪连接候选发现与 DSA 单股分析。核查 Apache-2.0 许可、模型分数上限、次日开盘与收盘入场差异，运行原仓库离线测试，说明七市场覆盖、数据依赖与研究结果不能替代真实组合验证的边界。 AlphaSift AI Agent Open Source Quantitative Research MCP AlphaSift 与那个七万星项目如何分工？ “设计克制”体现在",
+          "score": 0.55034786
+        },
+        {
+          "article_id": "ratatui-rust-tui-terminal-ui-guide",
+          "title": "Ratatui：Codex、grok-build、CodeWhale 都选了它——Rust 终端 UI 的事实标准，21k stars",
+          "url": "/blog/ratatui-rust-tui-terminal-ui-guide/",
+          "language": "zh",
+          "excerpt": "Ratatui：Codex、grok-build、CodeWhale 都选了它——Rust 终端 UI 的事实标准，21k stars Ratatui 是 Rust 终端 UI 的事实标准。Codex 锁了定制 revision，grok-build 自建 inline+textarea，CodeWhale 跟进上游 0.30——三者实现不同，但渲染层的选择是一致的。sub-millisecond 即时渲染、约束式布局、15+ 内置 Widget、纯 Rust 零 C 依赖，生态已扩展到 WebAssembly / UEFI / 嵌入式设备。 Rust ",
+          "score": 0.54752487
+        }
+      ]
+    }
+  }
+]

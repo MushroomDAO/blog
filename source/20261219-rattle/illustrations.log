@@ -1,0 +1,843 @@
+Reading additional input from stdin...
+2026-12-19T01:27:48.889431Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-19T01:27:48.889457Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-19T01:27:48.889462Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-19T01:27:48.889465Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a28be9-8d73-7700-9c20-f4ad0fadcbda
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/rattle-verified-compiler-machine-code-trusted-base-review.md. Generate exactly3 separate16:9 pure-white hand-drawn Little M body PNGs matching anchors:1 implementation/contract/proof checked against human requirements;2 proof bridge from MIR to executable bytes and formal machine model, source frontend outside bridge;3 different proof scopes for component/application entry/environment. Little M red cap white spots cream stem black outlines, sparse orange/blue Chinese handwritten labels, no title panel or dense diagram. Use image generation and mandatory copy from ~/.codex/generated_images into src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png through -03.png. Resize1280x720 strip palette-reduce below90000bytes each and inspect. Do not edit markdown, generate banner, commit or publish. Do not analyze weaknesses or run repository code; illustrations only.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 技能读取正文和风格参考，分别生成三张小 M 配图，再从生成目录复制到指定路径，压缩后逐张检查画面、尺寸和字节数。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/rattle-verified-compiler-machine-code-trusted-base-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Rattle：机器码证明覆盖到哪，可信基又在哪里"
+titleEn: "Rattle: Where Machine-Code Proofs Begin and End"
+description: "Anthropic 的 Rattle 研究预览把程序契约与编译后可执行行为连接起来。本文核对 Rattle、AnTT 和 x86 模型的分工，说明证明为何从 MIR 开始、前端与运行环境仍需信任，以及源码示例、编译器自举和生产使用之间的边界。"
+descriptionEn: "Rattle connects program contracts to executable behavior. We examine MIR proofs, AnTT, x86 models, trusted assumptions and the limits of its research preview."
+wechatTitle: "Rattle：机器码证明仍有可信基边界"
+wechatDigest: "沿着官方文档拆解端到端验证：哪些环节有证明，哪些假设仍需由人审查。"
+pubDate: "2026-12-19"
+updatedDate: "2026-12-19"
+category: "Tech-News"
+tags: ["Rattle", "形式化验证", "编译器", "AnTT", "ai编程", "机器码"]
+heroImage: "../../assets/images/rattle-verified-compiler-machine-code-trusted-base-review-banner.jpg"
+---
+
+> **一句话结论**：Rattle 要把程序契约连接到可执行字节的行为；当前证明以 MIR 为起点，仍依赖前端、证明检查器和机器环境等可信假设。
+
+Rattle 希望让开发者不仅交付代码，还能交付关于代码行为的数学证明。Anthropic 将它公开为 Rust 风格、带依赖类型的语言研究预览，主体代码采用 Apache-2.0，另有第三方许可说明；本次阅读固定在提交 `3237c1496bb7566637d2bacf51c67d8c984d4e56`。
+
+官方动机确实面向 LLM 编写大部分代码的未来：模型可以帮助构造更复杂的实现与证明。但评估它时，需要同时保留两个问题：证明究竟从哪里开始，结论又依赖什么条件。
+
+## Rattle 为什么还需要 AnTT 和 x86 模型？
+
+仓库由三组工件构成，分别承担不同职责。
+
+| 工件 | 主要职责 |
+|---|---|
+| Rattle | 语言、编译器、程序逻辑、标准库和示例 |
+| AnTT | 表达契约与证明，并检查证明项的证明助手 |
+| x86-model | 描述处理器和 Linux 进程行为的形式模型，包含 Lean 与 AnTT 版本 |
+
+函数通过 `requires` 表达调用前提，通过 `ensures` 表达返回后应成立的性质。编译器把契约转换为中间表示 MIR 上的证明义务，一部分常规义务可以由自动化处理，其余需要策略或手写证明。
+
+这使 AI 的工作多了一份可检查的产物。模型可以提出实现和证明候选，检查器负责判断证明是否在相应规则与假设下成立。契约本身是否准确表达了需求，仍需要人审查。
+
+![小M把实现、契约与证明交给检查器，再对照需求](../../assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png)
+
+例如，证明一次访问在索引合法时返回指定元素，与证明一个业务流程满足真实需求，规格难度完全不同。形式化方法能检查给定陈述，不能替你决定用户真正想要哪一个陈述。
+
+## “证明到机器码”具体连接了什么？
+
+Rattle 的后端工件提供从 MIR 到可执行进程行为的对应定理。在其适用条件下，可执行程序的公平运行与 MIR 的公平运行相对应，并保留相关可观察行为。
+
+这比只证明一个高层算法多连接了一段重要链路：编译、指令与可执行文件也需要进入论证。官方表达式编译器示例对此给出直观说明——源语言解释器定义表达式的值，编译器的契约要求生成的文件运行后打印与解释器一致的结果。
+
+示例文档使用表达式 `1 2 add 7 mul neg`，对应打印 `-21`。这里报告的是作者提供的示例与规格，不是我们在本机重新编译、运行或检查过的结果。
+
+![小M把MIR契约接到可执行字节与形式机器模型上](../../assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-02.png)
+
+但证明有明确起点：表层源码目前没有完整定义的形式语义，源码到 MIR 的前端正确性仍被信任。若前端错误地理解程序或契约，后面的证明可能针对的就是另一个程序或陈述。
+
+因此，“证明到可执行字节”描述了一段有条件的论证链，不意味着从自然语言需求、源码解释到物理芯片都已获得同一种证明。
+
+## 哪些环节仍属于可信基？
+
+可信基是结论依赖、却没有被这条证明链完全消除的部分。它不只是一个证明内核，还涉及语义定义、工具实现、构建过程与运行环境。
+
+| 边界 | 官方文档说明的条件 |
+|---|---|
+| 源码到 MIR | 前端需要正确理解源码与契约 |
+| 检查器与工具链 | 仍信任 AnTT 的相关实现、驱动、自举过程及链接组件 |
+| 编译器成品 | 后端源码的证明不直接等于最终编译器可执行文件已完全验证 |
+| x86/Linux 模型 | 模型与真实系统的一致性通过测试支持，并非已经证明 |
+| 外部代码 | C 等外部函数的声明契约会成为假设，后端可执行保证不覆盖这些程序 |
+
+还有结论范围的限制。资源不足仍可能使程序中止；后端定理没有给出执行时间上界。系统调用序列的性质，也不能直接替代关于外部世界最终状态的规格。
+
+这些条件解释了为什么“程序满足契约”和“现实部署中一切都正确”不是同一个命题。实际使用还要审查规格、前提和证明覆盖范围。
+
+## 自举与自托管，证明了什么？
+
+Rattle 编译器由 Rattle 编写，最初通过 AnTT 构建。官方流程先获得初始编译器，再进行多轮自编译，最后要求两次 O3 构建逐字节一致。
+
+逐字节一致是一项构建检查，但不能单独推导出编译器满足全部正确性要求。官方文档明确说，最终 `rattle` 可执行文件仍链接 AnTT 与 musl，构建本身也没有完整检查其全部证明，因此成品不能直接称为完全验证的编译器。
+
+项目另提供用 AnTT 单独重查后端证明的路径，用来减少依赖编译器自行检查自身的环节。我们没有执行这项重查，也不把文档中存在该流程当作本地验证记录。
+
+## 图像示例为什么也要看最外层契约？
+
+仓库的光线追踪示例把实数规格、浮点实现、SIMD 与线程连接起来。作者特别区分两个入口：`demo` 是没有顶层契约的驱动，`claim` 则围绕同一渲染器给整个程序的 `main` 添加契约。
+
+这个细节很有启发：一个内部组件有证明，不会自动把任何外层驱动、配置和执行方式都变成同样的证明对象。阅读工件时，最好追到最后实际运行的入口。
+
+本文封面采用该示例公开的 room 场景图，原图已下载留存；它是作者提供的展示图，不是我们重新渲染或复查证明的产物。
+
+![小M分别核对组件、程序入口与外部环境的证明范围](../../assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-03.png)
+
+## 当前离日常工程使用还有多远？
+
+官方将项目标为研究预览，注明不维护、不接受贡献，也未经过安全审计。文档还明确限制其部署和不可信代码验证用途。这些是项目自己的发布状态，而非可以忽略的页脚。
+
+当前 Rattle 目标为 x86-64 Linux。完整自举按文档需要在 12 核、32 GiB 内存环境中运行约四到六小时；这是作者给出的资源估算，不是本次测量。语言、标准库、目标平台和包管理也仍有缺口。
+
+构建时跳过证明同样会改变结论。官方提供 `--unproved` 迭代路径，并明确不对这种构建给出形式保证。代码看起来像 Rust，或一次程序运行正常，都不能替代相应证明。
+
+## 本次核对范围
+
+Mycelium Protocol 固定源码版本，交叉阅读根 README、编译器与 AnTT 说明、后端对应定理、表达式编译器示例和光线追踪示例，并核对可信基文档。我们没有构建 Rattle 或 AnTT，没有重查证明、运行生成的二进制、启动 x86 模拟器或复测性能。
+
+本机是 Darwin arm64，也没有已有的 Rattle 编译器或 Bazel/Lean 工具链。我们没有为这篇资料解读搭建多小时 Linux 自举环境，因此本文的独立贡献是解释证明范围与文档之间的关系。
+
+抓取方面，本机未找到 agent-reach，Jina Reader 对仓库 URL 返回 403；正文通过官方 GitHub 与源码克隆补齐。未找到 LuminaBench 原帖链接，因此文章依据官方材料说明技术内容，不把转述作为独立验证。
+
+我的判断是，Rattle 展示了值得认真研究的工程方向：让 AI 提交可以被检查的证明工件。它最有价值的阅读方式，是把目标、规格、已提供的证明与尚需信任的前提放在一起看。
+
+## 常见问题
+
+### Rattle 能证明任意 AI 代码都正确吗？
+
+不能这样概括。程序需要进入支持的语言与工具链，具有适当契约并完成相应证明。前端、可信基和环境假设也限定了结论，需求规格本身仍需审查。
+
+### 编译器自编译结果一致，等于编译器完全正确吗？
+
+不等于。字节一致检查构建结果是否重复，正确性证明则需要说明语义关系与前提。官方仍将最终编译器可执行文件及其相关实现列入可信范围。
+
+### 这次是否实际跑通了机器码证明？
+
+没有。本次为固定源码与官方文档核对，没有构建工具链、检查证明或执行生成程序。文章中的示例结果、构建耗时与能力说明都按作者材料标注。
+
+## 来源与延伸阅读
+
+官方仓库：https://github.com/anthropics/rattle
+
+固定版本编译器说明：https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md
+
+后端定理与边界：https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/README.md
+
+可信基摘要：https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md
+
+表达式编译器示例：https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/exprc/README.md
+
+光线追踪示例与封面来源：https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/ray_tracer/README.md
+
+另一种面向软件实验的证据约束，可参阅 InferRSI：https://blog.mushroom.cv/blog/inferrsi-inference-optimization-quality-gates-review/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Rattle aims to connect program contracts to executable-byte behavior. Its current proofs begin at MIR and retain trusted assumptions about the frontend, checkers and machine environment.
+
+Rattle is Anthropic's Rust-like, dependently typed language research preview. It aims to make mathematical evidence part of software delivery as LLMs write more code. The main code is Apache-2.0 licensed, with separately noted third-party material. This review fixes commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`.
+
+Two questions help evaluate the claim: where does the proof begin, and which conditions does its conclusion require?
+
+## Why are AnTT and an x86 model involved?
+
+| Artifact | Responsibility |
+|---|---|
+| Rattle | Language, compiler, program logic, library and examples |
+| AnTT | Contracts, proof terms and their checking |
+| x86-model | Formal processor and Linux-process semantics in Lean and AnTT |
+
+Functions express preconditions with `requires` and postconditions with `ensures`. The compiler lifts them into proof obligations over MIR. Automation handles some routine obligations; others need tactics or handwritten proofs.
+
+An AI can propose both an implementation and proof candidates. The checker evaluates those terms under the relevant rules and assumptions. People still need to judge whether the contract expresses the intended requirement.
+
+![Little M submits implementation, contract and proof to a checker and compares them with requirements](../../assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png)
+
+Proving that a valid index retrieves the specified element and specifying an entire business process involve very different modeling work. Formal checking cannot decide which requirement the user actually intended.
+
+## What does a machine-code proof connect?
+
+The backend artifacts state a correspondence between MIR and executable-process behavior. Under the theorem's conditions, fair executable runs correspond to fair MIR runs with the relevant observable behavior preserved.
+
+That extends reasoning beyond a high-level algorithm into compilation, instructions and executable files. The small expression-compiler example defines source meaning through an interpreter; its contract requires emitted executable bytes to print the interpreter's result.
+
+The documented expression `1 2 add 7 mul neg` prints `-21`. This is the author's example and specification, not a program or proof we rebuilt and checked locally.
+
+![Little M connects MIR contracts to executable bytes and a formal machine model](../../assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-02.png)
+
+The proof has a starting boundary. Surface-source semantics are not currently fully defined, so the source-to-MIR frontend is trusted for correctness. Misinterpreting source or a contract can cause later verification to concern a different program or statement.
+
+The result is therefore a conditional chain, rather than one uniform proof covering natural-language requirements, source interpretation and physical hardware.
+
+## What remains in the trusted base?
+
+| Boundary | Documented dependency |
+|---|---|
+| Source to MIR | Correct interpretation by the frontend |
+| Checking and tooling | Relevant AnTT implementation, drivers, bootstrap and linked components |
+| Compiler artifact | Verified backend source does not fully verify the delivered compiler executable |
+| x86/Linux model | Agreement with physical systems is tested, not proved |
+| Foreign code | Declared C contracts become assumptions; the executable theorem does not cover these programs |
+
+Resource exhaustion can still abort a program. The backend theorem provides no elapsed-time bound. Properties of system-call sequences also need to be distinguished from specifications of the final external-world state.
+
+These conditions delimit the conclusion. A contract-satisfying program and a successful real deployment require reasoning about their respective specifications and environments.
+
+## What does self-hosting establish?
+
+Rattle's compiler is written in Rattle and initially bootstrapped through AnTT. Subsequent self-compilation stages end with two O3 builds required to match byte for byte.
+
+Repeatable bytes are a build check, not sufficient proof of every correctness property. The official documentation says the resulting executable still links AnTT and musl and is built without fully checking its own proofs. It is not a fully verified compiler artifact.
+
+A separate AnTT-only backend recheck path reduces reliance on the compiler checking itself. We did not run that recheck and do not treat its documented existence as a local validation result.
+
+## Why inspect the outermost application contract?
+
+The ray-tracer example connects a real-number specification to floating-point, SIMD and threaded implementations. Its README distinguishes the uncontracted `demo` driver from `claim`, whose `main` carries a whole-program contract around the same renderer.
+
+A verified component does not automatically give every wrapper, configuration and invocation the same proof scope. Trace the contract to the entry point that actually runs.
+
+The cover uses the project's public room-scene image. It is author-provided artwork, not a rendering or proof reproduction performed for this article.
+
+![Little M checks the proof scopes of a component, application entry point and environment](../../assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-03.png)
+
+## How ready is it for ordinary engineering?
+
+The project labels itself an unmaintained research preview, accepts no contributions and has not been security audited. It explicitly restricts its intended deployment and untrusted-code verification uses.
+
+Rattle currently targets x86-64 Linux. The documented complete bootstrap takes roughly four to six hours on twelve cores with 32 GiB RAM. That is the author's estimate, not our measurement. Language, standard-library, platform and package-management coverage also remain incomplete.
+
+The `--unproved` iteration path skips proofs and carries no formal guarantees. Rust-like source or a successful execution does not replace the corresponding proof obligations.
+
+## Scope of this review
+
+Mycelium Protocol pinned the source and cross-read the main README, compiler and AnTT documentation, backend theorem description, expression-compiler example, ray-tracer example and trusted-base summary. We did not build either toolchain, recheck proofs, execute generated binaries, run the x86 simulator or reproduce performance.
+
+Our host is Darwin arm64, without an existing Rattle compiler or Bazel/Lean toolchain. We did not provision the multi-hour Linux bootstrap environment; this article's independent contribution is a comparison of the documented proof boundaries.
+
+The agent-reach skill and executable were unavailable. Jina Reader returned HTTP 403 for the repository URL, so official GitHub content and a pinned checkout supplied the text. No original LuminaBench post URL was available for independent attribution checking.
+
+Rattle offers a concrete direction for AI-assisted engineering: deliver proof artifacts that can be checked. Its goals, specifications, provided proofs and remaining trusted assumptions should be read together.
+
+## FAQ
+
+### Can Rattle prove any AI-written program correct?
+
+No blanket claim follows. Programs need supported language features, appropriate contracts and completed proofs. Frontend behavior, trusted components and environment assumptions delimit the result; specifications still require review.
+
+### Do matching self-compiled binaries prove compiler correctness?
+
+No. Byte equality checks repeated build outputs. Semantic correctness needs the relevant theorem and assumptions. The official documentation retains the delivered compiler and related implementation components in its trusted scope.
+
+### Did this review run an end-to-end machine-code proof?
+
+No. It is a pinned-source and documentation review, without toolchain builds, proof checking or generated-program execution. Example results, resource estimates and capabilities are attributed to project materials.
+
+## Sources
+
+Repository: https://github.com/anthropics/rattle
+
+Pinned compiler guide: https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md
+
+Backend theorem and limits: https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/README.md
+
+Trusted-base summary: https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md
+
+Expression compiler: https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/exprc/README.md
+
+Ray tracer and cover source: https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/ray_tracer/README.md
+
+Related experimental-evidence workflow: https://blog.mushroom.cv/blog/inferrsi-inference-optimization-quality-gates-review/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "ls -ld src/assets/images ~/.codex/generated_images; rg --files src/assets/images | rg 'rattle-verified-compiler-machine-code-trusted-base-review'; command -v magick; command -v pngquant; command -v identify" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+drwxr-xr-x@  101 jason  staff   3232 Dec 19 07:46 /Users/jason/.codex/generated_images
+drwxr-xr-x@ 2312 jason  staff  73984 Dec 19 08:24 src/assets/images
+src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-banner.jpg
+/opt/homebrew/bin/magick
+/opt/homebrew/bin/identify
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "ls -lt ~/.codex/generated_images | head -9; date -u '+%Y-%m-%d %H:%M:%S UTC'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+total 0
+drwxr-xr-x@ 5 jason  staff  160 Dec 19 07:47 01a28bc3-1c1d-7d02-85fe-e9ecbf9588d2
+drwxr-xr-x@ 5 jason  staff  160 Dec 18 22:00 01a289a9-8f6b-7220-ad8f-f0a28b2cc8fa
+drwxr-xr-x@ 5 jason  staff  160 Dec 18 07:27 01a2868a-21fb-7723-b7dc-aadece53e725
+drwxr-xr-x@ 5 jason  staff  160 Dec 15 14:11 01a27888-b073-7d40-ae65-64eacfc4ab1d
+drwxr-xr-x@ 5 jason  staff  160 Dec 14 21:11 01a274e3-49a0-7360-b938-8b2c87c14303
+drwxr-xr-x@ 5 jason  staff  160 Dec 14 20:54 01a274d3-e584-7741-8d3e-ab252622fcac
+drwxr-xr-x@ 5 jason  staff  160 Dec 14 09:51 01a27274-e5c0-78e2-8444-83fc50f6f18e
+drwxr-xr-x@ 5 jason  staff  160 Dec 13 10:08 01a26d5d-7beb-7e80-98fe-27f9df75762a
+2026-12-19 01:28:03 UTC
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张原图已生成，中文标注清楚可读。第二张把源码前端单独放在桥外，第三张用镜头、整台相机和外部景物区分三个范围。现在压缩并检查最终 PNG。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n '/Users/jason/.codex/generated_images/01a28be9-8d73-7700-9c20-f4ad0fadcbda/exec-69fc76fd-c9d7-43d1-9860-000b8fda6b1b.png' 'src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png' && magick mogrify -background white -alpha remove -alpha off -resize 1280x720 -gravity center -extent 1280x720 -fuzz 1% -fill white -opaque white +dither -colors 48 -type Palette -strip -define png:exclude-chunks=all -define png:compression-level=9 'src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 91ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n '/Users/jason/.codex/generated_images/01a28be9-8d73-7700-9c20-f4ad0fadcbda/exec-d2b30837-111d-4cec-8330-1efb43b18902.png' 'src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-02.png' && magick mogrify -background white -alpha remove -alpha off -resize 1280x720 -gravity center -extent 1280x720 -fuzz 1% -fill white -opaque white +dither -colors 48 -type Palette -strip -define png:exclude-chunks=all -define png:compression-level=9 'src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-02.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 66ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp -n '/Users/jason/.codex/generated_images/01a28be9-8d73-7700-9c20-f4ad0fadcbda/exec-8224aa70-ea35-4455-bda6-c606d7d5a792.png' 'src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-03.png' && magick mogrify -background white -alpha remove -alpha off -resize 1280x720 -gravity center -extent 1280x720 -fuzz 1% -fill white -opaque white +dither -colors 48 -type Palette -strip -define png:exclude-chunks=all -define png:compression-level=9 'src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 85ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+from struct import unpack
+import subprocess
+for p in sorted(Path('src/assets/images').glob('rattle-verified-compiler-machine-code-trusted-base-review-fig-*.png')):
+    data = p.read_bytes()
+    assert data[:8] == b'\\x89PNG\\r\\n\\x1a\\n'
+    i = 8
+    chunks = []
+    while i < len(data):
+        n, name = unpack('>I4s', data[i:i+8])
+        chunks.append(name.decode())
+        if name == b'IHDR':
+            width, height, _, color = unpack('>IIBB', data[i+8:i+18])
+        if name == b'PLTE':
+            palette_size = n//3
+        i += n+12
+    corners = subprocess.check_output(['magick',str(p),'-format','%[hex:p{0,0}] %[hex:p{1279,0}] %[hex:p{0,719}] %[hex:p{1279,719}]','info:'],text=True)
+    print(p.name, width, height, len(data), 'palette', palette_size, 'corners',corners,'chunks',','.join(dict.fromkeys(chunks)),flush=True)
+    assert (width,height,color)==(1280,720,3)
+    assert len(data)<90000 and set(corners.split())=={'FFFFFF'}
+    assert set(chunks)=={'IHDR','PLTE','IDAT','IEND'}
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 135ms:
+rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png 1280 720 48537 palette 47 corners FFFFFF FFFFFF FFFFFF FFFFFF chunks IHDR,PLTE,IDAT,IEND
+rattle-verified-compiler-machine-code-trusted-base-review-fig-02.png 1280 720 41186 palette 47 corners FFFFFF FFFFFF FFFFFF FFFFFF chunks IHDR,PLTE,IDAT,IEND
+rattle-verified-compiler-machine-code-trusted-base-review-fig-03.png 1280 720 38975 palette 46 corners FFFFFF FFFFFF FFFFFF FFFFFF chunks IHDR,PLTE,IDAT,IEND
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已生成并逐张检查 3 张小 M 正文配图。成品均从 `~/.codex/generated_images` 原图复制到指定路径，尺寸为 **1280 × 720**，采用纯白背景和索引调色板，已剥离元数据，每张均小于 **90,000 字节**。
+
+| 配图 | 画面内容 | 文件大小 |
+|---|---|---:|
+| [图 01 · 契约与人的需求](/Users/jason/Dev/mycelium/blog/src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png) | 小 M 从实现、契约与证明中取出契约，与人手里的需求样板对齐。 | 48,537 字节 |
+| [图 02 · MIR 到可执行字节](/Users/jason/Dev/mycelium/blog/src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-02.png) | 小 M 合上证明桥的拱顶。形式机器模型托住两端，源码前端留在桥外。 | 41,186 字节 |
+| [图 03 · 组件、入口与环境](/Users/jason/Dev/mycelium/blog/src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-03.png) | 镜头、整台相机和风中的枝叶分别对应组件契约、入口契约与环境假设。 | 38,975 字节 |
+hook: Stop
+hook: Stop Completed
+tokens used
+45,087
+已生成并逐张检查 3 张小 M 正文配图。成品均从 `~/.codex/generated_images` 原图复制到指定路径，尺寸为 **1280 × 720**，采用纯白背景和索引调色板，已剥离元数据，每张均小于 **90,000 字节**。
+
+| 配图 | 画面内容 | 文件大小 |
+|---|---|---:|
+| [图 01 · 契约与人的需求](/Users/jason/Dev/mycelium/blog/src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-01.png) | 小 M 从实现、契约与证明中取出契约，与人手里的需求样板对齐。 | 48,537 字节 |
+| [图 02 · MIR 到可执行字节](/Users/jason/Dev/mycelium/blog/src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-02.png) | 小 M 合上证明桥的拱顶。形式机器模型托住两端，源码前端留在桥外。 | 41,186 字节 |
+| [图 03 · 组件、入口与环境](/Users/jason/Dev/mycelium/blog/src/assets/images/rattle-verified-compiler-machine-code-trusted-base-review-fig-03.png) | 镜头、整台相机和风中的枝叶分别对应组件契约、入口契约与环境假设。 | 38,975 字节 |
