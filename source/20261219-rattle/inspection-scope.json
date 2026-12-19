@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "host": "Darwin arm64",
+  "scope": "Read-only source and specification/documentation review",
+  "toolchainTests": "not-run",
+  "reason": "Official Rattle target x86-64Linux; complete bootstrap documented4\u20136hours on12cores/32GiB. HostDarwinarm64; no prebuilt Rattle/Bazel/Lean toolchain present. Did not install a Linux VM or alter source.",
+  "notClaimed": [
+    "compiler build",
+    "AnTT core recheck",
+    "proof checking",
+    "native generated executable",
+    "x86 simulation",
+    "performance reproduction"
+  ],
+  "toolInventory": {
+    "bazel": null,
+    "lean": null,
+    "antt": null,
+    "antt-core": null,
+    "cargo": "/Users/jason/Library/Application Support/mbx/bin/cargo"
+  },
+  "sourcePrebuiltCompilerExists": false
+}
