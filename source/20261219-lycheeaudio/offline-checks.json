@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "322cf65c182c359b64b5fc08532be969112191fa",
+  "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 <venv>/bin/python -m pytest tests/test_inference.py -q --basetemp=<private-job>/test-temp",
+  "passed": 10,
+  "scope": "Full upstream tiny random local weight tests on CPU, two/one Euler steps and CFG paths, stereo PCM16 WAV, 400Hz fixture and nested48000Hz fixture, weight validation, schedule, text/token and sampling checks. No trained Preview weights or intelligible speech/quality/RTF/VRAM measurement. No CUDA/MPS or online synthesis request.",
+  "trainedWeightsDownloaded": false,
+  "sourceEditableInstall": true,
+  "cliHelpPassed": true
+}

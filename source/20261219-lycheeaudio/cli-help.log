@@ -1,0 +1,31 @@
+usage: lychee-audio [-h] --checkpoint CHECKPOINT --text-encoder TEXT_ENCODER
+                    --audio-vae AUDIO_VAE
+                    [--prompt PROMPT | --prompt-file PROMPT_FILE]
+                    [--duration DURATION] [--output OUTPUT] [--steps STEPS]
+                    [--cfg CFG] [--seed SEED] [--device DEVICE]
+                    [--text-min-tokens TEXT_MIN_TOKENS]
+                    [--text-max-tokens TEXT_MAX_TOKENS] [--check]
+
+Generate a stereo WAV from a single LycheeAudio prompt.
+
+options:
+  -h, --help            show this help message and exit
+  --checkpoint CHECKPOINT
+                        Audio transformer and connector safetensors.
+  --text-encoder TEXT_ENCODER
+                        Packed Gemma encoder with audio projection.
+  --audio-vae AUDIO_VAE
+                        Audio VAE safetensors with decoder and vocoder.
+  --prompt PROMPT       Complete natural language prompt.
+  --prompt-file PROMPT_FILE
+                        UTF-8 file containing one complete prompt.
+  --duration DURATION   Requested audio duration in seconds.
+  --output OUTPUT       Destination WAV file.
+  --steps STEPS
+  --cfg CFG
+  --seed SEED
+  --device DEVICE
+  --text-min-tokens TEXT_MIN_TOKENS
+  --text-max-tokens TEXT_MAX_TOKENS
+  --check               Inspect weight compatibility without allocating model
+                        tensors.
