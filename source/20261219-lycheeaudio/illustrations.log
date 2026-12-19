@@ -1,0 +1,836 @@
+Reading additional input from stdin...
+2026-12-19T00:45:49.503420Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-19T00:45:49.503470Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-19T00:45:49.503480Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-19T00:45:49.503488Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a28bc3-1c1d-7d02-85fe-e9ecbf9588d2
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/lycheeaudio-multi-speaker-dialogue-preview-local-check.md. Generate exactly three separate 16:9 white-background hand-drawn Little M PNGs at its anchors: 1 characters/lines/directing instructions on a shared dialogue timeline; 2 public code versus three separate required trained weight components, not yet supplied; 3 toy random-weight pipeline checks versus actual trained speech quality evaluation. Little M red cap/white spots, cream stem, black outlines, sparse orange/blue handwritten Chinese labels, no title panel. Use image generation. Copy outputs to src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-01.png through -03.png, mandatory copy from ~/.codex/generated_images. Resize1280x720, strip, palette-reduce below90000bytes each, inspect finals. Do not edit markdown, generate banner, commit or publish.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the mycelium-mushroom-illustrations skill to match each image to its article anchor, then inspect the three PNGs after resizing and palette reduction.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "'cat' '/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md' '/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md' '/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md' '/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md' '/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc "'cat' '/Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc "'cat' 'src/content/blog/lycheeaudio-multi-speaker-dialogue-preview-local-check.md'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "LycheeAudio：整段提示生成多角色对话，权重待发布"
+titleEn: "LycheeAudio Preview: Multi-Speaker Dialogue in One Prompt"
+description: "LycheeAudio Preview 用一段自然语言描述场景、角色与表演，共同生成连续立体声对话。本文核对三份权重依赖、CPU/CUDA 边界、官网与仓库版本差异，并跑通10项随机小模型离线测试，区分推理链路验证与正式语音质量。"
+descriptionEn: "LycheeAudio Preview generates dialogue from one scene prompt. We inspect pending weights, stereo output, device limits and ten offline random-model tests."
+wechatTitle: "LycheeAudio：一段提示编排多人对话"
+wechatDigest: "推理代码已公开，权重仍待发布；用10项离线测试核对整段对话生成的实现路径。"
+pubDate: "2026-12-19"
+updatedDate: "2026-12-19"
+category: "Tech-News"
+tags: ["LycheeAudio", "TTS", "语音合成", "多角色对话", "本地推理", "Gemma"]
+heroImage: "../../assets/images/higgs-tts3-emotional-voice-game-assistant-guide-banner.jpg"
+---
+
+> **一句话结论**：LycheeAudio Preview 把场景、角色和说话方式放进同一段提示，在共享时间轴上生成对话；代码链路已可检查，正式权重与完整效果仍要分开核验。
+
+LycheeAudio 想解决的是“让几个人自然地说完一场戏”：不仅合成台词，还要一起考虑语气、语速、停顿与接话。仓库为 LycheeAILab/LycheeAudio，本次固定提交 `322cf65c182c359b64b5fc08532be969112191fa`，Python 包版本为 0.1.0，对外称 Preview。
+
+先说发布状态：README 在 2026 年 12 月 18 日公布模型结构与推理代码，同时仍将 Hugging Face 权重列为下一步计划。仓库没有随附正式权重；Lite 和 Pro 也列为后续版本。因此，当前能拿到的代码和样例，不等于已经拿到一套可直接部署的完整模型。
+
+## 一段提示，怎样组织整场对话？
+
+传统工作流常把每句台词分别生成，再安排停顿、切换说话人并拼接。LycheeAudio 的描述是把整场内容作为一个输入：场景背景、角色声音、台词和表演说明一起进入文本条件，同一条音频潜变量时间轴容纳全部轮次。
+
+例如，可以自行编写这样的待测试输入：
+
+```text
+场景：安静的咖啡店，顾客刚推门进来。
+角色甲：成年女性，语气轻松，语速稍快。
+角色乙：成年男性，声音平稳，说话简短。
+甲带着期待问：“今天还有热面包吗？”
+停顿片刻，乙温和地回答：“还有一盘，刚刚出炉。”
+甲松一口气，轻快地说：“那我来两份，谢谢。”
+```
+
+这是我们用于解释输入组织方式的例子，没有用正式模型生成对应音频。它的重点是把“说什么”和“怎么说”放在一起，而不是把自然语言描述误当成精确到毫秒的时间码。
+
+![小M把角色、台词和表演说明放上同一条对话时间轴](../../assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-01.png)
+
+作者公开了五个普通话双说话人样例及原始提示，可用于观察其目标用法。精选样例展示了方向，但不能单独证明角色稳定性、逐字准确率或在新场景下的泛化表现。
+
+## 文本如何变成连续立体声？
+
+实现分成三个主要环节。Gemma 编码完整提示，连接器把文本特征映射到音频模型使用的条件空间；音频 Transformer 在多个采样步中共同更新整段场景的潜变量；最后由音频 VAE 解码器与声码器还原波形。
+
+参考实现默认 32 次 Euler 更新、CFG 2.0、随机种子 44。CFG 需要有条件和空提示两条预测路径；当 CFG 设为 1 时，可以跳过空提示分支。我们在小模型测试中确认，两步默认采样触发四次 Transformer 调用，一步 CFG=1 则触发一次。
+
+这说明了计算流程的区别，不能据此推导真实模型快多少。正式耗时还取决于权重、层数、音频长度、设备和实现开销。
+
+另一个容易混淆的点是输出声道。这里的两个声道承载的是全部角色的立体声混音，不是“左声道角色甲、右声道角色乙”，也没有据此得到可单独编辑的角色分轨。
+
+输出采样率来自声码器配置。我们对作者公开的 backstage MP3 做了容器探测：时长为 18.32 秒、48 kHz、双声道；这只确认这一份文件的格式，没有听感评分，也不意味着任意兼容权重都固定输出相同采样率。
+
+## 为什么不能下载仓库就立刻生成对白？
+
+本地调用需要三份相互兼容的 safetensors 文件：
+
+| 文件角色 | 包含的组件 |
+|---|---|
+| 音频 checkpoint | 音频 Transformer 与连接器 |
+| 文本编码器 | 打包的 Gemma、分词信息与音频投影 |
+| 音频 VAE | 解码器与声码器 |
+
+文件名可以由调用者指定，组件、键名、形状和元数据却需要匹配。命令行的 `--check` 能在 CPU 上检查相关权重结构；它不是模型下载命令，也不能替代缺失的正式文件。
+
+![小M检查三份权重组件，代码与正式权重分别放置](../../assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-02.png)
+
+当前 runner 默认设备为 `cuda:0`，代码只接受 CUDA 与 CPU，显式拒绝其他设备类型。因此，Mac 能执行这次 CPU 小模型测试，并不代表已支持 MPS、MLX 或完整模型的 Apple Silicon 加速。
+
+对于准备评估的开发者，现阶段可以先查看 CLI、组件加载规则与离线测试。等三份正式兼容权重及其配置公开后，再评估显存、延迟和实际语音；当前资料不足以可靠给出这些硬件与性能数字。
+
+## 官网的 Lychee Audio 2.0 与仓库 Preview 是同一份能力吗？
+
+核对时，产品页使用 Lychee Audio 2.0 名称，介绍音色克隆、文本音色设计、导演式指令与两分钟级创作。仓库则使用 Preview 名称，其现有 CLI 接收文本提示、时长与采样参数，没有参考音频输入参数。
+
+这意味着不能把网页上的功能说明直接映射到当前本地接口。我们只抓取了产品页面，没有登录、调用生成 API、上传参考音频或运行线上创作；也没有验证“两分钟级”能力。
+
+许可信息也要按组件读取。核对时根目录未见统一 LICENSE，项目元数据未填写总许可字段；`_core` 内附 Apache-2.0，并说明其源自 LTX Core 1.6.2 的音频适配，还保留了 BigVGAN 重采样代码的 MIT 说明。该 NOTICE 明确把模型权重条款与适配源代码分开。
+
+因此，本篇只报告可核对的文件范围，不把内嵌组件的 Apache-2.0 扩展表述为未来权重的许可。等权重正式发布后，还需要阅读相应模型卡与条款。
+
+## 我们真正跑通了什么？
+
+Mycelium Protocol 在独立 Python 3.12 环境安装当前包，使用 PyTorch 2.16.0、Transformers 5.14.1、Tokenizers 0.22.2，并开启 Hugging Face 离线开关。上游 `tests/test_inference.py` 的 10 项测试全部通过。
+
+测试在本机创建随机小权重，包括微型文本编码器、音频模型、解码器和声码器，实际走过加载、采样、解码和 WAV 写入。覆盖点还包括缺失连接器报错、递减采样序列、非法参数、固定种子复现、旧文件保护与文本长度限制。
+
+其中一套夹具使用 400 Hz 的极小声码器，生成 0.12 秒、每声道 48 个采样点；另一套嵌套声码器夹具走通 48 kHz 路径，得到每声道 5760 个点。这里的测试信号来自随机权重，不能当作有意义的语音，更不能用于评价情感或多人对话自然度。
+
+![小M把随机小模型的链路检查与正式语音效果测试分开](../../assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-03.png)
+
+我的判断是：这个项目目前最有价值的地方，是把“整场对话共同生成”的实现路径和输入范式公开出来。后续真正需要验证的是，完整权重能否在同一场景里同时保持角色身份、台词准确和接话自然，而不仅是某一句声音是否悦耳。
+
+## 常见问题
+
+### 现在已经能下载正式权重了吗？
+
+在本次固定提交的 README 中，Preview 的 Hugging Face 权重仍列为待发布，仓库不包含三份必需文件。文章没有把代码公开等同于正式权重已开放。
+
+### 立体声能直接得到每个角色的独立轨道吗？
+
+不能这样推断。参考实现输出的是全部角色的双声道混音，声道不是说话人标签，当前接口没有据此提供每个角色的独立音轨。
+
+### 10 项测试通过能证明 Mac 上语音效果好吗？
+
+不能。测试使用 CPU 与随机小权重验证推理链路，没有使用训练好的 Preview 权重，没有 MPS/MLX 加速测试，也没有语音质量或实时率成绩。
+
+## 来源与延伸阅读
+
+仓库与发布说明：https://github.com/LycheeAILab/LycheeAudio
+
+固定版本架构：https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/ARCHITECTURE.md
+
+推理实现与设备限制：https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/lychee_audio/model.py
+
+离线测试：https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/tests/test_inference.py
+
+组件来源与许可说明：https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/lychee_audio/_core/NOTICE.md
+
+产品页：https://lab.lycheeai.com.cn/lychee-audio
+
+若关注不同音频生成流程，也可参阅 ACE Music 的歌曲生成路径：https://blog.mushroom.cv/blog/ace-music-v1-flash-local-song-pipeline-guide/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: LycheeAudio Preview conditions a shared dialogue timeline on one scene prompt. Its inference path is inspectable, while trained weights and full speech quality remain separate verification steps.
+
+LycheeAudio aims to synthesize a conversation with coordinated voices, delivery, pacing and pauses. The repository is LycheeAILab/LycheeAudio. This review fixes commit `322cf65c182c359b64b5fc08532be969112191fa`, whose Python package is version 0.1.0 and whose public model label is Preview.
+
+The README announced architecture and inference code on December 18, 2026, while listing Hugging Face weights as forthcoming. The repository does not bundle trained weights; Lite and Pro are also upcoming. Available code and examples therefore do not constitute a complete deployable model package.
+
+## How does one prompt describe a whole conversation?
+
+A common workflow generates each line separately before assembling speaker changes and pauses. LycheeAudio instead describes a scene, character voices, dialogue and performance instructions in one input. All turns occupy one audio-latent timeline.
+
+An original, untested prompt might read:
+
+```text
+Scene: a quiet cafe as a customer enters.
+Speaker A: adult woman, relaxed, speaking slightly quickly.
+Speaker B: adult man, steady voice and concise delivery.
+A asks hopefully: “Do you still have warm bread?”
+After a brief pause, B answers warmly: “One tray, just out of the oven.”
+A responds with relief: “Then two portions, please. Thank you.”
+```
+
+We wrote this to illustrate input organization, not as a generated result. Natural-language timing instructions should not be confused with exact millisecond timecodes.
+
+![Little M places characters, lines and delivery instructions on one dialogue timeline](../../assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-01.png)
+
+The author supplies five Mandarin two-speaker demos with their prompts. Curated examples illustrate intended use but cannot alone establish speaker consistency, word accuracy or generalization to new scenes.
+
+## How does text become continuous stereo audio?
+
+Gemma encodes the full prompt, and a connector maps those features into audio conditioning. An audio Transformer updates the whole scene's latents across sampling steps. An audio VAE decoder and vocoder then reconstruct the waveform.
+
+Defaults are 32 Euler updates, CFG 2.0 and seed 44. CFG uses conditioned and empty-prompt predictions; setting it to one skips the empty-prompt branch. Our tiny-model test confirms four Transformer calls for two default-guidance steps, versus one call for one step at CFG=1. This verifies control flow, not real-model speed.
+
+The two channels contain a stereo mix of all speakers. They are neither one channel per character nor independently editable speaker stems.
+
+Output rate comes from the vocoder configuration. A container probe of the author's backstage MP3 reported 18.32 seconds, 48 kHz and two channels. This checks that file's format without a perceptual rating, and does not establish one fixed rate for all compatible checkpoints.
+
+## Why is cloning the repository insufficient?
+
+Local synthesis requires three compatible safetensors files:
+
+| Component file | Contents |
+|---|---|
+| Audio checkpoint | Audio Transformer and connector |
+| Text encoder | Packed Gemma, tokenizer information and audio projection |
+| Audio VAE | Decoder and vocoder |
+
+Names can vary, but keys, shapes and metadata must match. The CLI's CPU `--check` operation validates weight structure; it does not download or replace missing trained files.
+
+![Little M checks three required weight components separately from the source code](../../assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-02.png)
+
+The runner defaults to `cuda:0` and accepts only CUDA or CPU devices. It explicitly rejects other device types. Passing CPU tests on a Mac therefore does not demonstrate MPS, MLX or accelerated full-model Apple Silicon support.
+
+Developers can currently examine the CLI, component loading and offline tests. Once compatible trained files and configurations become available, hardware requirements, latency and actual speech can be evaluated. We cannot reliably provide those figures from the current materials.
+
+## Is the website's Lychee Audio 2.0 equivalent to Preview?
+
+The product page uses Lychee Audio 2.0 branding and describes voice cloning, text-designed voices, directing instructions and two-minute-level creation. The Preview CLI accepts text, duration and sampling parameters, with no reference-audio argument.
+
+Website descriptions should therefore not be mapped directly onto this local interface. We fetched the page without signing in, invoking generation APIs or uploading reference audio. We did not verify two-minute synthesis.
+
+Licensing also needs component-level reading. At the pinned revision, no root-level umbrella LICENSE or project-wide license metadata was present. `_core` contains Apache-2.0 terms for an audio adaptation of LTX Core 1.6.2, plus MIT notices for BigVGAN-derived resampling. Its NOTICE explicitly treats model-weight terms separately.
+
+We report those file scopes rather than assigning the embedded component's license to future weights. Their release will require checking the corresponding model card and terms.
+
+## What did our local tests establish?
+
+Mycelium Protocol installed the package in an isolated Python 3.12 environment with PyTorch 2.16.0, Transformers 5.14.1 and Tokenizers 0.22.2. With Hugging Face offline switches enabled, all ten upstream `tests/test_inference.py` cases passed.
+
+They create tiny random local components and exercise loading, sampling, decoding and WAV writing. Checks cover missing connector data, descending schedules, invalid options, fixed-seed reproducibility, existing-file protection and text limits.
+
+One fixture uses a 400 Hz toy vocoder and returns 48 samples per channel for 0.12 seconds. Another nested-vocoder fixture exercises the 48 kHz path and returns 5,760 samples per channel. Random-weight signals are not meaningful speech and cannot assess expressiveness or conversational naturalness.
+
+![Little M separates random-model pipeline checks from trained speech evaluation](../../assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-03.png)
+
+The useful contribution today is an inspectable implementation of joint dialogue generation. The next important evaluation is whether trained weights maintain character identity, accurate lines and natural turn-taking across a whole scene, beyond making an isolated line pleasant to hear.
+
+## FAQ
+
+### Are trained weights already downloadable?
+
+The pinned README still lists Preview's Hugging Face release as forthcoming and the repository lacks the three required files. This article does not equate published code with released trained weights.
+
+### Does stereo output provide independent speaker tracks?
+
+No. The reference output is a two-channel mix of every speaker. Channels are not speaker labels, and the current interface does not provide individual tracks on that basis.
+
+### Do ten passing tests prove good speech on a Mac?
+
+No. They validate a CPU pipeline with tiny random weights, without trained Preview weights, MPS/MLX qualification, speech-quality scores or real-time-factor measurements.
+
+## Sources
+
+Repository and release notes: https://github.com/LycheeAILab/LycheeAudio
+
+Pinned architecture: https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/ARCHITECTURE.md
+
+Inference and device restrictions: https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/lychee_audio/model.py
+
+Offline tests: https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/tests/test_inference.py
+
+Component provenance and notices: https://github.com/LycheeAILab/LycheeAudio/blob/322cf65c182c359b64b5fc08532be969112191fa/lychee_audio/_core/NOTICE.md
+
+Product page: https://lab.lycheeai.com.cn/lychee-audio
+
+Related song-generation pipeline: https://blog.mushroom.cv/blog/ace-music-v1-flash-local-song-pipeline-guide/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "'zsh' '-c' 'ls -ld ~/.codex/generated_images src/assets/images
+rg --files src/assets/images | rg '\\''lycheeaudio'\\''
+command -v magick pngquant oxipng optipng
+ls -t ~/.codex/generated_images | head -8'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+drwxr-xr-x@  100 jason  staff   3200 Dec 18 21:59 /Users/jason/.codex/generated_images
+drwxr-xr-x@ 2308 jason  staff  73856 Dec 18 22:00 src/assets/images
+/opt/homebrew/bin/magick
+01a289a9-8f6b-7220-ad8f-f0a28b2cc8fa
+01a2868a-21fb-7723-b7dc-aadece53e725
+01a27888-b073-7d40-ae65-64eacfc4ab1d
+01a274e3-49a0-7360-b938-8b2c87c14303
+01a274d3-e584-7741-8d3e-ab252622fcac
+01a27274-e5c0-78e2-8444-83fc50f6f18e
+01a26d5d-7beb-7e80-98fe-27f9df75762a
+01a26a03-3af8-77b3-8f5d-04ada2f30fe0
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The three illustrations are generated. I’ll copy the originals from `~/.codex/generated_images` and check that the Chinese labels remain legible in the compressed files.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
+from subprocess import run
+
+identifiers = ['a2a377d7-f257-4007-815b-2e149088d2da', '481edae2-f23b-48f7-add8-9af026196180', '222bdb20-06c3-4089-ae2a-0ba323a80c33']
+originals = Path.home() / '.codex/generated_images/01a28bc3-1c1d-7d02-85fe-e9ecbf9588d2'
+slug = 'lycheeaudio-multi-speaker-dialogue-preview-local-check'
+with TemporaryDirectory() as work:
+    for index, identifier in enumerate(identifiers, 1):
+        dest = Path('src/assets/images') / f'{slug}-fig-{index:02}.png'
+        copyfile(originals / f'exec-{identifier}.png', dest)
+        candidate = Path(work) / dest.name
+        for colors in [96,64,48,32,24,16]:
+            run(['magick',str(dest),'-background','white','-alpha','remove','-alpha','off','-resize','1280x720','-gravity','center','-extent','1280x720','-fuzz','2%','-fill','white','-opaque','white','+dither','-colors',str(colors),'-strip','-define','png:exclude-chunks=all','-define','png:compression-level=9',f'PNG8:{candidate}'],check=True)
+            if candidate.stat().st_size < 90000:
+                copyfile(candidate,dest)
+                print(dest, dest.stat().st_size)
+                break
+        else:
+            raise ValueError('Byte limit exceeded')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 784ms:
+src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-01.png 61174
+src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-02.png 71608
+src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-03.png 66174
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import struct
+import zlib
+slug='lycheeaudio-multi-speaker-dialogue-preview-local-check'
+article=Path('src/content/blog') / (slug+'.md')
+for path in sorted(Path('src/assets/images').glob(slug+'-fig-*.png')):
+    data=path.read_bytes()
+    assert data[:8]==b'\\x89PNG\\r\\n\\x1a\\n' and len(data)<90000
+    offset=8
+    chunks=[]
+    while offset < len(data):
+        length, key=struct.unpack_from('>I4s',data,offset)
+        body=data[offset+8:offset+8+length]
+        assert zlib.crc32(key+body)==struct.unpack_from('>I',data,offset+8+length)[0]
+        chunks.append(key.decode())
+        if key==b'IHDR':
+            assert struct.unpack_from('>II',body)==(1280,720) and body[9]==3
+        if key==b'PLTE':
+            colors=len(body)//3
+        offset+=12+length
+    assert set(chunks)=={'IHDR','PLTE','IDAT','IEND'}
+    assert article.read_text().count('../../assets/images/'+path.name)==2
+    print(path.name[-10:], colors,'palette entries;', '1280x720, metadata stripped, both anchors verified')
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 86ms:
+fig-01.png 94 palette entries; 1280x720, metadata stripped, both anchors verified
+fig-02.png 91 palette entries; 1280x720, metadata stripped, both anchors verified
+fig-03.png 94 palette entries; 1280x720, metadata stripped, both anchors verified
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Generated and visually inspected three Little M illustrations. Each PNG is 1280×720, palette-reduced, metadata-stripped, and under 90,000 bytes. All three match the article’s existing Chinese and English anchors.
+
+| Illustration | File size |
+|---|---:|
+| [01 · Characters, lines, and directing cues on one dialogue timeline](/Users/jason/Dev/mycelium/blog/src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-01.png) | 61,174 bytes |
+| [02 · Public code and three pending trained weight components](/Users/jason/Dev/mycelium/blog/src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-02.png) | 71,608 bytes |
+| [03 · Random-weight pipeline check and pending speech quality evaluation](/Users/jason/Dev/mycelium/blog/src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-03.png) | 66,174 bytes |
+hook: Stop
+hook: Stop Completed
+tokens used
+37,711
+Generated and visually inspected three Little M illustrations. Each PNG is 1280×720, palette-reduced, metadata-stripped, and under 90,000 bytes. All three match the article’s existing Chinese and English anchors.
+
+| Illustration | File size |
+|---|---:|
+| [01 · Characters, lines, and directing cues on one dialogue timeline](/Users/jason/Dev/mycelium/blog/src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-01.png) | 61,174 bytes |
+| [02 · Public code and three pending trained weight components](/Users/jason/Dev/mycelium/blog/src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-02.png) | 71,608 bytes |
+| [03 · Random-weight pipeline check and pending speech quality evaluation](/Users/jason/Dev/mycelium/blog/src/assets/images/lycheeaudio-multi-speaker-dialogue-preview-local-check-fig-03.png) | 66,174 bytes |

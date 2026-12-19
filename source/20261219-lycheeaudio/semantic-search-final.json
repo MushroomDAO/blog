@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "lycheeaudio-multi-speaker-dialogue-preview-local-check",
+    "query": "LycheeAudio 多角色 对话 语音 Preview",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "lycheeaudio-multi-speaker-dialogue-preview-local-check",
+          "title": "LycheeAudio：整段提示生成多角色对话，权重待发布",
+          "url": "/blog/lycheeaudio-multi-speaker-dialogue-preview-local-check/",
+          "language": "zh",
+          "excerpt": "LycheeAudio：整段提示生成多角色对话，权重待发布 LycheeAudio Preview 用一段自然语言描述场景、角色与表演，共同生成连续立体声对话。本文核对三份权重依赖、CPU/CUDA 边界、官网与仓库版本差异，并跑通10项随机小模型离线测试，区分推理链路验证与正式语音质量。 LycheeAudio TTS 语音合成 多角色对话 本地推理 Gemma 一段提示，怎样组织整场对话？ 文本如何变成连续立体声？ 为什么不能下载仓库就立刻生成对白？ 官网的 Lychee Audio 2.0 与仓库 Preview 是同一份能力吗？ 我们真正跑通了什",
+          "score": 0.7460299
+        },
+        {
+          "article_id": "huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local",
+          "title": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道",
+          "url": "/blog/huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local/",
+          "language": "zh",
+          "excerpt": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道 huggingface/speech-to-speech，12,080 stars，Apache-2.0，Python。低延迟、完全模块化的语音 Agent 管道：VAD → STT → LLM → TTS，通过 OpenAI Realtime 兼容的 WebSocket API 暴露。每个组件可独立替换，LLM 槽位支持 OpenAI 兼容协议——可以指向云端提供商、HF Inference Providers，或者本地 vLLM/llama.cpp，",
+          "score": 0.57527584
+        },
+        {
+          "article_id": "minicpmo-booking-desk-realtime-voice-appointment-agent",
+          "title": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认",
+          "url": "/blog/minicpmo-booking-desk-realtime-voice-appointment-agent/",
+          "language": "zh",
+          "excerpt": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认 AlessandroBonomo28/Minicpm-o-booking-desk，Python，MiniCPM-o 4.5 驱动的实时语音预约台 Demo。三通道架构：音频（VAD+Whisper）+ 视觉（每秒刷新的操作员屏幕帧）+ 控制 token（force_speak/force_listen）。状态机全权控制 DB 写入，模型输出不直接碰数据库；Judge LLM 核查模型口播内容防幻觉确认。实测 4 分 13 秒，2 次预约",
+          "score": 0.5690059
+        },
+        {
+          "article_id": "avatar-forge-cine-sleuth-video-digital-human-agent-skill",
+          "title": "镜探 + Avatar Forge：从拆解爆款到数字人口播，Agent Skill 组合完成整条视频创作流水线",
+          "url": "/blog/avatar-forge-cine-sleuth-video-digital-human-agent-skill/",
+          "language": "zh",
+          "excerpt": "镜探 + Avatar Forge：从拆解爆款到数字人口播，Agent Skill 组合完成整条视频创作流水线 LycheeAILab 的两个开源 Agent Skill：CineSleuth（镜探）负责逐帧拆解视频、提取台词场景镜头和创作意图；Avatar Forge 负责把文案、图片和声音变成完整的数字人口播视频。两者组合，形成「看懂爆款 → 提炼改写 → 数字人演绎」的完整视频创作流水线。 AI 视频创作 数字人 Agent Skill Codex WorkBuddy 拉片 口播 LycheeAILab 镜探（CineSleuth）：让 Agent",
+          "score": 0.5632071
+        },
+        {
+          "article_id": "huggingface-speech-to-speech-local-voice-agent-robot-pipeline",
+          "title": "HuggingFace Speech-to-Speech：一行安装本地语音助手，延迟低到像真人，驱动数千台机器人",
+          "url": "/blog/huggingface-speech-to-speech-local-voice-agent-robot-pipeline/",
+          "language": "zh",
+          "excerpt": "HuggingFace Speech-to-Speech：一行安装本地语音助手，延迟低到像真人，驱动数千台机器人 huggingface/speech-to-speech 是一个低延迟、全模块化的本地语音 Agent 流水线（VAD → STT → LLM → TTS），兼容 OpenAI Realtime API。10.6K stars，Apache 2.0，`pip install speech-to-speech` 一行启动。已在数千台 Reachy Mini 机器人的对话后端中跑生产。每个组件均可替换，Apple Silicon 原生支持。 语音",
+          "score": 0.55865
+        },
+        {
+          "article_id": "persona-vrm-avatar-ai-voice-mcp",
+          "title": "Persona：给AI语音助手装上一张会动的脸，通过MCP连接Codex",
+          "url": "/blog/persona-vrm-avatar-ai-voice-mcp/",
+          "language": "zh",
+          "excerpt": "Persona：给AI语音助手装上一张会动的脸，通过MCP连接Codex xikhar 开源了 Persona，一个跨平台桌面 VRM 角色应用，监听 Codex/ChatGPT 的音频输出，实时驱动嘴型同步和肢体动画。通过 MCP 暴露动画控制接口，AI Agent 可以直接调用 play_animation 让角色表达情绪。3天 680 星，MIT，支持 Linux/Windows/macOS。 VRM AI语音 MCP 桌面应用 Electron Three.js Codex Mycelium 它做什么 隐私优先的音频捕获 MCP 接口：Agent",
+          "score": 0.55570793
+        },
+        {
+          "article_id": "voicemem-streaming-dual-brain-voice-agent-memory",
+          "title": "VoiceMem: Streaming Dual-Brain Architecture for Real Voice Agent Memory",
+          "url": "/blog/voicemem-streaming-dual-brain-voice-agent-memory/",
+          "language": "en",
+          "excerpt": "VoiceMem: Streaming Dual-Brain Architecture for Real Voice Agent Memory Tsinghua's VoiceMem uses a left brain for facts and right brain for emotion, streaming speculative prefetch finishes retrieval before you stop talking — 91.2% on LoCoMo, 10x faster and 16x cheaper than Mem0, ",
+          "score": 0.5482407
+        },
+        {
+          "article_id": "livekit-agents-full-duplex-ai-voice-video-call",
+          "title": "Build a Full-Duplex AI Voice Call App: LiveKit Agents + Aliyun STT + Cartesia TTS",
+          "url": "/blog/livekit-agents-full-duplex-ai-voice-video-call/",
+          "language": "en",
+          "excerpt": "Build a Full-Duplex AI Voice Call App: LiveKit Agents + Aliyun STT + Cartesia TTS Build a full-duplex AI voice/video call pipeline with LiveKit Agents: mic → streaming STT (Aliyun) → LLM → streaming TTS (Cartesia) → speaker. Supports user interruptions, preemptive generation, cam",
+          "score": 0.54575264
+        },
+        {
+          "article_id": "moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota",
+          "title": "MOSS-Transcribe-Diarize 0.9B：端到端多说话人转写+说话人分离，一个模型搞定，INTERSPEECH 2026 冠军",
+          "url": "/blog/moss-transcribe-diarize-end-to-end-multi-speaker-asr-diarization-sota/",
+          "language": "zh",
+          "excerpt": "MOSS-Transcribe-Diarize 0.9B：端到端多说话人转写+说话人分离，一个模型搞定，INTERSPEECH 2026 冠军 OpenMOSS 开源的 MOSS-Transcribe-Diarize 0.9B（1.5K stars），SOTA 端到端音频理解模型，一个模型同时完成长音频多说话人转写、说话人分离（diarization）、精确时间戳和声学事件标注。架构：Qwen3-0.6B 解码器 + Whisper-Medium 编码器 + 4x 时序合并 MLP 桥接。支持 50+ 语言。输出格式 [时间戳][S01]文本[时间戳]。",
+          "score": 0.54551107
+        },
+        {
+          "article_id": "lingchat-ai-galgame-emotion-desktop-pet-tauri",
+          "title": "LingChat：沉浸式 AI 恋爱游戏伴侣，18 类情绪识别 + 截屏感知 + Live2D，Tauri 2 + Vue 3",
+          "url": "/blog/lingchat-ai-galgame-emotion-desktop-pet-tauri/",
+          "language": "zh",
+          "excerpt": "LingChat：沉浸式 AI 恋爱游戏伴侣，18 类情绪识别 + 截屏感知 + Live2D，Tauri 2 + Vue 3 SlimeBoyOwO/LingChat，AGPL-3.0，Rust，2,255 stars。沉浸式 AI 恋爱游戏（Galgame）聊天软件：自训练 18 类情绪识别模型、截屏感知主动评论、Live2D 角色服装切换、VITS 语音合成（GPU 约 1 秒）、多角色剧情脚本 + 好感系统、番茄计时 / 日程管理。架构：Tauri 2 Rust 后端 + Vue 3 前端 + PixiJS Live2D 渲染。API 驱动，默认",
+          "score": 0.5401465
+        }
+      ]
+    }
+  }
+]
