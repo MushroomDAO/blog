@@ -11,6 +11,7 @@ category: "Tech-News"
 tags: ["Meta", "Muse Glimmer", "开源模型", "AI Agent", "本地部署", "多模态", "LLM"]
 heroImage: "../../assets/images/muse-glimmer-15-local-5090-banner.jpg"
 author: "Mycelium Protocol"
+lastPublishedAt: "2026-12-20T03:13:17Z"
 ---
 
 > **一句话结论**：Muse Glimmer 1.5 把30B多模态模型带到本地编码与工具工作流；5090的高吞吐依赖具体量化、推测解码和上下文长度，不能直接换算为任务完成速度。
