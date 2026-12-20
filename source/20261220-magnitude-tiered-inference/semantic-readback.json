@@ -1,0 +1,42 @@
+[
+  {
+    "id": "43fb1298c20b83c740fc4bb5e7cd018e653d72659b80fa95",
+    "metadata": {
+      "article_id": "magnitude-yc-s25-self-optimizing-inference-engine",
+      "content_hash": "7e736f73dded0363",
+      "excerpt": "Magnitude：把MoE分层放进显存、内存和SSD，边界在哪？ Magnitude用Rust引擎与Seismic编译运行时，把稀疏MoE专家分层放在GPU、RAM和NVMe。本文核对热点缓存、预取、本机算子优化、只读权重流、平台兼容及Agent连接，解释为什么约5%激活、只读和跨平台都需要具体条件，官方吞吐也不等于任务完成速度。 本地推理 Rust MoE Apple Silicon CUDA AI Agent 本地部署 三层放置，究竟搬的是什么？ “每个token只激活5%”是固定规则吗？ 本机编译，优化了哪一层？ 只读SSD，是否等于整机零写入？",
+      "language": "zh",
+      "tags": [
+        "本地推理",
+        "Rust",
+        "MoE",
+        "Apple Silicon",
+        "CUDA",
+        "AI Agent",
+        "本地部署"
+      ],
+      "title": "Magnitude：把MoE分层放进显存、内存和SSD，边界在哪？",
+      "url": "/blog/magnitude-yc-s25-self-optimizing-inference-engine/"
+    }
+  },
+  {
+    "id": "ee706f82d621a54ac92d5b57ad1371137812ba026bde7d9d",
+    "metadata": {
+      "article_id": "magnitude-yc-s25-self-optimizing-inference-engine",
+      "content_hash": "5c39bb12f418098b",
+      "excerpt": "Magnitude: MoE Across GPU, RAM and SSD Magnitude streams MoE experts across GPU, RAM and SSD. We check caching, kernel tuning, read-only weight access, hardware floors and agent integration limits. 本地推理 Rust MoE Apple Silicon CUDA AI Agent 本地部署 What moves between the three tiers?",
+      "language": "en",
+      "tags": [
+        "本地推理",
+        "Rust",
+        "MoE",
+        "Apple Silicon",
+        "CUDA",
+        "AI Agent",
+        "本地部署"
+      ],
+      "title": "Magnitude: MoE Across GPU, RAM and SSD",
+      "url": "/blog/magnitude-yc-s25-self-optimizing-inference-engine/"
+    }
+  }
+]
