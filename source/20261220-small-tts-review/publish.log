@@ -1,0 +1,50 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=small-tts-one-core-streaming-license-review
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「small_tts：13ms流式语音的边界」(21 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 4.317 seconds
+  ✓ route built: /blog/small-tts-one-core-streaming-license-review/
+[3/5] committing article to git…
+[main e7f4f4da] feat(blog): publish small-tts-one-core-streaming-license-review
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   685a736a..e7f4f4da  main -> main
+  ✓ 已进 origin/main @ e7f4f4da
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1119 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ e7f4f4da
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://9b4d988d.blog-mushroom.pages.dev
+✅ 部署完成 @ e7f4f4da
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/small-tts-one-core-streaming-license-review/ → 200
+[4.7] updating semantic search index for small-tts-one-core-streaming-license-review…
+checking 1 article(s) (small-tts-one-core-streaming-license-review)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + small-tts-one-core-streaming-license-review [zh]
+  + small-tts-one-core-streaming-license-review [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/small-tts-one-core-streaming-license-review/

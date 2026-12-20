@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "small-tts-one-core-streaming-license-review",
+    "query": "small_tts 单核 CPU 流式 TTS 13ms 非商业许可 中文输入",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "small-tts-one-core-streaming-license-review",
+          "title": "small_tts：单核流式TTS的13ms，怎么算才准确？",
+          "url": "/blog/small-tts-one-core-streaming-license-review/",
+          "language": "zh",
+          "excerpt": "small_tts：单核流式TTS的13ms，怎么算才准确？ small_tts公开了轻量多语种TTS代码、配方和权重，但许可限制非商业用途。本文核对13ms的计算口径，在CPU上运行固定音色模型，并以逐字符输入检查英中塞三种文本的音频分块，说明中文收尾、前端依赖和参数量之外的部署成本。 TTS 语音合成 端侧AI 开放权重 AI Agent 先把13ms放回测量口径 下载权重后，我们查到了什么？ 实测：能生成中文，不等于这条输入会提前出声 第一次运行卡在哪里？ 配方公开，怎样理解“可复现”？ “全开源”不能代替许可核对 常见问题 13ms能直接用来承诺",
+          "score": 0.78789425
+        },
+        {
+          "article_id": "kittentts-spark-tts-edge-ai-chinese-tts-complete-guide",
+          "title": "25MB 跑 SOTA：KittenTTS 极致轻量 + Spark TTS 中文零样本克隆，两条路径完全指南",
+          "url": "/blog/kittentts-spark-tts-edge-ai-chinese-tts-complete-guide/",
+          "language": "zh",
+          "excerpt": "25MB 跑 SOTA：KittenTTS 极致轻量 + Spark TTS 中文零样本克隆，两条路径完全指南 KittenTTS 14.1k star，15M 参数 int8 量化 25MB，纯 CPU ONNX 推理，树莓派和浏览器可跑——但不支持中文。Spark TTS 0.5B 参数，Qwen2.5 LLM 骨干，中文 CER 仅 1.20，零样本声音克隆，本文给出两个项目的完整使用路径和场景选型指南。 TTS 语音合成 Edge AI KittenTTS Spark TTS ONNX 开源 中文AI KittenTTS：25MB 能跑出什么 数",
+          "score": 0.6939196
+        },
+        {
+          "article_id": "moss-tts-nano-ultralight-multilingual-tts-open-source",
+          "title": "0.1B 参数跑满 20 种语言：MOSS-TTS-Nano 超轻量 TTS 开源",
+          "url": "/blog/moss-tts-nano-ultralight-multilingual-tts-open-source/",
+          "language": "zh",
+          "excerpt": "0.1B 参数跑满 20 种语言：MOSS-TTS-Nano 超轻量 TTS 开源 OpenMOSS 开源 MOSS-TTS-Nano，0.1B 参数，纯 CPU 运行，48kHz 双声道输出，支持 20 种语言零样本声音克隆。单核 CPU（M4 MacBook Air）流畅推理，ONNX 运行无需 PyTorch，可嵌入浏览器扩展与边缘设备。 TTS 语音合成 开源 MOSS ONNX 声音克隆 轻量模型 本地部署 项目背景 核心技术架构 核心功能 极致轻量化 + 低延迟 零样本声音克隆 多语言支持 部署方式 实际意义 快速开始 常见问题",
+          "score": 0.62811935
+        },
+        {
+          "article_id": "voicestudio-local-elevenlabs-alternative-tts",
+          "title": "VoiceStudio：24.8K Stars 的本地 ElevenLabs 替代方案，16 个 TTS 引擎跑在你的机器上",
+          "url": "/blog/voicestudio-local-elevenlabs-alternative-tts/",
+          "language": "zh",
+          "excerpt": "VoiceStudio：24.8K Stars 的本地 ElevenLabs 替代方案，16 个 TTS 引擎跑在你的机器上 AGPL-3.0 开源，无账号无订阅无计费，646 种语言，语音克隆 3 秒起步，视频配音、有声书、MCP Server 全齐——这是目前功能最完整的本地语音 AI 工具之一。但默认引擎权重是 CC-BY-NC，商用前必须核查。 TTS voice-cloning open-source local-AI ElevenLabs audio-AI VoiceStudio 一、能做什么：六个工作流 二、引擎生态：16 TTS + 11",
+          "score": 0.58553195
+        },
+        {
+          "article_id": "index-tts-25-production-tts-voice-clone-emotion-multilingual",
+          "title": "index-tts-25-production-tts-voice-clone-emotion-multilingual",
+          "url": "/blog/index-tts-25-production-tts-voice-clone-emotion-multilingual/",
+          "language": "en",
+          "excerpt": "index-tts-25-production-tts-voice-clone-emotion-multilingual index-tts/index-tts, ⭐22,615, Python, IndexTTS-2.5 released 2026-08-10. Zero-shot TTS system that clones a voice from a single reference audio. Supports Chinese, English, Japanese, Spanish, and Arabic with cross-lingual",
+          "score": 0.5795907
+        },
+        {
+          "article_id": "coqui-tts-xtts-streaming-model-license-boundaries",
+          "title": "Coqui TTS：语音克隆、流式接口与模型许可",
+          "url": "/blog/coqui-tts-xtts-streaming-model-license-boundaries/",
+          "language": "zh",
+          "excerpt": "Coqui TTS：语音克隆、流式接口与模型许可 Coqui TTS提供多模型语音合成、训练与克隆接口，但流式能力取决于具体模型。本文核对原库、社区维护分支与XTTS模型卡，区分MPL代码许可和CPML权重许可，并以五个合成张量样例检查音频分块逻辑。没有下载权重、试听克隆语音或测量端到端延迟，安装版本、参考音频与商用条件都需要分别确认，请避免误用。 Coqui TTS XTTS 语音合成 开源 本地AI Coqui TTS能做什么？ 原仓库与社区分支怎么区分？ “支持流式”是否意味着普通调用会自动边生成边播放？ 五项本地检查实际证明了什么？ 代码开源，为",
+          "score": 0.576422
+        },
+        {
+          "article_id": "zixi-51m-mac-local-tts",
+          "title": "zixi-51M 本机验证：M4 Mac 的 CPU 与 MPS 都能生成中文语音",
+          "url": "/blog/zixi-51m-mac-local-tts/",
+          "language": "zh",
+          "excerpt": "zixi-51M 本机验证：M4 Mac 的 CPU 与 MPS 都能生成中文语音 zixi-51M 是基于 VITS2 与 MeloTTS 的中文单说话人语音模型，约5143万参数，无需BERT。本文在16GB内存的M4 Mac上验证CPU与MPS推理，提供可播放的合成样本、权重版本和安装代码，并核对44.1kHz单声道训练数据、预处理入口、依赖缺口及微调要求，区分本地生成成功、音质评价和训练验证。 zixi-51M TTS Apple Silicon 本地AI 语音合成 模型微调 先看结果：在什么环境里跑通？ 它为什么适合先做本地试用？ 怎样复现 C",
+          "score": 0.5753745
+        },
+        {
+          "article_id": "moss-tts-v15-multilingual-voice-clone",
+          "title": "MOSS-TTS v1.5：31 种语言、显式停顿控制、更稳的声音克隆，Apache 2.0 开源",
+          "url": "/blog/moss-tts-v15-multilingual-voice-clone/",
+          "language": "zh",
+          "excerpt": "MOSS-TTS v1.5：31 种语言、显式停顿控制、更稳的声音克隆，Apache 2.0 开源 复旦 NLP、上海创新研究院、模思智能联合的 OpenMOSS 团队发布 MOSS-TTS v1.5：31 种语言、[pause 3.2s] 显式停顿控制、声音克隆方差更小、标点韵律更自然，Apache 2.0 商用友好，PyTorch/GGUF/ONNX/MLX 全部支持。 TTS 语音合成 开源 MOSS-TTS 声音克隆 多语言 AI语音 OpenMOSS v1.5 的四个实质变化 多语言扩到 31 种 声音克隆更稳、方差更小 显式停顿控制：`[pa",
+          "score": 0.5729933
+        },
+        {
+          "article_id": "audio8-tts-preview-0.6b-multilingual-zero-shot-voice-cloning-dualAR",
+          "title": "Audio8 TTS Preview 0.6B：0.6B 参数打赢 4.6B 的 TTS 模型——11 语言零样本声音克隆",
+          "url": "/blog/audio8-tts-preview-0.6b-multilingual-zero-shot-voice-cloning-dualAR/",
+          "language": "zh",
+          "excerpt": "Audio8 TTS Preview 0.6B：0.6B 参数打赢 4.6B 的 TTS 模型——11 语言零样本声音克隆 Audio8 TTS Preview 是一个 0.6B 参数的多语言文本转语音模型，采用 DualAR 架构（慢 AR 预测语义 token + 快 AR 预测声学码本），支持 11 种语言（含粤语）零样本声音克隆。Seed-TTS 英语 WER 1.506，以 0.6B 参数规模超越 Fish S2 Pro（4.6B）、Higgs Audio v2（4.7B）。Apache 2.0，HuggingFace 开放权重。 一、基本信息",
+          "score": 0.5704093
+        },
+        {
+          "article_id": "vibevoice-microsoft-frontier-voice-ai-asr-tts-streaming-bitnet-cpu",
+          "title": "VibeVoice: Microsoft's Open-Source Frontier Voice AI — 60-Minute ASR in One Pass, Real-Time on CPU",
+          "url": "/blog/vibevoice-microsoft-frontier-voice-ai-asr-tts-streaming-bitnet-cpu/",
+          "language": "en",
+          "excerpt": "VibeVoice: Microsoft's Open-Source Frontier Voice AI — 60-Minute ASR in One Pass, Real-Time on CPU microsoft/VibeVoice ⭐53474 — open-source frontier Voice AI family: ASR handles 60-minute audio in one pass with Who/When/What output, Realtime-0.5B streaming TTS at 300ms first-audi",
+          "score": 0.568305
+        }
+      ]
+    }
+  }
+]

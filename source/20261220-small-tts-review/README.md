@@ -10,3 +10,5 @@ Required Notice: Copyright (c) 2026 Factory Group, Belgrade, Serbia (https://git
 Source terms: https://github.com/andrijaster/small_tts/blob/main/LICENSE ; https://github.com/andrijaster/small_tts/blob/main/MODEL_LICENSE.md . No redistribution of code/weights in this archive.
 
 Dedup sourceURL/arXivID clear; generic small/enough tokenizer false positives reviewed and excluded. PublishedAPI48001 gap retained. Curated findings saved before writing. Qualified canonical TTS/laptop photo reused; three fresh Little M body illustrations.
+
+Verified production deployment:9b4d988d, article commit e7f4f4da. Blog list rank6, homepage carousel rank1; five image variants and sixFAQ entities passed. All1112 prior article inputs and routes preserved. Two semantic vectors and public search verified. Full remote new WeChat draft body/settings/source/cover/illustrations and robot validator passed. Curated source plus final receipts read back from MemPalace.
