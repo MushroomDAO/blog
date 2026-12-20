@@ -10,6 +10,7 @@ updatedDate: "2026-12-20"
 category: "Tech-News"
 tags: ["Three.js", "3D", "AI Agent", "WebGL", "创作工具", "开发工具"]
 heroImage: "../../assets/images/astra-3d-studio-code-scenes-browser-review-banner.jpg"
+lastPublishedAt: "2026-12-20T05:32:21Z"
 ---
 
 > **一句话结论**：Astra 3D Studio把简报、代码场景和三通道检查组织成可复核的3D工作坊；本地CLI提供起始结构，真正的成品仍需建模、调试和看图验收。
