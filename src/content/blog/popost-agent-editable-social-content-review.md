@@ -10,6 +10,7 @@ updatedDate: "2026-12-20"
 category: "Tech-News"
 tags: ["AI Agent", "开源工具", "视频生成", "内容创作", "TypeScript"]
 heroImage: "../../assets/images/cliptalk-agentic-video-editing-vlm-ffmpeg-24-skills-face-voice-banner.jpg"
+lastPublishedAt: "2026-12-20T10:55:20Z"
 ---
 
 > **一句话结论**：Popost把图文和视频制作组织成Agent能操作的可编辑工程；本地图文修改与渲染已跑通，模型费用、云端功能与附加商用许可需要分别确认。
