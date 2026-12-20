@@ -1,0 +1,50 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=elad-gil-2027-ai-10x-builders-reading
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「读Elad Gil：把AI加速变成可靠交付」(21 字)
+  ✓ frontmatter OK (tags=6, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 4.262 seconds
+  ✓ route built: /blog/elad-gil-2027-ai-10x-builders-reading/
+[3/5] committing article to git…
+[main a024d26b] feat(blog): publish elad-gil-2027-ai-10x-builders-reading
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   3c2ad1c0..a024d26b  main -> main
+  ✓ 已进 origin/main @ a024d26b
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1116 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ a024d26b
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://5edbdae1.blog-mushroom.pages.dev
+✅ 部署完成 @ a024d26b
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/elad-gil-2027-ai-10x-builders-reading/ → 200
+[4.7] updating semantic search index for elad-gil-2027-ai-10x-builders-reading…
+checking 1 article(s) (elad-gil-2027-ai-10x-builders-reading)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + elad-gil-2027-ai-10x-builders-reading [zh]
+  + elad-gil-2027-ai-10x-builders-reading [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/elad-gil-2027-ai-10x-builders-reading/
