@@ -13,3 +13,6 @@ Production main deploy9cf400e7, articleaf081d5e. Blog list/carousel rank1/1; fin
 
 Blog: https://blog.mushroom.cv/blog/astra-3d-studio-code-scenes-browser-review/
 Draft media ID: prCUE631thH1cmNLi42prDIAa8OpCgUlw-IwPA61IPAcj_UAZ7Wjyna1EQWNC_Fh
+
+
+Read-only recovery20Dec2026 after reported fetch failed: existing Blog, five liveimages, full draft/get body and unique draft-box match, vectors/search, KB and readonlyrobotvalidator all passed again. Published-list48001 does not block direct confirmation of the existing remote draft. No redeployment, newdraft, article/banner edits or repeated app tests.
