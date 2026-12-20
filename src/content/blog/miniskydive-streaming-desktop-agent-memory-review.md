@@ -10,6 +10,7 @@ updatedDate: "2026-12-20"
 category: "Tech-News"
 tags: ["AI Agent", "Computer Use", "语音交互", "开源工具", "MCP"]
 heroImage: "../../assets/images/atticus-mac-voice-assistant-banner.jpg"
+lastPublishedAt: "2026-12-20T14:08:53Z"
 ---
 
 > **一句话结论**：MiniSkydive把语音、屏幕观察和动作执行接成持续交互的桌面Agent，值得关注的是流式处理与持久记忆；10项定向测试通过，但真人语音、真实桌面控制和端到端延迟尚未实测。
