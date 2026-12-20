@@ -1,0 +1,842 @@
+Reading additional input from stdin...
+2026-12-20T03:10:42.593015Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-20T03:10:42.593045Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-20T03:10:42.593050Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-20T03:10:42.593053Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2916e-1d7f-7162-979a-0877b56303fb
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache.md and create exactly three separate16:9 white-background hand-drawn Little M illustrations. Figure1 shows matching weights, vision encoder and chat template fitted into one local workstation; Figure2 shows prefill/input reading, decode/output generation and separate tool execution clocks so tok/s is not task time; Figure3 shows a memory suitcase budget for weights, KV cache, runtime buffers and extra components plus headroom. Little M has red cap with white spots, cream stem, black outline and actively handles objects. Minimal Chinese labels, no titles, no PPT. Use image_gen, not SVG or Python drawing. Save/copy in this same turn to src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png, -fig-02.png, -fig-03.png. Compress each to1280x720 PNG, strip metadata, <=96colors, under90000bytes. Do not alter the article or other files, do not generate a banner, do not commit. Generation is required by blog-publisher step3.5.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读取正文和画风要求，用 image_gen 分别生成三张图，再逐张检查画面、压缩尺寸和文件大小。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'command -v magick; command -v pngquant; command -v optipng; command -v oxipng; command -v identify' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+/opt/homebrew/bin/identify
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'cat src/content/blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+ succeeded in 0ms:
+---
+title: "Muse Glimmer 1.5：5090跑多快，百万上下文怎么算？"
+titleEn: "Muse Glimmer 1.5: RTX 5090 Speed and Memory Limits"
+description: "Meta Muse Glimmer 1.5 是 Apache 2.0 许可的30B稠密多模态模型。沿用旧文链接，核对RTX 5090量化与DFlash-2吞吐条件、百万上下文显存预算及muse-inference入口，区分官方数据与本次资料检查。"
+descriptionEn: "Meta's Muse Glimmer 1.5 on RTX 5090: interpreting DFlash-2 throughput, million-token memory budgets, checkpoint formats and local inference prerequisites."
+wechatTitle: "Muse Glimmer 1.5：5090速度与显存"
+wechatDigest: "核对5090吞吐与百万上下文的条件，读清量化格式和本地部署入口。"
+pubDate: "2026-08-11"
+updatedDate: "2026-12-20"
+category: "Tech-News"
+tags: ["Meta", "Muse Glimmer", "开源模型", "AI Agent", "本地部署", "多模态", "LLM"]
+heroImage: "../../assets/images/muse-glimmer-15-local-5090-banner.jpg"
+author: "Mycelium Protocol"
+---
+
+> **一句话结论**：Muse Glimmer 1.5 把30B多模态模型带到本地编码与工具工作流；5090的高吞吐依赖具体量化、推测解码和上下文长度，不能直接换算为任务完成速度。
+
+Muse Glimmer 1.5 是可以在兼容电脑上运行、读文字和图像视频并调用外部工具的开放权重模型。Meta Superintelligence Labs 发布，权重采用 Apache 2.0 许可；官方公告日期为2026年12月18日，本文于12月20日核对，不再使用素材中的“昨天”。
+
+本文沿用8月11日的 Muse Glimmer 文章链接，保留初次发布日期，补充1.5资料。旧文的1.0速度与旧评测不能拿来描述1.5，以下重新注明数据来源与条件。
+
+## 1.5更新了什么？
+
+开发文档区分了两代：1.0来自 Muse Spark，1.5来自 Muse Wonder。1.5仍是约30B的稠密模型，增加视频输入，输出仍是文字；模型上下文上限为1,048,576 tokens，聊天格式改为 Muse Spark Open。
+
+升级因此涉及权重、处理器、视觉编码器和聊天模板。“模型支持视频”也不代表每种导出格式与本地服务都已提供视频入口。
+
+https://dev.meta.ai/docs/muse-glimmer
+
+![小M把新权重、视觉编码器和聊天模板一起装入本地工作站](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png)
+
+## RTX 5090到底有多快？
+
+以下为 Meta 发布页的解码数据节选，单位tok/s，属于官方报告，本文没有在5090上复测。
+
+| 输入长度 | RTX 5090 NVFP4 | RTX 5090 INT4 |
+|---|---:|---:|
+| 128 tokens | 258.6 | 271.8 |
+| 8K tokens | 245.6 | 251.6 |
+| 128K tokens | 162.1 | 182.7 |
+
+条件不能省：batch size为1，decode启用DFlash-2，接受率来自推理/Agent评测轨迹的平均值；5090对应的目标模型每步验证16个token。这衡量生成阶段，不是首token延迟，也不是完成代码任务的总时间。
+
+发布页把prefill与decode分开绘制。读入提示词时的“几千或上万tok/s”不能当作持续输出速度。所选数据中NVFP4也没有始终胜过INT4，不能仅凭“50系显卡”判断某个格式必然更快。
+
+来源及完整曲线：https://research.meta.ai/blog/muse-glimmer-1-5
+
+![小M先读入一摞材料再逐字输出，工具执行另有计时器](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png)
+
+## 百万上下文，32GB够不够？
+
+官方“权重＋1M KV cache”预算约为NVFP4的21.8 GiB、INT4的22.1 GiB，脚注明确排除约2.5–3.5 GiB的运行时计算与激活缓冲。24 GiB显卡的512K，或视觉编码器移到CPU后1M的条件，也写在脚注里。
+
+我的判断是，先选实际任务，再安排上下文。权重、KV缓存、视觉组件、drafter与运行时需要按一致口径核对，不能把下载文件大小当作实测显存占用。并发、图像和输出余量都会改变预算。
+
+本次检查的官方配置有52层：13层全注意力、39层2048窗口的滑动注意力。模型卡的混合KV方案只在全注意力层使用4-bit缓存，局部层保留BF16/FP16。这解释了为何不能用“每层都保存完整历史”的简单公式估算。
+
+32GB是容量说明，不是所有引擎、所有并发都能跑满百万上下文的保证；GB与GiB也要分清。
+
+模型卡及配置：https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+
+![小M往显存箱中安排权重、缓存、运行缓冲和额外组件并留出空位](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png)
+
+## 本地运行，应下载哪一份？
+
+官方Getting Started区分了几条路径，不能仅凭“4-bit”这个共同名称交换文件。
+
+| 路径 | 对应格式与用途 |
+|---|---|
+| muse-inference | 预导出的ExecuTorch检查点，由pull选择变体 |
+| llama.cpp类运行时 | 官方GGUF、对应mmproj与仓库中的DFlash-2 drafter |
+| Blackwell上的SGLang/vLLM | NVFP4 ModelOpt检查点及匹配assistant |
+| 自定义转换 | packed INT4及量化规格，不能假设标准引擎直接加载 |
+
+截至核对时，指南仍提醒原生支持正在合入上游，并列出参考PR。因此不能把模型页面自动生成的通用示例，当作全部功能已验证的证据。
+
+https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md
+
+muse-inference README给出下面的基础入口。这是官方示例，本文没有执行安装或下载模型。
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve
+```
+
+本次读取的包版本为0.1.0rc7，要求Python 3.11+。README列出的Mac前提是Apple Silicon与macOS 26.2+；NVIDIA路径是x86-64 Linux、glibc 2.34+与支持CUDA 13.2的驱动，不能直接当作Windows原生方案。
+
+Apple Silicon和CUDA默认pull文字版本。CUDA视觉入口另选 `cuda-nvfp4-text-vision`（SM120）或 `cuda-int4-text-vision`（SM80+）。有本地HTTP服务后，仍要配置Agent客户端、工具权限和工作目录，才形成完整工作流。
+
+https://github.com/meta-models/muse-inference
+
+## 如何判断它是否让Agent更快？
+
+我更关心相同任务的总耗时、结果正确性和失败恢复。单看tok/s会漏掉长提示词处理、工具执行、编译和测试的等待；本地Agent的价值需要在完整工作流里验收。
+
+“更高效”也要找对参照。模型卡AA每任务输出token一行，1.5（xhigh）为66.2K，1.0（high）为26.1K，推理档位不同，不能据此概括“新版总比旧版少思考、少输出”。各项成绩仍需结合harness、时间和输出预算阅读：
+
+https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology
+
+本次仅进行了官方文档与配置检查，层数、注意力类型和上下文上限与下载配置一致，Hugging Face版本固定到 `4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa`。没有下载权重，没有运行推理，也没有做5090吞吐、显存或任务质量测试。
+
+## 常见问题
+
+### 5090能直接达到表中速度吗？
+
+不能保证。表中是官方batch 1、DFlash-2与指定量化条件的数据；本地版本、输入长度、接受率及任务会影响结果。
+
+### 支持1M上下文就应该一直开到1M吗？
+
+按任务需要设定，并为输出、视觉与运行时留余量。模型上限与某个引擎当前配置能承载的长度是两件事。
+
+### Apache 2.0表示完整训练过程也公开了吗？
+
+权重许可明确，不等于所有原始训练数据、配方和完整训练流水线都已交付。本文核对已发布模型、量化资料与推理入口。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Muse Glimmer 1.5 brings a 30B multimodal model to local coding workflows. RTX 5090 throughput depends on quantization, DFlash-2 and context length; it does not measure completed engineering tasks.
+
+Muse Glimmer 1.5 is an open-weight model for local text, visual understanding and tool workflows. Meta Superintelligence Labs released it under Apache 2.0. The announcement is dated December 18, 2026; this review was checked on December 20.
+
+This updates our August 11 article at its existing URL. The original publication date remains. Previous-generation speed and benchmark claims should not be read as 1.5 measurements.
+
+## What changed in 1.5?
+
+Meta's documentation distinguishes the generations: 1.0 was distilled from Muse Spark, while 1.5 comes from Muse Wonder. It remains a roughly 30B dense model, adds video input, outputs text and supports a 1,048,576-token model context. It adopts the Muse Spark Open chat format.
+
+An upgrade involves the processor, vision encoder and message template as well as weights. Model-level video support does not establish feature parity across exported checkpoints and serving interfaces.
+
+https://dev.meta.ai/docs/muse-glimmer
+
+![Little M installs matching weights, vision encoder and chat template into a local workstation](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png)
+
+## How fast is an RTX 5090?
+
+Selected official decode figures, in tokens per second:
+
+| Input length | RTX 5090 NVFP4 | RTX 5090 INT4 |
+|---|---:|---:|
+| 128 tokens | 258.6 | 271.8 |
+| 8K tokens | 245.6 | 251.6 |
+| 128K tokens | 162.1 | 182.7 |
+
+These use batch size 1 and DFlash-2, with acceptance rates averaged from reasoning/agentic traces. The 5090 target verifies 16 tokens per step. They are author-reported decode rates, not our measurements, time to first token or end-to-end task times.
+
+The launch page plots prefill separately. Thousands of input tokens processed per second cannot be advertised as sustained output speed. INT4 also exceeds NVFP4 in these selected decode rows, so hardware branding alone does not select the fastest configuration.
+
+https://research.meta.ai/blog/muse-glimmer-1-5
+
+![Little M separates reading input, generating output and waiting for external tools](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png)
+
+## Does a million-token context fit in 32 GB?
+
+Meta lists approximately 21.8 GiB for NVFP4 weights plus a 1M KV cache, or 22.1 GiB for INT4. Its footnote excludes roughly 2.5–3.5 GiB of runtime compute and activation buffers. The 24 GiB case has separate context/offloading conditions.
+
+Account for weights, caches, vision components, the drafter and runtime using consistent boundaries. A downloaded file size is not a measured VRAM budget. Concurrent sessions and output headroom matter too.
+
+We inspected the official configuration: 52 decoder layers, including 13 full-attention layers and 39 sliding-window layers with a 2,048-token window. The model card describes 4-bit global caches while local caches retain BF16/FP16. A formula that stores full history in every layer misses this distinction.
+
+A model context limit is not a promise that every runtime can serve it on every nominally 32 GB device.
+
+https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+
+![Little M budgets a memory box for weights, cache, runtime and additional components](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png)
+
+## Choose a checkpoint and compatible runtime
+
+The official Getting Started guide separates ExecuTorch exports for muse-inference, GGUF plus matching projector for llama.cpp, NVFP4 ModelOpt for Blackwell engines, and packed INT4 for custom converters. A shared bit width does not make formats interchangeable.
+
+At this check, the guide still links upstream integration PRs and warns that native support is being added. Generic automatically generated model-page commands are insufficient evidence of complete support.
+
+https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md
+
+The first-party README offers this basic path, not executed in this review:
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve
+```
+
+The inspected package is 0.1.0rc7, requiring Python 3.11+. Its README specifies Apple Silicon/macOS 26.2+ or documented Linux GPU prerequisites. NVIDIA needs x86-64 Linux, glibc 2.34+ and a CUDA 13.2-compatible driver; this is not a native Windows recipe.
+
+The default Apple Silicon/CUDA download is text-only. CUDA vision variants are explicit: `cuda-nvfp4-text-vision` for SM120 or `cuda-int4-text-vision` for SM80+. A local HTTP endpoint also needs an agent client and configured tools to execute tasks.
+
+https://github.com/meta-models/muse-inference
+
+## Measure the complete workflow
+
+My acceptance criteria would include elapsed task time, correctness, tool failures and recovery. Faster decoding helps only the generation portion; input processing, compilation, testing and external tools remain part of the total.
+
+Efficiency claims need a reference point. The model card lists AA output tokens per task as 66.2K for 1.5 at xhigh versus 26.1K for 1.0 at high. Different reasoning settings prevent a blanket claim that the successor always emits fewer tokens. Consult task-specific harnesses and budgets:
+
+https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology
+
+Our work was limited to documentation and configuration inspection. Layer counts, attention types and context matched the config at Hugging Face revision `4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa`. No weights were downloaded; no inference, GPU throughput, memory or task-quality benchmark was run.
+
+## FAQ
+
+### Will my RTX 5090 reproduce these rates?
+
+Not necessarily. These are official batch-1 figures using DFlash-2 and specified quantization; versions, prompt length, acceptance rates and workloads affect results.
+
+### Should every session use the full 1M context?
+
+Choose the required context and reserve output/runtime/vision headroom. The model maximum and a serving configuration's practical capacity differ.
+
+### Does Apache 2.0 mean the complete training process is published?
+
+The weight license does not establish availability of every training dataset, recipe or pipeline. This review covers the released model, quantization documentation and inference entry points.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files src/assets/images | rg 'meta-muse-glimmer-30b-local-agent-dense-multimodal-apache'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-banner.jpg
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张原图已生成。图二分别给读入、生成和工具执行配了计时器，图三在箱内留出了可见的余量。现在核验压缩后的 PNG。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a2916e-1d7f-7162-979a-0877b56303fb/exec-3cc9eabd-857a-4917-92bb-4cae5ad6aa79.png -colorspace sRGB -background white -alpha remove -alpha off -resize 1184x660 -fuzz 2.8% -fill white -opaque white +fuzz -gravity center -extent 1280x720 +dither -colors 64 -type Palette -strip -define png:exclude-chunks=all -define png:compression-level=9 PNG8:src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 103ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a2916e-1d7f-7162-979a-0877b56303fb/exec-9e0bcf91-c982-4f39-a4b1-5948b4ebefea.png -colorspace sRGB -background white -alpha remove -alpha off -resize 1184x660 -fuzz 2.8% -fill white -opaque white +fuzz -gravity center -extent 1280x720 +dither -colors 64 -type Palette -strip -define png:exclude-chunks=all -define png:compression-level=9 PNG8:src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 91ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a2916e-1d7f-7162-979a-0877b56303fb/exec-bf8bb1f1-847f-40df-8461-e8a955e764f7.png -colorspace sRGB -background white -alpha remove -alpha off -resize 1184x660 -fuzz 2.8% -fill white -opaque white +fuzz -gravity center -extent 1280x720 +dither -colors 64 -type Palette -strip -define png:exclude-chunks=all -define png:compression-level=9 PNG8:src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 129ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png <<'PY'
+from pathlib import Path
+import struct, sys, zlib
+for name in sys.argv[1:]:
+    data = Path(name).read_bytes()
+    assert data.startswith(b'\\x89PNG\\r\\n\\x1a\\n') and len(data) < 90000
+    offset = 8
+    chunks = []
+    while offset < len(data):
+        length, chunk = struct.unpack_from('>I4s', data, offset)
+        body = data[offset+8:offset+8+length]
+        assert zlib.crc32(chunk+body) == struct.unpack_from('>I', data, offset+8+length)[0]
+        chunks.append(chunk)
+        if chunk == b'IHDR':
+            assert struct.unpack_from('>II', body) == (1280,720) and body[9] == 3
+        if chunk == b'PLTE':
+            colors = len(body)//3
+            assert colors <= 96
+        offset += length + 12
+    assert offset == len(data) and set(chunks) == {b'IHDR', b'PLTE', b'IDAT', b'IEND'}
+    print(Path(name).name, len(data), 'bytes;', colors, 'palette entries; structural chunks only')
+PY" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick identify -format '%f | %wx%h | %k colors | corner %[pixel:p{0,0}]\\n' src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 84ms:
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png 74255 bytes; 64 palette entries; structural chunks only
+meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png 74534 bytes; 64 palette entries; structural chunks only
+
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 442ms:
+meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png | 1280x720 | 64 colors | corner srgb(255,255,255)
+meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png | 1280x720 | 64 colors | corner srgb(255,255,255)
+meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png | 1280x720 | 64 colors | corner srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'magick /Users/jason/.codex/generated_images/01a2916e-1d7f-7162-979a-0877b56303fb/exec-bf8bb1f1-847f-40df-8461-e8a955e764f7.png -colorspace sRGB -background white -alpha remove -alpha off -resize 1184x660 -fuzz 2.8% -fill white -opaque white +fuzz -gravity center -extent 1280x720 +dither -colors 40 -type Palette -strip -define png:exclude-chunks=all -define png:compression-level=9 PNG8:src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 112ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png <<'PY'
+from pathlib import Path
+import sys, struct, zlib
+for name in sys.argv[1:]:
+    data = Path(name).read_bytes()
+    assert data.startswith(b'\\x89PNG\\r\\n\\x1a\\n') and len(data) < 90000
+    seen = set()
+    at = 8
+    while at < len(data):
+        n, tag = struct.unpack_from('>I4s', data, at)
+        val = data[at+8:at+8+n]
+        assert zlib.crc32(tag+val) == struct.unpack_from('>I', data, at+8+n)[0]
+        seen.add(tag)
+        if tag == b'PLTE':
+            k = n//3
+            assert k <= 96
+        if tag == b'IHDR':
+            assert struct.unpack_from('>II', val) == (1280,720) and val[9] == 3
+        at += 12+n
+    assert at == len(data) and seen == {b'IHDR',b'PLTE',b'IDAT',b'IEND'}
+    print(name,len(data),k)
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 87ms:
+src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png 74255 64
+src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png 74534 64
+src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png 78939 39
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Created all three Little M illustrations with `image_gen` and saved them at the paths referenced by the article. Each is a verified **1280×720 white-background PNG**, stripped of metadata and under 90,000 bytes.
+
+| Illustration | Colors | Bytes |
+|---|---:|---:|
+| [Figure 1 — Little M fits matching weights, vision encoder, and chat template into one workstation](/Users/jason/Dev/mycelium/blog/src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png) | 64 | 74,255 |
+| [Figure 2 — Separate clocks for input reading, output generation, and tool execution](/Users/jason/Dev/mycelium/blog/src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png) | 64 | 74,534 |
+| [Figure 3 — Little M packs the memory suitcase and leaves room for headroom](/Users/jason/Dev/mycelium/blog/src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png) | 39 | 78,939 |
+hook: Stop
+hook: Stop Completed
+tokens used
+27,904
+Created all three Little M illustrations with `image_gen` and saved them at the paths referenced by the article. Each is a verified **1280×720 white-background PNG**, stripped of metadata and under 90,000 bytes.
+
+| Illustration | Colors | Bytes |
+|---|---:|---:|
+| [Figure 1 — Little M fits matching weights, vision encoder, and chat template into one workstation](/Users/jason/Dev/mycelium/blog/src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png) | 64 | 74,255 |
+| [Figure 2 — Separate clocks for input reading, output generation, and tool execution](/Users/jason/Dev/mycelium/blog/src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png) | 64 | 74,534 |
+| [Figure 3 — Little M packs the memory suitcase and leaves room for headroom](/Users/jason/Dev/mycelium/blog/src/assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png) | 39 | 78,939 |

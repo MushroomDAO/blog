@@ -1,0 +1,52 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=meta-muse-glimmer-30b-local-agent-dense-multimodal-apache
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Muse Glimmer 1.5：5090速度与显存」(26 字)
+  ✓ frontmatter OK (tags=7, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 4.297 seconds
+  ✓ route built: /blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache/
+[3/5] committing article to git…
+[main 54521379] feat(blog): publish meta-muse-glimmer-30b-local-agent-dense-multimodal-apache
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   c0162f3d..54521379  main -> main
+  ✓ 已进 origin/main @ 54521379
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1115 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 54521379
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://88b8f112.blog-mushroom.pages.dev
+✅ 部署完成 @ 54521379
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache/ → 200
+[4.7] updating semantic search index for meta-muse-glimmer-30b-local-agent-dense-multimodal-apache…
+checking 1 article(s) (meta-muse-glimmer-30b-local-agent-dense-multimodal-apache)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + meta-muse-glimmer-30b-local-agent-dense-multimodal-apache [zh]
+  + meta-muse-glimmer-30b-local-agent-dense-multimodal-apache [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+deleting 2 stale chunk(s) from edited article(s)...
+  deleted stale 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache/
