@@ -10,6 +10,7 @@ updatedDate: "2026-12-20"
 category: "Tech-Experiment"
 tags: ["TTS", "语音合成", "端侧AI", "开放权重", "AI Agent"]
 heroImage: "../../assets/images/ming-3-tts-small-model-evaluation-banner.jpg"
+lastPublishedAt: "2026-12-20T15:22:21Z"
 ---
 
 > **一句话结论**：small_tts值得做端侧语音研究：本次CPU运行已产生音频，分块行为也可检查；但13ms是特定计算口径，中文输入边界需要实测，当前代码和权重不能当成自由商用资源。
