@@ -1,0 +1,7 @@
+# Elad Gil 2027 reading and builder action plan
+
+Primary article AI10Xin2027, EladGil17Dec2026, https://blog.eladgil.com/p/ai-10x-in-2027 ; fullsnapshotprivate, publicarchiveownnotes/hashes/receipts. Xpostcouldnotbedirectlyread; suppliedviralmetrics/rank/celebrityreactions notvalidatedorusedasevidence. Keepbriefsourceoverview, mainbilingualcontentoriginalreflection; no fulltranslation. METR24Feb2026selection/concurrencymeasurementcaveat andDORA2025amplifierperspective boundedbydate/method.
+
+Originalrecommendations for domainworkers/vibecoders/founders, acceptancecost/time/qualitymetrics, workspaceownership, boundedworkflowfeedbackdistinguishedfrommodellevelRSI, customerbudget/retention, proposedfourweekplan. Proposed20casesnotqualificationorassuredgain. PriorAstra44test/calibrationcase reusedandcreditednotrerun. No newproductivitytestor2027quantforecast; no unverifiedcase studies.
+
+Exactdedupclear, publishedAPI48001/draftbox/localM2/MemPalaceledgersread. Sourcefacts savedbeforewriting. Qualifiedphotorealworkbench/gearsbanner reused atcanonicalpath; LittleJbodyillustrations.
