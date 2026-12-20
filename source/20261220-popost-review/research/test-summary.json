@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-20T11:01:18.424690+00:00",
+  "nodeVersion": "26.10.0",
+  "commit": "5c819481828e1235561b572e8d677ec6ebc794a0",
+  "firstAttempt": {
+    "command": "npm test",
+    "canvasPassed": 716,
+    "canvasFailed": 27,
+    "failure": "localStorage undefined with Node26 experimental web storage",
+    "skillNotReached": true
+  },
+  "compatibleRerun": {
+    "command": "NODE_OPTIONS=--no-experimental-webstorage POPOST_NO_AUTO_UPDATE=1 npm test",
+    "exitCode": 0,
+    "sourceChanges": false,
+    "canvasFilesPassed": 40,
+    "canvasTestsPassed": 743,
+    "skillFilesPassed": 271,
+    "skillTestsPassed": 2765,
+    "skillTestsSkipped": 1,
+    "skillTestsTotal": 2766
+  },
+  "scope": "Upstream tests include mocked platform and payment interfaces, plus local browser/FFmpeg cases. No real provider generation, payment, social parsing or cloud-sync validation inferred. A redundant standalone Skill run was stopped; the retained compatible full run completed."
+}
