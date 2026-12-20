@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "961eb534761c09d259f5114c4e3ecfb1e046019d",
+  "command": "RUSTUP_TOOLCHAIN=1.98.1 CARGO_TARGET_DIR=<private-job>/cargo-target sh scripts/test-all.sh <private-job>/screen-tests.log -- --locked -p facade-screen --lib",
+  "rustVersion": "1.98.1",
+  "passed": 82,
+  "failed": 0,
+  "isolatedHarness": true,
+  "harnessHomeWrites": 0,
+  "harnessLeftoverProcesses": 0,
+  "scope": "Screen crate library units only, terminal parsing/state/redraw/scrollback/restart; isolated upstream harness. No full facade CLI/daemon launch, installed IDE extension, real coding agent/model, SSH mesh, multi-agent stress or memory/latency benchmark."
+}

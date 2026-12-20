@@ -1,0 +1,17 @@
+{
+  "sourceUrl": "https://facadecode.com/docs/performance/",
+  "authorReportedOnly": true,
+  "frameworkVersion": "0.1.0",
+  "measuredDate": "2026-12-08",
+  "machine": "MacBook Air M5,10cores,32GB",
+  "agents": 10,
+  "frameworkPeakMB": 44,
+  "allClisPeakMB": 1286,
+  "frameworkMeanCores": 0.03,
+  "allClisMeanCores": 0.29,
+  "deliveryP50Ms": 13,
+  "deliveryP95Ms": 60,
+  "definition": "inbox admission to CLI acceptance, excludes model thinking/response; framework and CLI are separate process categories; harness/bridge excluded; MB decimal; each category peak need not occur together",
+  "workload": "Fibonacci relay tasks, real CLIs,DeepSeek gateway, injected5\u201325s response hold; one selected final run per tier/machine,no confidence intervals; all runs within one machine, not SSH mesh latency",
+  "notReproduced": true
+}
