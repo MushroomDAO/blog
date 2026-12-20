@@ -1,0 +1,56 @@
+
+> astra-3d-studio@1.0.0 test
+> node --test tests/*.test.mjs examples/physics/physics.test.mjs
+
+✔ gravity cannot start a motionless bell or trigger sound (3.852875ms)
+✔ the clapper touches the conical wall on the rendered strike band (0.196ms)
+✔ 30, 60 and 144 Hz produce the same contact train and capture pose (5.234375ms)
+✔ impact reverses relative velocity and transfers momentum into the shell (0.102209ms)
+✔ elastic undamped motion conserves energy through repeated impacts for 60 s (9.176375ms)
+✔ a normal pull decays and a gentle pull never strikes (2.553ms)
+✔ a stalled frame is bounded, invalid time is ignored and a held pull stays inside both stops (4.407375ms)
+✔ both measured small-angle periods agree with the linearized mass matrix (2.14125ms)
+✔ a wall hit and a yoke stop in the same step resolve on either side (0.208334ms)
+✔ automatic names normalize accents, Cyrillic, separators and long input (1.524666ms)
+✔ unsupported scripts and reserved names receive stable fallback IDs (0.366875ms)
+✔ nonportable paths and device names are rejected before any write (4.614666ms)
+✔ invalid arguments cannot create a partial work directory (3.0075ms)
+✔ the CLI resolves its own root and keeps a multiline prompt inert (77.1525ms)
+✔ an empty folder, an occupied file and a previous project are never replaced (7.880292ms)
+✔ two competing writers cannot mix scene files or claim the same folder (77.343958ms)
+✔ a redirected work directory cannot redirect output (3.142125ms)
+✔ a file where the work directory should be is preserved (2.529208ms)
+✔ the final path cannot be a link, even to an empty folder (2.677833ms)
+✔ a template file cannot point at another file through a link (2.266625ms)
+✔ template errors stop before any project folder is created (2.436459ms)
+✔ a custom brief template cannot silently discard the scene idea (3.60975ms)
+✔ doctor reports missing tools without installing or creating files (65.397042ms)
+✔ the sample is in frame at real scale throughout its complete cycle (33.785292ms)
+✔ scrubbing out of order and wrapping restores every moving pivot (4.8805ms)
+✔ preflight flags a floating object, a buried foot and camera clipping (10.100959ms)
+✔ the default route requests a frozen clean frame, including an explicit zero (1.805583ms)
+✔ all supported views and both inspection models are explicit (0.431625ms)
+✔ reject ambiguous scenes, devices, paths, duplicate flags and unsupported angles (0.657416ms)
+✔ reject non-finite samples, clipped bell times and downscaled frame requests (0.36025ms)
+✔ output is exclusive and measurements are written last in the new folder (3.647375ms)
+✔ a prepared path cannot silently switch to a different destination parent (1.194333ms)
+✔ invalid local destinations fail before creating anything (2.244125ms)
+✔ reject links at the scene, output, and every destination ancestor (1.694167ms)
+✔ a matching shell works without a desktop Chromium and stale revisions are ignored (1.822042ms)
+✔ the CLI rejects a bad browser override before opening a server or creating the output (70.57025ms)
+✔ reject empty frames, mismatched dimensions, invalid cameras and failed scene QA (0.201375ms)
+✔ a multi-pass export rejects duplicate images, changed cameras and changed simulation poses (0.151917ms)
+✔ a source copy without Git or dependencies passes from another working directory (223.558042ms)
+✔ local checks cover URL assets, nested routes, Markdown references and section anchors (2.921417ms)
+✔ broken links report file and line, including case drift and encoded traversal (0.424292ms)
+✔ private path and token findings omit the matched values and ignore generated folders (6.3655ms)
+✔ a renamed file or a truncated JPEG cannot pass the gallery marker checks (0.7975ms)
+✔ GLB validation detects truncated chunks, invalid JSON, external buffers and invalid scene counts (1.38725ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 411.217834
