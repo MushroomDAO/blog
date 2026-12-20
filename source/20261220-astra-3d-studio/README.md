@@ -5,3 +5,11 @@ Correct owner0xCodez (zero), notOxCodez (O). Source5bcce5b57e8434bf8b8678474783c
 44upstreamNode tests pass; check125files239links31galleryimages4examples2GLBs; Vitebuild and fourbrowserexamplesdesktop/phonemulation/rotation,2GLBs22materials pass onAppleM4Metal/ChromeTesting158.0.8127.108. Realbrief producescalibrationgyroscope, notfinishedtidedial;3passcapture1280x720time0 allQAok, dimensions226x287x147mm/58080triangles. No actualAIscenecreation/nativeBlender/Unreal/physicalphone/FPS/physicalaccuracytest.
 
 OriginalsourceVesperlampimage adopted ascover, attributed,separatecopyright, zero bannerwarnings.3newLittleMfigs. Publicarchiveonlycuratednotes/hashes/checkreceipts; no fullunlicensedsourcecode or sceneproofimages.
+
+
+## Final verification
+
+Production main deploy9cf400e7, articleaf081d5e. Blog list/carousel rank1/1; final cover bytes, five rendered image variants and sixFAQentities verified.1108priorroutes and1108priorarticleinputs preserved. Complete remoteWeChatdraft body, metadata, cover and threeimages verified. Bothlanguagevectors/publicsearch and curatedKBsource/publication receipts read back; readonlyHeinu1validator passed.
+
+Blog: https://blog.mushroom.cv/blog/astra-3d-studio-code-scenes-browser-review/
+Draft media ID: prCUE631thH1cmNLi42prDIAa8OpCgUlw-IwPA61IPAcj_UAZ7Wjyna1EQWNC_Fh
