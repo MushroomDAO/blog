@@ -10,6 +10,7 @@ updatedDate: "2026-12-20"
 heroImage: "../../assets/images/magnitude-yc-s25-self-optimizing-inference-engine-banner.jpg"
 category: "Tech-News"
 tags: ["本地推理", "Rust", "MoE", "Apple Silicon", "CUDA", "AI Agent", "本地部署"]
+lastPublishedAt: "2026-12-20T04:31:48Z"
 ---
 
 > **一句话结论**：Magnitude用专家缓存和预取，把部分MoE权重放到RAM与NVMe，扩大本地可运行模型的容量；实际速度仍取决于模型稀疏性、缓存命中、带宽与完整工作流。
