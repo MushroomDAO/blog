@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "miniskydive-streaming-desktop-agent-memory-review",
+    "query": "MiniSkydive 桌面 Agent 语音 屏幕 持久记忆",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "miniskydive-streaming-desktop-agent-memory-review",
+          "title": "MiniSkydive：边听边操作的桌面Agent，记忆如何跨重启保留？",
+          "url": "/blog/miniskydive-streaming-desktop-agent-memory-review/",
+          "language": "zh",
+          "excerpt": "MiniSkydive：边听边操作的桌面Agent，记忆如何跨重启保留？ MiniSkydive把语音、屏幕观察、快速动作和规划检查连成桌面Agent。本文核对MiG-NJU仓库、Apache 2.0许可、平台入口与模型配置，并以10项定向测试检查部分语音处理和跨重启记忆；区分模拟验证、真实桌面控制与本地推理边界。 AI Agent Computer Use 语音交互 开源工具 MCP 边说边做，提前做的究竟是什么？ 快动作与慢检查怎样配合？ “电脑记忆”具体保存了什么？ 本地ASR是否意味着完全本地运行？ 我们实际验证了什么？ 常见问题 它是一个新发布",
+          "score": 0.7686914
+        },
+        {
+          "article_id": "tencentdb-agent-memory-team-level-symbolic-layered-memory",
+          "title": "TencentDB Agent Memory：腾讯云开源的团队级 Agent 记忆系统",
+          "url": "/blog/tencentdb-agent-memory-team-level-symbolic-layered-memory/",
+          "language": "zh",
+          "excerpt": "TencentDB Agent Memory：腾讯云开源的团队级 Agent 记忆系统 腾讯云 AI Agent 团队开源的记忆系统，17.9k stars，TypeScript。核心思路：符号短期记忆（Mermaid 状态图替代 verbose 工具日志，-61.38% token 用量）+ 分层长期记忆（L0 对话→L1 原子事实→L2 场景→L3 用户画像）。WideSearch 任务成功率 +51.52%，PersonaMem 准确率从 48% 升至 76%。支持 OpenClaw / Hermes Gateway，一行命令接入。 Agent记忆",
+          "score": 0.6517832
+        },
+        {
+          "article_id": "flowix-markdown-notebook-agent-memory-mcp-claude-code-codex",
+          "title": "Flowix：Markdown 笔记本变成 AI Agent 的持久记忆，MCP 直连 Claude Code / Codex / Hermes",
+          "url": "/blog/flowix-markdown-notebook-agent-memory-mcp-claude-code-codex/",
+          "language": "zh",
+          "excerpt": "Flowix：Markdown 笔记本变成 AI Agent 的持久记忆，MCP 直连 Claude Code / Codex / Hermes Flowix 是一个开源（MIT）的本地优先桌面 Markdown 笔记本，329 stars，基于 Tauri 2 + TypeScript + Rust。核心定位：把用户的笔记变成 AI Agent 的持久上下文。内置 flowix-cli MCP server，Codex、Claude Code、OpenCode、Hermes 等工具通过 MCP 或 CLI 直接读写同一份笔记；附带 dsh-flowix",
+          "score": 0.63552576
+        },
+        {
+          "article_id": "lilbot-agent-local-coding-trial",
+          "title": "LilBot-agent 试用手记：用 Python 把本地 AI 塞进一个全屏驾驶舱",
+          "url": "/blog/lilbot-agent-local-coding-trial/",
+          "language": "zh",
+          "excerpt": "LilBot-agent 试用手记：用 Python 把本地 AI 塞进一个全屏驾驶舱 LilBot-agent 是纯 Python 开源本地编码 Agent，Windows 优先，原生适配 DeepSeek 等 OpenAI 兼容模型，内置全屏 TUI 驾驶舱、多子代理/Team 协作、五层权限沙箱、持久化记忆、MCP 外部工具对接，153 Stars，本文从开发者试用视角逐层拆解。 本地Agent AI编程 DeepSeek MCP Python 多智能体 Windows 开源工具 为什么会有 LilBot-agent？ 快速安装与第一次启动（Win",
+          "score": 0.6339621
+        },
+        {
+          "article_id": "anthropic-dreaming-dynamic-workflow-memory-review",
+          "title": "Anthropic Dreaming：让Agent在后台复盘并整理长期记忆",
+          "url": "/blog/anthropic-dreaming-dynamic-workflow-memory-review/",
+          "language": "zh",
+          "excerpt": "Anthropic Dreaming：让Agent在后台复盘并整理长期记忆 Anthropic的Dreaming动态工作流让Agent在后台核对历史会话、整理小文件与索引，再供下一次会话只读使用。本文拆解主Agent、analyzer和organizer的职责，区分记忆更新与模型训练，并用九项本地合成检查分析权限、游标和失败重试，指出原地写入、并发冲突与长任务遗漏的边界，给出工程改造建议。 Anthropic Agent 长期记忆 工作流 工程实践 “One session”到底意味着什么？ 代码怎样把历史记录变成记忆？ 只读挂载和提示词规则分别能保证什",
+          "score": 0.6100075
+        },
+        {
+          "article_id": "huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local",
+          "title": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道",
+          "url": "/blog/huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local/",
+          "language": "zh",
+          "excerpt": "huggingface/speech-to-speech：一行命令跑起本地语音 Agent 完整管道 huggingface/speech-to-speech，12,080 stars，Apache-2.0，Python。低延迟、完全模块化的语音 Agent 管道：VAD → STT → LLM → TTS，通过 OpenAI Realtime 兼容的 WebSocket API 暴露。每个组件可独立替换，LLM 槽位支持 OpenAI 兼容协议——可以指向云端提供商、HF Inference Providers，或者本地 vLLM/llama.cpp，",
+          "score": 0.6096441
+        },
+        {
+          "article_id": "freefall-voice-screen-desktop-agent-local-review",
+          "title": "Freefall：开口操作桌面的开源 Agent，本地化要查三条链路",
+          "url": "/blog/freefall-voice-screen-desktop-agent-local-review/",
+          "language": "zh",
+          "excerpt": "Freefall：开口操作桌面的开源 Agent，本地化要查三条链路 Freefall 用语音与屏幕理解驱动桌面操作，采用规划器、决策器和执行器分工。本文核对 0.3.0 的平台支持、四种交互模式、离线条件与作者基准，并运行命令解析测试，说明为什么本地模型不等于全链路离线，模拟延迟也不等于真实办公成绩。 Freefall AI Agent apple silicon ollama mcp 语音交互 Freefall 怎样把一句话变成桌面动作？ 四种模式，应该从哪一种开始？ 选了本地模型，数据就完全留在电脑上吗？ 基准中的“几毫秒”该怎样理解？ 我们这次实",
+          "score": 0.6096105
+        },
+        {
+          "article_id": "thinkterm-multi-agent-terminal",
+          "title": "ThinkTerm：把多机编码 Agent 放进一个终端工作台",
+          "url": "/blog/thinkterm-multi-agent-terminal/",
+          "language": "zh",
+          "excerpt": "ThinkTerm：把多机编码 Agent 放进一个终端工作台 ThinkTerm 是把本机、远程机器与多个编码 Agent 会话集中管理的终端工作台。结合 README、0.2.9 发布记录与固定版本源码，解释服务端会话、文件预览、状态面板和浏览器接入，区分现有 CLI 能力与尚未采纳的协作协议，并给出安装、自有测试目录、权限隔离和分工合并的实践建议，公开十项模块测试范围。 ThinkTerm AI Agent Rust Terminal 开源工具 它是编辑器，还是多 Agent 协调工具？ 会话为什么能在关闭窗口后继续？ Agent 状态面板解决什么",
+          "score": 0.6026417
+        },
+        {
+          "article_id": "call-md-videodb-ai-meeting-real-time-mcp-agent-loop",
+          "title": "Call.md: An AI Meeting Assistant That Turns a Call into a Real-Time Agent Loop",
+          "url": "/blog/call-md-videodb-ai-meeting-real-time-mcp-agent-loop/",
+          "language": "en",
+          "excerpt": "Call.md: An AI Meeting Assistant That Turns a Call into a Real-Time Agent Loop VideoDB's open-source Electron desktop AI meeting assistant. Dual-channel real-time transcription (you vs them), live AI suggestions + MCP auto-triggering during calls, structured summaries + action it",
+          "score": 0.6026172
+        },
+        {
+          "article_id": "minicpmo-booking-desk-realtime-voice-appointment-agent",
+          "title": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认",
+          "url": "/blog/minicpmo-booking-desk-realtime-voice-appointment-agent/",
+          "language": "zh",
+          "excerpt": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认 AlessandroBonomo28/Minicpm-o-booking-desk，Python，MiniCPM-o 4.5 驱动的实时语音预约台 Demo。三通道架构：音频（VAD+Whisper）+ 视觉（每秒刷新的操作员屏幕帧）+ 控制 token（force_speak/force_listen）。状态机全权控制 DB 写入，模型输出不直接碰数据库；Judge LLM 核查模型口播内容防幻觉确认。实测 4 分 13 秒，2 次预约",
+          "score": 0.60237914
+        }
+      ]
+    }
+  }
+]
