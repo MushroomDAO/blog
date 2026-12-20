@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "b9b1b9fcf1394e2ca4d188f902872e2170e25d44",
+  "checkpointSha256": "bb7a3dc13337224da896924ea711a6f5be79adb51d0e9eb15a2832ef0553e6a4",
+  "checkpointBytes": 18528199,
+  "parameters": 4611331,
+  "sampleRate": 24000,
+  "torch": "2.16.0",
+  "python": "3.12.14",
+  "torchThreads": 1,
+  "torchInteropThreads": 1,
+  "device": "cpu",
+  "cases": [
+    {
+      "language": "en",
+      "text": "A small model can turn these words into speech.",
+      "chunksBeforeClose": 2,
+      "chunksOnClose": 1,
+      "totalChunks": 3,
+      "firstEmissionAfterCharacters": 15,
+      "samples": 77824,
+      "finite": true
+    },
+    {
+      "language": "zh",
+      "text": "我们正在检查本地语音合成。",
+      "chunksBeforeClose": 0,
+      "chunksOnClose": 1,
+      "totalChunks": 1,
+      "firstEmissionAfterCharacters": null,
+      "samples": 62464,
+      "finite": true
+    },
+    {
+      "language": "sr",
+      "text": "Ovo je mala proba za glas na mom racunaru.",
+      "chunksBeforeClose": 2,
+      "chunksOnClose": 1,
+      "totalChunks": 3,
+      "firstEmissionAfterCharacters": 13,
+      "samples": 66048,
+      "finite": true
+    }
+  ],
+  "scope": "Functional emission/finite-wave check only; no latency benchmark, no CPU core affinity, no ASR scoring, no listening/naturalness/speaker-similarity or cloning evaluation.",
+  "voiceLanguageConditions": 704,
+  "distinctVoices": 88,
+  "languages": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "ru",
+    "sr",
+    "zh"
+  ]
+}
