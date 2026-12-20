@@ -1,0 +1,7 @@
+# Muse Glimmer 1.5 update — curated first-party findings
+
+Primary sources: https://research.meta.ai/blog/muse-glimmer-1-5 , https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B , https://github.com/meta-models/muse-inference .
+Official launch 2026-12-18, not yesterday relative to20Dec. 30B dense, Apache2, text/image/video input textoutput, MuseWonderdistilled,1,048,576context. HFpin 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa .
+Update existing slug meta-muse-glimmer-30b-local-agent-dense-multimodal-apache (Aug11initialpub preserved; Dec20substantiveupdate). Official5090 batch1 DFlash2 decode NVFP4:258.6/245.6/162.1tok/s at128/8K/128K; INT4:271.8/251.6/182.7. Prefill separate. Weights+1MKV21.8/22.1GiB exclude2.5–3.5GiB runtime/activationbuffers, mustreserveextra for drafter/vision/runtime whereapplicable; notclaimsimpleweightfilesizeequalsVRAM. Model contextmax notper-engine guarantee.
+Modelcard AAoutputtokens/task66.2Kxhigh vs1.0high26.1K, so efficiency notuniversalshorterthanpredecessor. QADNVFP4/INT4, drafterpaired, exactformatsnotinterchangeable. muse-inference0.1.0rc7 Python3.11+,Mac26.2/LinuxCUDA13.2 prerequisites, defaultMac/CUDAtextonly, explicitvisionvariant. No weightdownload/inference/GPU/perfbenchmark; configonly52layers13global39local checked.
+OldAug11draft prCUE631thH1cmNLi42prF3vn1MB8zGVaCc2Qc42wZZDM-ujaDf6-iBjecl36rA9 nowdraft/get40007, no match in6drafts, freepublish48001. PreserveoldIDarchive, currentstatusunverified; no duplicatecreation. KBsourcecuration beforewriting; pendingBlogupdate.

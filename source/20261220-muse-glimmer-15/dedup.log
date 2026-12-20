@@ -1,0 +1,41 @@
+✅ Access token obtained
+ℹ️  已群发列表读不到（freepublish: 48001 api unauthorized rid: 6b274613-47951cba-2280295a）
+   草稿箱只反映「还没发的」：发布后草稿会被手工删掉，所以
+   「草稿箱里没有」不等于「没发过」。已发的靠本地发布记录 + MemPalace 兜底。
+账本：blog 1108 篇 + 公众号草稿箱 6 条 + 本地发布记录 1090 条 + MemPalace 6274 抽屉
+
+── 查：https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+   ⚠️  [BLOG  ] Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮
+      标题相似度 44%
+   ⚠️  [发过 2026-08-11] Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮
+      标题相似度 44%
+   ⚠️  [知识库] **Meta Muse Glimmer 30B** — 专为本地 Agent 设计的开源 Dense 模型  Huggi
+      标题相似度 36%
+
+── 查：Muse Glimmer 1.5
+   ❌ [BLOG  ] K2 Horizon MoVA 36B-A4B：MBZUAI 把 MoE 塞进注意力的 Value 层，Mac 要多大内存才跑得动？
+      正文出现实体名「glimmer」
+   ❌ [BLOG  ] Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮
+      正文出现实体名「glimmer」
+   ❌ [BLOG  ] Nanbeige4.3-33B 拆解：Apache-2.0 的 33B 稠密「教师模型」，自报 Terminal-Bench 2.1 80.9，但 KV 缓存是 Qwen3.8-27B 的 3.25 倍
+      正文出现实体名「glimmer」
+   ❌ [BLOG  ] Unsloth Desktop 正式发布：一个 App 搞定本地运行、训练、部署，直连 Claude Code 和 MCP
+      正文出现实体名「glimmer」
+   ❌ [BLOG  ] ZINC：用 Zig 写的本地推理引擎，给那些买了 A 卡却被本地 AI 圈忽略的人
+      正文出现实体名「glimmer」
+   ❌ [发过 2026-08-11] Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮
+      正文出现实体名「glimmer」
+   ❌ [知识库] **Meta Muse Glimmer 30B** — 专为本地 Agent 设计的开源 Dense 模型  Huggi
+      正文出现实体名「glimmer」
+   ❌ [知识库] Unsloth Desktop v0.1.801-beta — unslothai/unsloth，74K stars，
+      正文出现实体名「glimmer」
+   ❌ [知识库] # 5090 跑Muse Glimmer 1.5 真给力  **Summary**: 5090 跑Muse Glimme
+      正文出现实体名「glimmer」
+
+```dedup-result
+{"duplicate":true,"localLedgersRead":true,"wechatError":""}
+```
+查到重复或疑似重复 —— 先人工确认再决定写不写。
+注意：
+  · 公众号/发过记录有、blog 没有 ＝ 上次 blog 那步失败了，应该补发 blog 而不是重写。
+  · 几本账不一致本身就是信号，说明上次的发布流程中途断了，先把断的那段补上。

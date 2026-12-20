@@ -1,204 +1,223 @@
 ---
-title: "Meta Muse Glimmer 30B：专为本地 Agent 设计的 30B 小钢炮"
-titleEn: "meta-muse-glimmer-30b-local-agent-dense-multimodal-apache"
-description: "Meta 开源 Muse Glimmer 30B，29.6B 参数 Dense 架构，图像+文本输入，131K 上下文，由 Muse Spark 蒸馏，重点训练 Agent、多步推理、Tool Use、Coding 和失败恢复。4bit 量化不到 20GB，24GB 显存可跑，RTX 5090 配合 DFlash 推测解码达 233 tok/s，M4 Max 约 37.8 tok/s，M5 Max 约 50.2 tok/s。SWE-Bench Verified 76.0，MCP Atlas 75.5。Apache 2.0，权重直接开放。扎克伯格同步确认 Muse Spark 1.2 权重即将开放。"
-descriptionEn: "Meta open-sources Muse Glimmer 30B: 29.6B parameters, Dense architecture, image+text input, 131K context, distilled from Muse Spark with focused training on Agent tasks, multi-step reasoning, Tool Use, Coding, and failure recovery. Under 20GB at 4-bit quantization, runs on 24GB VRAM. RTX 5090 + DFlash speculative decoding: 233 tok/s; M4 Max: ~37.8 tok/s; M5 Max: ~50.2 tok/s. SWE-Bench Verified 76.0, MCP Atlas 75.5. Apache 2.0, weights fully open. Zuckerberg confirms Muse Spark 1.2 weights coming soon."
+title: "Muse Glimmer 1.5：5090跑多快，百万上下文怎么算？"
+titleEn: "Muse Glimmer 1.5: RTX 5090 Speed and Memory Limits"
+description: "Meta Muse Glimmer 1.5 是 Apache 2.0 许可的30B稠密多模态模型。沿用旧文链接，核对RTX 5090量化与DFlash-2吞吐条件、百万上下文显存预算及muse-inference入口，区分官方数据与本次资料检查。"
+descriptionEn: "Meta's Muse Glimmer 1.5 on RTX 5090: interpreting DFlash-2 throughput, million-token memory budgets, checkpoint formats and local inference prerequisites."
+wechatTitle: "Muse Glimmer 1.5：5090速度与显存"
+wechatDigest: "核对5090吞吐与百万上下文的条件，读清量化格式和本地部署入口。"
 pubDate: "2026-08-11"
-updatedDate: "2026-08-11"
+updatedDate: "2026-12-20"
 category: "Tech-News"
-tags: ["Meta", "开源模型", "AI Agent", "本地部署", "多模态", "LLM", "30B", "Mycelium"]
-heroImage: "../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-banner.jpg"
+tags: ["Meta", "Muse Glimmer", "开源模型", "AI Agent", "本地部署", "多模态", "LLM"]
+heroImage: "../../assets/images/muse-glimmer-15-local-5090-banner.jpg"
 author: "Mycelium Protocol"
 ---
 
-*by Mycelium Protocol*
+> **一句话结论**：Muse Glimmer 1.5 把30B多模态模型带到本地编码与工具工作流；5090的高吞吐依赖具体量化、推测解码和上下文长度，不能直接换算为任务完成速度。
+
+Muse Glimmer 1.5 是可以在兼容电脑上运行、读文字和图像视频并调用外部工具的开放权重模型。Meta Superintelligence Labs 发布，权重采用 Apache 2.0 许可；官方公告日期为2026年12月18日，本文于12月20日核对，不再使用素材中的“昨天”。
+
+本文沿用8月11日的 Muse Glimmer 文章链接，保留初次发布日期，补充1.5资料。旧文的1.0速度与旧评测不能拿来描述1.5，以下重新注明数据来源与条件。
+
+## 1.5更新了什么？
+
+开发文档区分了两代：1.0来自 Muse Spark，1.5来自 Muse Wonder。1.5仍是约30B的稠密模型，增加视频输入，输出仍是文字；模型上下文上限为1,048,576 tokens，聊天格式改为 Muse Spark Open。
+
+升级因此涉及权重、处理器、视觉编码器和聊天模板。“模型支持视频”也不代表每种导出格式与本地服务都已提供视频入口。
+
+https://dev.meta.ai/docs/muse-glimmer
+
+![小M把新权重、视觉编码器和聊天模板一起装入本地工作站](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png)
+
+## RTX 5090到底有多快？
+
+以下为 Meta 发布页的解码数据节选，单位tok/s，属于官方报告，本文没有在5090上复测。
+
+| 输入长度 | RTX 5090 NVFP4 | RTX 5090 INT4 |
+|---|---:|---:|
+| 128 tokens | 258.6 | 271.8 |
+| 8K tokens | 245.6 | 251.6 |
+| 128K tokens | 162.1 | 182.7 |
+
+条件不能省：batch size为1，decode启用DFlash-2，接受率来自推理/Agent评测轨迹的平均值；5090对应的目标模型每步验证16个token。这衡量生成阶段，不是首token延迟，也不是完成代码任务的总时间。
+
+发布页把prefill与decode分开绘制。读入提示词时的“几千或上万tok/s”不能当作持续输出速度。所选数据中NVFP4也没有始终胜过INT4，不能仅凭“50系显卡”判断某个格式必然更快。
+
+来源及完整曲线：https://research.meta.ai/blog/muse-glimmer-1-5
+
+![小M先读入一摞材料再逐字输出，工具执行另有计时器](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png)
+
+## 百万上下文，32GB够不够？
+
+官方“权重＋1M KV cache”预算约为NVFP4的21.8 GiB、INT4的22.1 GiB，脚注明确排除约2.5–3.5 GiB的运行时计算与激活缓冲。24 GiB显卡的512K，或视觉编码器移到CPU后1M的条件，也写在脚注里。
+
+我的判断是，先选实际任务，再安排上下文。权重、KV缓存、视觉组件、drafter与运行时需要按一致口径核对，不能把下载文件大小当作实测显存占用。并发、图像和输出余量都会改变预算。
+
+本次检查的官方配置有52层：13层全注意力、39层2048窗口的滑动注意力。模型卡的混合KV方案只在全注意力层使用4-bit缓存，局部层保留BF16/FP16。这解释了为何不能用“每层都保存完整历史”的简单公式估算。
+
+32GB是容量说明，不是所有引擎、所有并发都能跑满百万上下文的保证；GB与GiB也要分清。
+
+模型卡及配置：https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+
+![小M往显存箱中安排权重、缓存、运行缓冲和额外组件并留出空位](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png)
+
+## 本地运行，应下载哪一份？
+
+官方Getting Started区分了几条路径，不能仅凭“4-bit”这个共同名称交换文件。
+
+| 路径 | 对应格式与用途 |
+|---|---|
+| muse-inference | 预导出的ExecuTorch检查点，由pull选择变体 |
+| llama.cpp类运行时 | 官方GGUF、对应mmproj与仓库中的DFlash-2 drafter |
+| Blackwell上的SGLang/vLLM | NVFP4 ModelOpt检查点及匹配assistant |
+| 自定义转换 | packed INT4及量化规格，不能假设标准引擎直接加载 |
+
+截至核对时，指南仍提醒原生支持正在合入上游，并列出参考PR。因此不能把模型页面自动生成的通用示例，当作全部功能已验证的证据。
+
+https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md
+
+muse-inference README给出下面的基础入口。这是官方示例，本文没有执行安装或下载模型。
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve
+```
+
+本次读取的包版本为0.1.0rc7，要求Python 3.11+。README列出的Mac前提是Apple Silicon与macOS 26.2+；NVIDIA路径是x86-64 Linux、glibc 2.34+与支持CUDA 13.2的驱动，不能直接当作Windows原生方案。
+
+Apple Silicon和CUDA默认pull文字版本。CUDA视觉入口另选 `cuda-nvfp4-text-vision`（SM120）或 `cuda-int4-text-vision`（SM80+）。有本地HTTP服务后，仍要配置Agent客户端、工具权限和工作目录，才形成完整工作流。
+
+https://github.com/meta-models/muse-inference
+
+## 如何判断它是否让Agent更快？
+
+我更关心相同任务的总耗时、结果正确性和失败恢复。单看tok/s会漏掉长提示词处理、工具执行、编译和测试的等待；本地Agent的价值需要在完整工作流里验收。
+
+“更高效”也要找对参照。模型卡AA每任务输出token一行，1.5（xhigh）为66.2K，1.0（high）为26.1K，推理档位不同，不能据此概括“新版总比旧版少思考、少输出”。各项成绩仍需结合harness、时间和输出预算阅读：
+
+https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology
+
+本次仅进行了官方文档与配置检查，层数、注意力类型和上下文上限与下载配置一致，Hugging Face版本固定到 `4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa`。没有下载权重，没有运行推理，也没有做5090吞吐、显存或任务质量测试。
+
+## 常见问题
+
+### 5090能直接达到表中速度吗？
+
+不能保证。表中是官方batch 1、DFlash-2与指定量化条件的数据；本地版本、输入长度、接受率及任务会影响结果。
+
+### 支持1M上下文就应该一直开到1M吗？
+
+按任务需要设定，并为输出、视觉与运行时留余量。模型上限与某个引擎当前配置能承载的长度是两件事。
+
+### Apache 2.0表示完整训练过程也公开了吗？
+
+权重许可明确，不等于所有原始训练数据、配方和完整训练流水线都已交付。本文核对已发布模型、量化资料与推理入口。
 
 ---
 
-扎克伯格今天在 X 上宣布：
-
-> "Today we're also opening the weights for Muse Glimmer, a great 30B parameter dense model that can run locally. Soon we'll also release the weights for Muse Spark 1.2, our latest foundation model."
-
-Muse Glimmer 30B 不是 Meta 的旗舰模型——Muse Spark 才是。但 Glimmer 做的事情，是把 Agent 能力塞进一个 24GB 显存就能跑的本地模型里，同时把权重完全开放。
-
-HuggingFace: meta-llama/Muse-Glimmer-30B | Apache 2.0
-
----
-
-## 基本参数
-
-| 项目 | 参数 |
-|------|------|
-| 参数量 | ~29.6B（Dense） |
-| 输入模态 | 图像 + 文本 |
-| 上下文长度 | 131K tokens |
-| 蒸馏来源 | Muse Spark |
-| 训练重点 | Agent、多步推理、Tool Use、Coding、失败恢复 |
-| 协议 | Apache 2.0 |
-
-Dense 架构而非 MoE——这对本地推理来说是更好的选择：没有专家路由的额外开销，延迟更稳定，显存占用更可预测。
-
----
-
-## 本地推理速度
-
-| 硬件 | 量化 | 速度 |
-|------|------|------|
-| RTX 5090 + DFlash 推测解码 | 4-bit | **233 tok/s** |
-| M5 Max | 4-bit | ~50.2 tok/s |
-| M4 Max | 4-bit | ~37.8 tok/s |
-
-4-bit 量化后不到 20GB，24GB 显存的消费级 GPU 就能跑完整模型。RTX 5090 配合 Meta 的 DFlash 推测解码达到 233 tok/s，这个速度对 Agent 任务来说已经足够实用——一个需要多步工具调用的 coding task，这个速度基本不会成为瓶颈。
-
-苹果芯片方面，M4 Max 和 M5 Max 都能流畅运行，M5 Max 的 50 tok/s 对于本地 Agent 循环是个舒适的数字。
-
----
-
-## Benchmark
-
-| 评测 | 分数 |
-|------|------|
-| SWE-Bench Pro | 51.2 |
-| SWE-Bench Verified | 76.0 |
-| TerminalBench 2.1 | 51.7 |
-| MCP Atlas | 75.5 |
-| DeepSearch QA | 74.6 |
-
-SWE-Bench Verified 76.0 是这里最显眼的数字——这个任务要求模型真正修复 GitHub issue，不是问答，不是生成代码片段，是端到端的工程任务。对于一个可以跑在消费级设备上的 30B 模型，这个分数说明训练方向是对的。
-
-MCP Atlas 75.5 直接测 MCP 工具调用能力，这是 Agent 工作流的核心。
-
----
-
-## 为什么专门强调「本地 Agent」
-
-Glimmer 的训练重点不是通用问答，而是**失败恢复（Failure Recovery）**——Agent 在工具调用失败、环境返回异常、中间步骤出错时，能不能继续推进而不是卡死。这是本地 Agent 和 chatbot 最本质的区别之一。
-
-同步宣布的 Muse Code（8月5日）是一个由 Muse Spark 1.2 驱动的终端 coding agent，能处理大型代码库的完整任务规划、代码编写和结果验证。Glimmer 的定位是把类似的 Agent 能力带到完全本地运行的场景——不依赖云端 API，不需要大型 GPU 集群。
-
----
-
-## Muse Spark 1.2 即将开放
-
-扎克伯格在同一条推文里确认：Muse Spark 1.2 的权重很快也会开放。
-
-Muse Spark 是 Meta 的旗舰基础模型，Muse Glimmer 就是从它蒸馏出来的。如果 Spark 1.2 的权重也开放，这意味着开源社区将同时拥有：
-
-- 本地可跑的 Agent 专用模型（Glimmer 30B）
-- 背后的完整旗舰模型权重（Spark 1.2）
-
-这是一个完整的开放组合，而不只是一个精简的发布版本。
-
----
-
-## 与当前 30B 级别开源模型的位置
-
-现有 30B 级别的开源模型（Qwen、Mistral、DeepSeek 等）大多是通用模型，Agent 能力通过 prompt 和 fine-tune 叠加。Glimmer 从训练目标上就是面向 Agent——131K 上下文、多模态输入、失败恢复训练、MCP 工具调用——这是一个不同的出发点。
-
-对于想在本地跑完整 Agent 工作流的开发者，Glimmer 目前是参数量这个级别里最明确的选择。
-
----
-
-*Mycelium Protocol — 追踪 AI 系统的底层演化*
-
----
-
-> **关于 Mycelium**
->
-> 菌丝协议。持续追踪 AI 工具、系统和实验的内容节点。
-
----
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
 
 <!--EN-->
 
-## Meta Muse Glimmer 30B: A 30B Dense Agent Model Built for Local Deployment
+> **TL;DR**: Muse Glimmer 1.5 brings a 30B multimodal model to local coding workflows. RTX 5090 throughput depends on quantization, DFlash-2 and context length; it does not measure completed engineering tasks.
 
-*by Mycelium Protocol*
+Muse Glimmer 1.5 is an open-weight model for local text, visual understanding and tool workflows. Meta Superintelligence Labs released it under Apache 2.0. The announcement is dated December 18, 2026; this review was checked on December 20.
+
+This updates our August 11 article at its existing URL. The original publication date remains. Previous-generation speed and benchmark claims should not be read as 1.5 measurements.
+
+## What changed in 1.5?
+
+Meta's documentation distinguishes the generations: 1.0 was distilled from Muse Spark, while 1.5 comes from Muse Wonder. It remains a roughly 30B dense model, adds video input, outputs text and supports a 1,048,576-token model context. It adopts the Muse Spark Open chat format.
+
+An upgrade involves the processor, vision encoder and message template as well as weights. Model-level video support does not establish feature parity across exported checkpoints and serving interfaces.
+
+https://dev.meta.ai/docs/muse-glimmer
+
+![Little M installs matching weights, vision encoder and chat template into a local workstation](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-01.png)
+
+## How fast is an RTX 5090?
+
+Selected official decode figures, in tokens per second:
+
+| Input length | RTX 5090 NVFP4 | RTX 5090 INT4 |
+|---|---:|---:|
+| 128 tokens | 258.6 | 271.8 |
+| 8K tokens | 245.6 | 251.6 |
+| 128K tokens | 162.1 | 182.7 |
+
+These use batch size 1 and DFlash-2, with acceptance rates averaged from reasoning/agentic traces. The 5090 target verifies 16 tokens per step. They are author-reported decode rates, not our measurements, time to first token or end-to-end task times.
+
+The launch page plots prefill separately. Thousands of input tokens processed per second cannot be advertised as sustained output speed. INT4 also exceeds NVFP4 in these selected decode rows, so hardware branding alone does not select the fastest configuration.
+
+https://research.meta.ai/blog/muse-glimmer-1-5
+
+![Little M separates reading input, generating output and waiting for external tools](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-02.png)
+
+## Does a million-token context fit in 32 GB?
+
+Meta lists approximately 21.8 GiB for NVFP4 weights plus a 1M KV cache, or 22.1 GiB for INT4. Its footnote excludes roughly 2.5–3.5 GiB of runtime compute and activation buffers. The 24 GiB case has separate context/offloading conditions.
+
+Account for weights, caches, vision components, the drafter and runtime using consistent boundaries. A downloaded file size is not a measured VRAM budget. Concurrent sessions and output headroom matter too.
+
+We inspected the official configuration: 52 decoder layers, including 13 full-attention layers and 39 sliding-window layers with a 2,048-token window. The model card describes 4-bit global caches while local caches retain BF16/FP16. A formula that stores full history in every layer misses this distinction.
+
+A model context limit is not a promise that every runtime can serve it on every nominally 32 GB device.
+
+https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+
+![Little M budgets a memory box for weights, cache, runtime and additional components](../../assets/images/meta-muse-glimmer-30b-local-agent-dense-multimodal-apache-fig-03.png)
+
+## Choose a checkpoint and compatible runtime
+
+The official Getting Started guide separates ExecuTorch exports for muse-inference, GGUF plus matching projector for llama.cpp, NVFP4 ModelOpt for Blackwell engines, and packed INT4 for custom converters. A shared bit width does not make formats interchangeable.
+
+At this check, the guide still links upstream integration PRs and warns that native support is being added. Generic automatically generated model-page commands are insufficient evidence of complete support.
+
+https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md
+
+The first-party README offers this basic path, not executed in this review:
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve
+```
+
+The inspected package is 0.1.0rc7, requiring Python 3.11+. Its README specifies Apple Silicon/macOS 26.2+ or documented Linux GPU prerequisites. NVIDIA needs x86-64 Linux, glibc 2.34+ and a CUDA 13.2-compatible driver; this is not a native Windows recipe.
+
+The default Apple Silicon/CUDA download is text-only. CUDA vision variants are explicit: `cuda-nvfp4-text-vision` for SM120 or `cuda-int4-text-vision` for SM80+. A local HTTP endpoint also needs an agent client and configured tools to execute tasks.
+
+https://github.com/meta-models/muse-inference
+
+## Measure the complete workflow
+
+My acceptance criteria would include elapsed task time, correctness, tool failures and recovery. Faster decoding helps only the generation portion; input processing, compilation, testing and external tools remain part of the total.
+
+Efficiency claims need a reference point. The model card lists AA output tokens per task as 66.2K for 1.5 at xhigh versus 26.1K for 1.0 at high. Different reasoning settings prevent a blanket claim that the successor always emits fewer tokens. Consult task-specific harnesses and budgets:
+
+https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology
+
+Our work was limited to documentation and configuration inspection. Layer counts, attention types and context matched the config at Hugging Face revision `4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa`. No weights were downloaded; no inference, GPU throughput, memory or task-quality benchmark was run.
+
+## FAQ
+
+### Will my RTX 5090 reproduce these rates?
+
+Not necessarily. These are official batch-1 figures using DFlash-2 and specified quantization; versions, prompt length, acceptance rates and workloads affect results.
+
+### Should every session use the full 1M context?
+
+Choose the required context and reserve output/runtime/vision headroom. The model maximum and a serving configuration's practical capacity differ.
+
+### Does Apache 2.0 mean the complete training process is published?
+
+The weight license does not establish availability of every training dataset, recipe or pipeline. This review covers the released model, quantization documentation and inference entry points.
 
 ---
 
-Zuckerberg announced on X today:
-
-> "Today we're also opening the weights for Muse Glimmer, a great 30B parameter dense model that can run locally. Soon we'll also release the weights for Muse Spark 1.2, our latest foundation model."
-
-Muse Glimmer 30B isn't Meta's flagship — Muse Spark is. What Glimmer does is pack Agent capabilities into a model that fits in 24GB of VRAM, with fully open weights.
-
-HuggingFace: meta-llama/Muse-Glimmer-30B | Apache 2.0
-
----
-
-### Specs
-
-| | |
-|---|---|
-| Parameters | ~29.6B (Dense) |
-| Input | Image + text |
-| Context | 131K tokens |
-| Distilled from | Muse Spark |
-| Training focus | Agent tasks, multi-step reasoning, Tool Use, Coding, failure recovery |
-| License | Apache 2.0 |
-
-Dense architecture, not MoE — better for local inference: no expert-routing overhead, more predictable latency and memory.
-
----
-
-### Local Inference Speed
-
-| Hardware | Quantization | Speed |
-|----------|-------------|-------|
-| RTX 5090 + DFlash speculative decoding | 4-bit | **233 tok/s** |
-| M5 Max | 4-bit | ~50.2 tok/s |
-| M4 Max | 4-bit | ~37.8 tok/s |
-
-Under 20GB at 4-bit — a 24GB consumer GPU runs the full model. The RTX 5090 number (233 tok/s with Meta's DFlash speculative decoding) is fast enough that generation speed stops being the bottleneck for multi-step agent loops. M5 Max at 50 tok/s is comfortable for local agent work.
-
----
-
-### Benchmarks
-
-| Benchmark | Score |
-|-----------|-------|
-| SWE-Bench Pro | 51.2 |
-| SWE-Bench Verified | 76.0 |
-| TerminalBench 2.1 | 51.7 |
-| MCP Atlas | 75.5 |
-| DeepSearch QA | 74.6 |
-
-SWE-Bench Verified at 76.0 is the headline number: this task requires the model to actually fix GitHub issues end-to-end — not Q&A, not generating a snippet, but a complete engineering loop. For a model that runs on consumer hardware, that score indicates the training direction worked.
-
-MCP Atlas at 75.5 directly tests MCP tool-call capability — the core of agentic workflows.
-
----
-
-### Why "Local Agent" Specifically
-
-Glimmer's training focus includes **failure recovery** — the ability to keep pushing forward when a tool call fails, an environment returns an unexpected value, or an intermediate step goes wrong. This is one of the sharpest differences between a real agent and a chatbot, and it's relatively rare to see it as an explicit training objective at this scale.
-
-Also announced: Muse Code (released in beta Aug 5), a terminal coding agent powered by Muse Spark 1.2 for full engineering tasks across large repos — plan, write, validate. Glimmer is the local, open-weight version of that capability direction.
-
----
-
-### Muse Spark 1.2 Weights Also Coming
-
-Zuckerberg confirmed in the same post: Muse Spark 1.2 weights will be released soon.
-
-Muse Spark is Meta's flagship foundation model — Glimmer is distilled from it. If Spark 1.2 ships open, the open-source community will have both pieces:
-
-- A local-capable agent-specialized model (Glimmer 30B)
-- The full flagship model weights it was distilled from (Spark 1.2)
-
-That's a complete open stack, not just a compressed derivative.
-
----
-
-### Where Glimmer Sits Among 30B Open Models
-
-Most existing 30B-class open models (Qwen, Mistral, DeepSeek family) are general-purpose, with Agent capabilities added via prompting and fine-tuning. Glimmer's training target is Agent from the start: 131K context, multimodal input, failure recovery training, MCP tool-call focus. That's a different starting point.
-
-For developers who want to run a full agent workflow locally, Glimmer is currently the clearest option at this parameter count.
-
----
-
-*Mycelium Protocol — tracking the deep evolution of AI systems*
-
-© 2026 Mycelium Protocol. All rights reserved.
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
