@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "dmlx-apple-silicon-agent-inference-release-review",
+    "query": "dmlx Apple Silicon Zig 本地推理 Agent 发版 配置",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "dmlx-apple-silicon-agent-inference-release-review",
+          "title": "dmlx：面向Agent的Mac本地推理，先核对发版包与模型路径",
+          "url": "/blog/dmlx-apple-silicon-agent-inference-release-review/",
+          "language": "zh",
+          "excerpt": "dmlx：面向Agent的Mac本地推理，先核对发版包与模型路径 dmlx用Zig组织Apple Silicon本地推理，围绕模型配置投机解码、Metal计算与缓存。本文核对v0.0.14发版和校验值，实际运行六项无需模型的CLI检查，说明Codex配置片段、MLX依赖、内存口径与作者基准之间的区别，帮助开发者规划下一步验证。 AI Agent 本地推理 Apple Silicon MLX Zig 为什么它值得Agent开发者看？ v0.0.14发版重点是什么？ 发布包实际检查了哪些内容？ 六项CLI检查，揭示了什么？ 作者的性能数据应该怎样读？ 下一步",
+          "score": 0.7560598
+        },
+        {
+          "article_id": "zinc-zig-inference-engine-amd-rocm-local-gguf",
+          "title": "ZINC：用 Zig 写的本地推理引擎，给那些买了 A 卡却被本地 AI 圈忽略的人",
+          "url": "/blog/zinc-zig-inference-engine-amd-rocm-local-gguf/",
+          "language": "zh",
+          "excerpt": "ZINC：用 Zig 写的本地推理引擎，给那些买了 A 卡却被本地 AI 圈忽略的人 本站的本地推理选题长期压在 Apple Silicon 和 CUDA 上，AMD 这条线一直是空白。ZINC 用 Zig 写，一个二进制里装下命令行、浏览器聊天、模型管理器和 OpenAI 兼容 API，512 stars，MIT。在 Radeon AI PRO R9700 + ROCm 上，六个模型的 prefill、decode 和合计耗时全面快过对照的 llama.cpp 构建，同 GPU 同 GGUF 同 prompt 同预热。后端覆盖 AMD 的 Vulkan",
+          "score": 0.6612431
+        },
+        {
+          "article_id": "deepseek-mac-studio-dwarfstar-ds4-local-inference-guide",
+          "title": "DwarfStar：Mac Studio 跑 DeepSeek V4 Flash/PRO，从安装到 SSD 流式推理",
+          "url": "/blog/deepseek-mac-studio-dwarfstar-ds4-local-inference-guide/",
+          "language": "zh",
+          "excerpt": "DwarfStar：Mac Studio 跑 DeepSeek V4 Flash/PRO，从安装到 SSD 流式推理 antirez 用纯 C 写了一个专为 Apple Silicon 优化的 DeepSeek V4 本地推理引擎 DwarfStar（ds4）。本文详解硬件选型、模型下载、SSD 流式推理、KV cache 磁盘化和双机 Thunderbolt 分布式推理，帮你把这头大模型跑在自己的机器上。 DeepSeek 本地推理 Mac Studio DwarfStar Metal SSD流式 开源 这是什么 硬件要求：按 RAM 选模型 编译与基",
+          "score": 0.62721956
+        },
+        {
+          "article_id": "llmconfig-local-inference-yaml-llama-cpp-whisper-cpp",
+          "title": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp",
+          "url": "/blog/llmconfig-local-inference-yaml-llama-cpp-whisper-cpp/",
+          "language": "zh",
+          "excerpt": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp 调研本地推理配置工具 llmconfig：一份 YAML + 一个 CLI，统一管理文本(llama.cpp)、图像(stable-diffusion.cpp)、语音(whisper.cpp)三套本地推理后端的下载/启动/停止/重启/监控。硬件感知，NVIDIA/Apple Silicon/AMD/Intel GPU/CPU 运行时自动选配置。跑起来的模型是 OpenAI API 的直接替代品，可选 gateway ",
+          "score": 0.62346584
+        },
+        {
+          "article_id": "rapid-mlx-apple-silicon-local-ai-inference",
+          "title": "Rapid-MLX：Mac 推理与编码 Agent 工具调用",
+          "url": "/blog/rapid-mlx-apple-silicon-local-ai-inference/",
+          "language": "zh",
+          "excerpt": "Rapid-MLX：Mac 推理与编码 Agent 工具调用 Rapid-MLX 是基于 MLX 的 Apple Silicon 本地推理服务器，兼容 OpenAI 与 Anthropic 接口，服务编码智能体的工具调用。本文复核官方仓库、Claude Code 配置及性能说明，解释两类端点地址的区别、解析器与模型能力的边界，纠正旧稿的实测归因，提供接入方法与多轮任务验收建议。 Rapid-MLX Apple Silicon MLX Local-AI Tool-Calling Coding-Agent 两种 API 兼容，具体省了什么？ 怎样接入 Cla",
+          "score": 0.613529
+        },
+        {
+          "article_id": "localagi-local-ai-agent-platform-localai-mac",
+          "title": "LocalAGI 拆解：这个本地 Agent 平台已被 LocalAI 收进核心，Mac 用户该装哪一个？",
+          "url": "/blog/localagi-local-ai-agent-platform-localai-mac/",
+          "language": "zh",
+          "excerpt": "LocalAGI 拆解：这个本地 Agent 平台已被 LocalAI 收进核心，Mac 用户该装哪一个？ mudler/LocalAGI（1972 星，MIT，Go）自称 OpenAI Responses API 的「完整替代」、不上云。我们读完 README、compose 和代码：/v1/responses 里 stream、temperature、instructions 等 7 个字段解析后没被用上，12 个 release 附件全是 0，默认 compose 在局域网暴露 root:root 的 SSH；它从 2026 年 3 月起已被 4.",
+          "score": 0.61102545
+        },
+        {
+          "article_id": "airllm-70b-inference-4gb-gpu-layer-streaming",
+          "title": "AirLLM：4GB 显存跑 70B 大模型，无需量化",
+          "url": "/blog/airllm-70b-inference-4gb-gpu-layer-streaming/",
+          "language": "zh",
+          "excerpt": "AirLLM：4GB 显存跑 70B 大模型，无需量化 lyogavin 开源的大模型极限推理工具，30k stars，Apache 2.0。通过逐层流式加载，在单张 4GB 显卡上运行 70B 模型，无需量化/蒸馏/剪枝。Kimi K3（2.8T）3.72GB、DeepSeek-V3（671B）约 12GB、Qwen3-235B 约 3GB。v3.0 新增 FP8 支持。支持 CUDA、Apple Silicon（macOS），同一 AutoModel 接口覆盖所有主流模型。 本地推理 大模型 显存优化 AppleSilicon DeepSeek Qw",
+          "score": 0.6065432
+        },
+        {
+          "article_id": "deepseek-v4-flash-local-inference-guide",
+          "title": "在本地跑 DeepSeek V4-Flash：硬件选型与部署手册",
+          "url": "/blog/deepseek-v4-flash-local-inference-guide/",
+          "language": "zh",
+          "excerpt": "在本地跑 DeepSeek V4-Flash：硬件选型与部署手册 DeepSeek V4-Flash 284B MoE 模型本地推理完全指南：为什么「13B 激活参数」不等于 13B 内存需求，四档硬件方案对比，以及 Mac M4 Ultra、多卡 GPU、vLLM 的实操步骤。 DeepSeek V4 本地推理 MoE vLLM Mac M4 Ultra GPU推理 量化 llama.cpp AI部署 一、先搞清楚：MoE 的内存陷阱 \"激活参数\" ≠ \"推理内存\" V4-Flash 的实际内存占用 额外内存开销 二、四档硬件方案 方案 A：Mac A",
+          "score": 0.60248727
+        },
+        {
+          "article_id": "nvidia-flare-local-inference",
+          "title": "NVIDIA Flare 开源：Rust 推理运行时，怎样服务 DeepSeek 与本地 Agent？",
+          "url": "/blog/nvidia-flare-local-inference/",
+          "language": "zh",
+          "excerpt": "NVIDIA Flare 开源：Rust 推理运行时，怎样服务 DeepSeek 与本地 Agent？ 核查NVIDIA Flare官方仓库，拆解Python Ignition准备模型、Rust Helios在线服务、预捕获CUDA Graph和FP8缓存设计，并整理DeepSeek V4.1 Flash单机TP4、四台DGX Spark部署与接口兼容限制。 NVIDIA Flare Rust DGX Spark 本地推理 DeepSeek “纯 Rust”究竟省掉了哪一段？ 为什么长对话和 Agent 值得单独优化？ DeepSeek V4.1 Fla",
+          "score": 0.6014782
+        },
+        {
+          "article_id": "wwdc26-mlx-local-agentic-ai-mac-engineering-guide",
+          "title": "WWDC26 正式讲了：Mac 本地跑完整 Agent Loop，四层技术栈手把手搭建",
+          "url": "/blog/wwdc26-mlx-local-agentic-ai-mac-engineering-guide/",
+          "language": "zh",
+          "excerpt": "WWDC26 正式讲了：Mac 本地跑完整 Agent Loop，四层技术栈手把手搭建 Apple MLX 团队在 WWDC26 Session 232 中讲透了在 Mac 本地运行 AI Agent 的完整技术栈：MLX → MLX-LM → MLX-LM Server → Agent 框架，三步起服务，六个开源框架横向对比，支持多 Mac 分布式推理。本文对原始 session 做深度解析，附完整工程落地代码。 MLX Apple Silicon Agent Loop WWDC26 本地推理 开源 AI Engineering 工程实践 一、苹果官方",
+          "score": 0.6013173
+        }
+      ]
+    }
+  }
+]

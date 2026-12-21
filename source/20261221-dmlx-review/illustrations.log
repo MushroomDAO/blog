@@ -1,0 +1,839 @@
+Reading additional input from stdin...
+2026-12-21T00:47:59.703580Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-21T00:47:59.703629Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-21T00:47:59.703638Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-21T00:47:59.703645Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a29611-d0b2-7c80-9a70-4a9945df98b9
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/dmlx-apple-silicon-agent-inference-release-review.md. Generate exactly three separate 16:9 pure white hand-drawn Little M mushroom illustrations for the existing anchors: draft tokens verified by target before commitment; source revision versus release version versus archive checksum; provider configuration preview versus actual model task acceptance. Mushroom performs core action, minimal correct Chinese text. Save and copy in same turn to src/assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-01.png through fig-03.png. Each 1280x720, stripped palette PNG under 90000 bytes. Inspect all. Do not modify article, banner, other files, or commit. Finish only after files copied and compressed.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读取正文和三个配图锚点，分别生成小 M 插图，再逐张检查压缩后的画面、尺寸和字节数。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'which magick pngquant oxipng pngcrush sips python3' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+/opt/homebrew/bin/magick
+pngquant not found
+oxipng not found
+pngcrush not found
+/usr/bin/sips
+/Users/jason/.pyenv/shims/python3
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat src/content/blog/dmlx-apple-silicon-agent-inference-release-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "dmlx：面向Agent的Mac本地推理，先核对发版包与模型路径"
+titleEn: "dmlx: Apple Silicon Inference and Agent Integration"
+description: "dmlx用Zig组织Apple Silicon本地推理，围绕模型配置投机解码、Metal计算与缓存。本文核对v0.0.14发版和校验值，实际运行六项无需模型的CLI检查，说明Codex配置片段、MLX依赖、内存口径与作者基准之间的区别，帮助开发者规划下一步验证。"
+descriptionEn: "Review dmlx v0.0.14: a verified release archive, six model-free CLI checks, Agent configuration output, MLX dependencies and model-specific benchmark boundaries."
+wechatTitle: "dmlx：面向Agent的Mac本地推理"
+wechatDigest: "核对v0.0.14发版包与Agent配置输出，区分CLI检查和真实模型性能。"
+pubDate: "2026-12-21"
+updatedDate: "2026-12-21"
+category: "Tech-News"
+tags: ["AI Agent", "本地推理", "Apple Silicon", "MLX", "Zig"]
+heroImage: "../../assets/images/magnitude-yc-s25-self-optimizing-inference-engine-banner.jpg"
+---
+
+> **一句话结论**：dmlx把Mac本地推理做到模型相关的执行与缓存路径；本次已核对发版包并通过六项CLI检查，真正的Agent接入仍需匹配模型、协议、硬件和任务验收。
+
+dmlx是面向Apple Silicon的本地推理运行时，用Zig组织服务、调度和模型执行，结合MLX、Metal内核与部分独立原生路径。仓库采用Apache 2.0许可，并明确将项目标为实验性。
+
+仓库：https://github.com/zouyee/dmlx
+
+发版记录：https://github.com/zouyee/dmlx/releases
+
+本次核对的最新发版是2026年12月17日发布的v0.0.14。下面会区分项目文档说明、发版记录和我们实际执行的检查，避免将一组模型的成绩扩展到整个兼容列表。
+
+## 为什么它值得Agent开发者看？
+
+Agent通常会反复带着系统提示、工具定义和历史消息请求模型。运行时既要完成本轮生成，也要处理下一轮能否复用上下文、工具结果怎样进入提示、并发时缓存属于谁。
+
+dmlx把投机解码、前缀KV缓存和模型适配放在这些问题里处理。投机解码先由草稿路径提出Token，再由目标模型核验；草稿器、验证实现与状态提交需要配合。它是执行优化，不能单凭名字推断对所有模型、采样参数和任务都有相同收益。
+
+README区分了几条路径：
+
+| 路径 | 项目描述的重点 |
+|---|---|
+| Qwen3-Omni | 原生实时音频、视觉、语音输出和工具调用 |
+| Qwen4、Qwen3.8、Inkling相关配置 | 模型专用草稿器、Metal验证、ANE预填充和缓存策略 |
+| DeepSeek V4 Flash原生路径 | 有界热点专家缓存与SSD冷专家读取 |
+| 其他注册架构 | 兼容或开发路径，成熟度需分别确认 |
+
+我的判断是，先选定“哪个模型、哪套草稿器、哪个执行后端”，再讨论速度。仅仅在模型注册表里出现名字，还不足以证明同一套服务参数已经跑通。
+
+![小M让草稿Token先经过目标模型核验，再提交被接受的结果](../../assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-01.png)
+
+## v0.0.14发版重点是什么？
+
+这次发版强调原生Qwen3-Omni实时链路，以及长会话中GPU工作线程、命令队列和缓存对象的生命周期处理，也汇总了Metal、KV压缩和ANE相关改进。
+
+发版记录：https://github.com/zouyee/dmlx/releases/tag/v0.0.14
+
+这些改动对Agent的价值，需要放到连续任务中看：首轮能出字之后，后续轮次是否保持状态正确，取消是否有效，内存能否回落，工具调用能否接回执行器。我们没有复跑发版中的实时语音、打断或长会话稳定性实验。
+
+复跑还要对齐版本。本次下载的是v0.0.14二进制，标签解析到提交`71ce2d22f87bcc988b776adff0c099aab850730c`；另外读取的main源码固定在`80fa52a4919c2b16f6a2117482eeaffa4548a3a6`。两者分别记录，不能把更新中的main直接当成已测试发行包。
+
+## 发布包实际检查了哪些内容？
+
+我们下载的`dmlx-v0.0.14-macos-arm64.tar.gz`为45,960,402字节，SHA-256同时与GitHub资产摘要、随包校验文件一致：
+
+```text
+c8a36d183ed7f37ec3fafa3752049e20e98dd531d492e6de081e2db775dd245e
+```
+
+解包后包含`bin/dmlx`、`libmlx.dylib`、`libmlxc.dylib`和`mlx.metallib`。本机动态链接检查也能看到MLX与Metal依赖。项目说明服务进程无需Python；转换和基准工具仍有各自的环境要求，“Zig控制运行时”也不能据此理解成移除了MLX。
+
+这些检查帮助确认运行的是哪一份发布物。随后，我们在临时目录直接运行它，没有经过全局安装向导。
+
+![小M分别核对源码提交、发行版本与发布包校验值](../../assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-02.png)
+
+## 六项CLI检查，揭示了什么？
+
+| 检查 | 实际观察 |
+|---|---|
+| version | 输出dmlx v0.0.14 |
+| --help | 正常列出服务与配置命令 |
+| connect codex | 打印Responses provider与自定义端口 |
+| connect claude-code | 打印Messages端点与指定模型占位符 |
+| connect opencode | 打印兼容端点与指定模型占位符 |
+| 非法端口 | 返回usage和非零退出码 |
+
+检查使用端口18791、模型字符串`review-model`，后者只是占位符，不是已验证可下载或可服务的模型。运行前后三份已有Agent配置文件保持不变。
+
+Codex有个值得留意的细节：这次预览输出的是`[model_providers.dmlx]`片段，指定`wire_api="responses"`和带`/v1`的地址；没有同时打印请求的模型和完整profile。Claude Code则打印不带`/v1`的Messages基础地址及模型环境变量，OpenCode打印带模型名的provider配置。
+
+因此，复制一段URL之后，还要核对客户端实际选择的provider、模型与协议。不要把“配置片段打印正确”当成“真实工具任务已经完成”。
+
+本次实际执行的预览命令示例：
+
+```bash
+./dmlx/bin/dmlx version
+./dmlx/bin/dmlx connect codex --model review-model --port 18791
+./dmlx/bin/dmlx connect claude-code --model review-model --port 18791
+./dmlx/bin/dmlx connect opencode --model review-model --port 18791
+```
+
+我们没有运行`setup`、`--apply`或模型服务，没有下载模型，也没有修改现有Agent配置。六项检查属于发布物与命令行为验证，不是模型推理、Agent能力或协议全量互操作测试。
+
+![小M把正确的配置片段交给下一道真实模型与任务验收关卡](../../assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-03.png)
+
+## 作者的性能数据应该怎样读？
+
+README给出的主要硬件条件是M4 Pro、48GB统一内存。对齐结果至少还需要记录目标模型与量化、草稿器、生成长度、采样设置、请求并发、上下文长度，以及前缀缓存是否命中。
+
+预填充与解码解决不同阶段的问题，首Token和首音频又有各自的计时边界。RSS也不能直接代表整个统一内存预算：模型权重、GPU分配、缓存、系统压力和磁盘读取都需要放进实际运行中观察。
+
+SSD专家读取是在容量与读取成本之间做取舍。能装进内存预算，并不自动说明交互速度适合某个业务。作者的性能数字值得沿原始工件核对；本文没有复测吞吐、延迟、内存占用或模型输出质量。
+
+## 下一步该怎样验收本地Agent？
+
+我的建议是先固定一个能放进目标机器预算的受支持配置，验证服务实际返回的模型ID，再让客户端完成一个有明确验收动作的小任务。例如修改一段自有项目代码并运行现有检查，保留工具调用、错误和结果。
+
+随后测试相同任务的短会话、多轮上下文和取消恢复。这是建议的验证顺序，不是本次已执行的实验。把完成任务所需的总时间、人工复核和失败情况放在一起，比只比较Token速度更接近日常使用成本。
+
+软件Apache 2.0许可也不替代所用模型的权重许可。复用代码和内核时还应保留仓库NOTICE与来源署名。
+
+## 常见问题
+
+### dmlx是不是完全不用MLX？
+
+部分执行路径依赖MLX及mlx-c，另有独立原生路径。本次发行包直接包含相应动态库，需按具体模型配置区分。
+
+### 六项检查能证明模型服务可用吗？
+
+它们证明包校验、启动和部分命令行为通过。模型加载、推理、真实工具调用、长会话与质量仍需分别测试。
+
+### 需要直接下载最大的模型吗？
+
+先根据设备内存、磁盘和交互目标选择受支持的模型路径，再核对目标模型与草稿器配置。不要用一个分支的低RSS数据替其他分支做容量保证。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: dmlx is a model-aware Apple Silicon inference runtime. We verified its release archive and six model-free CLI cases; actual Agent integration still requires matching models, protocols, hardware and task acceptance.
+
+Repository: https://github.com/zouyee/dmlx
+Release: https://github.com/zouyee/dmlx/releases/tag/v0.0.14
+
+The project uses Zig to organize serving and inference, with MLX, custom Metal kernels and separate native paths. Its source is Apache 2.0 and its status is explicitly experimental.
+
+## Start with a specific model path
+
+Agents repeatedly submit system instructions, tool definitions and conversation history. A runtime needs to manage generation, reusable prefixes, tool context and ownership of concurrent state.
+
+Speculative decoding proposes tokens through a draft path and verifies them with the target model. Drafting, verification and state commit must fit the model. The optimization's name does not establish equal gains across models or sampling settings.
+
+The README distinguishes Qwen3-Omni realtime audio/vision/voice/tool use; Qwen4, Qwen3.8 and Inkling configurations with specialized draft/Metal/ANE/cache work; a native DeepSeek V4 expert-streaming path; and other compatibility adapters. Registry presence and validated readiness are different evidence.
+
+![Little M verifies draft tokens with the target before committing accepted output](../../assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-01.png)
+
+## Read the release at its own revision
+
+The latest release checked here, v0.0.14, was published December17,2026. Its notes emphasize native Qwen3-Omni realtime work, long-session GPU worker/queue/cache lifetime fixes and Metal/KV/ANE improvements.
+
+These matter beyond a first demonstration: does state remain correct across turns, cancellation work, memory recover and tool output rejoin execution? We did not reproduce those realtime or soak tests.
+
+The tested release tag resolves to `71ce2d22f87bcc988b776adff0c099aab850730c`. The separately inspected main checkout is `80fa52a4919c2b16f6a2117482eeaffa4548a3a6`. Record them separately rather than treating an evolving branch as the tested binary.
+
+## What did the artifact checks establish?
+
+The release archive is45,960,402bytes. Its SHA-256 matches both the GitHub asset digest and sidecar:
+
+```text
+c8a36d183ed7f37ec3fafa3752049e20e98dd531d492e6de081e2db775dd245e
+```
+
+It contains `bin/dmlx`, `libmlx.dylib`, `libmlxc.dylib` and `mlx.metallib`; local linkage inspection also shows MLX and Metal. A Python-free serving process does not remove those libraries or the environment requirements of conversion/benchmark tools.
+
+We unpacked the release in a temporary directory and ran it directly.
+
+![Little M matches source revision, release version and archive checksum](../../assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-02.png)
+
+## Six CLI cases and one integration detail
+
+Version and help succeeded. Codex, Claude Code and OpenCode previews reflected custom port18791; Claude Code and OpenCode also showed the requested `review-model` placeholder. An invalid port returned usage with a nonzero exit. Three existing Agent configuration files remained unchanged.
+
+The Codex preview prints a Responses provider with a `/v1` URL, but not the requested model and a complete profile. Claude Code prints a Messages base URL without `/v1`, plus model environment variables. OpenCode prints its provider and model setting.
+
+This is why the client-selected provider, model and protocol still need inspection after copying a configuration. `review-model` was a literal test string, not a verified model. No setup wizard, `--apply`, model download or server was run. These checks establish artifact/command behavior, not inference, real Agent ability or full API interoperability.
+
+![Little M takes a printed provider snippet to a separate model-and-task acceptance stage](../../assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-03.png)
+
+## Benchmark the path you actually intend to use
+
+The README's main hardware reference is an M4 Pro with48GB unified memory. Also align model/quantization, drafter, generation length, sampling, concurrency, context length and prefix-cache state.
+
+Prefill, decoding, first-token and first-audio measurements describe different stages. Process RSS alone does not describe the complete unified-memory budget. Weights, GPU allocations, caches, system pressure and storage behavior belong in the actual run.
+
+SSD expert streaming trades reading work for capacity. Fitting a memory budget does not establish acceptable interaction speed. The project's raw artifacts are useful starting points; we did not reproduce throughput, latency, memory or model-quality results.
+
+## A practical next acceptance test
+
+Choose one supported configuration within the machine's budget, verify the service's actual model ID, then complete a small task with an explicit acceptance action. A change to owned code followed by its existing checks is one example.
+
+Next examine short conversations, accumulated context and cancellation/recovery. This is our proposed sequence, not work performed in this review. Include human review and failures alongside elapsed task time.
+
+The source's Apache 2.0 license does not replace model-weight licenses. Preserve the project's NOTICE and source attribution when reusing code or kernels.
+
+## FAQ
+
+### Is dmlx entirely independent of MLX?
+
+Some paths depend on MLX/mlx-c and others are native. The inspected release bundles the libraries; distinguish actual model paths.
+
+### Do six checks prove model serving works?
+
+They establish archive integrity, launch and selected command behavior. Model loading, inference, tools, long sessions and quality remain separate tests.
+
+### Should I download the largest model first?
+
+Select a supported path using memory, storage and interaction requirements. A low-RSS result for one configuration is not a capacity guarantee for another.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'dmlx-apple-silicon-agent-inference-release-review*'" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+codex
+三张图分别画小 M 用目标模型的校样核对草稿、逐项核对源码与发布包的标记、把配置预览送到真实模型任务的验收台。第三张会把验收框留空，符合正文里尚未运行真实任务的记录。
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/dmlx-illustrations.XXXXXX' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/private/tmp/dmlx-illustrations.Z7Dr8j
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify '/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-d620a976-a673-4b48-a4e0-f72c4a937e7b.png' '/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-ce1220a2-caf5-4cc7-978a-f146e30f1f00.png' '/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-f60df70a-f966-4ad1-bb89-a1b8c55644b7.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-d620a976-a673-4b48-a4e0-f72c4a937e7b.png PNG 1672x941 1672x941+0+0 8-bit sRGB 991862B 0.000u 0:00.001
+/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-ce1220a2-caf5-4cc7-978a-f146e30f1f00.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.05523MiB 0.000u 0:00.000
+/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-f60df70a-f966-4ad1-bb89-a1b8c55644b7.png PNG 1672x941 1672x941+0+0 8-bit sRGB 1.06336MiB 0.000u 0:00.000
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-f60df70a-f966-4ad1-bb89-a1b8c55644b7.png' -alpha off -colorspace sRGB -filter Lanczos -resize 1168x657 -background white -gravity center -extent 1280x720 -fuzz 2% -fill white -opaque white +dither -colors 48 -fuzz 1.5% -fill white -opaque white -strip -define png:exclude-chunk=all -define png:compression-level=9 'PNG8:/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-d620a976-a673-4b48-a4e0-f72c4a937e7b.png' -alpha off -colorspace sRGB -filter Lanczos -resize 1168x657 -background white -gravity center -extent 1280x720 -fuzz 2% -fill white -opaque white +dither -colors 48 -fuzz 1.5% -fill white -opaque white -strip -define png:exclude-chunk=all -define png:compression-level=9 'PNG8:/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-01.png'" in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a29611-d0b2-7c80-9a70-4a9945df98b9/exec-ce1220a2-caf5-4cc7-978a-f146e30f1f00.png' -alpha off -colorspace sRGB -filter Lanczos -resize 1168x657 -background white -gravity center -extent 1280x720 -fuzz 2% -fill white -opaque white +dither -colors 48 -fuzz 1.5% -fill white -opaque white -strip -define png:exclude-chunk=all -define png:compression-level=9 'PNG8:/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-02.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 217ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 249ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 266ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify '/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-01.png' '/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-02.png' '/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-01.png PNG 1280x720 1280x720+0+0 8-bit sRGB 45c 37726B 0.000u 0:00.000
+/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-02.png PNG 1280x720 1280x720+0+0 8-bit sRGB 47c 54152B 0.000u 0:00.000
+/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-03.png PNG 1280x720 1280x720+0+0 8-bit sRGB 47c 49678B 0.000u 0:00.000
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cp '/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-01.png' '/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-02.png' '/private/tmp/dmlx-illustrations.Z7Dr8j/dmlx-apple-silicon-agent-inference-release-review-fig-03.png' src/assets/images/" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+from struct import unpack
+from PIL import Image
+temp=Path('/private/tmp/dmlx-illustrations.Z7Dr8j')
+for src in sorted(temp.glob('*.png')):
+    p=Path('src/assets/images')/src.name
+    data=p.read_bytes()
+    assert data==src.read_bytes() and len(data)<90000
+    chunks=[]
+    at=8
+    while at<len(data):
+        size,chunk=unpack('>I4s',data[at:at+8])
+        chunks.append(chunk.decode('ascii'))
+        at+=size+12
+    assert set(chunks)=={'IHDR','PLTE','IDAT','IEND'}
+    with Image.open(p) as im:
+        assert im.mode=='P' and im.size==(1280,720)
+        rgb=im.convert('RGB')
+        dominant=max(rgb.getcolors(256))[1]
+        assert dominant==(255,255,255) and rgb.getpixel((0,0))==dominant
+        print(p.name,len(data),im.mode,im.size,dominant,sorted(set(chunks)))
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 152ms:
+dmlx-apple-silicon-agent-inference-release-review-fig-01.png 37726 P (1280, 720) (255, 255, 255) ['IDAT', 'IEND', 'IHDR', 'PLTE']
+dmlx-apple-silicon-agent-inference-release-review-fig-02.png 54152 P (1280, 720) (255, 255, 255) ['IDAT', 'IEND', 'IHDR', 'PLTE']
+dmlx-apple-silicon-agent-inference-release-review-fig-03.png 49678 P (1280, 720) (255, 255, 255) ['IDAT', 'IEND', 'IHDR', 'PLTE']
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已复制并逐张检查三张小 M 插图。成品均为 **1280×720、纯白背景、已去除元数据的索引色 PNG**，每张均小于 90,000 字节。
+
+| 文件 | 正文锚点 | 大小 |
+|---|---|---:|
+| [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-01.png) | 小 M 用目标模型核验草稿 Token，只提交通过的部分 | 37,726 字节 |
+| [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-02.png) | 小 M 核对源码提交、发行版本 v0.0.14 和发布包校验值 | 54,152 字节 |
+| [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-03.png) | 小 M 把配置预览送到模型验收台，任务待验框留空 | 49,678 字节 |
+
+本次仓库改动仅含这三张图片，未创建提交。
+hook: Stop
+hook: Stop Completed
+tokens used
+37,290
+已复制并逐张检查三张小 M 插图。成品均为 **1280×720、纯白背景、已去除元数据的索引色 PNG**，每张均小于 90,000 字节。
+
+| 文件 | 正文锚点 | 大小 |
+|---|---|---:|
+| [fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-01.png) | 小 M 用目标模型核验草稿 Token，只提交通过的部分 | 37,726 字节 |
+| [fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-02.png) | 小 M 核对源码提交、发行版本 v0.0.14 和发布包校验值 | 54,152 字节 |
+| [fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/dmlx-apple-silicon-agent-inference-release-review-fig-03.png) | 小 M 把配置预览送到模型验收台，任务待验框留空 | 49,678 字节 |
+
+本次仓库改动仅含这三张图片，未创建提交。
