@@ -10,7 +10,7 @@ updatedDate: "2026-10-28"
 category: "Tech-News"
 tags: ["Postiz", "开源", "社交媒体", "AI Agent", "自托管"]
 heroImage: "../../assets/images/postiz-agentic-social-media-scheduling-open-source-banner.jpg"
-lastPublishedAt: "2026-10-27T17:00:40Z"
+lastPublishedAt: "2026-12-21T13:03:05Z"
 ---
 
 > **一句话结论**：Postiz开放的是源码，云服务收费对应的是持续运行、集成与维护；公开页面支持约1.66万活跃订阅记录，不能直接改写成同等人数每月扣款。
