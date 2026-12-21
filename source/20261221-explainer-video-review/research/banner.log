@@ -1,0 +1,19 @@
+=== [adopt-banner] explainer-video-code-motion-render-review ← 1 source image(s) → src/assets/images/explainer-video-code-motion-render-review-banner.jpg (1200x630) ===
+awk: pushed back too much:  490468.031636.03902...
+ source line number 1
+ context is
+	80.6249550.6420930.636130.864094 >>>  00510.7449660.7288310.8634940.7010840.6971260.6896620.6758870.8258860.5962090.5846230.5986780.8261430.5986560.6236960.6335650.6751950.7042260.8653780.6040250.5822540.6102430.8651940.5966620.6039230.61 <<< 99520.6290840.6461540.8628390.6532560.6718860.6466630.6482030.8638280.6249550.6420930.636130.864094 < 0.06)}
+identify: unable to open image '/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T//adopt-banner.EfasB1/tile1.png': No such file or directory @ error/blob.c/OpenBlob/3683.
+  tile 1:   ← /Users/jason/.heinu1-bot/media/explainer-video-macbook-showcase.webp
+cp: /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T//adopt-banner.EfasB1/tile1.png: No such file or directory
+magick: unable to open image '/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T//adopt-banner.EfasB1/joined.png': No such file or directory @ error/blob.c/OpenBlob/3683.
+stat: illegal option -- c
+usage: stat [-FLnq] [-f format | -l | -r | -s | -x] [-t timefmt] [file ...]
+.agents/skills/banner-creator/adopt-banner.sh: line 86: [: : integer expression expected
+identify: unable to open image 'src/assets/images/explainer-video-code-motion-render-review-banner.jpg': No such file or directory @ error/blob.c/OpenBlob/3683.
+=== [adopt-banner] done: src/assets/images/explainer-video-code-motion-render-review-banner.jpg (, B) ===
+FAIL[missing]: no such file: src/assets/images/explainer-video-code-motion-render-review-banner.jpg
+
+REJECTED: the adopted banner failed verification (see above).
+Pick different source imagery, or fall back to generating one:
+  bash /Users/jason/Dev/mycelium/blog/.agents/skills/banner-creator/generate-banner.sh "explainer-video-code-motion-render-review" "<scene prompt>"

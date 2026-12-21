@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+ModuleNotFoundError: No module named 'numpy'
+Readcheck error: Command failed: python3 -c 
+import json, sys
+import numpy as np
+from PIL import Image
+
+paths = sys.argv[1:]
+arrs = [np.asarray(Image.open(p).convert("L"), dtype=np.float32) for p in paths]
+stds = [float(a.std()) for a in arrs]
+diffs = [float(np.abs(arrs[i+1] - arrs[i]).mean()) for i in range(len(arrs)-1)] if len(arrs) > 1 else [10.0]
+print(json.dumps({"minStd": min(stds) if stds else 0.0, "maxDiff": max(diffs) if diffs else 0.0}))
+ /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/readcheck-7CxLoU/s_1.jpg /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/readcheck-7CxLoU/s_4.jpg /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T/readcheck-7CxLoU/s_7.jpg
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+ModuleNotFoundError: No module named 'numpy'
+

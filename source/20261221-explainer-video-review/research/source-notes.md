@@ -1,0 +1,9 @@
+# Explainer Video curated first-party findings
+
+Source https://github.com/doorlessai/explainer-video pin54a75ec737d3f184998b5efeff1e823d6253c048 package4.0.0 MIT/CrazyMei. ExactdeduprawKBonly noBlog/M2/draft; published48001permissiongap. Useragent-reach skill/command absent aftersearchglobal/repo/claude/.agents; Jina Reader succeeded90332B, GitHubconnector andclone corroborated. Officialtrailerhero andmacbookcard downloadedmedia.
+
+132ThreeJS/WebGL/Canvas deterministicstyles8categories (100channelinspired+32dev/SaaS/CLI/Shorts) percatalog. AgentSkill withlocalrenderengine,notvideodiffusionmodel. HTMLseekTo(time) sampleframesChrome/playwrightCore/FFmpegH264,16:9/9:16. InstantrepoingestCLI supports3launchtemplates (macbook/skyline/cli),notall132automaticallyreconstructanyrepo. $0AIvideoAPIavoidsvideoAPIcharges, notallcodeagent/TTS/compute/editcosts. TTSdefaultedge-ttsremote,macOSsayfallback; nofullyofflineguarantee or audiofinishedclaim. AutoQA checksbounds/overlap/blank/motion sampledframes,notfacts/aesthetic/brandfidelity. Inspiredchannelstylesnotchannelendorsement. SourceMITnotlicenseforarbitrarythirdpartyassets.
+
+OwnNode26.10.0/npmciignoreScriptsinstalled2dependencies;localChrome/FFmpeg. CLIlist132/8. Thumbnailtests12passed. Firstreadcheckfailedmissingnumpy, isolatedPython3.12numpy/Pillow viaEXPLAINER_PYTHONresolvedwithoutsourceedit; finalcli-terminal-launchQApassedbothaspects,noflags. Each4sec12fps48frameH264exportlandscape1920x1080portrait1080x1920, noaudio. ffprobeverifiedand2secondframesviewed. Singletemplateonly,notfull132suite/notnarration/subtitlesalignment/LUFS/fullfilm/browserfidelitybenchmark. Sourceunchanged.
+
+Banner officialcard40frameanimatedWebP initiallyadoptionscriptfailedmulti-framehandling; extractedfirstframeofficialproductpreviewthenadoptedPNGpassed1200x63080947B,warningtwolegitimateprojecttextstrings,nohumanfaces. Rootviewednoissues. No banner-scriptpatch/workaroundverificationbypass.
