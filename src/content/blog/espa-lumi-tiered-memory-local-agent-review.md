@@ -10,6 +10,7 @@ updatedDate: "2026-12-21"
 category: "Tech-News"
 tags: ["AI Agent", "本地推理", "MoE", "端侧AI", "隐私保护"]
 heroImage: "../../assets/images/magnitude-yc-s25-self-optimizing-inference-engine-banner.jpg"
+lastPublishedAt: "2026-12-21T14:33:20Z"
 ---
 
 > **一句话结论**：ESPA与LUMI试图减少本地Agent各层重复搬运的数据；“24GB显存跑1.6T”还需要主机内存、SSD和对应执行路径，论文能力也要与当前公开源码和发布物分别核对。
