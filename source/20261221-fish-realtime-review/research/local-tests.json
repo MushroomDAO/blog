@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "062d240559d4446204c5b88ef2ceecc5de17580b",
+  "python": "3.12.14",
+  "command": "cd realtime && python -m pytest -q tests",
+  "passed": 22,
+  "sourceModified": false,
+  "scope": "Real CPU loopback WebSocket reference server against scripted ATD, Thinker and TTS stand-ins. No model downloads, GPU inference, real phone/audio quality, latency or concurrency benchmark.",
+  "warning": "pytest-asyncio fixture loop scope future-default deprecation warning; no failed tests."
+}
