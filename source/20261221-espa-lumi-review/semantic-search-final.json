@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "espa-lumi-tiered-memory-local-agent-review",
+    "query": "ESPA LUMI 本地推理 专家缓存 SSD iPhone 源码",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "espa-lumi-tiered-memory-local-agent-review",
+          "title": "ESPA与LUMI：1.6T本地推理，先看完整配置",
+          "url": "/blog/espa-lumi-tiered-memory-local-agent-review/",
+          "language": "zh",
+          "excerpt": "ESPA与LUMI：1.6T本地推理，先看完整配置 ESPA结合LUMI分层专家缓存、增量上下文与合并检索，让超出设备内存的MoE模型参与本地助手任务。本文核对24GB显存之外的主机缓存和SSD需求、Full与Performance模式、iPhone源码缺口及许可范围，并执行10项模拟检索测试和构建输入检查，区分论文成绩与实际验证。 AI Agent 本地推理 MoE 端侧AI 隐私保护 把三种重复工作放在一起看 24GB GPU并不是完整硬件清单 Full、Performance与数值一致性不能混读 本地助手不自动等于所有流程离线 公开仓库与可独立构建",
+          "score": 0.72148114
+        },
+        {
+          "article_id": "specialized-inference-engines-rise-hardware-specific-llm-optimization",
+          "title": "Splash 1.4.0 更新：Mac 推理加速与六引擎对照",
+          "url": "/blog/specialized-inference-engines-rise-hardware-specific-llm-optimization/",
+          "language": "zh",
+          "excerpt": "Splash 1.4.0 更新：Mac 推理加速与六引擎对照 Splash 1.4.0 为 Apple Silicon 增加 Qwen3.8-Flash-Next、专家与 PLE 的 SSD 流式加载及长上下文支持。本文复核官方同机 Q2_0 对照，区分解码、预填充、缓存首字延迟和并发总吞吐，核对120tok/s的来源，并说明量化精度、内存预算、磁盘读写及可重复性的代价。 推理引擎 LLM WASM 性能优化 Apple Silicon NVIDIA AMD 开源工具 Splash 1.4.0 的速度数字，到底测了什么？ 为什么要把专家、PLE 和 KV",
+          "score": 0.59436935
+        },
+        {
+          "article_id": "ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda",
+          "title": "Ferrum：一个 Rust 二进制跑本地推理，Metal 和 CUDA 共用同一套 runtime",
+          "url": "/blog/ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda/",
+          "language": "zh",
+          "excerpt": "Ferrum：一个 Rust 二进制跑本地推理，Metal 和 CUDA 共用同一套 runtime sizzlecar/ferrum-infer-rs 是一个纯 Rust 的本地推理引擎：单个二进制、无 Python 运行时，Apple Silicon Metal 与 NVIDIA CUDA 共用同一个 runtime，提供 OpenAI 兼容的 Chat Completions 和 Responses API。README 里给了带 95% 置信区间的实测吞吐——M1 Max 32GB 上 Qwen3.5 4B 并发 16 时 61.9 ± 0.1 ",
+          "score": 0.5909403
+        },
+        {
+          "article_id": "superfluid-local-llm-serving-daemon-mac-llama-cpp-mlx",
+          "title": "superfluid：一个守护进程统管 llama.cpp 与 MLX，Mac 上值不值得换",
+          "url": "/blog/superfluid-local-llm-serving-daemon-mac-llama-cpp-mlx/",
+          "language": "zh",
+          "excerpt": "superfluid：一个守护进程统管 llama.cpp 与 MLX，Mac 上值不值得换 superfluid 是 Rust 写的本地推理服务守护进程，Apache-2.0，创建于 2026-10-08、仅 19 星，把 llama.cpp、MLX、baseRT 放在一个调度器和 WAL 会话日志后面；自报 8 个并发场景过 8 个，但数据全是自测的 Qwen3-4B。 superfluid Local-LLM llama.cpp MLX Apple Silicon Inference-Server 它到底是什么？ 跟 llama-server、Ol",
+          "score": 0.58067316
+        },
+        {
+          "article_id": "deepseek-mac-studio-dwarfstar-ds4-local-inference-guide",
+          "title": "DwarfStar：Mac Studio 跑 DeepSeek V4 Flash/PRO，从安装到 SSD 流式推理",
+          "url": "/blog/deepseek-mac-studio-dwarfstar-ds4-local-inference-guide/",
+          "language": "zh",
+          "excerpt": "DwarfStar：Mac Studio 跑 DeepSeek V4 Flash/PRO，从安装到 SSD 流式推理 antirez 用纯 C 写了一个专为 Apple Silicon 优化的 DeepSeek V4 本地推理引擎 DwarfStar（ds4）。本文详解硬件选型、模型下载、SSD 流式推理、KV cache 磁盘化和双机 Thunderbolt 分布式推理，帮你把这头大模型跑在自己的机器上。 DeepSeek 本地推理 Mac Studio DwarfStar Metal SSD流式 开源 这是什么 硬件要求：按 RAM 选模型 编译与基",
+          "score": 0.5786772
+        },
+        {
+          "article_id": "llmconfig-local-inference-yaml-llama-cpp-whisper-cpp",
+          "title": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp",
+          "url": "/blog/llmconfig-local-inference-yaml-llama-cpp-whisper-cpp/",
+          "language": "zh",
+          "excerpt": "llmconfig：一份 YAML 统一管好 llama.cpp / stable-diffusion.cpp / whisper.cpp 调研本地推理配置工具 llmconfig：一份 YAML + 一个 CLI，统一管理文本(llama.cpp)、图像(stable-diffusion.cpp)、语音(whisper.cpp)三套本地推理后端的下载/启动/停止/重启/监控。硬件感知，NVIDIA/Apple Silicon/AMD/Intel GPU/CPU 运行时自动选配置。跑起来的模型是 OpenAI API 的直接替代品，可选 gateway ",
+          "score": 0.5624898
+        },
+        {
+          "article_id": "turbo-fieldfare-gemma4-26b-apple-silicon-2gb",
+          "title": "TurboFieldfare：在8GB MacBook上跑Gemma4 26B大模型，只用2GB内存",
+          "url": "/blog/turbo-fieldfare-gemma4-26b-apple-silicon-2gb/",
+          "language": "zh",
+          "excerpt": "TurboFieldfare：在8GB MacBook上跑Gemma4 26B大模型，只用2GB内存 一个开源 Swift + Metal 运行时，让 Gemma 4 26B-A4B 在任意 M 系列 Mac 上运行，包括 8GB 版本。核心思路：只把 1.35GB 共有权重驻留内存，从 SSD 流式读取每个 token 所需的 8 个专家——12GB 的专家文件按需拉取，实际内存占用 ~2GB。 on-device AI Apple Silicon Gemma Swift Metal LLM推理 本地模型 Mycelium 为什么 26B 能装进 2G",
+          "score": 0.5622268
+        },
+        {
+          "article_id": "airllm-70b-inference-4gb-gpu-layer-streaming",
+          "title": "AirLLM：4GB 显存跑 70B 大模型，无需量化",
+          "url": "/blog/airllm-70b-inference-4gb-gpu-layer-streaming/",
+          "language": "zh",
+          "excerpt": "AirLLM：4GB 显存跑 70B 大模型，无需量化 lyogavin 开源的大模型极限推理工具，30k stars，Apache 2.0。通过逐层流式加载，在单张 4GB 显卡上运行 70B 模型，无需量化/蒸馏/剪枝。Kimi K3（2.8T）3.72GB、DeepSeek-V3（671B）约 12GB、Qwen3-235B 约 3GB。v3.0 新增 FP8 支持。支持 CUDA、Apple Silicon（macOS），同一 AutoModel 接口覆盖所有主流模型。 本地推理 大模型 显存优化 AppleSilicon DeepSeek Qw",
+          "score": 0.55852693
+        },
+        {
+          "article_id": "deepseek-v4-flash-local-inference-guide",
+          "title": "在本地跑 DeepSeek V4-Flash：硬件选型与部署手册",
+          "url": "/blog/deepseek-v4-flash-local-inference-guide/",
+          "language": "zh",
+          "excerpt": "在本地跑 DeepSeek V4-Flash：硬件选型与部署手册 DeepSeek V4-Flash 284B MoE 模型本地推理完全指南：为什么「13B 激活参数」不等于 13B 内存需求，四档硬件方案对比，以及 Mac M4 Ultra、多卡 GPU、vLLM 的实操步骤。 DeepSeek V4 本地推理 MoE vLLM Mac M4 Ultra GPU推理 量化 llama.cpp AI部署 一、先搞清楚：MoE 的内存陷阱 \"激活参数\" ≠ \"推理内存\" V4-Flash 的实际内存占用 额外内存开销 二、四档硬件方案 方案 A：Mac A",
+          "score": 0.55615324
+        },
+        {
+          "article_id": "lim-stateful-local-inference-persistent-kv-cache",
+          "title": "LIM 调研：只有 2 星的本地推理管理器，把「KV-cache 永不丢弃」这件事做对了",
+          "url": "/blog/lim-stateful-local-inference-persistent-kv-cache/",
+          "language": "zh",
+          "excerpt": "LIM 调研：只有 2 星的本地推理管理器，把「KV-cache 永不丢弃」这件事做对了 调研 statefullm/lim：C++ 写的终端 LLM 控制器，基于 llama.cpp，核心设计是「持久化会话」——KV-cache 从不清空，每轮对话只追加新 token，输入成本是 O(input) 不是 O(total history)，跟大多数本地聊天工具「每轮重新处理全部历史」的做法完全不同。自带文件系统工具、网页搜索、PDF 阅读、即时撤销（/undo）和会话存档/恢复。作者自建的基准图表显示三种模式的解码耗时差异，但本文没有本地 GPU 环境实",
+          "score": 0.5537055
+        }
+      ]
+    }
+  }
+]

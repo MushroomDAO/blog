@@ -12,3 +12,5 @@ Validation: ten existing targeted mocked HTTP retrieval tests passed. Static Xco
 Hero reuses the qualified canonical magnitude-yc-s25-self-optimizing-inference-engine-banner.jpg asset directly: photographed/generated chip and data traces match the memory/inference theme. Official logo and text-heavy demo poster were downloaded for source records but rejected as covers. Three new LittleM body illustrations explain expert caches, retained context and release checks. Freeze hashes and public readbacks verify the final artifact.
 
 Deployment and all final receipts are recorded in publication-result.json and deployment-readback.json after live verification. Prior route and input preservation are checked independently. WeChat is a draft only, never a mass send.
+
+Verified production 12ea51fb from main bea341bb. Blog list rank 2 and carousel rank 1; six image URLs and six FAQ entities checked. All 1117 prior routes and article inputs preserved. Remote WeChat draft/body/cover/settings and robot validator passed. Two language vectors and public search read back successfully.
