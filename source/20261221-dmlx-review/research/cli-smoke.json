@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-21T00:41:57.140631+00:00",
+  "release": "v0.0.14",
+  "releasePublishedAt": "2026-12-17T15:56:18Z",
+  "releaseTagCommit": "71ce2d22f87bcc988b776adff0c099aab850730c",
+  "sourceMainCommit": "80fa52a4919c2b16f6a2117482eeaffa4548a3a6",
+  "archiveSha256": "c8a36d183ed7f37ec3fafa3752049e20e98dd531d492e6de081e2db775dd245e",
+  "archiveBytes": 45960402,
+  "sha256ApiAndSidecarMatch": true,
+  "cases": [
+    {
+      "case": "version",
+      "args": [
+        "version"
+      ],
+      "exitCode": 0,
+      "expectedOutputVerified": true
+    },
+    {
+      "case": "help",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "expectedOutputVerified": true
+    },
+    {
+      "case": "codex",
+      "args": [
+        "connect",
+        "codex",
+        "--model",
+        "review-model",
+        "--port",
+        "18791"
+      ],
+      "exitCode": 0,
+      "expectedOutputVerified": true
+    },
+    {
+      "case": "claude",
+      "args": [
+        "connect",
+        "claude-code",
+        "--model",
+        "review-model",
+        "--port",
+        "18791"
+      ],
+      "exitCode": 0,
+      "expectedOutputVerified": true
+    },
+    {
+      "case": "opencode",
+      "args": [
+        "connect",
+        "opencode",
+        "--model",
+        "review-model",
+        "--port",
+        "18791"
+      ],
+      "exitCode": 0,
+      "expectedOutputVerified": true
+    },
+    {
+      "case": "invalid-port",
+      "args": [
+        "connect",
+        "codex",
+        "--port",
+        "not-a-port",
+        "--model",
+        "review-model"
+      ],
+      "exitCode": 1,
+      "expectedOutputVerified": true
+    }
+  ],
+  "existingAgentConfigFilesUnchanged": true,
+  "checkedConfigPaths": 3,
+  "codexNote": "Printed provider snippet selects Responses API but does not print the requested model/profile; model selection remains separate. Initial test expectation that every harness prints the model was corrected to its documented provider-only role.",
+  "scope": "Artifact integrity, launch/help, config output and argument rejection only; no global installer/setup/--apply/model download/server/inference/realAgent/throughput/latency/quality/memory benchmark."
+}
