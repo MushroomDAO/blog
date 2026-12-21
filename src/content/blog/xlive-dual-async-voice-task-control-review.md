@@ -10,6 +10,7 @@ updatedDate: "2026-12-21"
 category: "Tech-News"
 tags: ["AI Agent", "语音AI", "异步任务", "模型评测", "开源模型"]
 heroImage: "../../assets/images/ming-3-tts-small-model-evaluation-banner.jpg"
+lastPublishedAt: "2026-12-21T01:15:18Z"
 ---
 
 > **一句话结论**：X-Live把聊天与工具控制拆成并行分支，让后台任务运行时仍能接话和修改要求；要复用这套方法，模型架构、任务状态和评测口径需要一起看。
