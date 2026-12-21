@@ -1,0 +1,18 @@
+✔ yesterday's Hugging Face papers follow Shanghai midnight and the collection date (2.219167ms)
+✔ paper lookup counts all downloaded response bodies, including empty dated editions (0.765625ms)
+✔ paper weekdays follow Monday-based weeks in Shanghai (0.502042ms)
+✔ paper corrections and repeated lookups use user requests up to the last topic change (0.427417ms)
+✔ the day before yesterday uses the dated feed, including singular English paper (0.096125ms)
+✔ an empty weekend edition links to a separately dated preceding issue (0.354209ms)
+✔ malformed nonempty editions are reported as errors rather than empty issues (0.271875ms)
+✔ a dated issue retains more than eight papers and flags a full provider page (0.392958ms)
+✔ ranked sources retain only the first five distinct public HTTPS results and bound text (0.709667ms)
+✔ caller cancellation is preserved without another provider request (0.282667ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.811375
