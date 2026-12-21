@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-21T01:09:27.256466+00:00",
+  "python": "3.12.14",
+  "sourceCommit": "704ebf5111eca17682b1c7312239f8a71cd72368",
+  "checks": [
+    "immediate task receipt",
+    "amendment version with original constraints preserved",
+    "versioned asynchronous completion after release anchor",
+    "cancelled work produces no completion event",
+    "amendment of cancelled work rejected",
+    "invalid task arguments rejected without task creation"
+  ],
+  "allPassed": true,
+  "scope": "Deterministic sandbox with manually supplied tool calls and simulated timestamps; no model, real speech interaction, backend Agent, ASR/TTS, judge or performance evaluation."
+}
