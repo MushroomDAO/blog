@@ -1,10 +1,10 @@
 ---
-title: "Postiz“被炒后泄露源码”核查：开源早已存在，产品如何落地？"
-titleEn: "Postiz: Open-Source Facts Behind the Source-Leak Story"
-description: "Postiz 官方 2024 年公告已公开源码地址。本文区分可核实的开源事实与未核实的解雇、营销策划传闻，介绍多平台排期、Agent 接入、自托管边界及可审计发布流程，并纠正旧文对 AGPL 和数据出网的过度概括。"
-descriptionEn: "Postiz was already publicly open source in 2024. This update separates repository evidence from employment rumors and examines scheduling, agent access, self-hosting and licensing."
-wechatTitle: "Postiz源码泄露传闻与开源事实"
-wechatDigest: "核对早已公开的源码，说明社媒排期、Agent接入和自托管的真实边界。"
+title: "Postiz：源码开放，为什么仍有人付费订阅？"
+titleEn: "Postiz: Why Open Source Still Sells Subscriptions"
+description: "Postiz的源码开放，自托管仍需承担基础设施、平台应用申请和维护。本文核对约1.66万活跃订阅的TrustMRR快照，区分订阅记录、独立用户和每月扣款，结合官方云版与自托管对照分析付费理由，并保留开源历史、Agent排期和许可边界的核查。"
+descriptionEn: "Postiz sells managed scheduling alongside open source. Review the roughly 16.6k active-subscription snapshot, self-hosting costs and what the public evidence establishes."
+wechatTitle: "Postiz：源码开放，用户为什么付费？"
+wechatDigest: "核对约1.66万活跃订阅的口径，分析云托管服务与自托管成本。"
 pubDate: "2026-07-24"
 updatedDate: "2026-10-28"
 category: "Tech-News"
@@ -13,14 +13,50 @@ heroImage: "../../assets/images/postiz-agentic-social-media-scheduling-open-sour
 lastPublishedAt: "2026-10-27T17:00:40Z"
 ---
 
-Postiz 是一个支持团队协作、多平台排期和自动化接入的社交媒体管理工具。“被解雇后才把整套源码放出来”不是理解它的可靠起点：官方在 2024 年 10 月 26 日的公告中，就明确给出了同一个开源仓库地址。
+> **一句话结论**：Postiz开放的是源码，云服务收费对应的是持续运行、集成与维护；公开页面支持约1.66万活跃订阅记录，不能直接改写成同等人数每月扣款。
 
-本文于 2026-10-27 在原文章链接上更新，复用既有选题，补充传闻核查并纠正旧文错误。没有另建重复文章，也没有把旧公众号创建凭证当成当前草稿仍存在的证据。
+Postiz把内容、团队协作、社媒排期和自动化接入放在一个工作台里。理解“代码能自己部署，为什么还有人付费”，需要同时看订阅数据口径与托管服务的责任边界。
 
 官方仓库：https://github.com/gitroomhq/postiz-app
+
 官网：https://postiz.com
+
 文档：https://docs.postiz.com
-本文原文：https://blog.mushroom.cv/blog/postiz-agentic-social-media-scheduling-open-source/
+
+## 先核对：1.6万究竟是什么？
+
+2026-12-21核对TrustMRR时，HTML页面显示16,651条“active subscriptions”；缓存Markdown页显示16,611条，并标注收入数据最后同步于2026-12-20。两份刷新时点不同，本次据此使用“约1.66万活跃订阅”这一表述。
+
+它不是独立客户人数，也不能直接证明每条记录都按月扣款。平台称相关指标由Stripe支付记录计算；我们未访问支付账户或独立审计。该快照也不能用来推算净利润，或证明订阅增长由开源造成。
+
+数据页：https://trustmrr.com/startup/postiz
+
+缓存说明：https://trustmrr.com/startup/postiz.md
+
+## 代码相同，用户购买的责任不同
+
+本次核对的README固定在`98d02c140d00eb98e40072879f2a9d1bd5aa265c`。官方明确把Cloud和自托管描述为两种使用相同核心产品的方式；主要区别是基础设施、平台应用审批与维护由谁承担。
+
+| 工作 | 云版提供的服务 | 自托管需要承担 |
+|---|---|---|
+| 运行应用 | 托管基础设施与媒体处理 | 服务器、数据库、存储和环境配置 |
+| 接入社媒 | 官方维护已获审批的应用与连接流程 | 自建开发者应用、申请权限并处理接口变化 |
+| 升级恢复 | 维护、补丁、备份与支持 | 镜像更新、迁移、监控、备份及恢复 |
+| AI与自动化 | 按方案提供额度和接入能力 | 配置自己的模型密钥、费用与服务地址 |
+
+这些是官方服务说明，不是我们对可用率的实测。“自己部署不用交Postiz云订阅费”成立于相应使用方式；“整个运行链路没有成本”则不成立。
+
+我的判断是，对能维护这套系统的开发者，自托管是有价值的选择；对主要任务是运营内容的小团队，少做集成与运维可能更重要。用户可以获得相同代码，却为不同的交付方式付费。
+
+## 对开源产品开发者，有什么启示？
+
+开源可以提供试用、检查和修改的入口，也可能带来传播与信任。这是一条合理的获客路径假设，但公开订阅快照不能证明其因果强度，更不能保证另一个开源项目复现同样收入。
+
+更值得验证的是一项具体服务：哪些工作用户不想自己做，失败时谁负责恢复？对于社媒工具，除了生成文案，还包括账号连接、时区排期、媒体处理和发布回执。
+
+如果你也做开源SaaS，可以先用一个真实工作流检验付费理由，再观察续费、流失、支持时间与基础设施成本。公开代码与收费可以共存；是否形成健康生意，还要看用户持续获得的结果和成本结构。
+
+下面保留原文对公开历史与产品边界的核查。我们没有找到足以确认“过去24小时X讨论”的原始帖子，也不把传播热度当作商业证据。
 
 ## “被炒后泄密”，哪些已经能核实？
 
@@ -38,7 +74,7 @@ Postiz 是一个支持团队协作、多平台排期和自动化接入的社交�
 
 公告：https://postiz.com/news/postiz-v1-6-7-more-social-media-platforms
 
-本次 GitHub API 返回仓库创建时间为 2023-07-08，星标 39,076。创建时间本身不能证明当日仓库就公开，星标也不是实际部署量或收入，因此文章用有日期的官方公告确立公开历史，不把仓库年龄和 forks 当商业成功证明。
+仓库年龄与星标都不能证明实际部署量或收入。这里用有日期的官方公告确立公开历史，不把关注度当作商业成功证明。
 
 ## 它的产品价值是什么？
 
@@ -84,9 +120,9 @@ API入口：https://docs.postiz.com/public-api
 
 开源版源码可按许可使用，但服务器、数据库、存储、邮件、模型和社媒接口可能有成本。开源不等于整个运营链路零成本。
 
-### 有 3.9 万星就能证明成熟吗？
+### 活跃订阅数等于每月付费用户数吗？
 
-只能说明关注度。本次采集数值是时间点快照；可靠性要看自己的渠道、权限和故障恢复验收。
+不能直接等同。订阅记录、独立客户和收费周期是不同口径，公开快照也不提供净利润证明。
 
 ### 所以这一定是营销 stunt？
 
@@ -106,14 +142,37 @@ API入口：https://docs.postiz.com/public-api
 
 <!--EN-->
 
-Postiz is a social media management product for team collaboration, scheduling and automation. Its source was already publicly linked in an official announcement dated October 26, 2024. A recent “fired employee releases the source” narrative should not be mistaken for the project's first open-source release.
+> **TL;DR**: Postiz makes its source available while charging for managed operation and integration work. Public snapshots support roughly 16.6k active subscription records, not proof that the same number of unique people are billed every month.
 
-This October 27, 2026 update keeps the existing article URL, adds the fact check and corrects earlier overstatements. It does not create a duplicate article or treat an archived WeChat receipt as proof that a draft still exists.
+Postiz combines content, collaboration, scheduling and automation. The business question depends on both metric definitions and who takes responsibility for running the service.
 
 Repository: https://github.com/gitroomhq/postiz-app
+
 Website: https://postiz.com
-Documentation: https://docs.postiz.com
-Original article: https://blog.mushroom.cv/blog/postiz-agentic-social-media-scheduling-open-source/
+
+## What does the subscription count establish?
+
+At our December 21, 2026 check, TrustMRR's HTML page displayed 16,651 active subscriptions. Its cached Markdown showed 16,611 and a December 20 revenue-sync timestamp. We therefore describe roughly 16.6k active subscription records.
+
+The count does not establish unique customers or monthly billing frequency. TrustMRR says it derives payment metrics through Stripe; we did not audit the account. It also does not establish profit or an open-source-to-revenue causal effect.
+
+Sources: https://trustmrr.com/startup/postiz and https://trustmrr.com/startup/postiz.md
+
+## Users pay for a different allocation of work
+
+The README checked at `98d02c140d00eb98e40072879f2a9d1bd5aa265c` presents Cloud and self-hosting as two ways to use the same core product. Cloud operates infrastructure, platform integrations, updates, backups and support. Self-hosters configure their infrastructure, developer applications and model-provider keys, then maintain them.
+
+These are vendor service descriptions, not our uptime measurements. Avoiding a Postiz Cloud subscription does not remove infrastructure, API and labor costs.
+
+My interpretation is that self-hosting suits developers who want and can maintain that control. A content team may prefer delegating those responsibilities. Source access and a maintained service are different deliverables even when the application code overlaps.
+
+## A practical lesson for open-source builders
+
+Open source offers a path to trying, inspecting and extending a product. It may support distribution and trust, but these public figures do not measure its causal contribution or guarantee another project's income.
+
+Test which operational burden customers want removed: channel connections, schedules, media processing and recovery can matter alongside generated copy. Start with one real workflow, then examine retention, support effort and infrastructure costs. Subscription revenue alone does not establish sustainable economics.
+
+The earlier historical and product-boundary checks remain below. We did not identify a primary post sufficient to verify the claimed past-day discussion on X.
 
 ## What can be established about the story?
 
@@ -126,7 +185,7 @@ The first claim is contradicted by an official, dated announcement. We did not o
 Nevo David's October 26, 2024 announcement covers v1.6.7, team functions and self-hosting, and explicitly links the same source repository:
 https://postiz.com/news/postiz-v1-6-7-more-social-media-platforms
 
-The GitHub API returned a repository creation date of July 8, 2023 and 39,076 stars at retrieval. Creation does not establish when a repository became public. Stars and forks do not establish production adoption or revenue. The dated announcement is the relevant evidence for prior public availability.
+Repository age and stars do not establish production adoption or revenue. The dated announcement is evidence of prior public availability.
 
 ## What is the product useful for?
 
@@ -172,9 +231,9 @@ License: https://github.com/gitroomhq/postiz-app/blob/main/LICENSE
 
 No. Infrastructure, storage, models, email and platform APIs may cost money even when the source is available under an open-source license.
 
-### Do the stars prove reliability?
+### Are active subscriptions unique monthly-paying users?
 
-No. They measure attention at a point in time. Test the exact channels, permissions and recovery paths you require.
+Not necessarily. Subscription records, customers and billing intervals are different measures, and a snapshot is not a profit statement.
 
 ### Was the firing story definitely staged?
 
