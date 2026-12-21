@@ -10,6 +10,7 @@ updatedDate: "2026-12-21"
 category: "Tech-News"
 tags: ["语音AI", "AI Agent", "MoE", "实时语音", "开源模型"]
 heroImage: "../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-21T01:02:43Z"
 ---
 
 > **一句话结论**：Fish Realtime把听懂语音、决定何时接话与发声分成可组合部件；读成绩时要分清托管系统、开放参考实现和单组件测试，77–85ms也不是用户听到回答的完整延迟。
