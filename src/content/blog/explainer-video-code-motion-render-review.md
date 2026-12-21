@@ -10,6 +10,7 @@ updatedDate: "2026-12-21"
 category: "Tech-News"
 tags: ["AI Agent", "视频生成", "Three.js", "开源工具", "创作工具"]
 heroImage: "../../assets/images/explainer-video-code-motion-render-review-banner.jpg"
+lastPublishedAt: "2026-12-21T02:09:29Z"
 ---
 
 > **一句话结论**：Explainer Video把讲解动画做成可修改、可按时间重渲染的代码模板；本次跑通了一个模板的横竖版静音短片导出，配音、完整成片和全部风格仍需分别验收。
