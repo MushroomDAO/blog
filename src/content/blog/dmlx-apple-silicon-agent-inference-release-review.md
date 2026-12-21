@@ -10,6 +10,7 @@ updatedDate: "2026-12-21"
 category: "Tech-News"
 tags: ["AI Agent", "本地推理", "Apple Silicon", "MLX", "Zig"]
 heroImage: "../../assets/images/magnitude-yc-s25-self-optimizing-inference-engine-banner.jpg"
+lastPublishedAt: "2026-12-21T00:50:41Z"
 ---
 
 > **一句话结论**：dmlx把Mac本地推理做到模型相关的执行与缓存路径；本次已核对发版包并通过六项CLI检查，真正的Agent接入仍需匹配模型、协议、硬件和任务验收。
