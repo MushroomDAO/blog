@@ -1,0 +1,1227 @@
+Reading additional input from stdin...
+2026-12-21T00:59:43.856824Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-21T00:59:43.856880Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-21T00:59:43.856890Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-21T00:59:43.856897Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2961c-8f4f-7e20-8e7f-41c67e28d5de
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/fish-realtime1-mini-atd-voice-agent-review.md. Generate exactly three separate 16:9 pure white hand-drawn Little M illustrations: (1) mushroom coordinates three separate audio reasoning, turn decision and speech output parts; (2) mushroom silently drafts when caller pauses, discards on resumed speech, only plays on confirmed end; (3) mushroom tests event ordering using stand-in services, leaves real audio GPU acceptance unchecked. Read skill and use its actual Little M black mushroom IP with orange mycelium, not a spotted red mushroom. Minimal correct Chinese labels. Copy same turn to src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-01.png through fig-03.png. Each1280x720 stripped palettePNG under90000bytes. Inspect. No article/banner/otherfile edits, no commit. Finish only after copying and compression.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读完正文和角色参考，采用你指定的黑色小M与橙色菌丝。三张图会分别生成，压缩后逐张检查画面、文字和文件规格。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/fish-realtime1-mini-atd-voice-agent-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Fish Realtime1-Mini与ATD：先分清模型、通话系统和延迟"
+titleEn: "Fish Realtime1-Mini and ATD: Models, Calls and Latency"
+description: "Fish Audio公开Realtime1-Mini与ATD权重和参考通话服务。本文核对35B-A3B架构、320ms轮次检测、84.9榜单分数与B200/H200测试口径，跑通22项CPU替身服务测试，并说明托管端与自托管系统、社区许可和真实部署条件之间的区别。"
+descriptionEn: "Review Fish Realtime1-Mini and ATD: model roles, hosted versus open serving, benchmark scope, community license and 22 local CPU loopback tests with model stand-ins."
+wechatTitle: "Fish实时语音：模型、打断与延迟"
+wechatDigest: "拆解Realtime1-Mini与ATD，核对榜单和延迟口径，并跑通22项参考服务测试。"
+pubDate: "2026-12-21"
+updatedDate: "2026-12-21"
+category: "Tech-News"
+tags: ["语音AI", "AI Agent", "MoE", "实时语音", "开源模型"]
+heroImage: "../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-banner.jpg"
+---
+
+> **一句话结论**：Fish Realtime把听懂语音、决定何时接话与发声分成可组合部件；读成绩时要分清托管系统、开放参考实现和单组件测试，77–85ms也不是用户听到回答的完整延迟。
+
+Fish Audio公开了Realtime1-Mini与配套ATD。最值得开发者注意的，是它如何处理通话中的“说完了吗”“只是附和吗”“用户又补了一句”。这些判断会直接影响工具调用和回答能否被打断。
+
+仓库：https://github.com/fishaudio/fish-realtime
+
+Realtime1-Mini报告：https://arxiv.org/abs/2612.21664
+
+ATD报告：https://arxiv.org/abs/2612.21921
+
+本次读取的仓库提交固定为`062d240559d4446204c5b88ef2ceecc5de17580b`，并在本机执行了参考服务器的22项测试。下面分别说明作者报告和实际验证范围。
+
+## Realtime1-Mini并不独自完成发声
+
+仓库将Realtime1-Mini-Thinker定位为语音输入、文本与工具调用输出的推理模型。它通过因果音频编码器直接读取用户音频，中间不必先得到ASR转写；输出仍需交给语音层。
+
+35B-A3B描述的是语言主干：总参数约35B，每Token激活约3B，另有音频编码器。这能减少每步计算，但不意味着只需装下3B权重。
+
+完整参考系统的职责分工是：
+
+| 部件 | 负责什么 |
+|---|---|
+| ATD | 连续判断用户发言、附和、打断与话轮结束 |
+| Thinker | 听取音频、推理、生成回复或工具调用 |
+| S2-Pro等语音层 | 把回复变成可播放声音 |
+| 通话服务器 | 管理事件、工具结果、播放与历史状态 |
+
+当前README还明确区分托管服务与开放参考实现：线上系统使用Live 3语音交互层；`realtime/`参考服务则组合开放ATD、Thinker与S2-Pro。参考文档说明线上轮次检测版本为160ms，开放ATD是320ms。不能将线上成绩自动赋给自托管组合。
+
+![小M分别协调听懂语音、决定接话和播放回答三个部件](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-01.png)
+
+## ATD的320ms意味着什么？
+
+320ms是开放模型持续处理和输出状态的音频块节拍，不是整个Agent每次回答的固定延迟。ATD还会接收助手正在播放还是空闲的状态，帮助区分“嗯嗯”这种附和与真正要接管话轮的发言。
+
+参考服务把这些状态落实成动作：
+
+- 用户似乎结束：先起草回答，暂不播放。
+- 用户继续补充：丢弃这份草稿。
+- 确认结束：播放已准备好的回答。
+- 用户打断：停止播放，历史只保留用户实际听到的部分。
+
+这一设计的价值，在于把可撤回的生成和不可撤回的播放分开。生成得早能省等待；过早把声音送出去，则可能打断用户尚未完成的表达。
+
+ATD技术报告的85.3%–92.8%，是十种语言的“话轮结束”事件F1范围，不能理解为所有状态或所有对话场景的统一准确率。不同事件需要分别看，尤其是打断与附和之间的混淆。
+
+![小M在用户停顿时起草，续说时撤回，确认结束后才播放](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-02.png)
+
+## 榜单、首Token与640并发，分别测了什么？
+
+仓库汇总的作者数据需要放回各自条件：
+
+| 数字 | 对象与边界 |
+|---|---|
+| S2S Index 84.9 | Artificial Analysis S2S v2.1托管生产端点，报告时23个系统中第5 |
+| Big Bench Audio 99.7、τ-Voice 2.0 80.7 | 作者比较的主要实验室旗舰实时系统中，两项居首 |
+| TTFT 77–85ms | 单张B200、相同架构较早检查点、SGLang持久会话，模型首Token |
+| 640会话、p99 53.3ms | 单张H200上的ATD内部服务引擎，10分钟长短上下文混合负载 |
+
+因此，“双项第一”需要保留比较范围；原素材中的“T-Voice”对应的是τ-Voice。仓库同时列出Arena Task Success为82.6，评估产品时也应该查看这类实际任务结果，而非只选最高分。
+
+ATD并发测试还有重要条件：预先计算log-mel特征，通过本机回环按320ms节拍发送，640会话的上下文年龄错开。报告说明，如果所有会话同时增长到2000块上限，容量为383会话。这不是640路完整Thinker加语音合成电话服务的容量承诺。
+
+TTFT到第一段可听语音之间，还包括推理、文本释放、语音合成、缓冲与传输。最终应以客户端的可听响应测量交互体验。本文没有复测上述GPU成绩。
+
+## 本地22项测试，验证到哪一步？
+
+我们在独立Python 3.12.14环境运行仓库现有测试：
+
+```bash
+cd realtime
+python -m pytest -q tests
+```
+
+结果为22项通过，源码保持原样。测试启动真实的本机WebSocket通话服务器，但ATD、Thinker和语音服务均由脚本替身提供，音频也是合成数据。
+
+覆盖的行为包括：提前生成到确认结束才播放、续说时取消草稿、打断后修剪历史、连续工具调用、语音流中断、模型请求失败后的恢复，以及会话结束后的清理。它们对验证编排逻辑有用。
+
+这些测试不验证ATD识别真实语音的能力，也没有加载35B或4B模型、运行CUDA服务、拨打电话、评估音质或测量端到端延迟。测试通过只能说明这份参考服务器在所覆盖的替身场景下行为符合断言。
+
+![小M用替身服务检查事件编排，再把真实语音和GPU验收留给下一步](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-03.png)
+
+## 开发者怎样评估是否值得接入？
+
+先用自己的业务录音和工具流程做小规模验收：用户报数字中途停顿、补充条件、用“嗯”附和、真正打断，以及工具返回慢时继续说话。建议分别记录误打断、漏打断、任务完成和可听响应时间。这里是下一步建议，并非本文已运行的模型实验。
+
+协议也要核对具体功能。参考实现提供OpenAI Realtime风格WebSocket接口，但文档列明客户端主动`input_audio_buffer.commit`、仅文本输出、用户转写和旧beta事件名尚未实现。“兼容”不等于覆盖每个客户端使用的功能。
+
+硬件方面，参考文档给出的Thinker权重约66GB，示例使用两张B200分别承载模型与ATD/语音层，运行12路通话；这仍是作者报告，不能由“每Token激活3B”推断轻薄笔记本可完整承载。
+
+最后要核对许可。仓库和相关权重采用Fish Audio Community License v1.1，包含收入门槛、托管服务及用途限制，并非MIT或Apache 2.0式宽松许可。条款对有限商用设有合并年度收入低于50万美元等条件；Hosted Service另有授权要求和具体例外。参考组合的S2-Pro权重还需分别查看其许可。
+
+许可原文：https://github.com/fishaudio/fish-realtime/blob/062d240559d4446204c5b88ef2ceecc5de17580b/LICENSE
+
+参考服务文档：https://github.com/fishaudio/fish-realtime/tree/062d240559d4446204c5b88ef2ceecc5de17580b/realtime
+
+## 常见问题
+
+### Realtime1-Mini能直接输出声音吗？
+
+开放Thinker负责语音输入、文本和工具调用输出，完整Agent还需ATD、语音输出层与会话编排。
+
+### 77–85ms和640并发能合成一个指标吗？
+
+前者是B200上较早检查点的模型首Token延迟，后者是H200上ATD引擎的特定负载测试，不能合成完整通话系统的承诺。
+
+### 22项测试通过，能证明真实通话质量吗？
+
+它验证参考服务器在脚本替身与合成音频场景下的事件和恢复行为。真实音频理解、音质、GPU容量和完整延迟仍需实测。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Fish Realtime separates audio reasoning, turn decisions and speech output. Keep hosted scores, open reference serving and component benchmarks distinct; 77–85ms is not the complete audible response delay.
+
+Repository: https://github.com/fishaudio/fish-realtime
+
+Reports: https://arxiv.org/abs/2612.21664 and https://arxiv.org/abs/2612.21921
+
+We inspected revision `062d240559d4446204c5b88ef2ceecc5de17580b` and ran 22 existing reference-server tests locally. Author results and our checks have different scopes.
+
+## Three roles behind one voice agent
+
+Realtime1-Mini-Thinker takes speech and emits text or tool calls. Its causal encoder avoids an intermediate ASR transcript. The language backbone has 35B total parameters and activates about 3B per token; sparse activation does not reduce stored weights to 3B.
+
+ATD decides when the caller is speaking, taking over or finishing. A speech layer voices the reply. The server coordinates playback, tool results and conversation history.
+
+The current repository distinguishes its hosted Live 3 voice-interaction layer from the open reference combination of ATD, Thinker and S2-Pro. The reference documentation also distinguishes the hosted 160ms turn detector from the open 320ms detector. Hosted scores do not certify an identical self-hosted stack.
+
+![Little M coordinates audio reasoning, turn decisions and speech playback](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-01.png)
+
+## A pause can start work without committing speech
+
+ATD processes audio in 320ms blocks and receives the assistant's playing/idle state. That cadence is different from a complete response time.
+
+In the reference server, an eager turn end starts a silent draft. Resumed speech cancels it. A confirmed end permits playback. A caller interruption stops playback and trims history to what was actually heard.
+
+This separates reversible preparation from audible commitment. A fast draft is useful only when the system can discard it correctly.
+
+The ATD report's 85.3–92.8% range describes end-of-turn event F1 across ten languages. It is not one accuracy figure covering every state. Backchannels and interruptions require their own checks.
+
+![Little M drafts during a pause, discards on resumed speech and plays after turn confirmation](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-02.png)
+
+## Put the headline numbers back in context
+
+The repository reports an Artificial Analysis S2S v2.1 index of 84.9 for its hosted production endpoint, fifth among 23 systems at the reported snapshot. Big Bench Audio 99.7 and τ-Voice 2.0 80.7 lead the compared major-lab flagship realtime systems. Those qualifiers matter. Arena Task Success, also listed at 82.6, deserves attention in a product evaluation.
+
+The 77–85ms TTFT result uses an earlier checkpoint on one B200 with persistent SGLang sessions. It measures a model token, not sound reaching a user.
+
+The 640-session figure belongs to the internal ATD engine on one H200. Its 10-minute mixed-age-context load reaches 53.3ms p99. The ATD report describes precomputed log-mel input over loopback at the 320ms cadence; all sessions simultaneously reaching the 2,000-chunk cap fit only 383. This is not a capacity claim for 640 complete Thinker-plus-speech calls.
+
+Reasoning, text release, speech synthesis, buffering and transport still separate TTFT from audible response. We reproduced none of these GPU performance figures.
+
+## What our 22 local tests established
+
+In an isolated Python 3.12.14 environment, we ran the repository's existing command with source unchanged:
+
+```bash
+cd realtime
+python -m pytest -q tests
+```
+
+All 22 tests passed. They exercise a real loopback WebSocket server with scripted stand-ins for ATD, Thinker and speech, using synthetic audio.
+
+Coverage includes draft/commit ordering, cancellation on resumed speech, interruption history trimming, chained tools, broken speech streams, failed model requests and cleanup. This is useful evidence for orchestration behavior within the assertions tested.
+
+No weights were downloaded or loaded. We ran no CUDA model service, real phone call, listening/quality assessment, concurrency benchmark or end-to-end latency measurement. Passing simulated-service tests does not establish real model understanding.
+
+![Little M checks orchestration with stand-in services and leaves real-audio GPU acceptance for a later stage](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-03.png)
+
+## Evaluate your actual call workflow
+
+A useful next evaluation would include interrupted numbers, added conditions, acknowledgements, genuine takeovers and slow tools. Measure false/missed interruptions, task completion and audible response time separately. This is a proposed evaluation, not one we performed.
+
+Check the protocol features your client requires. The reference server documents an OpenAI Realtime-style WebSocket subset; client-driven `input_audio_buffer.commit`, text-only output, caller transcripts and old beta event names are not implemented.
+
+The reference deployment describes roughly 66GB of Thinker weights and a two-B200 layout handling 12 calls. These are author deployment notes, not our measurements or evidence of a laptop-sized complete stack.
+
+Finally, the repository and associated weights use Fish Audio Community License v1.1, with revenue, hosting and use restrictions. Limited commercial use includes an aggregate annual-revenue threshold below US$500,000 and other conditions. Hosted Service requires separate authorization subject to defined exceptions. S2-Pro weights have their own terms. Treat these as source-available/open-weight releases with explicit conditions, rather than assuming MIT or Apache permissions.
+
+License: https://github.com/fishaudio/fish-realtime/blob/062d240559d4446204c5b88ef2ceecc5de17580b/LICENSE
+
+Reference documentation: https://github.com/fishaudio/fish-realtime/tree/062d240559d4446204c5b88ef2ceecc5de17580b/realtime
+
+## FAQ
+
+### Does the open Thinker produce speech itself?
+
+It takes speech and emits text/tool calls. A complete agent adds ATD, speech output and session coordination.
+
+### Can TTFT and 640 sessions describe one system target?
+
+They refer to different components, GPUs and test conditions. They do not establish one full-call latency or capacity guarantee.
+
+### Do 22 passing tests establish real call quality?
+
+They establish covered reference-server behaviors against scripted services. Real audio understanding, voice quality, GPU capacity and full latency need separate tests.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'rg --files --hidden /Users/jason/.codex/skills/mycelium-mushroom-illustrations && git status --short -- src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-0{1,2,3}.png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/agents/openai.yaml
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '1,95p' src/content/blog/fish-realtime1-mini-atd-voice-agent-review.md" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Fish Realtime1-Mini与ATD：模型、通话系统和延迟"
+titleEn: "Fish Realtime1-Mini and ATD: Models, Calls and Latency"
+description: "Fish Audio公开Realtime1-Mini与ATD权重和参考通话服务。本文核对35B-A3B架构、320ms轮次检测、84.9榜单分数与B200/H200测试口径，跑通22项CPU替身服务测试，并说明托管端与自托管系统、社区许可和真实部署条件之间的区别。"
+descriptionEn: "Review Fish Realtime1-Mini and ATD: model roles, hosted versus open serving, benchmark scope, community license and 22 local CPU loopback tests with model stand-ins."
+wechatTitle: "Fish实时语音：模型、打断与延迟"
+wechatDigest: "拆解Realtime1-Mini与ATD，核对榜单和延迟口径，并跑通22项参考服务测试。"
+pubDate: "2026-12-21"
+updatedDate: "2026-12-21"
+category: "Tech-News"
+tags: ["语音AI", "AI Agent", "MoE", "实时语音", "开源模型"]
+heroImage: "../../assets/images/coqui-tts-xtts-streaming-model-license-boundaries-banner.jpg"
+---
+
+> **一句话结论**：Fish Realtime把听懂语音、决定何时接话与发声分成可组合部件；读成绩时要分清托管系统、开放参考实现和单组件测试，77–85ms也不是用户听到回答的完整延迟。
+
+Fish Audio公开了Realtime1-Mini与配套ATD。最值得开发者注意的，是它如何处理通话中的“说完了吗”“只是附和吗”“用户又补了一句”。这些判断会直接影响工具调用和回答能否被打断。
+
+仓库：https://github.com/fishaudio/fish-realtime
+
+Realtime1-Mini报告：https://arxiv.org/abs/2612.21664
+
+ATD报告：https://arxiv.org/abs/2612.21921
+
+本次读取的仓库提交固定为`062d240559d4446204c5b88ef2ceecc5de17580b`，并在本机执行了参考服务器的22项测试。下面分别说明作者报告和实际验证范围。
+
+## Realtime1-Mini并不独自完成发声
+
+仓库将Realtime1-Mini-Thinker定位为语音输入、文本与工具调用输出的推理模型。它通过因果音频编码器直接读取用户音频，中间不必先得到ASR转写；输出仍需交给语音层。
+
+35B-A3B描述的是语言主干：总参数约35B，每Token激活约3B，另有音频编码器。这能减少每步计算，但不意味着只需装下3B权重。
+
+完整参考系统的职责分工是：
+
+| 部件 | 负责什么 |
+|---|---|
+| ATD | 连续判断用户发言、附和、打断与话轮结束 |
+| Thinker | 听取音频、推理、生成回复或工具调用 |
+| S2-Pro等语音层 | 把回复变成可播放声音 |
+| 通话服务器 | 管理事件、工具结果、播放与历史状态 |
+
+当前README还明确区分托管服务与开放参考实现：线上系统使用Live 3语音交互层；`realtime/`参考服务则组合开放ATD、Thinker与S2-Pro。参考文档说明线上轮次检测版本为160ms，开放ATD是320ms。不能将线上成绩自动赋给自托管组合。
+
+![小M分别协调听懂语音、决定接话和播放回答三个部件](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-01.png)
+
+## ATD的320ms意味着什么？
+
+320ms是开放模型持续处理和输出状态的音频块节拍，不是整个Agent每次回答的固定延迟。ATD还会接收助手正在播放还是空闲的状态，帮助区分“嗯嗯”这种附和与真正要接管话轮的发言。
+
+参考服务把这些状态落实成动作：
+
+- 用户似乎结束：先起草回答，暂不播放。
+- 用户继续补充：丢弃这份草稿。
+- 确认结束：播放已准备好的回答。
+- 用户打断：停止播放，历史只保留用户实际听到的部分。
+
+这一设计的价值，在于把可撤回的生成和不可撤回的播放分开。生成得早能省等待；过早把声音送出去，则可能打断用户尚未完成的表达。
+
+ATD技术报告的85.3%–92.8%，是十种语言的“话轮结束”事件F1范围，不能理解为所有状态或所有对话场景的统一准确率。不同事件需要分别看，尤其是打断与附和之间的混淆。
+
+![小M在用户停顿时起草，续说时撤回，确认结束后才播放](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-02.png)
+
+## 榜单、首Token与640并发，分别测了什么？
+
+仓库汇总的作者数据需要放回各自条件：
+
+| 数字 | 对象与边界 |
+|---|---|
+| S2S Index 84.9 | Artificial Analysis S2S v2.1托管生产端点，报告时23个系统中第5 |
+| Big Bench Audio 99.7、τ-Voice 2.0 80.7 | 作者比较的主要实验室旗舰实时系统中，两项居首 |
+| TTFT 77–85ms | 单张B200、相同架构较早检查点、SGLang持久会话，模型首Token |
+| 640会话、p99 53.3ms | 单张H200上的ATD内部服务引擎，10分钟长短上下文混合负载 |
+
+因此，“双项第一”需要保留比较范围；原素材中的“T-Voice”对应的是τ-Voice。仓库同时列出Arena Task Success为82.6，评估产品时也应该查看这类实际任务结果，而非只选最高分。
+
+ATD并发测试还有重要条件：预先计算log-mel特征，通过本机回环按320ms节拍发送，640会话的上下文年龄错开。报告说明，如果所有会话同时增长到2000块上限，容量为383会话。这不是640路完整Thinker加语音合成电话服务的容量承诺。
+
+TTFT到第一段可听语音之间，还包括推理、文本释放、语音合成、缓冲与传输。最终应以客户端的可听响应测量交互体验。本文没有复测上述GPU成绩。
+
+## 本地22项测试，验证到哪一步？
+
+我们在独立Python 3.12.14环境运行仓库现有测试：
+
+```bash
+cd realtime
+python -m pytest -q tests
+```
+
+结果为22项通过，源码保持原样。测试启动真实的本机WebSocket通话服务器，但ATD、Thinker和语音服务均由脚本替身提供，音频也是合成数据。
+
+覆盖的行为包括：提前生成到确认结束才播放、续说时取消草稿、打断后修剪历史、连续工具调用、语音流中断、模型请求失败后的恢复，以及会话结束后的清理。它们对验证编排逻辑有用。
+
+这些测试不验证ATD识别真实语音的能力，也没有加载35B或4B模型、运行CUDA服务、拨打电话、评估音质或测量端到端延迟。测试通过只能说明这份参考服务器在所覆盖的替身场景下行为符合断言。
+
+![小M用替身服务检查事件编排，再把真实语音和GPU验收留给下一步](../../assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-03.png)
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'ls -d /Users/jason/.codex/generated_images && which -a magick pngquant oxipng python3' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images
+/opt/homebrew/bin/magick
+/opt/homebrew/bin/magick
+/Users/jason/.pyenv/shims/python3
+/usr/bin/python3
+
+exec
+/bin/zsh -lc "rg -l --hidden '白色小圆眼|白点眼|solid black mushroom|solid-black mushroom|black mushroom creature' .agents/skills | head -45" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张原图已生成。图二把续说丢稿和确认播放画成两个分支，图三只有“事件顺序”打勾。现在按目标尺寸压缩，并检查写入仓库后的 PNG。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import struct, subprocess
+from pathlib import Path
+base=Path('/Users/jason/.codex/generated_images/01a2961c-8f4f-7e20-8e7f-41c67e28d5de')
+sources=['exec-4ed477b1-dd0f-4c4d-8ed2-f4d96df2b09d.png','exec-30487a4a-4947-45af-81f1-8dc20ec1f820.png','exec-6404fbb9-884b-465c-a7ac-13ab131d1de1.png']
+for i,source in enumerate(sources,1):
+    destination=Path(f'src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-{i:02}.png')
+    for colors in [48,32,24,16]:
+        config=['magick',str(base/source),'-background','white','-alpha','remove','-alpha','off','-filter','Lanczos','-resize','1216x684','-fuzz','3%','-fill','white','-opaque','white','-gravity','center','-extent','1280x720','+dither','-colors',str(colors),'-strip','-define','png:compression-level=9','-define','png:exclude-chunk=all','-define','png:color-type=3','png:-']
+        data=subprocess.check_output(config)
+        if len(data)<90000: break
+    assert len(data)<90000
+    destination.write_bytes(data)
+    data=destination.read_bytes()
+    chunks=[]
+    offset=8
+    while offset<len(data):
+        length,tag=struct.unpack_from('>I4s',data,offset)
+        chunks.append(tag.decode())
+        offset+=length+12
+    assert data[:8]==bytes.fromhex('89504e470d0a1a0a') and struct.unpack_from('>II',data,16)==(1280,720) and data[25]==3
+    assert set(chunks)=={'IHDR','PLTE','IDAT','IEND'}
+    print(destination.name,len(data), 'bytes;',','.join(dict.fromkeys(chunks)))
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 698ms:
+fish-realtime1-mini-atd-voice-agent-review-fig-01.png 42272 bytes; IHDR,PLTE,IDAT,IEND
+fish-realtime1-mini-atd-voice-agent-review-fig-02.png 53609 bytes; IHDR,PLTE,IDAT,IEND
+fish-realtime1-mini-atd-voice-agent-review-fig-03.png 48539 bytes; IHDR,PLTE,IDAT,IEND
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %[pixel:p{0,0}] %[pixel:p{3,25}]\\n' src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-0{1,2,3}.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+fish-realtime1-mini-atd-voice-agent-review-fig-01.png 1280x720 srgb(255,255,255) srgb(255,255,255)
+fish-realtime1-mini-atd-voice-agent-review-fig-02.png 1280x720 srgb(255,255,255) srgb(255,255,255)
+fish-realtime1-mini-atd-voice-agent-review-fig-03.png 1280x720 srgb(255,255,255) srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已保存并逐张检查三张配图。均为 **1280×720、纯白背景、已剥离元数据的索引色 PNG**，采用黑色小M与橙色菌丝。
+
+| 配图 | 内容 | 文件大小 |
+|---|---|---:|
+| [图 1 · 三个语音部件](/Users/jason/Dev/mycelium/blog/src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-01.png) | 小M分别协调语音推理、话轮判断和语音输出 | 42,272 字节 |
+| [图 2 · 停顿后的两个分支](/Users/jason/Dev/mycelium/blog/src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-02.png) | 停顿时静默起草，来电者续说就丢弃，确认结束才播放 | 53,609 字节 |
+| [图 3 · 本地测试范围](/Users/jason/Dev/mycelium/blog/src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-03.png) | 替身服务验证事件顺序，真实语音与 GPU 验收两项留空 | 48,539 字节 |
+
+本次仓库写入仅涉及这三个文件，未创建提交。
+hook: Stop
+hook: Stop Completed
+tokens used
+40,023
+已保存并逐张检查三张配图。均为 **1280×720、纯白背景、已剥离元数据的索引色 PNG**，采用黑色小M与橙色菌丝。
+
+| 配图 | 内容 | 文件大小 |
+|---|---|---:|
+| [图 1 · 三个语音部件](/Users/jason/Dev/mycelium/blog/src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-01.png) | 小M分别协调语音推理、话轮判断和语音输出 | 42,272 字节 |
+| [图 2 · 停顿后的两个分支](/Users/jason/Dev/mycelium/blog/src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-02.png) | 停顿时静默起草，来电者续说就丢弃，确认结束才播放 | 53,609 字节 |
+| [图 3 · 本地测试范围](/Users/jason/Dev/mycelium/blog/src/assets/images/fish-realtime1-mini-atd-voice-agent-review-fig-03.png) | 替身服务验证事件顺序，真实语音与 GPU 验收两项留空 | 48,539 字节 |
+
+本次仓库写入仅涉及这三个文件，未创建提交。

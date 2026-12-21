@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "fish-realtime1-mini-atd-voice-agent-review",
+    "query": "Fish Realtime1-Mini ATD 实时语音 轮次检测 延迟",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "fish-realtime1-mini-atd-voice-agent-review",
+          "title": "Fish Realtime1-Mini与ATD：模型、通话系统和延迟",
+          "url": "/blog/fish-realtime1-mini-atd-voice-agent-review/",
+          "language": "zh",
+          "excerpt": "Fish Realtime1-Mini与ATD：模型、通话系统和延迟 Fish Audio公开Realtime1-Mini与ATD权重和参考通话服务。本文核对35B-A3B架构、320ms轮次检测、84.9榜单分数与B200/H200测试口径，跑通22项CPU替身服务测试，并说明托管端与自托管系统、社区许可和真实部署条件之间的区别。 语音AI AI Agent MoE 实时语音 开源模型 Realtime1-Mini并不独自完成发声 ATD的320ms意味着什么？ 榜单、首Token与640并发，分别测了什么？ 本地22项测试，验证到哪一步？ 开发者怎样",
+          "score": 0.74866086
+        },
+        {
+          "article_id": "vibevoice-microsoft-frontier-voice-ai-asr-tts-streaming-bitnet-cpu",
+          "title": "VibeVoice：微软开源的前沿语音 AI 家族，ASR 一次跑60分钟，CPU 也能实时推理",
+          "url": "/blog/vibevoice-microsoft-frontier-voice-ai-asr-tts-streaming-bitnet-cpu/",
+          "language": "zh",
+          "excerpt": "VibeVoice：微软开源的前沿语音 AI 家族，ASR 一次跑60分钟，CPU 也能实时推理 microsoft/VibeVoice ⭐53474，开源前沿语音 AI 模型家族，ASR 单次处理60分钟音频输出「谁/什么时候/说了什么」，Realtime-0.5B 流式 TTS 首字延迟300ms，ASR-BitNet 无需GPU三线程实时推理，MIT 许可。 speech AI ASR TTS Microsoft open source voice BitNet streaming LLM ICLR 三个模型，覆盖语音 AI 的三个核心场景 最新：",
+          "score": 0.5920739
+        },
+        {
+          "article_id": "rumble-2-flash-small-asr-phone-call-benchmarks",
+          "title": "Rumble-2-Flash：0.5B语音识别接近30B，边界在哪？",
+          "url": "/blog/rumble-2-flash-small-asr-phone-call-benchmarks/",
+          "language": "zh",
+          "excerpt": "Rumble-2-Flash：0.5B语音识别接近30B，边界在哪？ Rumble-2-Flash 是 Reson8 开源的 0.5B 多语言语音识别模型。本文核对 Apache 2.0 权重、Qwen3-ASR 架构、同策略蒸馏与电话测试，解释两款模型错误率差异、H200 满批吞吐和实时延迟的区别，记录模型卡与配置的语言数量不一致，并给出输出控制、接入和业务验收建议。性能均为官方报告。 ASR Reson8 Rumble-2-Flash 语音识别 开源模型 开源仓库在哪里，开放到了哪一层？ 电话识别真的追平 30B 了吗？ 7000 倍实时率，能保证通",
+          "score": 0.585261
+        },
+        {
+          "article_id": "meta-muse-voice-transcribe-realtime-asr-diarization-msl",
+          "title": "Meta Muse Voice Transcribe：MSL 首款实时音频感知模型，单模型做 ASR + 说话人分离 + 端点检测",
+          "url": "/blog/meta-muse-voice-transcribe-realtime-asr-diarization-msl/",
+          "language": "zh",
+          "excerpt": "Meta Muse Voice Transcribe：MSL 首款实时音频感知模型，单模型做 ASR + 说话人分离 + 端点检测 Meta Superintelligence Labs 发布 Muse Voice Transcribe，首款实时音频感知模型，单模型集成流式 ASR、20+ 说话人分离和端点检测，支持多语言无缝切换，通过 RL 训练的自适应延迟机制登顶 Artificial Analysis 流式语音识别和公开说话人分离排行榜。 AI ASR Meta 语音识别 说话人分离 实时 MSL 这个模型解决了什么问题 核心特性 关键技术：自适应",
+          "score": 0.5831596
+        },
+        {
+          "article_id": "microsoft-vibevoice-tts-asr-longform-speech-ai-community-fork",
+          "title": "微软 VibeVoice：54K stars 前沿语音 AI，官方仓库因深度伪造顾虑下架，社区 fork 接棒",
+          "url": "/blog/microsoft-vibevoice-tts-asr-longform-speech-ai-community-fork/",
+          "language": "zh",
+          "excerpt": "微软 VibeVoice：54K stars 前沿语音 AI，官方仓库因深度伪造顾虑下架，社区 fork 接棒 microsoft/VibeVoice，54K stars，MIT，Python。7.5Hz 连续语音 tokenizer + LLM + 扩散头，单次推理 90 分钟 TTS、60 分钟 ASR，4 路说话人。2025-09 官方因深度伪造顾虑主动下架，社区 fork vibevoice-community/VibeVoice 接棒维护，已加 LoRA 微调和 HF Transformers 集成。工程指导：模型选型、API 服务化、BitN",
+          "score": 0.5666957
+        },
+        {
+          "article_id": "x2streaming-asr-append-only",
+          "title": "X2Streaming-ASR：不回退的流式识别，32ms该怎么看",
+          "url": "/blog/x2streaming-asr-append-only/",
+          "language": "zh",
+          "excerpt": "X2Streaming-ASR：不回退的流式识别，32ms该怎么看 X2Streaming-ASR 把流式识别拆成何时提交与提交什么，以可学习的等待策略输出不可回退的文字。本文核对官方仓库、模型卡与论文第四版，拆解80毫秒决策节拍、字符级强化学习、平均与尾延迟，说明32毫秒为何不是端到端速度，并提供部署起步、语言配置和关闭离线复核的方法，讨论语音Agent接入时的稳定性与执行边界。 X2Streaming-ASR 语音识别 流式ASR 语音Agent 开源模型 X2Streaming-ASR 改的是“何时交卷” 论文的三阶段训练，仓库只提供推理 32毫秒",
+          "score": 0.561588
+        },
+        {
+          "article_id": "audio8-tts-preview-0.6b-multilingual-zero-shot-voice-cloning-dualAR",
+          "title": "Audio8 TTS Preview 0.6B：0.6B 参数打赢 4.6B 的 TTS 模型——11 语言零样本声音克隆",
+          "url": "/blog/audio8-tts-preview-0.6b-multilingual-zero-shot-voice-cloning-dualAR/",
+          "language": "zh",
+          "excerpt": "Audio8 TTS Preview 0.6B：0.6B 参数打赢 4.6B 的 TTS 模型——11 语言零样本声音克隆 Audio8 TTS Preview 是一个 0.6B 参数的多语言文本转语音模型，采用 DualAR 架构（慢 AR 预测语义 token + 快 AR 预测声学码本），支持 11 种语言（含粤语）零样本声音克隆。Seed-TTS 英语 WER 1.506，以 0.6B 参数规模超越 Fish S2 Pro（4.6B）、Higgs Audio v2（4.7B）。Apache 2.0，HuggingFace 开放权重。 一、基本信息",
+          "score": 0.55890334
+        },
+        {
+          "article_id": "minicpmo-booking-desk-realtime-voice-appointment-agent",
+          "title": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认",
+          "url": "/blog/minicpmo-booking-desk-realtime-voice-appointment-agent/",
+          "language": "zh",
+          "excerpt": "MiniCPM-o Booking Desk：全双工语音预约台，状态机控 DB 写入，Judge LLM 防幻觉确认 AlessandroBonomo28/Minicpm-o-booking-desk，Python，MiniCPM-o 4.5 驱动的实时语音预约台 Demo。三通道架构：音频（VAD+Whisper）+ 视觉（每秒刷新的操作员屏幕帧）+ 控制 token（force_speak/force_listen）。状态机全权控制 DB 写入，模型输出不直接碰数据库；Judge LLM 核查模型口播内容防幻觉确认。实测 4 分 13 秒，2 次预约",
+          "score": 0.55863374
+        },
+        {
+          "article_id": "sophon-realtime-full-duplex-local-voice-guide",
+          "title": "Sophon-Realtime v2：51.5分与部署边界",
+          "url": "/blog/sophon-realtime-full-duplex-local-voice-guide/",
+          "language": "zh",
+          "excerpt": "Sophon-Realtime v2：51.5分与部署边界 Sophon-Realtime v2-29B把直接音频理解与并行思考、语音输出结合。本文在原部署指南补核作者51.5分、11个公开数据集和1035题的评测条件，区分核心路径不经ASR与Live网关转写，说明Apache许可及不同版本的硬件边界，保留旧版二十项音频控制测试的日期，不将其冒充v2实测。 Sophon-Realtime 全双工语音 本地AI 语音克隆 12月9日补充：v2的51.5分应怎样读？ 核心不经ASR，为什么网关里仍会有ASR？ Sophon 的全双工，和普通语音助手差在哪？ ",
+          "score": 0.55339646
+        },
+        {
+          "article_id": "aura-streaming-avatar-causal-distillation-guide",
+          "title": "AURA流式数字人：实时生成的前提与开放边界",
+          "url": "/blog/aura-streaming-avatar-causal-distillation-guide/",
+          "language": "zh",
+          "excerpt": "AURA流式数字人：实时生成的前提与开放边界 AURA 把肖像与语音变成分块输出的数字人视频，通过因果注意力、滚动缓存和两阶段蒸馏减少生成等待。本文核对 Kyutai 论文、推理源码与模型卡，区分 H100 上的论文吞吐、公开代码速度和首帧延迟，检查部分数据发布及非商业许可，并运行百轮缓存张量验证，解释从研究模型接入实时对话产品还需要补齐哪些工程环节。 AURA Kyutai 数字人 流式生成 模型蒸馏 流式数字人到底省掉了什么等待？ 20.7 fps 与 9.7 fps，哪个才算实时？ 为什么缓存不必随视频一直增长？ 两阶段蒸馏为什么要一起做？ 公开了",
+          "score": 0.5516277
+        }
+      ]
+    }
+  }
+]
