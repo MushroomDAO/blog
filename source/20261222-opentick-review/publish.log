@@ -1,0 +1,50 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=opentick-rattle-local-chart-paper-trading-review
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「OpenTick：130KB行情界面能做什么」(22 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 4.409 seconds
+  ✓ route built: /blog/opentick-rattle-local-chart-paper-trading-review/
+[3/5] committing article to git…
+[main 74e493dc] feat(blog): publish opentick-rattle-local-chart-paper-trading-review
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   a9fdc9ab..74e493dc  main -> main
+  ✓ 已进 origin/main @ 74e493dc
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1125 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 74e493dc
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://6d0e0a78.blog-mushroom.pages.dev
+✅ 部署完成 @ 74e493dc
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/opentick-rattle-local-chart-paper-trading-review/ → 200
+[4.7] updating semantic search index for opentick-rattle-local-chart-paper-trading-review…
+checking 1 article(s) (opentick-rattle-local-chart-paper-trading-review)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + opentick-rattle-local-chart-paper-trading-review [zh]
+  + opentick-rattle-local-chart-paper-trading-review [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/opentick-rattle-local-chart-paper-trading-review/
