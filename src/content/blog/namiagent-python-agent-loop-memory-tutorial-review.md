@@ -10,6 +10,7 @@ updatedDate: "2026-12-22"
 category: "Tech-News"
 tags: ["AI Agent", "Python", "开源", "学习资源", "上下文工程"]
 heroImage: "../../assets/images/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course-banner.jpg"
+lastPublishedAt: "2026-12-22T14:45:47Z"
 ---
 
 > **一句话结论**：NamiAgent把模型、工具和循环拆成可运行的中文课程，并用网页展示上下文与操作确认；本次11项测试及假模型演示通过，但没有验证真实模型能力、完整集成或安全隔离。
