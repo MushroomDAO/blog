@@ -1,0 +1,7 @@
+# HarnessRouter curated first-party findings
+
+Pinned upstream README: https://github.com/HarnessRouter/harnessrouter/blob/2780471dffc11d6167bb9662167ff095df6c53d9/README.md. Current Apache-2.0 Community Edition exposes UHP and OpenAI Responses-compatible interfaces for sessions, streaming, files, cancellation and failures.36 harness bases listed at snapshot; support matrix/provider-specific availability matters. Initial credentials now use an instance-generated password, unlike the historical August article. Self-hosted state is under operator control; model requests still reach configured providers. No container deployment, provider calls, conformance/benchmark or runtime/privacy test performed.
+
+Existing article originally August20, later opening-summary/FAQ additions in commit9b91250c explain changed content vs November audit. No article/body/date/banner or M2 credential changes in this recheck. Current live route and exact title/hero bytes verified; list rank664 is historical ordering, not a new publication. Old matching routing cover passed gate and was viewed. No new illustrations because no article rewrite.
+
+Remote draft/get40007; no hits among12 drafts; published-list48001. Archived media ID retained, current draft/published state unverified. No draft/add or mass-send calls. Semantic current-content readback initially missing; dryrun2changed, scoped one-time upsert2languages and delete2stale vectors. Final query readback tracked separately; no site deployment.
