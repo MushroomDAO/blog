@@ -10,6 +10,7 @@ updatedDate: "2026-12-22"
 category: "Tech-News"
 tags: ["AI Agent", "开源", "视频制作", "动态设计", "开发工具"]
 heroImage: "../../assets/images/wallstreet-explainer-agent-video-production-guide-banner.jpg"
+lastPublishedAt: "2026-12-22T08:11:46Z"
 ---
 
 > **一句话结论**：Cinetic Studio v3把影片制作拆成编码Agent可以执行的导演方法与本地工具，交付视频和可修改源码；我们跑通了官方四秒循环与3项示例测试，尚未验证任意简报到完整成片的自动创作能力。
