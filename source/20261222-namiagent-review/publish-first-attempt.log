@@ -1,0 +1,27 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=namiagent-python-agent-loop-memory-tutorial-review
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「NamiAgent：从最小循环学懂Agent」(22 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 4.864 seconds
+  ✓ route built: /blog/namiagent-python-agent-loop-memory-tutorial-review/
+[3/5] committing article to git…
+[main 1590cc74] feat(blog): publish namiagent-python-agent-loop-memory-tutorial-review
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   3beb3f4e..1590cc74  main -> main
+  ✓ 已进 origin/main @ 1590cc74
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+curl: (28) Operation timed out after 30007 milliseconds with 0 bytes received
+❌ [deploy-guard] 取不到线上 sitemap，无法确认不会抹掉已上线页面（确认无误可加 ALLOW_ROUTE_REMOVAL=1）
+❌ 部署被拦下或失败（文章已在 origin/main，修正后可单独重跑: pnpm build && scripts/deploy-site.sh）
