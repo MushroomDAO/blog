@@ -10,6 +10,7 @@ updatedDate: "2026-12-22"
 category: "Tech-News"
 tags: ["开源", "开发工具", "本地部署", "Rattle", "金融科技"]
 heroImage: "../../assets/images/opentick-rattle-local-chart-paper-trading-review-banner.jpg"
+lastPublishedAt: "2026-12-22T01:12:22Z"
 ---
 
 > **一句话结论**：OpenTick提供轻量图表与纸上交易，但130KB是界面体积、约8MB是行情数据预算；网页演示接入真实公开行情，原生版默认生成模拟行情，不能把它们混成完整实盘终端。
