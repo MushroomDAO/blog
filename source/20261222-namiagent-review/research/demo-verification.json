@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-22T14:39:11.773776+00:00",
+  "mode": "scripted fake model, no model API request",
+  "localPageStatus": 200,
+  "lesson": "lesson-11",
+  "eventCount": 23,
+  "eventKinds": [
+    "confirm_request",
+    "confirm_result",
+    "done",
+    "llm_request",
+    "llm_response",
+    "log",
+    "tool_result",
+    "tool_start",
+    "user"
+  ],
+  "approvedActions": [
+    "write_file",
+    "run_shell"
+  ],
+  "resultContains5050": true,
+  "helloFileSha256": "20e0838ed7c3416b295a888b8de0ab306a14f53cfc2c0ee812b8645aa82294e5",
+  "scope": "One normal scripted demo through local HTTP/SSE and explicit expected confirmations. Not a real-model, browser-click, sandbox/security audit, MCP or multi-agent test."
+}

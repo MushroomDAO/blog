@@ -1,0 +1,11 @@
+# NamiAgent curated first-party findings
+
+Source https://github.com/aa1143/NamiAgent pinned13cdae0ac62571fc4e6e320d31651a01353de489. Chinese from-scratch AI Agent teaching project with11 runnable lesson snapshots and18 documentation articles confirmed. Starts minimal model/tools/while loop, adds permissions/context/Skills, chat/scheduler, MCP, subagents, plan and memory. Lessons12-18 descriptive comparisons only, explicitly asofOctober2026, not new runnable implementations or current vendor-equivalence claims. Zero-basics marketing does not remove practical Python/terminal/environment prerequisites.
+
+Core direct runtime dependency OpenAI SDK; requirements also lists pytest for tests; transitive libraries still installed. Python3.10+. OpenAI-compatible ChatCompletions-style endpoint defaultDeepSeek; real provider behavior/cost/network differs. Local runtime notlocalLLM/fullyoffline. Webdefaults127.0.0.1 anddemo uses scriptedFakeClient with dummy reasoning text/usage estimates, not real intelligence/thought evidence. Full context/traces aidlearning; not all providers expose reasoning. Long-term memory snapshot/session search mechanics are deterministic files, not proof retrievalquality or personality permanence.
+
+CodeMIT vs docs/CC BY-NC4.0 (纳米AI attribution/link, noncommercial). Do notblanketMITthetutorialarticles. Selfwritten review paraphrases facts and findings, not reproducingtutorialtext. Officialcover mostlylogo/text rejected. Qualified matched existingcampus-study photographic hero reused by canonical path, gateverified; localFLUXmissing.3topic-specificLittleM figures pending.
+
+Own isolatedPython3.12 environment:11 existing lesson11 context/memory tests passed. Safe local --demo run through realHTTP/SSE, page200,23events, explicit expected write_file hello.py and run_shell python3hello.py approvals, output5050 andfilehashverified, serverterminated. Tempworkspace/state only, no privatefiles or APIcalls, trackedsourceunchanged. No actualbrowserclick/visualUI workflow, realmodel/providercost/intelligence or reasoning, full49tests, MCP/Telegram/scheduler/multiagent integration or safety/sandbox/protection audit. No vulnerabilities sought or reproduced.
+
+Exactsource/entitydedup rawKBonly, noarticle/localM2/remote draft; published-list48001gap retained. Initial curated source and checks saved/readback before articlewriting.

@@ -1,0 +1,9 @@
+# NamiAgent tutorial and local fake-model publication evidence
+
+Task03c2cb6b-a13f-454f-b938-b86bf3afe7f7; slug namiagent-python-agent-loop-memory-tutorial-review. Exact URL/entity dedup found raw KB only; no article, localM2 or remote draft. Published-list48001 gap retained. Upstream13cdae0ac62571fc4e6e320d31651a01353de489;11 lesson snapshots and18docs verified. CodeMIT and docs/CC BY-NC4.0 explicitly separate. Vendor comparison articles datedOct2026; no equivalence with current products assumed.
+
+Eleven existing lesson11 context/memory tests passed in task-specificPython3.12venv. One scripted fake-model web demo through real localHTTP/SSE returnedpage200 and23events, explicitly approved expected hello.py write and python3hello.py execution, checked5050andfilehash, then terminated ownedserver. Workspace/state temporary. No real model/provider calls, browser-click proof, full49tests, MCP/Telegram/scheduler/multiagent integration, security/sandbox review, vulnerability work or benchmark performed. Tracked upstream source unchanged. Demo-smoke.py is a narrowly scoped rerunnable normal-function check, not a general tool runner.
+
+Official cover viewed and rejected mostlylogo/text. Current localFLUXmodel absent; qualified matching photographic study-desk/campus cover reused at canonical Stanford-course asset path. No claim NamiAgent is affiliated with Stanford. Banner gate and visual inspection passed; same final asset used for Blog and WeChat. Three new topic-specific LittleM figures. Initial curated source/checks mined and read back before article writing.
+
+Canonical main publication; actual deployment commit, public title/list/images, final body/assets, preservation of all earlier routes/inputs, two-language vectors/publicsearch, remoteWeChatfullbody/cover/settings, bot validator and KB source/final receipt readbacks recorded in JSON. Draft only; no mass send. Repository publication ledger and task records updated after success.
