@@ -1,0 +1,20 @@
+ok   indicator lengths
+ok   indicator values
+ok   paper trade round trip
+ok   limit, stop loss and partial close
+ok   stop and stop-limit orders
+ok   stop-limit keeps its kind after trigger
+ok   pending fill rechecks margin
+ok   liquidation below maintenance
+ok   partial close flag and limits
+ok   series and book
+ok   alerts and replay
+ok   seed history is continuous
+ok   local backend: candles, orders, alerts, replay
+     candles for 8 timeframes in 26 ms; 1m:500 5m:500 15m:500 30m:500 1h:500 4h:181 1d:500 1w:105
+     alert events after ticks: 1
+ok   request checks, rejected-order events, replay anchoring
+ok   live backend (fake Binance): candles, stream, alerts, orders, depth, replay, fallback
+ok   remote backend: request header, token and close parameters
+
+16 tests passed
