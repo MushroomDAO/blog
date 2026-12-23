@@ -2151,3 +2151,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 ## 2026-12-23 CS146S supplemental image identity check
 - User supplement actually labels CS329Z Engineering AI Agents / benchmark-design study notes, not CS146S. Official CS329Z course topic crosschecked; image hash/path and correction saved to curatedKB. No QR scanning, new course article, image republishing, deployment or draft creation.
 - Existing CS146S overview/live6image variants/exacthero/6FAQ and unchanged article/assets/M2 verified. Old WeChat draft40007/absent14/published48001; recorded only, revised article still not synchronized. Mage-VL missing vendor launcher; direct visual inspection used, failure retained.
+
+
+## 2026-12-23 ZeroChrome
+- Published https://blog.mushroom.cv/blog/zerochrome-browser-free-video-engine-review/;newverifiedWeChatdraft;Production2822db7f.
+- Pinned27eda1ef experimentalvideoengine. CustomNoAnthropic/NoClaude sourceavailablelicense,notstandardMIT. Author150.65fpspure vs22.35fpsMP4 separated;nativeLinux versusMacSkia paths separated. Existingportablechecks13CLItests/15syntheticparitynormal+optimized;registryoptionaljsonschema meta-validation unavailable. No nativebuild,TSX/Skia movie,fullbenchmark orproofreproduction.
+- FLUXweightsmissingfailure retained;matchingqualifiedvideo-productionphoto reused plus3originalLittleMfigures.5liveassets/exacthero/6FAQ/fullremotedraftverified,1126priorinputs/routespreserved.2languagevectors/publicsearchandcuratedKBsource/finalreceiptsverified.
