@@ -2109,3 +2109,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/opentv-agent-video-workflow-local-export-review/; new verified WeChat draft; Production5d10fcdc.
 - Pinned first-party source3bbb59e;18 existing tests passed (11export planning+7realFFmpeg subtitle/audio). No full film/model/provider/cost or cross-platform claims.
 - Matching existing photographic hero+3new LittleM figures;6liveassets and fullremote draft verified;1121priorarticleinputs/routes preserved. Two language vectors/publicsearch and curated KB receipts verified.
+
+
+## 2026-12-23 NovaNova Studio / NanaiTV
+- Published https://blog.mushroom.cv/blog/novanova-studio-nanaitv-agent-canvas-review/;new verified WeChat draft;Production039397b6.
+- Source d234f571;current custom Source-Available license has no-resale/paid third-party delivery restrictions; do not repeat old MIT/GPL metadata. Five actual existing canvas tests passed after isolated minimal dependency setup; initial missing-dependency failure retained. No full application, model generation, render, costs, queue recovery or payment validation.
+- Matching qualified photographic hero+3LittleMfigures;public5assets/fullremote draft and2languagevectors/search verified.1122priorarticleinputs/routes preserved;curated KB source and final receipts read back.
