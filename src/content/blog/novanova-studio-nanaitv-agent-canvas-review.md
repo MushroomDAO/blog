@@ -10,6 +10,7 @@ updatedDate: "2026-12-23"
 category: "Tech-News"
 tags: ["AI Agent", "视频生成", "工作流", "无限画布", "自托管"]
 heroImage: "../../assets/images/wallstreet-explainer-agent-video-production-guide-banner.jpg"
+lastPublishedAt: "2026-12-23T03:44:54Z"
 ---
 
 > **一句话结论**：NovaNova Studio 把图片、视频和短剧制作放进可持续修改的画布工作流，适合研究团队创作平台；当前采用带转售限制的源码可用许可，不能当作标准 MIT 项目直接套用。
