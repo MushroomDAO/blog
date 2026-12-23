@@ -1,0 +1,820 @@
+Reading additional input from stdin...
+2026-12-23T03:29:20.940703Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-23T03:29:20.940756Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-23T03:29:20.940767Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-23T03:29:20.940774Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2a0f2-4208-7963-bfca-f373b243812c
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/opentv-agent-video-workflow-local-export-review.md. Exactly3 separate16:9white handdrawn LittleM illustrations using actual skill references:1 canvas dependencies from script/keyframe/shots/sound to local export;2 local project and FFmpeg versus remote templates and model services, do not imply all offline;3 separate export tests, whole-film review and cost records, never imply revenue guarantee or real generation tested. Minimal accurate Chinese. No banner. Copy same turn to src/assets/images/opentv-agent-video-workflow-local-export-review-fig-01.png through fig-03.png. Each1280x720 stripped palette PNG under90000bytes. Inspect all. No article/otherfile edits or commit. Finish aftercopy/compress.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会用 `mycelium-mushroom-illustrations`，先读原文和小M参考，再分别生成三张图。压缩后会逐张检查中文、画面和 PNG 规格。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'which magick pngquant oxipng optipng ffmpeg python3' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+/opt/homebrew/bin/magick
+pngquant not found
+oxipng not found
+optipng not found
+/opt/homebrew/bin/ffmpeg
+/Users/jason/.pyenv/shims/python3
+
+exec
+/bin/zsh -lc 'ls -R /Users/jason/.codex/skills/mycelium-mushroom-illustrations' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+SKILL.md
+agents
+references
+
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/agents:
+openai.yaml
+
+/Users/jason/.codex/skills/mycelium-mushroom-illustrations/references:
+composition-patterns.md
+mushroom-ip.md
+prompt-template.md
+qa-checklist.md
+style-dna.md
+
+exec
+/bin/zsh -lc 'cat src/content/blog/opentv-agent-video-workflow-local-export-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "OpenTV：用Agent编排短剧工作流，本地导出到哪一步"
+titleEn: "OpenTV: Agent Video Workflows and Local Export Checks"
+description: "OpenTV把短剧与漫剧的脚本、画布、关键帧、生成模型和FFmpeg导出连接起来，供创作者及编码Agent使用。本文核对远端模板与本地回退的区别、开源许可和模型成本范围，运行11项导出规划与7项真实字幕合成测试，区分可验证的本地能力与尚未验证的整片质量、成本及收益。"
+descriptionEn: "Review OpenTV's short-drama workflows, remote templates and local FFmpeg export, with eighteen existing tests and clear limits on generation and cost claims."
+wechatTitle: "OpenTV：Agent短剧工作流与本地导出"
+wechatDigest: "画布连接脚本、生成和成片，18项本地测试通过，模板、成本与整片质量仍需分开核对。"
+pubDate: "2026-12-23"
+updatedDate: "2026-12-23"
+category: "Tech-News"
+tags: ["AI Agent", "视频制作", "开源", "FFmpeg", "工作流"]
+heroImage: "../../assets/images/wallstreet-explainer-agent-video-production-guide-banner.jpg"
+---
+
+> **一句话结论**：OpenTV把生成模型与本地成片工具组织成短剧工作流；本次18项导出与字幕测试通过，但模板目录、云端生成、整片质量、制作成本及传播收益是不同层面的验证问题。
+
+OpenTV是面向短剧、漫剧等内容的创作工作台。它用画布连接脚本、镜头、关键帧、视频、声音与导出，也提供MCP接口，让编码Agent参与操作这些步骤。
+
+官方仓库：https://github.com/nexu-io/opentv
+
+本次源码固定在`3bbb59e71423a91b67afe211b2b1f972d3038841`，根包版本为`0.1.3`，代码采用Apache-2.0许可。以下介绍以该快照、官方说明和定向本地测试为依据。
+
+## 画布的价值，是保留镜头之间的关系
+
+制作一段短剧，常见返工不只发生在最终剪辑：角色设定变了、某张关键帧不合适、配音长度超过镜头，都会影响后续步骤。
+
+OpenTV把这些内容放进有依赖关系的画布。产品设计中的重点，是把一次生成放回具体镜头和素材关系里，让创作者或Agent能定位下一步应处理的对象，而不是只保留一批彼此无关联的输出文件。
+
+这对协作有意义，但保存工作流并不自动保证角色一致、表演自然或叙事成立。生成结果仍需要逐镜头检查，修改上游素材后也要重新确认下游是否适用。
+
+![小M把脚本、关键帧、镜头与声音连接到画布，再进入本地导出](../../assets/images/opentv-agent-video-workflow-local-export-review-fig-01.png)
+
+## “210+模板”与源码里的4份JSON，并不矛盾
+
+README宣传210多个可复用模板。核对当前快照，`templates/workflows/`目录包含4份轻量JSON工作流；它不是整个产品的全部模板清单。
+
+模板目录说明解释了这一区别：正常模式会读取公共CDN目录及远端项目包，离线时回退到本地模板。大型媒体使用Git LFS或另行发布的存储包，不要求普通克隆把所有视频、图片和项目资产一并下载。
+
+因此，不能从“源码可克隆”推导出“宣传中的所有模板和媒体都已完整离线附带”。反过来，也不能只数这个目录的4个文件，就断言线上目录的数量不真实。本次没有遍历或执行全部远端模板。
+
+对准备试用的创作者，更实用的问题是：目标模板是否可取得、媒体是否完整、依赖哪些模型，以及已有素材是否有权继续使用。
+
+模板说明：https://github.com/nexu-io/opentv/blob/3bbb59e71423a91b67afe211b2b1f972d3038841/templates/README.md
+
+## 本地优先，具体体现在哪里？
+
+本地项目文件、画布状态和FFmpeg成片链路，是OpenTV的一个重要特点。桌面端采用Electron，源码服务以Node运行，并提供浏览器工作台和Headless接口。
+
+但“本地优先”不等于所有环节离线。远端模板会使用网络，图像、视频、语音等生成任务也可能请求所选服务。自带API Key只是更换计费与配置方式，不会消除模型服务费用。
+
+| 环节 | 应怎样理解 |
+|---|---|
+| 项目与画布 | 保留创作结构和本地文件，便于继续编辑 |
+| 模板 | 可能来自本地回退，也可能需要远端目录和项目包 |
+| 模型生成 | 取决于具体提供方、模型及任务配置 |
+| FFmpeg交付 | 可在本机合成、处理音轨与字幕 |
+
+从源码使用相关工具，需要Node.js 22.19+与FFmpeg、FFprobe等环境。源码根包另列npm 11.10+要求。本次没有安装桌面应用、启动完整Web工作台或执行会修改Agent全局配置的接入命令。
+
+![小M区分本地项目和导出，以及需要网络的模板与模型服务](../../assets/images/opentv-agent-video-workflow-local-export-review-fig-02.png)
+
+## 本次18项测试，真正覆盖了什么？
+
+检查选择了两个不需要付费模型服务的现有测试文件：
+
+- `tests/export-plan.test.ts`：11项通过，覆盖导出源的顺序、缺失镜头、默认画幅、不同素材尺寸等规划行为。
+- `tests/ffmpeg-burn-subtitles.test.ts`：7项通过，实际调用本机FFmpeg与FFprobe，生成合成测试素材并检查字幕、音轨及输出。
+
+第二组并非只检查一个计划对象。测试使用灰色视频、合成音调和中文SRT，验证H.264/AAC、可选择字幕与烧录字幕的区别、中文换行及文字像素范围等。测试生成的临时成片随后由测试清理，没有将其包装成一部已完成的短剧。
+
+| 验证对象 | 本次结果 |
+|---|---|
+| 导出规划 | 11项现有测试通过 |
+| 字幕与音频本地合成 | 7项现有测试通过，无跳过 |
+| 全量模板、真实模型、MCP集成 | 未验证 |
+| 完整Web或Electron用户流程 | 未验证 |
+| 成本、生成速度、播放量与收入 | 未测量 |
+
+检查在macOS环境完成，上游受版本控制的源码未修改。不能据此保证Windows、Linux的字体与字幕表现相同，也不能把局部测试当作整套产品验收。
+
+## 成片检查与“爆款收益”之间还有距离
+
+README把低成本制作、播放量和短剧收入放在醒目位置。本次没有独立核对其案例、成本基线或收益归因，因此不把相关倍数和金额作为实测结论。
+
+一次制作的支出，取决于镜头长度、分辨率、模型、生成次数、配音和返工。FFmpeg在本地执行，并不能代表上游所有素材都免费；模型单价低，也不等于每段可用素材的成本一定低。
+
+比起先估计一部剧能赚多少，更容易核验的起点是完成一个小样：镜头是否连贯、字幕是否正确、人物与声音是否获得必要授权，工程能否在下一次修改时继续使用。传播和收益还受到内容、平台与运营影响。
+
+![小M分别核对本地导出、整片质量与成本记录，没有把测试通过等同于收益保证](../../assets/images/opentv-agent-video-workflow-local-export-review-fig-03.png)
+
+## 开源许可也要按对象区分
+
+仓库代码采用Apache-2.0，NOTICE列出上游项目和第三方依赖。这不自动替远端媒体、模型权重、服务条款、声音或人物形象完成授权。
+
+复用一个工作流，和复用其中的视频、音乐、肖像是不同的事情。开源代码提供了检查和修改工具的条件；实际成片仍需核对所使用素材的权利。
+
+许可与声明：https://github.com/nexu-io/opentv/blob/3bbb59e71423a91b67afe211b2b1f972d3038841/NOTICE
+
+## 常见问题
+
+### 克隆仓库就有全部210多个模板和媒体吗？
+
+不能这样推断。当前轻量目录只有4份JSON，官方说明还有远端目录、项目包与本地回退。本次未验证全部线上资源。
+
+### 不登录OpenTV，就能免费完成所有生成吗？
+
+自带Key可以减少对统一登录入口的依赖，但生成任务仍受提供方计费、模型能力和网络条件影响。本地导出也不代表上游素材免费。
+
+### 18项通过是否意味着已经实测自动短剧生产？
+
+没有。检查覆盖导出规划及本地字幕、音频合成，没有运行完整工作台、真实模型生成或整部短剧制作。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: OpenTV connects generative services with local short-drama workflows and export tools. Eighteen export/subtitle tests passed here; catalog completeness, generation quality, production cost and audience revenue remain separate questions.
+
+Repository: https://github.com/nexu-io/opentv
+
+Snapshot: `3bbb59e71423a91b67afe211b2b1f972d3038841`, root package 0.1.3, Apache-2.0.
+
+## Preserve the relationships between shots
+
+OpenTV's canvas connects scripts, keyframes, video, audio and final output, with MCP interfaces for coding agents. Keeping generated assets attached to a shot and its dependencies can make revisions easier to locate.
+
+That structure does not itself establish consistent characters, convincing performances or a coherent story. Outputs still need review, especially when earlier assets change.
+
+![Little M connects scripts, frames, shots and sound before local export](../../assets/images/opentv-agent-video-workflow-local-export-review-fig-01.png)
+
+## Template marketing and local source files describe different scopes
+
+The README advertises over 210 remixable templates. The checked-out templates/workflows directory contains four lightweight JSON workflows, not the complete product catalog.
+
+Its documentation explains the default public CDN catalog and remotely published project bundles, with local fallback offline. Large media may use Git LFS or separate storage packages.
+
+A normal clone therefore does not establish that every advertised workflow and media file is fully included offline. Nor does counting one local directory disprove the live catalog. We did not execute or audit all remote templates.
+
+Template documentation: https://github.com/nexu-io/opentv/blob/3bbb59e71423a91b67afe211b2b1f972d3038841/templates/README.md
+
+## Local-first has specific boundaries
+
+Local project files, editable canvas state and FFmpeg export are central parts of the design. Electron provides the desktop shell, with Node services, a browser workspace and headless interfaces.
+
+Remote templates and model generation can still require network services. Bringing an API key changes configuration and billing responsibility; it does not remove provider charges.
+
+Source tools require Node.js 22.19+, FFmpeg and ffprobe; the root package also declares npm 11.10+. We did not install the desktop app, launch the full web workspace or modify global Agent/MCP host configuration.
+
+![Little M separates local projects/export from remote templates and generation services](../../assets/images/opentv-agent-video-workflow-local-export-review-fig-02.png)
+
+## What the eighteen tests establish
+
+Eleven existing export-plan tests passed, covering source ordering, missing shots, aspect-ratio defaults and asset dimensions. Seven existing subtitle/audio tests also passed without skips.
+
+The second group invokes real local FFmpeg and ffprobe using synthetic gray footage, tones and Chinese subtitles. It checks H.264/AAC, selectable versus burned captions, wrapping and decoded text-pixel bounds. Test outputs are temporary and cleaned up; they are not a delivered short drama.
+
+This was a macOS check with tracked source unchanged. We tested no full Electron/web user journey, model generation, complete template catalog, MCP integration, production cost, speed or revenue. Other platforms' fonts and caption behavior remain unverified.
+
+## Export success is different from a successful production
+
+We did not independently verify the README's savings or monetization examples, so this review reports no measured cost multiple, audience result or income figure.
+
+Usable-output cost depends on duration, resolution, model, repeated takes, voice work and revision. Local FFmpeg does not make upstream assets free. A useful first acceptance target is a small coherent sequence with correct subtitles, usable source files and cleared materials.
+
+![Little M checks export, film quality and cost records separately](../../assets/images/opentv-agent-video-workflow-local-export-review-fig-03.png)
+
+## Check rights per asset
+
+Apache-2.0 covers repository code, with upstream/dependency notices in NOTICE. It does not automatically clear remote media, model weights, service terms, music or likenesses. Reusing a graph and reusing its assets are distinct decisions.
+
+Notices: https://github.com/nexu-io/opentv/blob/3bbb59e71423a91b67afe211b2b1f972d3038841/NOTICE
+
+## FAQ
+
+### Does cloning include every advertised template and media asset?
+
+Not established. Four lightweight JSON workflows are present in that directory, with documented remote catalogs, project bundles and offline fallback.
+
+### Does login-free BYOK mean every generation is free?
+
+No. Provider pricing, model capability and network conditions still apply. Local export does not remove upstream production costs.
+
+### Do eighteen passes establish automatic short-drama production?
+
+No. They cover export planning and local caption/audio processing, not the full workspace or real-model production workflow.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+exec
+/bin/zsh -lc "rg --files src/assets/images -g 'opentv-agent-video-workflow-local-export-review*'" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+
+hook: PostToolUse
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md' in /Users/jason/Dev/mycelium/blog
+hook: PostToolUse
+ succeeded in 0ms:
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张原图的中文已核对。第二张用“按需联网”标出远端服务，第三张把“18项通过”放在导出测试单上，整片和成本分别标为“整片待审”和“成本未测”。现在压缩并检查最终文件。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import shutil, struct, subprocess, tempfile, zlib
+source = Path('/Users/jason/.codex/generated_images/01a2a0f2-4208-7963-bfca-f373b243812c')
+ids = ['97d5a227-ce02-4c4e-99fd-319607dcd42b','dbf65705-3f69-4a59-be1a-718f8619a14e','c8d8f96f-809b-4bc6-9dac-af1ae02749e6']
+dest = Path('src/assets/images')
+slug = 'opentv-agent-video-workflow-local-export-review'
+with tempfile.TemporaryDirectory() as tmp:
+    ready = []
+    for n, uid in enumerate(ids, 1):
+        p = Path(tmp) / f'{slug}-fig-{n:02}.png'
+        for colors in [96, 64, 48, 32, 24, 16]:
+            subprocess.run(['magick',str(source / f'exec-{uid}.png'),'-alpha','off','-resize','1196x672','-background','white','-gravity','center','-extent','1280x720','-fuzz','2%','-fill','white','-opaque','white','+dither','-colors',str(colors),'-strip','-define','png:exclude-chunk=all','-define','png:compression-level=9','-define','png:color-type=3',str(p)],check=True)
+            if p.stat().st_size < 90000:
+                break
+        data = p.read_bytes()
+        assert len(data) < 90000
+        assert data[:8] == b'\\x89PNG\\r\\n\\x1a\\n'
+        pos = 8
+        names = []
+        while pos < len(data):
+            size, name = struct.unpack_from('>I4s',data,pos)
+            chunk = data[pos+8:pos+8+size]
+            crc, = struct.unpack_from('>I',data,pos+8+size)
+            assert zlib.crc32(name+chunk) == crc
+            names.append(name)
+            if name == b'IHDR':
+                width, height, depth, mode, *_ = struct.unpack('>IIBBBBB',chunk)
+                assert (width, height, mode) == (1280,720,3)
+            pos += size+12
+        assert set(names) == {b'IHDR',b'PLTE',b'IDAT',b'IEND'}
+        print(p.name, len(data), 'bytes', '1280x720 indexed PNG, critical chunks only')
+        ready.append(p)
+    for p in ready:
+        target = dest / p.name
+        shutil.copyfile(p,target)
+        assert p.read_bytes() == target.read_bytes()
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 987ms:
+opentv-agent-video-workflow-local-export-review-fig-01.png 70942 bytes 1280x720 indexed PNG, critical chunks only
+opentv-agent-video-workflow-local-export-review-fig-02.png 76052 bytes 1280x720 indexed PNG, critical chunks only
+opentv-agent-video-workflow-local-export-review-fig-03.png 69301 bytes 1280x720 indexed PNG, critical chunks only
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+codex
+已保存并逐张检查 3 张白底手绘小M配图。成品均为 **1280×720 索引色 PNG**，已移除元数据，每张均小于 90,000 字节。
+
+| 配图 | 文件大小 |
+|---|---:|
+| [图 1 · 脚本、关键帧、镜头与声音如何汇入本地导出](/Users/jason/Dev/mycelium/blog/src/assets/images/opentv-agent-video-workflow-local-export-review-fig-01.png) | 70,942 字节 |
+| [图 2 · 本地项目与 FFmpeg 导出，远端模板与模型服务按需联网](/Users/jason/Dev/mycelium/blog/src/assets/images/opentv-agent-video-workflow-local-export-review-fig-02.png) | 76,052 字节 |
+| [图 3 · 导出测试 18 项通过，整片待审，成本未测](/Users/jason/Dev/mycelium/blog/src/assets/images/opentv-agent-video-workflow-local-export-review-fig-03.png) | 69,301 字节 |
+hook: Stop
+hook: Stop Completed
+tokens used
+36,703
+已保存并逐张检查 3 张白底手绘小M配图。成品均为 **1280×720 索引色 PNG**，已移除元数据，每张均小于 90,000 字节。
+
+| 配图 | 文件大小 |
+|---|---:|
+| [图 1 · 脚本、关键帧、镜头与声音如何汇入本地导出](/Users/jason/Dev/mycelium/blog/src/assets/images/opentv-agent-video-workflow-local-export-review-fig-01.png) | 70,942 字节 |
+| [图 2 · 本地项目与 FFmpeg 导出，远端模板与模型服务按需联网](/Users/jason/Dev/mycelium/blog/src/assets/images/opentv-agent-video-workflow-local-export-review-fig-02.png) | 76,052 字节 |
+| [图 3 · 导出测试 18 项通过，整片待审，成本未测](/Users/jason/Dev/mycelium/blog/src/assets/images/opentv-agent-video-workflow-local-export-review-fig-03.png) | 69,301 字节 |

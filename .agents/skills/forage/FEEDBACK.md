@@ -2103,3 +2103,9 @@ Reused stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course; ori
 ## 2026-12-22 — NamiAgent runnable teaching loop
 
 Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/NamiAgent pin13cdae0ac62571fc4e6e320d31651a01353de489. Exact dedup raw KB only,no prior article/M2/draft; published48001gap.11runnable lesson snapshots/18articles; later vendor comparisons asofOct2026, not new snapshots/current equivalence. CodeMIT/docsCC BY-NC4.0 separated; local host not local model/offline/cost-free. IsolatedPython3.12:11 existing context/memory tests passed; normal scripted fake-model localHTTP/SSE demo page200/23events, explicit expectedhello.pywrite/run confirmations, returned5050andfilehashverified, serverstopped; trackedsourceunchanged. No real provider, browser-click, full49tests, MCP/Telegram/scheduler/multiagent integration, security audit or benchmark. Officialtextlogo cover rejected; matching qualified photographic study-desk cover reused canonicalpath (no Stanford affiliation claim),3 new LittleM,SEO100. First deployguard refused sitemap timeout; normal guardeddeployretry succeeded,no routeguardoverride/rebuild. Scoped2-languageindex thenreadbackpassed. Productiondd7000d4/article1590cc74,list2/carousel1,fiveimages/sixFAQ,1120priorroutes/inputs preserved. New full remote draft and robotvalidator;curatedKBfinalreceiptsverified. Archive source/20261222-namiagent-review.
+
+
+## 2026-12-23 OpenTV
+- Published https://blog.mushroom.cv/blog/opentv-agent-video-workflow-local-export-review/; new verified WeChat draft; Production5d10fcdc.
+- Pinned first-party source3bbb59e;18 existing tests passed (11export planning+7realFFmpeg subtitle/audio). No full film/model/provider/cost or cross-platform claims.
+- Matching existing photographic hero+3new LittleM figures;6liveassets and fullremote draft verified;1121priorarticleinputs/routes preserved. Two language vectors/publicsearch and curated KB receipts verified.
