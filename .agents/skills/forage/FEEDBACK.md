@@ -2146,3 +2146,8 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Official Fall2026 course, Stanford instructor and assignment README checked. Correct week9SoftwareFactory/week10AINativeTeam.20date slots include1holiday; public syllabus does not imply unrestricted slides/videos. One public transcript fetched; no gated access, assignment execution or learning-effect test.
 - Qualified existing cover/3figures and old M2 receipt preserved;6live image variants/exacthero/6FAQ,1125unrelatedinputs/1126routes preserved.2languagevectors/publicsearch and curatedKB source/finalreceipts readback verified.
 - Olddraft40007/absent14drafts/publishedAPI48001 => recorded only; no duplicate draft and revised article NOT synchronized to WeChat.
+
+
+## 2026-12-23 CS146S supplemental image identity check
+- User supplement actually labels CS329Z Engineering AI Agents / benchmark-design study notes, not CS146S. Official CS329Z course topic crosschecked; image hash/path and correction saved to curatedKB. No QR scanning, new course article, image republishing, deployment or draft creation.
+- Existing CS146S overview/live6image variants/exacthero/6FAQ and unchanged article/assets/M2 verified. Old WeChat draft40007/absent14/published48001; recorded only, revised article still not synchronized. Mage-VL missing vendor launcher; direct visual inspection used, failure retained.
