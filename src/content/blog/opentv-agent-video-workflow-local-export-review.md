@@ -10,6 +10,7 @@ updatedDate: "2026-12-23"
 category: "Tech-News"
 tags: ["AI Agent", "视频制作", "开源", "FFmpeg", "工作流"]
 heroImage: "../../assets/images/wallstreet-explainer-agent-video-production-guide-banner.jpg"
+lastPublishedAt: "2026-12-23T03:32:39Z"
 ---
 
 > **一句话结论**：OpenTV把生成模型与本地成片工具组织成短剧工作流；本次18项导出与字幕测试通过，但模板目录、云端生成、整片质量、制作成本及传播收益是不同层面的验证问题。
