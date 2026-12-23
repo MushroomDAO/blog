@@ -1,0 +1,69 @@
+test_explicit_root_without_stage0 (__main__.CheckoutTests) ... ok
+test_json_encoder_failure (__main__.CheckoutTests) ... ok
+test_json_engine_failure (__main__.CheckoutTests) ... ok
+test_json_rejects_partial_frame_and_preserves_output (__main__.CheckoutTests) ... ok
+test_json_rejects_range_past_duration (__main__.CheckoutTests) ... ok
+test_json_subrange (__main__.CheckoutTests) ... ok
+test_missing_engine (__main__.CheckoutTests) ... ok
+test_preview_forwards_args_and_exit_code (__main__.CheckoutTests) ... ok
+test_preview_needs_tsx_but_no_native_build (__main__.CheckoutTests) ... ok
+test_quick_start_o3_only (__main__.CheckoutTests) ... ok
+test_requested_audio_must_succeed (__main__.CheckoutTests) ... ok
+test_truncated_audio_is_rejected_before_encoding (__main__.CheckoutTests) ... ok
+test_unbuilt_checkout (__main__.CheckoutTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.311s
+
+OK
+[PASS] string ids, unclamped 1080x1920 & 3840x2160 dims, <Still> 1-frame target: {'ids': ['Hero', 'StoryAd', 'PosterThumb', 'Plain']}
+[PASS] duplicate id and max_pixels budget guard rejected
+[PASS] select_composition merges defaultProps + inputProps with schema passing
+[PASS] propsSchema validates numeric ranges, zColor color format, additionalProperties, required: {'rejected': 4, 'missing_req': ['$.count: required property missing']}
+[PASS] nested <Folder> tree (Marketing -> Hero & Social) and folder filter
+[PASS] calculateMetadata dynamically resolves durationInFrames and width from inputProps: {'d1_dur': 120, 'd2_dur': 300}
+[PASS] getRemotionEnvironment returns exact Remotion 5-field object per mode
+[PASS] RootManifest JSON round-trip is byte-identical (stable SHA-256): {'sha256': '199cb3fbfe7b73195267cb717f67bfd4806b9437b7fdc5ee1785bf08a37c96cd'}
+[PASS] Scene IR <-> registry from_ir_dict and $prop placeholder resolution
+[PASS] formal Draft2020-12 schema.json meta-valid: jsonschema module unavailable for this interpreter
+=== REGISTRY TESTS: 10/10 passed ===
+test_all_frames_matching_returns_eight_rows (__main__.BenchPerSceneTests) ... ok
+test_first_frame_empty_outputs_raise_and_stop (__main__.BenchPerSceneTests) ... ok
+test_first_frame_mismatch_raises_and_stops (__main__.BenchPerSceneTests) ... ok
+test_identically_truncated_nonempty_frames_raise (__main__.BenchPerSceneTests) ... ok
+test_short_duration_clamps_later_frames_to_empty_and_raises (__main__.BenchPerSceneTests) ... ok
+test_all_resolutions_matching_returns_three_rows (__main__.BenchResolutionsTests) ... ok
+test_first_pair_empty_outputs_raise_and_stop (__main__.BenchResolutionsTests) ... ok
+test_first_pair_identically_truncated_raises_and_stops (__main__.BenchResolutionsTests) ... ok
+test_first_pair_mismatch_raises_and_stops (__main__.BenchResolutionsTests) ... ok
+test_second_resolution_first_pair_mismatch_raises_and_stops (__main__.BenchResolutionsTests) ... ok
+test_empty_outputs_raise_value_error (__main__.RequireParityTests) ... ok
+test_expected_size_constraint (__main__.RequireParityTests) ... ok
+test_identical_nonempty_outputs_pass (__main__.RequireParityTests) ... ok
+test_mismatched_nonempty_outputs_raise_value_error (__main__.RequireParityTests) ... ok
+test_one_empty_output_raises_value_error (__main__.RequireParityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.073s
+
+OK
+test_all_frames_matching_returns_eight_rows (__main__.BenchPerSceneTests) ... ok
+test_first_frame_empty_outputs_raise_and_stop (__main__.BenchPerSceneTests) ... ok
+test_first_frame_mismatch_raises_and_stops (__main__.BenchPerSceneTests) ... ok
+test_identically_truncated_nonempty_frames_raise (__main__.BenchPerSceneTests) ... ok
+test_short_duration_clamps_later_frames_to_empty_and_raises (__main__.BenchPerSceneTests) ... ok
+test_all_resolutions_matching_returns_three_rows (__main__.BenchResolutionsTests) ... ok
+test_first_pair_empty_outputs_raise_and_stop (__main__.BenchResolutionsTests) ... ok
+test_first_pair_identically_truncated_raises_and_stops (__main__.BenchResolutionsTests) ... ok
+test_first_pair_mismatch_raises_and_stops (__main__.BenchResolutionsTests) ... ok
+test_second_resolution_first_pair_mismatch_raises_and_stops (__main__.BenchResolutionsTests) ... ok
+test_empty_outputs_raise_value_error (__main__.RequireParityTests) ... ok
+test_expected_size_constraint (__main__.RequireParityTests) ... ok
+test_identical_nonempty_outputs_pass (__main__.RequireParityTests) ... ok
+test_mismatched_nonempty_outputs_raise_value_error (__main__.RequireParityTests) ... ok
+test_one_empty_output_raises_value_error (__main__.RequireParityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.073s
+
+OK
