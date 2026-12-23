@@ -1,0 +1,19 @@
+✔ preview follows canvas order and omits prior exports and empty shots (1.037417ms)
+✔ fallback uses one still per image node for three seconds each (0.108208ms)
+✔ local names keep Unicode, omit the MP4 extension and strip path separators (0.134917ms)
+✔ resolveDefaultExportAspectRatio follows 9:16 portrait video dimensions even in 16:9 projects (0.140041ms)
+✔ resolveDefaultExportAspectRatio keeps 16:9 landscape default for landscape footage and projects (0.0605ms)
+✔ resolveDefaultExportAspectRatio falls back to source node aspectRatio when media dimensions are absent (0.05775ms)
+✔ source versions preserve extensions and do not overwrite an existing version-like name (0.155167ms)
+✔ OPEND-7634: invalid and audio outputs cannot hide a usable still or count as video (0.062208ms)
+✔ missing dimensions fall back to the first exported shot, independent of node insertion order (0.058916ms)
+✔ the selected source order also controls aspect fallback for editor input assets (0.087292ms)
+✔ editor destinations follow canvas reading order without reordering the document (0.058334ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.487833
