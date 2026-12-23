@@ -10,6 +10,7 @@ updatedDate: "2026-12-23"
 category: "Tech-News"
 tags: ["AI Agent", "computer use", "开源", "自动化", "NVIDIA"]
 heroImage: "../../assets/images/agent-relay-coding-agent-collaboration-banner.jpg"
+lastPublishedAt: "2026-12-23T07:25:09Z"
 ---
 
 > **一句话结论**：NVIDIA NOCA 把电脑操作 Agent 的规划、执行与任务验收组织成可检查的研究流程；它不附带模型权重，也不能仅凭演示或部分得分证明已能可靠接管日常工作。
