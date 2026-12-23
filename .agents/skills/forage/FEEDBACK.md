@@ -2139,3 +2139,10 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/agentic-engineering-handbook-learning-roadmap-review/;newverifiedWeChatdraft;Productione7bb43e0.
 - Sourcec72f1f91/communityMITroadmap;234tableentries,8phases,12localreferencesand10PythonASTparsechecks. RequirementslistdoesnotdeclareAnthropic/dotenvimports; no installfailureorAgentexecutionclaim. No dependencyinstall/modelcall/fullcourse/external234linkavailabilitytest. Phase0upstreamattributionpreserved.
 - Matchingqualifiedstudyphoto+3newLittleMfigures;5liveassets/6FAQ/fullremotedraftverified.1125priorarticleinputs/routespreserved.2languagevectors/publicsearchandcuratedKBsource/finalreceiptsverified.
+
+
+## 2026-12-23 CS146S official overall introduction update
+- Explicit user request updates existing course article in place: https://blog.mushroom.cv/blog/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course/; original Sep16pubDate retained, substantive Dec23updatedDate; Production95f85da5.
+- Official Fall2026 course, Stanford instructor and assignment README checked. Correct week9SoftwareFactory/week10AINativeTeam.20date slots include1holiday; public syllabus does not imply unrestricted slides/videos. One public transcript fetched; no gated access, assignment execution or learning-effect test.
+- Qualified existing cover/3figures and old M2 receipt preserved;6live image variants/exacthero/6FAQ,1125unrelatedinputs/1126routes preserved.2languagevectors/publicsearch and curatedKB source/finalreceipts readback verified.
+- Olddraft40007/absent14drafts/publishedAPI48001 => recorded only; no duplicate draft and revised article NOT synchronized to WeChat.

@@ -1,0 +1,52 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「斯坦福CS146S：围绕Agent设计开发流程」(23 字)
+  ✓ frontmatter OK (tags=6, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 4.788 seconds
+  ✓ route built: /blog/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course/
+[3/5] committing article to git…
+[main d4c22fec] feat(blog): publish stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   a90ccda6..d4c22fec  main -> main
+  ✓ 已进 origin/main @ d4c22fec
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1133 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ d4c22fec
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://95f85da5.blog-mushroom.pages.dev
+✅ 部署完成 @ d4c22fec
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course/ → 200
+[4.7] updating semantic search index for stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course…
+checking 1 article(s) (stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course)
+diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+  + stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course [zh]
+  + stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course [en]
+embedding 2 changed record(s) (calls Workers AI)...
+  verifying batch order on 2 samples...
+  batch order verified OK
+  embedding incremental 1-2/2...
+TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
+  upserted 1-2/2: True
+deleting 2 stale chunk(s) from edited article(s)...
+  deleted stale 1-2/2: True
+updated manifest for 1 article(s)
+  ✓ search index updated
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course/
