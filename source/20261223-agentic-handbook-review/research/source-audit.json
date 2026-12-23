@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-12-23T12:24:54.847714+00:00",
+  "sourceCommit": "c72f1f91552e185b2345ef1cbaea3cfa143d331b",
+  "readmeReportedResourceCount": 234,
+  "fullTableRows": 234,
+  "priorityCounts": {
+    "P0": 75,
+    "P1": 127,
+    "P2": 32
+  },
+  "phaseHeadings": [
+    [
+      "0",
+      "Agent Loop From Scratch"
+    ],
+    [
+      "1",
+      "Agent Foundations"
+    ],
+    [
+      "2",
+      "MCP & Tool Ecosystem"
+    ],
+    [
+      "3",
+      "Context, Memory & Skills"
+    ],
+    [
+      "4",
+      "Harness & Long-Running Agents"
+    ],
+    [
+      "5",
+      "Coding & Workspace Agents"
+    ],
+    [
+      "6",
+      "Evals, Safety & Production"
+    ],
+    [
+      "7",
+      "Advanced Coursework: Agent Training & Search"
+    ]
+  ],
+  "localReferences": [
+    {
+      "path": "LICENSE",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v0-bash-is-all-you-need.md",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v0_bash_agent.py",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v1-model-as-agent.md",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v1_basic_agent.py",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v2-structured-planning.md",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v2_todo_agent.py",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v3-subagent-mechanism.md",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v3_subagent.py",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v4-skills-mechanism.md",
+      "exists": true
+    },
+    {
+      "path": "tutorials/agent-loop/v4_skills_agent.py",
+      "exists": true
+    },
+    {
+      "path": "LICENSE",
+      "exists": true
+    }
+  ],
+  "pythonFilesAstParsed": [
+    "tutorials/agent-loop/v0_bash_agent_mini.py",
+    "tutorials/agent-loop/v1_basic_agent.py",
+    "tutorials/agent-loop/v4_skills_agent.py",
+    "tutorials/agent-loop/v3_subagent.py",
+    "tutorials/agent-loop/v2_todo_agent.py",
+    "tutorials/agent-loop/v0_bash_agent.py",
+    "tutorials/agent-loop/skills/agent-builder/references/subagent-pattern.py",
+    "tutorials/agent-loop/skills/agent-builder/references/tool-templates.py",
+    "tutorials/agent-loop/skills/agent-builder/references/minimal-agent.py",
+    "tutorials/agent-loop/skills/agent-builder/scripts/init_agent.py"
+  ],
+  "syntaxFailures": 0,
+  "requirementsDeclaredLines": [
+    "pygame==2.5.2",
+    "numpy==1.24.3"
+  ],
+  "basicAgentImports": [
+    "anthropic",
+    "dotenv"
+  ],
+  "requirementsDeclareAgentImports": false,
+  "agentExecutionPerformed": false,
+  "remoteLinksChecked": false,
+  "scope": "Static local references, table rows and AST syntax only; no import/module execution, package install, API call, model quality or exercise completion test."
+}

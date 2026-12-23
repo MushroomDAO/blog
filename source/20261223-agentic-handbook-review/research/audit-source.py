@@ -1,0 +1,8 @@
+from pathlib import Path
+import ast,json,re,hashlib,subprocess,datetime
+p=Path('/tmp/mycelium-agentic-handbook-review/repo');t=(p/'README.md').read_text();table=t.split('## Full Reading Table',1)[1].split('## Who Is This For?',1)[0];rows=[l for l in table.splitlines()if re.match(r'^\| P[012] \|',l)];local=[]
+for u in re.findall(r'\]\(([^)]+)\)',t):
+ if not re.match(r'https?://|#|mailto:',u):local.append({'path':u,'exists':(p/u.split('#')[0]).exists()})
+py=[]
+for f in p.rglob('*.py'):ast.parse(f.read_text());py.append(str(f.relative_to(p)))
+req=(p/'tutorials/agent-loop/requirements.txt').read_text();out={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCommit':subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip(),'readmeReportedResourceCount':234,'fullTableRows':len(rows),'priorityCounts':{v:sum(l.startswith('| '+v+' |')for l in rows)for v in ['P0','P1','P2']},'phaseHeadings':re.findall(r'^### Phase (\d+) — (.*)$',t,re.M),'localReferences':local,'pythonFilesAstParsed':py,'syntaxFailures':0,'requirementsDeclaredLines':req.splitlines(),'basicAgentImports':['anthropic','dotenv'],'requirementsDeclareAgentImports':False,'agentExecutionPerformed':False,'remoteLinksChecked':False,'scope':'Static local references, table rows and AST syntax only; no import/module execution, package install, API call, model quality or exercise completion test.'};assert all(z['exists']for z in local);Path('/tmp/mycelium-agentic-handbook-review/source-audit.json').write_text(json.dumps(out,indent=2));print(json.dumps({k:v for k,v in out.items()if k not in ['localReferences','pythonFilesAstParsed','phaseHeadings']}));print('local references',len(local),'PythonAST',len(py),'phases',len(out['phaseHeadings']))
