@@ -10,6 +10,7 @@ updatedDate: "2026-12-23"
 category: "Tech-News"
 tags: ["视频生成", "开源工具", "Rattle", "Remotion", "开发工具"]
 heroImage: "../../assets/images/wallstreet-explainer-agent-video-production-guide-banner.jpg"
+lastPublishedAt: "2026-12-23T15:54:21Z"
 ---
 
 > **一句话结论**：ZeroChrome值得关注的是把程序化视频渲染移出浏览器的工程尝试；采用前，要区分原生引擎与预览工具链、纯渲染与最终成片，并检查自定义许可。
