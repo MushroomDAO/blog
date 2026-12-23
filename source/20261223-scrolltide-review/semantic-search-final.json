@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "scrolltide-animated-component-prompts-review",
+    "query": "Scrolltide 动效 组件 提示词 React 授权",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "scrolltide-animated-component-prompts-review",
+          "title": "Scrolltide：用提示词做动效组件，接入后仍需验收",
+          "url": "/blog/scrolltide-animated-component-prompts-review/",
+          "language": "zh",
+          "excerpt": "Scrolltide：用提示词做动效组件，接入后仍需验收 Scrolltide Components 用单个提示词帮助AI制作React动效组件，适合补充已有页面的交互细节。它是商业资源库，访问与授权范围以官方方案为准。本文分析使用方式，并给出业务回调、键盘触控和减少动态效果的验收建议，没有复刻付费设计或运行组件实测。 AI编程 React 前端开发 动效设计 提示词 它能帮你解决哪一类问题？ 提示词生成以后，为什么还不能直接交付？ 怎样让动效照顾到更多使用方式？ 访问方案和使用授权，应该怎样理解？ 常见问题 Scrolltide 是免费开源组件库吗？ ",
+          "score": 0.78971374
+        },
+        {
+          "article_id": "ui-sdk-agent-ui-behaviors-and-permissions",
+          "title": "UI SDK：让Agent既会搭界面，也能按权限操作组件",
+          "url": "/blog/ui-sdk-agent-ui-behaviors-and-permissions/",
+          "language": "zh",
+          "excerpt": "UI SDK：让Agent既会搭界面，也能按权限操作组件 UI SDK是Vercel Labs面向Agent的界面行为库，把焦点、键盘导航、选择和弹层组合成跨框架组件，并通过snapshot、query、act暴露状态与动作。本文核对Apache许可、Beta状态、权限默认值、确认标记与批量操作边界，区分官方设置页基准和本地原始测试，给出适合先试的小范围接入方法。 UI SDK Vercel Agent 前端开发 无障碍 WebMCP 它把界面拆成了什么？ Agent怎样操作这些组件？ 默认权限，哪些地方需要主动配置？ 批量动作失败，会自动回滚吗？ 官网",
+          "score": 0.58741266
+        },
+        {
+          "article_id": "text-to-lottie-ai-agent-skill-guide",
+          "title": "一句话生成能上线的 Lottie 动效：这个开源 Skill 讲清了 AI 能解什么",
+          "url": "/blog/text-to-lottie-ai-agent-skill-guide/",
+          "language": "zh",
+          "excerpt": "一句话生成能上线的 Lottie 动效：这个开源 Skill 讲清了 AI 能解什么 diffusionstudio/lottie 是一个让 Claude Code、Codex 等 AI Agent 一句话生成可直接上线 Lottie 动效的开源 Skill。本文读透 README 后写成：安装方法、工作流、高质量 prompt 策略、3大技术陷阱，以及——为什么 Lottie 恰好是 AI「能解」的创意领域。 Lottie动画 AI编程 开源Skill Claude Code 动效设计 前端开发 text-to-lottie 先说结论：为什么偏偏是 L",
+          "score": 0.57621
+        },
+        {
+          "article_id": "rnskill-agent-content-workflow-license-guide",
+          "title": "rnskill：把内容创作经验写成Agent技能",
+          "url": "/blog/rnskill-agent-content-workflow-license-guide/",
+          "language": "zh",
+          "excerpt": "rnskill：把内容创作经验写成Agent技能 rnskill 将选题、中文改写、小说分镜、配音剪辑与交付检查整理为可读取的 Agent 技能。本文核对仓库结构、混合许可和安装方式，解释直接粘贴原文与完整安装的差别，并记录办公引用脚本的离线请求验证，帮助按任务选用，明确外部工具、账号和额度的边界，避免把作者涨粉案例当成效果保证，或把公开源码误当成可任意商用的授权。 rnskill Agent Skills 内容创作 工作流 开源许可 rnskill 收录了什么？ 没有 GitHub，直接给 AI 读文本行吗？ 工程上怎样按需接入？ 本次实际验证到哪一步",
+          "score": 0.5621568
+        },
+        {
+          "article_id": "glimpse-visual-reasoning-game-bug-review",
+          "title": "Glimpse：让视频验收回到具体画面",
+          "url": "/blog/glimpse-visual-reasoning-game-bug-review/",
+          "language": "zh",
+          "excerpt": "Glimpse：让视频验收回到具体画面 Glimpse 是 Elorian 发布的视觉推理研究预览，可回看视频并定位疑点。本文核实官方入口、公开评测和开源状态，区分游戏验收案例与可复现基准，提供录像分段、规则输入、时间戳证据、人工复核及缺陷回归的工程方案。视觉定位不等于源码定位，模型信心也不是经过校准的正确率，所有流程建议与未验证范围均有明确说明。 Vision Language Model Video Understanding Game QA AI Agent Glimpse 开源了吗，应该去哪里找？ 公开结果能证明它最擅长找游戏 Bug 吗？ 怎样",
+          "score": 0.54930604
+        },
+        {
+          "article_id": "gws-google-workspace-cli-discovery-dynamic-commands-agent-skills",
+          "title": "gws：命令面在运行时长出来的 CLI，以及它对本地优先意味着什么",
+          "url": "/blog/gws-google-workspace-cli-discovery-dynamic-commands-agent-skills/",
+          "language": "zh",
+          "excerpt": "gws：命令面在运行时长出来的 CLI，以及它对本地优先意味着什么 把整个 Google Workspace 收进一个命令行工具，Rust 写的，3 万 stars。工程上最值得看的是它不带静态命令列表：运行时读 Google 的 Discovery Service，用返回的文档动态构建 clap 命令树，Google 加了 API 方法它就自动支持。仓库还带 100 多个 SKILL.md，每个 API 一个，外加 50 个精选 recipe。需要澄清两件事：它挂在 googleworkspace 组织下，但 README 明写不是官方支持的 Goog",
+          "score": 0.54906696
+        },
+        {
+          "article_id": "pixel-perfect-ui-frontend-guide",
+          "title": "Pixel Perfect：585★ 的 React 组件库，让前端 UI 直接变好看",
+          "url": "/blog/pixel-perfect-ui-frontend-guide/",
+          "language": "zh",
+          "excerpt": "Pixel Perfect：585★ 的 React 组件库，让前端 UI 直接变好看 Pixel Perfect（585★）是一个精心设计的 React 组件库，330+ 组件全部可复制粘贴直接用。玻璃拟态按钮、3D 按钮、金属质感、鼠标轨迹特效……本文带你快速上手，用它优化你的网站前端 UI。 前端UI React 组件库 玻璃拟态 动画效果 shadcn GSAP 网站设计 为什么值得用 不是「基础功能」组件库 330+ 组件，覆盖主流效果类型 技术栈现代 快速上手 方法一：直接访问网站，复制组件代码 方法二：通过 shadcn registry ",
+          "score": 0.5473065
+        },
+        {
+          "article_id": "pixel2motion-ai-logo-animation-pipeline",
+          "title": "从像素到动效:Pixel2SVG-HTML + Pixel2Motion 如何把一张 Logo 截图变成可审查的品牌动画",
+          "url": "/blog/pixel2motion-ai-logo-animation-pipeline/",
+          "language": "zh",
+          "excerpt": "从像素到动效:Pixel2SVG-HTML + Pixel2Motion 如何把一张 Logo 截图变成可审查的品牌动画 nolangz 的两个开源 Codex/Claude skill 组成一条完整流水线:Pixel2SVG-HTML 把位图 logo 拟合成最低复杂度的语义 SVG,Pixel2Motion 在这份'终帧契约'上编排动画。本文深度分析它的核心理念——以矢量工艺取代盲目描摹、IoU 只做诊断不做闸门、每一步都留 QA 证据。 AI Logo Animation SVG Pixel2Motion Codex Skill Motion De",
+          "score": 0.5421885
+        },
+        {
+          "article_id": "threejs-elemental-sandbox-vfx-browser-real-time-procedural-glsl",
+          "title": "浏览器里的 3A 特效工厂：纯 Three.js 打造 10 种游戏技能，938 个参数全部可实时调节",
+          "url": "/blog/threejs-elemental-sandbox-vfx-browser-real-time-procedural-glsl/",
+          "language": "zh",
+          "excerpt": "浏览器里的 3A 特效工厂：纯 Three.js 打造 10 种游戏技能，938 个参数全部可实时调节 achrefelouafi 开源的 Elemental Sandbox 用 Three.js + Vite + 手写 GLSL，在浏览器里程序化生成 10 种 3A 游戏级技能特效——冰霜迸裂、枝状闪电、陨石撞击、能量光束、虚空刀刃、凤凰……全部无贴图、无精灵表、无预烘焙网格。938 个参数配有实时滑块，按 P 暂停后仍可继续调整，成为研究游戏 VFX 系统的最佳交互式沙盒。MIT 许可，npm run dev 即跑。 Three.js WebGL G",
+          "score": 0.5381547
+        },
+        {
+          "article_id": "agent-skills-open-standard-progressive-disclosure-anthropic",
+          "title": "Agent Skills 标准调研：今天写的好几个项目背后，都是同一份规范",
+          "url": "/blog/agent-skills-open-standard-progressive-disclosure-anthropic/",
+          "language": "zh",
+          "excerpt": "Agent Skills 标准调研：今天写的好几个项目背后，都是同一份规范 调研 Agent Skills 开放标准：一个 SKILL.md 文件（含 name/description 元数据+指令）加可选的脚本/参考文档/模板，就是一个可移植、可跨产品复用的技能包。核心机制是三阶段渐进式披露——发现阶段只加载名字和描述、激活阶段任务匹配才读全文、执行阶段才按需跑脚本或加载引用文件，让 Agent 能同时挂载大量技能而不撑爆上下文。由 Anthropic 原创发布为开放标准，本文同一批写的 Hermes Agent、Nerve、Humanizer 都兼容",
+          "score": 0.5343359
+        }
+      ]
+    }
+  }
+]

@@ -2127,3 +2127,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/nvidia-noca-computer-agent-runtime-review/;newverifiedWeChatdraft,Production54468b24.
 - Officialv0.0.2tag/main0807956d releaseidentitychecked;frameworkdoesnotbundleweights. Skydivecompetitivemotive/comparisonunsubstantiated. Author-reportedOSWorldfull/partialmetricsandtaskdenominatorsseparated; no localruntime/model/benchmark/security-controltest or installation.
 - Matchingqualifiedmulti-desktopphoto+3newLittleMfigures;5liveassets/exacthero/6FAQ/fullremotedraftverified.1123priorarticleinputs/routespreserved.2languagevectors/publicsearchverifiedafterpropagation, noextraindexwrites. CuratedKBsourceandfinalreceiptsreadbackverified.
+
+
+## 2026-12-23 Scrolltide
+- Published https://blog.mushroom.cv/blog/scrolltide-animated-component-prompts-review/;newverifiedWeChatdraft;Productionc55861cd.
+- Publiccatalog/pricing/terms/AIpolicyonly;commercialpromptresourcesnotfreeopen-source. No purchase/login/paidpromptorcodeextraction/copiedpreview/clone/runtime/performance/accessibilitytest. Integrationquestionsownrecommendations, notobserveddefects. Countsandpricesnotassertedstable.
+- Matchingqualifiedlaptopwireframephoto+3originalgenericLittleMfigures;public5assets/6FAQ/fullremotedraftverified.1124priorarticleinputs/routespreserved;2languagevectors/publicsearchandcuratedKBsourcehash/finalreceiptsverified.
