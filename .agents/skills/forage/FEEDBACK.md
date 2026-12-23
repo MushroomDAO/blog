@@ -2133,3 +2133,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/scrolltide-animated-component-prompts-review/;newverifiedWeChatdraft;Productionc55861cd.
 - Publiccatalog/pricing/terms/AIpolicyonly;commercialpromptresourcesnotfreeopen-source. No purchase/login/paidpromptorcodeextraction/copiedpreview/clone/runtime/performance/accessibilitytest. Integrationquestionsownrecommendations, notobserveddefects. Countsandpricesnotassertedstable.
 - Matchingqualifiedlaptopwireframephoto+3originalgenericLittleMfigures;public5assets/6FAQ/fullremotedraftverified.1124priorarticleinputs/routespreserved;2languagevectors/publicsearchandcuratedKBsourcehash/finalreceiptsverified.
+
+
+## 2026-12-23 Agentic Engineering Handbook
+- Published https://blog.mushroom.cv/blog/agentic-engineering-handbook-learning-roadmap-review/;newverifiedWeChatdraft;Productione7bb43e0.
+- Sourcec72f1f91/communityMITroadmap;234tableentries,8phases,12localreferencesand10PythonASTparsechecks. RequirementslistdoesnotdeclareAnthropic/dotenvimports; no installfailureorAgentexecutionclaim. No dependencyinstall/modelcall/fullcourse/external234linkavailabilitytest. Phase0upstreamattributionpreserved.
+- Matchingqualifiedstudyphoto+3newLittleMfigures;5liveassets/6FAQ/fullremotedraftverified.1125priorarticleinputs/routespreserved.2languagevectors/publicsearchandcuratedKBsource/finalreceiptsverified.
