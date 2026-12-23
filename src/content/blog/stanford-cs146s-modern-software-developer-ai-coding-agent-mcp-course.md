@@ -10,7 +10,7 @@ updatedDate: "2026-12-23"
 category: "Tech-News"
 tags: ["Stanford", "CS146S", "AI编程", "coding agent", "MCP", "学习路线"]
 heroImage: "../../assets/images/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course-banner.jpg"
-lastPublishedAt: "2026-10-29T03:08:05Z"
+lastPublishedAt: "2026-12-23T14:11:17Z"
 ---
 
 > **一句话结论**：斯坦福 CS146S Fall 2026 值得作为“怎样围绕编程 Agent 组织开发”的整体课程来学习；公开官网是起点，但公开大纲不等于每份课件、录像和作业都已无条件开放。
