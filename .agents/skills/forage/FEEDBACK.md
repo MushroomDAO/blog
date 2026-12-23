@@ -2121,3 +2121,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - GitHub301 confirms danielwh2/sprite-stacking renamed to danielwh2/ply2d. Reused https://blog.mushroom.cv/blog/agent-sprite-stacking-four-view-voxel-guide/; existing article/dates/cover/3figures/M2 unchanged, no deployment or duplicate article.
 - Current pin d375859b/package0.1.1/MIT: skill install command confirmed; runtime and importers/optionalReact documented separately. Current findings saved in curated KB; no installation or new runtime/performance test. Nov22 test results remain historical.
 - Public list82,5assets200/exacthero;2existingvectors/publicsearch verified without index writes. Olddraft40007/absent11drafts/publishedAPI48001 => recorded, archived credential retained, no duplicate draft.
+
+
+## 2026-12-23 NVIDIA NOCA
+- Published https://blog.mushroom.cv/blog/nvidia-noca-computer-agent-runtime-review/;newverifiedWeChatdraft,Production54468b24.
+- Officialv0.0.2tag/main0807956d releaseidentitychecked;frameworkdoesnotbundleweights. Skydivecompetitivemotive/comparisonunsubstantiated. Author-reportedOSWorldfull/partialmetricsandtaskdenominatorsseparated; no localruntime/model/benchmark/security-controltest or installation.
+- Matchingqualifiedmulti-desktopphoto+3newLittleMfigures;5liveassets/exacthero/6FAQ/fullremotedraftverified.1123priorarticleinputs/routespreserved.2languagevectors/publicsearchverifiedafterpropagation, noextraindexwrites. CuratedKBsourceandfinalreceiptsreadbackverified.

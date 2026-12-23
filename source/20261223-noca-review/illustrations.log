@@ -1,0 +1,780 @@
+Reading additional input from stdin...
+2026-12-23T07:22:07.574268Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-23T07:22:07.574318Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-23T07:22:07.574327Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-23T07:22:07.574333Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2a1c7-5f31-71d3-af62-4301d79fe593
+--------
+user
+Use $mycelium-mushroom-illustrations and read src/content/blog/nvidia-noca-computer-agent-runtime-review.md plus skill references. Generate exactly three separate16:9 white-background hand-drawn LittleM illustrations. Red mushroom cap/white spots/cream stalk/black outlines, sparse orange-blue handwritten Chinese, plenty of whitespace. Figure1: LittleM coordinates three separate work areas: 宿主机, Agent沙箱, 目标电脑; target has desktop/browser/terminal as small simple symbols. Explain role separation, not absolute security. Figure2: LittleM compares 任务要求, 操作记录, 最终产物; align evidence with requirements instead of treating a completed button as proof. Figure3: LittleM prepares three separate supplies: 开源框架, 模型服务, 电脑资源; no bundled model weights/no implication all free. Do not draw security exploits, bypasses or attack details. Generate each via image generation separately, no collage/no banner. Root article already finalized; do not edit any markdown or other source. In this same turn copy outputs from generated_images to src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png,-02.png,-03.png. Exactly1280x720 palettePNG, stripmetadata, each under90000bytes. Inspect every image. No commits, deployment, or extra agents. Return paths and sizes only.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读取正文和风格参考，逐张生成、检查，再核验三个 PNG 的尺寸、调色板、元数据和字节数。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat src/content/blog/nvidia-noca-computer-agent-runtime-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "NVIDIA NOCA：电脑Agent的任务编排与验收"
+titleEn: "NVIDIA NOCA: Computer Agents, Controls and Evidence"
+description: "NVIDIA NOCA 是连接桌面、浏览器和终端的实验性电脑操作框架，提供任务规划、模型路由、操作审批与执行记录，不附带模型权重。本文核对 v0.0.2 发布信息、宿主机与目标机分工及官方基准口径，说明完全完成和部分得分的区别，也不把针对 Skydive 的宣传说法当成官方事实。"
+descriptionEn: "NVIDIA NOCA separates agents from target desktops and records task evidence. Review v0.0.2, model requirements, benchmark definitions and practical limits."
+wechatTitle: "NVIDIA NOCA：电脑Agent怎样验收任务"
+wechatDigest: "把规划、操作与完成证据分开，核对官方基准和部署边界，不把研究框架当成免费全能模型。"
+pubDate: "2026-12-23"
+updatedDate: "2026-12-23"
+category: "Tech-News"
+tags: ["AI Agent", "computer use", "开源", "自动化", "NVIDIA"]
+heroImage: "../../assets/images/agent-relay-coding-agent-collaboration-banner.jpg"
+---
+
+> **一句话结论**：NVIDIA NOCA 把电脑操作 Agent 的规划、执行与任务验收组织成可检查的研究流程；它不附带模型权重，也不能仅凭演示或部分得分证明已能可靠接管日常工作。
+
+NVIDIA Open Computer Agent，简称 NOCA，是让 AI 在目标电脑的桌面、浏览器和终端中执行任务的实验性框架。官方仓库为 NVIDIA/NOCA；NVIDIA 编写的项目代码采用 Apache 2.0，第三方组件保留各自许可。
+
+本次核对的 v0.0.2 发布于 2026 年 12 月 23 日 04:48 UTC，版本标签与提交 `0807956d` 一致。网上“为了狙击 Skydive”的表述，本次检查的官方资料没有提供依据，因此不把竞争动机或领先结论写成事实。
+
+## NOCA 把电脑操作拆成了哪几层？
+
+它的基本结构有三部分：操作者的宿主机负责 CLI、资源管理与模型路由；Agent 在 OpenShell 沙箱中运行；真正的应用和桌面会话则位于关联的目标电脑。目标侧提供 Computer、Browser、Terminal 三类控制器。
+
+Computer 处理截图、可访问控件、鼠标和键盘等交互；Browser 处理页面、标签和表单；Terminal 处理命令与文件操作。一次任务可以结合不同入口，所以“操作电脑”不应自动理解成全程只看截图、模拟鼠标。
+
+![小M在宿主机调度沙箱里的Agent，再连接独立的目标桌面、浏览器和终端](../../assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png)
+
+这种分工的实际意义，是能分别观察模型如何决策、工具做了什么、目标电脑最后变成什么状态。模型换了，不必把任务环境和结果检查全部重新设计；某一步出错，也更容易沿记录定位它发生在哪一层。
+
+这里的隔离描述的是架构边界，不能自动等同于“无论做什么都安全”。目标应用中已发生的修改，仍然需要作为真实结果检查；暂停或恢复 Agent，不代表把应用数据恢复到操作前。
+
+## 谁来判断“任务已经完成”？
+
+官方 Agent 文档把职责分为 Planner、Executors、Assessor 和 Orchestrator。Planner 提议计划，Executors 按步骤操作，Assessor 根据已记录证据判断要求是否满足；最终任务状态由 Orchestrator 管理，不能只凭模型一句“完成了”就决定。
+
+这是我认为它比炫酷演示更值得研究的部分：**把目标写成可验收要求，再让结果与观察记录对应。** 例如“导出报告”至少应检查文件确实存在、格式可打开、内容满足要求；点击过导出按钮，只能证明执行过一个动作。
+
+原生运行时还提供操作审批、输入请求、暂停与恢复，以及 SQLite 任务状态和产物记录。按官方说明，需要审批的操作会在执行前等待确认。本文没有实际运行这些机制，不把文档中的设计目标当成经过本次验证的可靠性结论。
+
+![小M将任务要求、操作记录与最终产物逐项核对，而不是只给完成按钮打勾](../../assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png)
+
+对开发者而言，这个思路也适用于普通自动化：先约定“什么算完成”，保留足够的中间记录，遇到结果不确定时先检查现状。它能减少把模型的自我评价误当成业务验收的机会。
+
+## 为什么 88.1%、44.4% 和 83.0% 不能混用？
+
+官方 README 列出的成绩有不同版本、任务数和计分规则。下面仅摘取两行，均为作者报告，本文没有复跑：
+
+| 基准与任务数 | 报告使用的模型 | 完全完成 | 含部分得分 |
+| --- | --- | --- | --- |
+| OSWorld 1.0，360 个任务 | Claude Opus 5.5 | 88.1% | 90.8% |
+| OSWorld 2.1，108 个任务 | Claude Opus 5.5 | 44.4% | 83.0% |
+
+尤其是第二行，83.0% 不能改写成“83% 的任务全部做成”。完全完成和部分得分回答的是不同问题；更不能把旧版基准的成绩搬到新版上，或据此推断任意办公流程都有相同成功率。
+
+README 还报告 WebArena-Verified 在 812 个任务中的 678 个上取得 76.4% 通过率。阅读时应保留这个覆盖范围，而不是省略分母。模型、环境、预算与工具权限都会影响结果，这组成绩不是与 Skydive 的受控对比。
+
+官方展示过八个虚拟机、八个沙箱与八个任务并行的例子。它说明了一种组织实验的方式，但演示本身没有替本文测出扩展吞吐量、任务成本或长期稳定性。
+
+## 它是开源模型，还是需要自己接模型的工具？
+
+NOCA 不附带模型权重。原生 Agent 通过兼容 OpenAI 格式的端点使用模型，规划、执行及视觉相关角色可以配置不同路由；对应模型仍要满足工具调用、结构化输出和图像输入等需求。
+
+官方文档区分三种模式：Native 由 NOCA 原生 Agent 选择动作；Codex 在沙箱任务运行器中执行；Lite 由本地调用方或操作者理解观察、选择下一条请求。Lite 没有自己的常驻自主规划循环，也不能据此推断整个工作流不需要任何模型。
+
+![小M分别摆放开源框架、模型服务与目标电脑资源，说明三者需要分别准备](../../assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png)
+
+开源框架也不等于免费推理。模型服务、目标虚拟机和运行环境都可能产生费用。本次没有调用模型、测量成本或核验各家模型服务的兼容性。
+
+## 科技工作者该怎样开始试？
+
+先把它视为研究与工程工具。官方环境说明涉及 Linux 用户服务或 Apple Silicon macOS 的已登录用户会话、Docker CLI 与 Linux 容器引擎、OpenShell，以及目标机的交互桌面和所需系统权限；Linux 视觉捕获还要求 X11。不同平台的条件不能混成“一条命令在哪都能跑”。
+
+一个合理的起点，是在测试环境中拿一份文档副本做小任务：修改指定标题，保存到新路径，再核对输出文件。观察操作记录能否解释结果，审批是否符合预期，失败后能否确定哪些修改已经发生。先建立可复核的闭环，再逐步扩大任务范围。
+
+对做 Agent 产品的团队，NOCA 的参考价值主要在职责拆分、状态管理和完成证据。用户最终关心的是交付结果是否正确、失败是否可理解、修改是否可追踪；这些问题很难单靠更长的提示词解决。
+
+本次完成的是官方源码文档、许可和发布身份核验。没有安装 Agent、创建沙箱或目标机，没有复现模型成绩，也没有运行桌面任务或安全控制测试。因此，文章提供的是框架分析与试用方向，不能视为本地部署成功报告。
+
+## 常见问题
+
+### NOCA 是 NVIDIA 新发布的电脑操作模型吗？
+
+它是实验性电脑操作框架，包含 CLI、Agent 运行时和目标控制器，不附带模型权重。自主任务需要自行配置合适的模型服务。
+
+### 官方是否证明 NOCA 专门针对或超过 Skydive？
+
+本次核对的官方资料没有给出这种定位，也没有提供二者受控对比。本文不采用该宣传判断。
+
+### 能把 OSWorld 的部分得分当成办公成功率吗？
+
+不能。不同基准版本、任务集合和计分方式必须分开阅读。官方报告的部分得分不等于每项任务完整完成，更不是任意真实办公任务的成功保证。
+
+## 来源与延伸阅读
+
+官方仓库：https://github.com/NVIDIA/NOCA
+
+v0.0.2 发布：https://github.com/NVIDIA/NOCA/releases/tag/v0.0.2
+
+固定版本 README：https://github.com/NVIDIA/NOCA/blob/0807956d52a0da2664259973ceb5d1e9122dd00f/README.md
+
+Agent 架构说明：https://github.com/NVIDIA/NOCA/blob/0807956d52a0da2664259973ceb5d1e9122dd00f/hosted_docs/docs/how-it-works/agent/index.mdx
+
+论文入口：https://arxiv.org/abs/2612.29645
+
+相关工程思路：https://blog.mushroom.cv/blog/opentv-agent-video-workflow-local-export-review/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: NVIDIA NOCA organizes computer-use agents around separated runtimes, recorded actions and task evidence. It bundles no model weights, and reported partial-credit scores are not guarantees of completed everyday work.
+
+NVIDIA Open Computer Agent is an experimental framework for desktop, browser and terminal tasks. NVIDIA-authored code is Apache-2.0; third-party components retain their own terms. Release v0.0.2 was published on December 23, 2026 at 04:48 UTC, and its tag matches the reviewed commit, `0807956d`.
+
+The official material inspected here does not substantiate the claim that NOCA was launched specifically to counter Skydive. No controlled comparison between the two was established in this review.
+
+## What runs on the host, sandbox and target?
+
+The operator host runs the CLI, manages resources and routes model requests. The agent runs in an OpenShell sandbox. Applications and the interactive desktop live on a separately linked target machine.
+
+Three target controllers expose computer, browser and terminal operations. A task can therefore combine graphical interaction with page-level operations and commands. “Computer use” does not necessarily mean screenshot-and-mouse-only execution.
+
+![LittleM coordinates the operator host, agent sandbox and separate target applications](../../assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png)
+
+This separation helps distinguish a model decision, a tool action and the resulting application state. It does not establish that every action is harmless, or that pausing an agent reverses changes already made to target data.
+
+## Who decides that the task is complete?
+
+The documented native runtime separates planner, executors, assessor and orchestrator. The planner proposes steps; executors act; the assessor judges recorded evidence. The orchestrator controls task state rather than letting a model independently declare success.
+
+The useful engineering principle is to define acceptance requirements before execution. For an exported report, a button click is weaker evidence than a readable file with the requested contents at the intended path.
+
+![LittleM matches task requirements with action records and saved output](../../assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png)
+
+The native runtime documents approvals, input requests, pause/resume controls and SQLite task state with artifacts. These mechanisms were not exercised here, so their intended behavior is not presented as independently measured reliability.
+
+## How should the benchmark figures be read?
+
+The README reports 88.1% full success, or 90.8% including partial credit, on 360 OSWorld 1.0 tasks with Claude Opus 5.5. On 108 OSWorld 2.1 tasks with the same named model, it reports 44.4% full success and 83.0% including partial credit.
+
+The latter 83.0% must not become “83% of tasks fully completed.” Versions, denominators and scoring rules differ. These are author-reported results, not measurements reproduced by Mycelium Protocol.
+
+The reported WebArena-Verified pass rate is 76.4% over 678 of 812 tasks. Preserve that coverage qualifier when citing it. Likewise, the eight-VM parallel demonstration is an example configuration, not a throughput, cost or long-term stability measurement made in this review.
+
+## Does open source include a free computer-use model?
+
+No weights are bundled. Native roles use configured OpenAI-compatible endpoints with the tool, structured-output and image capabilities they require. Different roles can use different model routes.
+
+The documentation distinguishes Native, Codex and Lite execution. Native uses NOCA's autonomous loop; Codex runs through a sandbox task runner; Lite leaves reasoning and action selection to its caller. Lite has no resident NOCA planning loop, but its caller may still use a model.
+
+![LittleM separates the framework, model service and target-machine resources](../../assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png)
+
+Inference, target machines and infrastructure can carry separate costs. No provider compatibility or cost measurements were performed here.
+
+## Where should a developer begin?
+
+The documented environment includes a supported Linux user service or a logged-in Apple Silicon macOS user session, Docker CLI with a Linux container engine, OpenShell and the target's desktop permissions. Linux visual capture requires X11. This is an engineering framework, not a universal one-command consumer application.
+
+Start with a copy of a test document: change a specified heading, save a new file and check its contents. Evaluate whether the records explain the outcome and whether interruptions leave an understandable state before expanding the workflow.
+
+For agent-product teams, the transferable ideas are responsibility boundaries, persistent task state and evidence-based acceptance. Correct deliverables and understandable failures matter more than an impressive sequence of clicks.
+
+This review checked official documentation, licensing and release identity. It did not install NOCA, provision a sandbox or target, call a model, run a desktop task, reproduce benchmarks or test security controls. It is not a successful local-deployment report.
+
+## FAQ
+
+### Is NOCA a new NVIDIA computer-use model?
+
+It is an experimental framework containing a CLI, agent runtime and target controllers. Autonomous tasks require configured model services; model weights are not bundled.
+
+### Does the official evidence establish superiority over Skydive?
+
+The inspected material provides neither that positioning nor a controlled head-to-head comparison. This review makes no such claim.
+
+### Can partial-credit scores predict everyday office success?
+
+No. Benchmark version, task set and scoring definition must be preserved. Partial credit is not full completion or a guarantee for arbitrary office workflows.
+
+## Sources
+
+Repository: https://github.com/NVIDIA/NOCA
+
+Release: https://github.com/NVIDIA/NOCA/releases/tag/v0.0.2
+
+Pinned README: https://github.com/NVIDIA/NOCA/blob/0807956d52a0da2664259973ceb5d1e9122dd00f/README.md
+
+Agent architecture: https://github.com/NVIDIA/NOCA/blob/0807956d52a0da2664259973ceb5d1e9122dd00f/hosted_docs/docs/how-it-works/agent/index.mdx
+
+Paper entry: https://arxiv.org/abs/2612.29645
+
+Related workflow review: https://blog.mushroom.cv/blog/opentv-agent-video-workflow-local-export-review/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/style-dna.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/mushroom-ip.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/composition-patterns.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/prompt-template.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/qa-checklist.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'ls -d /Users/jason/.codex/generated_images /mnt/data /usr/local/bin/magick /opt/homebrew/bin/magick' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+ls: /mnt/data: No such file or directory
+ls: /usr/local/bin/magick: No such file or directory
+/Users/jason/.codex/generated_images
+/opt/homebrew/bin/magick
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden src/assets/images -g 'nvidia-noca-computer-agent-runtime-review*'" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'which pngquant oxipng zopflipng magick' in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+pngquant not found
+oxipng not found
+zopflipng not found
+/opt/homebrew/bin/magick
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %[pixel:p{0,0}]\\n' /Users/jason/.codex/generated_images/01a2a1c7-5f31-71d3-af62-4301d79fe593/exec-bdef689c-f665-415c-83ef-bea13f004d25.png /Users/jason/.codex/generated_images/01a2a1c7-5f31-71d3-af62-4301d79fe593/exec-2a0212aa-e36f-42f2-b9aa-10d9fa9e561e.png /Users/jason/.codex/generated_images/01a2a1c7-5f31-71d3-af62-4301d79fe593/exec-350dc738-d1f3-4c3f-b5f7-d329fd917fe9.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+exec-bdef689c-f665-415c-83ef-bea13f004d25.png 1672x941 srgb(254,254,254)
+exec-2a0212aa-e36f-42f2-b9aa-10d9fa9e561e.png 1672x941 srgb(254,254,254)
+exec-350dc738-d1f3-4c3f-b5f7-d329fd917fe9.png 1672x941 srgb(254,254,254)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a2a1c7-5f31-71d3-af62-4301d79fe593/exec-bdef689c-f665-415c-83ef-bea13f004d25.png -alpha off -filter Lanczos -resize 1192x670 -level '0%,97.8%' -background white -gravity center -extent 1280x720 +dither -colors 80 -strip -define png:exclude-chunks=all -define png:compression-level=9 PNG8:src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 82ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a2a1c7-5f31-71d3-af62-4301d79fe593/exec-2a0212aa-e36f-42f2-b9aa-10d9fa9e561e.png -alpha off -filter Lanczos -resize 1192x670 -level '0%,97.8%' -background white -gravity center -extent 1280x720 +dither -colors 80 -strip -define png:exclude-chunks=all -define png:compression-level=9 PNG8:src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 110ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a2a1c7-5f31-71d3-af62-4301d79fe593/exec-350dc738-d1f3-4c3f-b5f7-d329fd917fe9.png -alpha off -filter Lanczos -resize 1192x670 -level '0%,97.8%' -background white -gravity center -extent 1280x720 +dither -colors 80 -strip -define png:exclude-chunks=all -define png:compression-level=9 PNG8:src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 91ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "python3 - src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png <<'PY'
+import pathlib, sys, struct, zlib
+for name in sys.argv[1:]:
+    data = pathlib.Path(name).read_bytes()
+    assert data[:8] == b'\\x89PNG\\r\\n\\x1a\\n'
+    offset = 8
+    chunks = []
+    while offset < len(data):
+        length, tag = struct.unpack_from('>I4s', data, offset)
+        body = data[offset+8:offset+8+length]
+        assert zlib.crc32(tag + body) == struct.unpack_from('>I', data, offset+8+length)[0]
+        if tag == b'IHDR':
+            width, height, depth, kind = struct.unpack_from('>IIBB', body)
+            assert (width, height, kind) == (1280, 720, 3)
+        chunks.append(tag)
+        offset += length + 12
+    assert set(chunks) == {b'IHDR', b'PLTE', b'IDAT', b'IEND'}
+    assert offset == len(data) < 90000
+    print(name, len(data))
+PY" in /Users/jason/Dev/mycelium/blog
+ succeeded in 73ms:
+src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png 55893
+src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png 60145
+src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png 40874
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+[src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png) — 55,893 bytes  
+[src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png) — 60,145 bytes  
+[src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png) — 40,874 bytes
+hook: Stop
+hook: Stop Completed
+tokens used
+35,915
+[src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png](/Users/jason/Dev/mycelium/blog/src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-01.png) — 55,893 bytes  
+[src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png](/Users/jason/Dev/mycelium/blog/src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-02.png) — 60,145 bytes  
+[src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png](/Users/jason/Dev/mycelium/blog/src/assets/images/nvidia-noca-computer-agent-runtime-review-fig-03.png) — 40,874 bytes
