@@ -10,6 +10,7 @@ updatedDate: "2026-12-23"
 category: "Tech-News"
 tags: ["AI Agent", "AI编程", "MCP", "学习路线", "Evals"]
 heroImage: "../../assets/images/stanford-cs146s-modern-software-developer-ai-coding-agent-mcp-course-banner.jpg"
+lastPublishedAt: "2026-12-23T12:30:16Z"
 ---
 
 > **一句话结论**：Agentic Engineering Handbook 适合帮开发者找到学习顺序；真正有价值的用法，是围绕一个具体任务做出可检查的产物，而不是把读完全部资料当作工程能力证明。
