@@ -10,6 +10,7 @@ updatedDate: "2026-12-23"
 category: "Tech-News"
 tags: ["AI编程", "React", "前端开发", "动效设计", "提示词"]
 heroImage: "../../assets/images/hairline-lucasmarkes-isometric-line-animation-web-library-banner.jpg"
+lastPublishedAt: "2026-12-23T12:13:46Z"
 ---
 
 > **一句话结论**：Scrolltide 适合作为已有网页的动效组件制作起点；取得相应授权、让 AI 生成之后，仍要把业务状态、交互方式和运行负担放回自己的项目验收。
