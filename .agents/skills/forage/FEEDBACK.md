@@ -2115,3 +2115,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/novanova-studio-nanaitv-agent-canvas-review/;new verified WeChat draft;Production039397b6.
 - Source d234f571;current custom Source-Available license has no-resale/paid third-party delivery restrictions; do not repeat old MIT/GPL metadata. Five actual existing canvas tests passed after isolated minimal dependency setup; initial missing-dependency failure retained. No full application, model generation, render, costs, queue recovery or payment validation.
 - Matching qualified photographic hero+3LittleMfigures;public5assets/fullremote draft and2languagevectors/search verified.1122priorarticleinputs/routes preserved;curated KB source and final receipts read back.
+
+
+## 2026-12-23 ply2d / sprite-stacking alias recheck
+- GitHub301 confirms danielwh2/sprite-stacking renamed to danielwh2/ply2d. Reused https://blog.mushroom.cv/blog/agent-sprite-stacking-four-view-voxel-guide/; existing article/dates/cover/3figures/M2 unchanged, no deployment or duplicate article.
+- Current pin d375859b/package0.1.1/MIT: skill install command confirmed; runtime and importers/optionalReact documented separately. Current findings saved in curated KB; no installation or new runtime/performance test. Nov22 test results remain historical.
+- Public list82,5assets200/exacthero;2existingvectors/publicsearch verified without index writes. Olddraft40007/absent11drafts/publishedAPI48001 => recorded, archived credential retained, no duplicate draft.
