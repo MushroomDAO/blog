@@ -1,0 +1,19 @@
+(node:83870) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./scripts/node-test-loader.mjs", pathToFileURL("./")); register("./scripts/node-test-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 首尾帧模板把两张图片放进背景板，视频节点留在板外并按顺序连线 (1.188083ms)
+✔ 首尾帧模板按图片和视频各自的比例排版并整体居中 (0.285416ms)
+(node:83871) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./scripts/node-test-loader.mjs", pathToFileURL("./")); register("./scripts/node-test-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 合成视频节点只接收直接视频输入，且限制重复和最多二十段 (0.612042ms)
+✔ 合成视频输入随连线变化同步，并保留用户调整后的顺序 (0.427791ms)
+✔ 合成按钮仅在全部输入视频成功且已持久化时可用 (0.08025ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 234.45575
