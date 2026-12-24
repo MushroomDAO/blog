@@ -1,0 +1,16 @@
+{
+  "package": "inferrax",
+  "version": "0.1.0",
+  "rustVersion": "1.87",
+  "license": "MIT",
+  "cargoMetadataSucceeded": true,
+  "memoryProfileArithmeticGiB": "2.27+19+1.92=23.19",
+  "arithmeticNotMemoryMeasurement": true,
+  "hostOS": "26.6.2",
+  "hostMacOSSDK": "26.5",
+  "hostRust": "1.98.1",
+  "nativeSmokeStatus": "passed:existing CLI help/version test 1passed/2filtered,normalbuild24.02s,not performance measurement",
+  "cliCommand": "cargo test --locked --test cli help_and_version_commands_succeed_cleanly -- --exact",
+  "modelsDownloaded": false,
+  "inferenceOrBenchmarkRun": false
+}
