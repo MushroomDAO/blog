@@ -2163,3 +2163,8 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/trio-engine-realtime-inference-review/;Production307e6c4f;KBverified. M2actualoneprocessfailed40164 ip223.204.68.48,mediaIdempty/no oldcredential;automaticretry paused. Blog mustnotberebuiltwhenwhitelistfixed;onlymissingdraft.
 - Apache2.0 researchpreviewb5498adb;deadline scheduling/sharedarena andgoodcallmethodologychecked. Static3PythonASTparses+TOMLmetadata;noinstall/import/model/server/GPUbench/gatedweights. AuthorH100inprocess128/served64/H200goodcallconditions separated. Enginebudgetnotendtoendlatency;modellicenseandduplex/H3dependencyboundariesretained.
 - Agentreachunavailable,userallowedJinafallbacksuccessful;sourcehero/schedulerdownloaded. FLUXmissingmodel,matchingqualifiedhardwarephoto reused;3originalLittleMfigures.5liveassets/exacthero/6FAQ,1127priorinputs/routespreserved.2languagevectors/publicsearch+curatedKBsource/finalreceiptsreadbackverified.
+
+
+## 2026-12-24 Trio Engine retry recheck
+- Existing Bloghttps://blog.mushroom.cv/blog/trio-engine-realtime-inference-review/ and KB reused;no redeploy/indexwrite/imagegeneration. Livearticle/5assets/exacthero/6FAQ/body and1127unrelatedinputsunchanged.
+- Read-only token preflight still40164 ip223.204.68.48. No M2 thisretry;previoussingle M2failure retained,automaticretry paused. Remote draft/published lists remaininaccessible,no creationcredential. Currentreceipt and curatedKBreadbackverified;future workonlymissingWeChatafterwhitelistfix.
