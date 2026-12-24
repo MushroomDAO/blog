@@ -10,6 +10,7 @@ updatedDate: "2026-12-24"
 category: "Tech-News"
 tags: ["开发工具", "API", "AI Agent", "数据隐私", "开源"]
 heroImage: "../../assets/images/agent-browser-accessibility-snapshots-reliable-actions-banner.jpg"
+lastPublishedAt: "2026-12-24T04:45:30Z"
 ---
 
 > **一句话结论**：Reverse API Engineer把浏览器观察到的请求转成客户端代码；对开发者而言，更值得关注的是观察范围、生成依据和数据流向，而不是把“生成成功”直接等同于可长期维护的API集成。
