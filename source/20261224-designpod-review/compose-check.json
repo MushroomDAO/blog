@@ -1,0 +1,23 @@
+{
+  "command": "docker compose --env-file compose-check.env -f docker-compose.yml config --format json",
+  "exitCode": 0,
+  "testCredentials": "synthetic temporary placeholders only; values omitted",
+  "services": [
+    "api",
+    "migrate",
+    "postgres",
+    "web",
+    "worker"
+  ],
+  "publishedWebHostIP": "127.0.0.1",
+  "publishedWebPort": "5173",
+  "postgresImage": "postgres:17-alpine",
+  "volumes": [
+    "designpod_data",
+    "designpod_pgdata"
+  ],
+  "migrationBeforeApi": "service_completed_successfully",
+  "dockerImagesBuiltOrPulled": false,
+  "containersStarted": false,
+  "uiOrModelCalls": false
+}
