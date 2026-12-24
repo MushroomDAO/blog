@@ -2180,3 +2180,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/inferrax-rust-metal-local-inference-review/;Production4fd6795c;KBverified. SingleM2processfailed40164 ip223.204.68.48,no draftcredential;automaticretry paused,onlyM2afterwhitelistfix.
 - Pinned73e86594 MIT0.1.0;Cargo metadata+nativebuild+existingCLIhelp/version1testpassed2filtered. Host26.6.2/SDK26.5/Rust1.98.1. Offlinecachegapresolvedonline;initialparentmanifestplacementwasourharnesserror,corrected/notrepobug. No modeldownload/inference/GPUbenchmark/APIorallformatvalidation. AuthorM5MaxvsProfitbudgetdistinguished;23.19GiB arithmeticonly,decodevsTTFT andMLXformatvsruntime/text-onlylimitsretained.
 - FLUXmodelmissing;matchingqualifiedlocalcomputerphoto reused+3originalLittleMfigures.5liveassets/exacthero/6FAQ/1129priorinputs/routespreserved;2languagevectors/publicsearchandcuratedKBsource/smoke/finalreceiptsverified.
+
+
+## 2026-12-24 DesignPod
+- Published https://blog.mushroom.cv/blog/designpod-ai-design-workspace-self-host-review/;Productionbf3b135c;KBverified. ActualsingleM2processfailed40164 ip223.204.68.48,no draftcredential;automaticretry paused,onlyM2afterwhitelistfix.
+- Officialzhu482/designpod603633fb/Apache2.0,notOpenDesign;NOTICEcreditsRakazofoundation. AppleSilicondesktopvsDockerplatforms;assetstoragevsmodelrequests/editabilitybyoutputtype distinguished. DockerComposeconfigexpansionexit0withsyntheticplaceholders:5services2volumesweb127.0.0.1,migratebeforeAPI. No imagespulled/built,containers/UI/modelcalls,installer/signature/exportfidelity/collaborationSSO/isolationtest.
+- FLUXmissing;officialREADMEcanvasscreenshotadoptedcover0fail1UItextwarn,nofaces,sourcehash/provenancearchived,notourruntime.3originalLittleMfigures.5liveassets/exacthero/6FAQ/1130priorinputs/routespreserved;2languagevectors/publicsearchandcuratedKBsource/Compose/finalreceiptsverified.

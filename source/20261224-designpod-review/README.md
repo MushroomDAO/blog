@@ -5,3 +5,5 @@ Officialzhu482/designpod603633fb,notOpenDesign. Apache2.0/NOTICEcreditsRakazofou
 DockerComposeconfigexpansionexit0 withsynthetictemporaryenv:5services2volumes,migratebeforeAPI,web127.0.0.1:5173. No imagepull/build/daemon/container/UI/modelcall,SSO/isolation/collaboration/exporttest. Sanitizedtopologyonlyarchived,norealcredentials. No exactlocalBlog/M2;genericGitHubfalsepositive,remote40164knownip223.204.68.48;oneM2afterBlogauthorized.
 
 FLUXweightsmissing;officialREADMEcanvasscreenshotdownloaded/adopted,1200x630<99KB,0fail1UItextwarn/nofaces,rootviewed. Provenance/sourcehashin source-imagery.json. Othercandidatepersonphotodisqualified. ThreeoriginalLittleMfigures. Finalreceiptsfollow.
+
+Finalverified:Productionbf3b135c/main13659610;list1/carousel1,5liveassets200/exacthero,6FAQ,1130priorinputs/routespreserved,new1131. Two languagevectors/publicsearchandcuratedKBsource/Composeoutcome/finalreceiptreadbackverified. OneM2processafterBlogfailed40164 ip223.204.68.48;no mediaID,automaticretry pauseduntilwhitelistfix,futureonlyM2afterremoterecheck.
