@@ -10,6 +10,7 @@ updatedDate: "2026-12-24"
 category: "Tech-News"
 tags: ["本地AI", "Apple Silicon", "MoE", "Rust", "推理引擎", "开源"]
 heroImage: "../../assets/images/rapid-mlx-apple-silicon-local-ai-inference-banner.jpg"
+lastPublishedAt: "2026-12-24T15:57:33Z"
 ---
 
 > **一句话结论**：Inferrax用有上限的专家缓存，让部分MoE权重按需进入常驻内存；理解它的价值，需要同时看磁盘权重、内存预算、首字延迟和实际使用的硬件。
