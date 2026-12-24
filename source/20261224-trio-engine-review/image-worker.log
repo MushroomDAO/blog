@@ -1,0 +1,758 @@
+Reading additional input from stdin...
+2026-12-24T01:23:50.074693Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-24T01:23:50.074734Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-24T01:23:50.074743Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-24T01:23:50.074750Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2a5a5-b2fc-7902-8959-7113d8ba576e
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/trio-engine-realtime-inference-review.md. Generate exactly 3 separate16:9 white-background hand-drawn Little M(red cap white dots cream stalk black outline) images:1 align multiple computation stages with one audio delivery deadline;2 coordinate one scheduling board with admission boundary;3 distinguish connected sessions from calls meeting timing, count rejected/failed too. Minimal or no text, no numbers or performance claims, sparseorange/blue. Use imagegen tool each separately, no banner, no source code execution/audio generation. Copy and compress final images under90KB each to src/assets/images/trio-engine-realtime-inference-review-fig-01.png through -03.png. Do not editarticle/commit/publish/otherfiles.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+我会按 `mycelium-mushroom-illustrations` 读取文章和画风参考，用 ImageGen 分别生成三张图，再核验每张 PNG 的画幅和文件大小。
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+exec
+/bin/zsh -lc 'cat src/content/blog/trio-engine-realtime-inference-review.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Trio Engine：实时模型需要按时交付的推理引擎"
+titleEn: "Trio Engine: Scheduling Inference for Live Models"
+description: "Trio Engine把实时模型的多阶段计算交给统一截止时间调度器和GPU内存池管理。本文核对研究预览版的架构、PersonaPlex进程内与服务器成绩及goodcall评测口径，说明模型授权、部署依赖与本地核查范围，避免把数据中心成绩当成笔记本可复现能力。"
+descriptionEn: "Explore Trio Engine's deadline scheduling, shared GPU memory and goodcall metrics, with clear boundaries between recorded GPU results and our static review."
+wechatTitle: "Trio Engine：让实时模型按时交付"
+wechatDigest: "从截止时间调度到有效通话容量，理解实时推理的目标与部署边界。"
+pubDate: "2026-12-24"
+updatedDate: "2026-12-24"
+category: "Tech-News"
+tags: ["推理引擎", "实时语音", "开源", "GPU", "AI基础设施"]
+heroImage: "../../assets/images/openvino-inference-deployment-device-boundaries-guide-banner.jpg"
+---
+
+> **一句话结论**：Trio Engine的价值主张，是让实时模型的各个计算阶段共同围绕交付时间调度；判断收益时，应看满足延迟要求的有效通话容量，而不只看吞吐或同时在线人数。
+
+Trio Engine是面向实时模型的推理引擎，关注持续收听、说话等具有时间约束的会话。triody-ai/trio-engine以Apache 2.0发布，目前标为研究预览。
+
+项目地址：https://github.com/triody-ai/trio-engine
+
+本次资料固定于提交b5498adbeb8852f7caa34ef5f3d425f72cb7fa62。我们核对了README、设计说明、安装文档、PersonaPlex指南与goodcall计算代码；没有运行模型或复现GPU成绩。
+
+## 为什么“生成得快”还不够？
+
+普通文本生成中，用户可以等待下一段文字。实时语音里，迟到的音频帧可能让人直接听见卡顿。即使整个请求最终完成，过程中的停顿也已经影响体验。
+
+一个会话还可能经过编码器、语言模型和音频解码等多个阶段。如果每一段只优化自己的队列，很难回答“这一帧能否准时到达用户”这个问题。
+
+![小M把多个计算阶段的进度对准同一个音频交付时刻](../../assets/images/trio-engine-realtime-inference-review-fig-01.png)
+
+我的理解是，实时服务的目标需要从平均产出速度，进一步落到连续交付。调度器不仅要安排计算，也要判断是否还有余力接入新会话。这是系统设计问题，不能仅靠更换一个更快的模型解决。
+
+## Trio Engine怎样组织多阶段计算？
+
+设计文档把系统建立在Stream、Stepper、Page和Pipeline等抽象上：流描述带位置与时钟的数据，执行步骤描述如何推进计算，页管理计算状态，流水线连接依赖。
+
+其核心选择是一个统一截止时间调度器，以及每个GPU上的统一内存arena。调度器看到不同阶段之间的依赖，沿计算图考虑交付时间；不是在每个模型前分别放一个互不知情的队列。
+
+这也让准入控制成为关键：如果接入会话会破坏现有会话的交付要求，拒绝接入可能比所有会话一起变慢更合理。工程上应同时记录拒绝与失败，不能只展示成功接入后的漂亮数字。
+
+![小M守着统一调度盘，安排不同阶段并在容量不足时保留入口边界](../../assets/images/trio-engine-realtime-inference-review-fig-02.png)
+
+这是一种架构取舍，不代表它已经适合所有模型和负载。模型适配、显存需求、编解码开销与网络路径仍然需要具体检查。
+
+## 128路、64路和约8倍，分别在说什么？
+
+官方材料中有三种不同口径。它们不是本次实测，也不能合并成一句“所有机器都能快八倍”。
+
+| 官方记录 | 必须保留的条件 |
+| --- | --- |
+| PersonaPlex单H100进程内128路 | 进程内调用，不是完整服务器链路 |
+| 同类模型经服务器64路 | 增加服务路径，不能用前一行替代 |
+| H200约8倍goodcall容量比较 | 指定模型、对照系统与延迟预算下的有效负载 |
+
+PersonaPlex指南还注明H100 80GB、bf16权重及配套CPU资源，并没有测量更小显卡。进程内成绩不能代替网络端到端体验，数据中心卡的成绩也不能当作个人电脑配置建议。
+
+更值得关注的是goodcall口径。代码说明中，合格通话需要被接入、保持实时、没有错误，并使延迟p99不超过“模型自身基线加引擎额外预算”。拒绝、失败或缺失记录都会影响达标比例。
+
+其容量是指定达标目标下可承受的负载，单位为Erlang，不等于一个固定的并发连接计数。读到150ms预算时，也不能直接理解成用户开口到听见回答的总延迟。
+
+![小M把在线连接与满足时间要求的通话分开检查，失败与拒绝也进入统计](../../assets/images/trio-engine-realtime-inference-review-fig-03.png)
+
+我的建议是先定义自己的验收：多长的会话、什么输入节奏、是否允许打断、哪条网络链路，以及多少比例必须达标。明确这些条件后，容量比较才具有产品意义。
+
+## 开源引擎是否等于拿来就能部署？
+
+引擎代码的Apache 2.0许可，与模型权重授权是两件事。官方快速开始使用PersonaPlex，而其权重需要先在Hugging Face接受相应许可。本文没有请求或下载该受限权重。
+
+安装文档支持Linux NVIDIA GPU，也提供CPU与Apple Silicon开发路径。小文本模型能在后者尝试，不代表完整实时语音流水线具有同样的硬件能力或性能。
+
+另一个容易忽略的细节是依赖环境：当前说明指出duplex与h3两组pip依赖存在版本约束冲突，建议分开环境或使用其Docker方案。环境能安装、模型能加载、会话能稳定交付，应作为不同验收步骤。
+
+如果只是想使用一个现成语音应用，这个项目未必是最短路径。它更适合已经在做模型服务、需要控制调度与延迟的开发者进行评估。
+
+## 本次核查做到哪一步？
+
+我们读取固定版本一手文件，解析Python与Rust构建元数据，核对Python最低版本和Rust core版本，并对三个相关Python文件做AST语法解析。这些是静态检查，不是包导入或功能测试。
+
+本次没有安装引擎、启动服务、调用CPU模型、访问受限权重或运行GPU基准。原始性能数值均来自项目方；文中的部署顺序与验收建议是Mycelium Protocol的独立分析。
+
+对实际采用，我建议先在单会话中核对音频连续性、打断行为和错误反馈，再逐步增加负载，同时观察尾延迟、拒绝率、CPU和显存。不要在单条请求尚未稳定时，直接追求最大并发数字。
+
+## 常见问题
+
+### Trio Engine是语音模型吗？
+
+不是。它是服务模型的推理引擎；具体能力和使用条件仍取决于所接入模型及其权重许可。
+
+### 官方128路成绩适用于普通笔记本吗？
+
+不能这样推断。该记录属于指定H100进程内路径，服务器路径另有成绩，小型CPU开发示例也不是同一负载。
+
+### 本次复现了goodcall性能提升吗？
+
+没有。本次只做资料与静态源码核对，没有启动模型服务或执行性能测量。
+
+## 来源
+
+固定版本：https://github.com/triody-ai/trio-engine/tree/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62
+
+设计说明：https://github.com/triody-ai/trio-engine/blob/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62/docs/DESIGN.md
+
+模型指南：https://github.com/triody-ai/trio-engine/blob/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62/docs/cookbook/personaplex.md
+
+goodcall定义：https://github.com/triody-ai/trio-engine/blob/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62/python/trio_engine/bench/goodcall.py
+
+相关模型评估：https://blog.mushroom.cv/blog/inkling-pi-adapter-local-agent-evaluation-guide/
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
+
+<!--EN-->
+
+> **TL;DR**: Trio Engine coordinates live-model stages around delivery deadlines. Evaluate useful call capacity under a latency objective, rather than treating throughput or connected sessions as the whole product experience.
+
+Trio Engine is a research-preview inference engine for live models. The triody-ai/trio-engine repository uses Apache 2.0. This review pins commit b5498adbeb8852f7caa34ef5f3d425f72cb7fa62 and inspects documentation, package metadata and the goodcall definition; it does not reproduce GPU results.
+
+Repository: https://github.com/triody-ai/trio-engine
+
+## Why is throughput insufficient?
+
+A late audio frame can become a pause the listener hears. Completing a request eventually does not undo that interruption. When several model stages each manage a separate queue, no stage necessarily sees the complete delivery obligation.
+
+![Little M aligns several computation stages to a shared audio delivery time](../../assets/images/trio-engine-realtime-inference-review-fig-01.png)
+
+My interpretation is that a live service needs continuous delivery objectives alongside speed. It also needs to decide whether another session can be admitted without degrading existing calls.
+
+## What does the architecture change?
+
+The design describes streams with clocks, steppers that advance computation, pages holding state, and pipelines connecting dependencies. It places the stages under one deadline scheduler and one memory arena per GPU.
+
+That gives scheduling a view across the computation graph. Admission control becomes part of the design: refusing work can be preferable to allowing every session to fall behind. Refused and failed calls still need to appear in the evaluation.
+
+![Little M coordinates stages and keeps an admission boundary when capacity is insufficient](../../assets/images/trio-engine-realtime-inference-review-fig-02.png)
+
+This remains an architectural choice to evaluate against a particular model, codec and network path. It is not evidence of universal compatibility or performance.
+
+## Which reported numbers are comparable?
+
+The author distinguishes PersonaPlex running 128 calls in process on an H100 from 64 calls through the server. A separate H200 goodcall comparison reports roughly eight times the capacity under a particular latency budget. These are different measurements, not interchangeable deployment promises.
+
+The PersonaPlex guide specifies an H100 with 80 GB, bf16 weights and supporting CPU resources; smaller cards were not measured there. In-process timing cannot stand in for a user's complete network experience.
+
+Goodcall requires admission, real-time behavior, absence of errors, and p99 latency within a model-specific floor plus an added engine budget. Its capacity is a load in Erlangs at a target attainment, rather than a fixed connected-session count. A 150 ms added budget is not the total speech response time.
+
+![Little M separates connected sessions from calls meeting timing requirements, counting failures as well](../../assets/images/trio-engine-realtime-inference-review-fig-03.png)
+
+Before comparing capacity, define call length, input pacing, interruptions, the network path and the required success proportion. Those conditions determine whether a number is relevant to your product.
+
+## What must deployment still account for?
+
+An engine license does not grant access to every model. PersonaPlex weights require separate acceptance through Hugging Face. We did not request or download them.
+
+The installation guide supports Linux NVIDIA GPUs and CPU or Apple Silicon development. Trying a small text model on a laptop does not reproduce a data-center full-duplex workload. The current guide also documents conflicting pip constraints between the duplex and h3 extras, recommending separate environments or its Docker option.
+
+For adoption, distinguish installation, model loading and stable session delivery. Start with one call and inspect continuity, interruption behavior and failures before increasing load and examining tail latency, rejection rate and resource use.
+
+## What did this review verify?
+
+We parsed package metadata and three relevant Python files with the AST parser. This checks syntax, not imports or runtime behavior. We did not install the engine, start a server, run a CPU model, access gated weights or execute GPU benchmarks.
+
+Performance claims remain attributed to the project. Mycelium Protocol's deployment sequence and acceptance questions are independent recommendations rather than observed performance results.
+
+## FAQ
+
+### Is Trio Engine itself a speech model?
+
+No. It serves models; capabilities and access conditions depend on the selected model and its weights.
+
+### Can a laptop assume the reported 128 calls?
+
+No. That record concerns a specified H100 in-process path. The server result and small CPU development example describe different workloads.
+
+### Did we reproduce the goodcall improvement?
+
+No. This review inspected first-party documentation and source statically, without running a model service or benchmark.
+
+## Sources
+
+Pinned repository: https://github.com/triody-ai/trio-engine/tree/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62
+
+Design: https://github.com/triody-ai/trio-engine/blob/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62/docs/DESIGN.md
+
+PersonaPlex: https://github.com/triody-ai/trio-engine/blob/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62/docs/cookbook/personaplex.md
+
+Goodcall: https://github.com/triody-ai/trio-engine/blob/b5498adbeb8852f7caa34ef5f3d425f72cb7fa62/python/trio_engine/bench/goodcall.py
+
+Related local-model evaluation: https://blog.mushroom.cv/blog/inkling-pi-adapter-local-agent-evaluation-guide/
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "ls -ld src/assets/images; rg --files src/assets/images -g 'trio-engine-realtime-inference-review-fig*'; command -v magick pngquant sips optipng oxipng identify convert" in /Users/jason/Dev/mycelium/blog
+ exited 1 in 0ms:
+drwxr-xr-x@ 2385 jason  staff  76320 Dec 23 22:53 src/assets/images
+/opt/homebrew/bin/magick
+/usr/bin/sips
+/opt/homebrew/bin/identify
+/opt/homebrew/bin/convert
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+三张图已生成。前两张用图形表达截止时间和准入边界，第三张用“已连接、准时、迟到、拒接、失败”五个短标签区分统计口径。现在压缩并核验最终文件。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a2a5a5-b2fc-7902-8959-7113d8ba576e/exec-f1bf8c17-a976-4011-87fa-ea7f6749223d.png' -background white -alpha remove -alpha off -resize 1184x666 -gravity center -extent 1280x720 -fuzz 2% -fill white -opaque white +dither -colors 64 -strip -define png:compression-level=9 'PNG8:src/assets/images/trio-engine-realtime-inference-review-fig-01.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 94ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a2a5a5-b2fc-7902-8959-7113d8ba576e/exec-430caa65-7f07-4aab-ba92-ca0a4829a4b7.png' -background white -alpha remove -alpha off -resize 1184x666 -gravity center -extent 1280x720 -fuzz 2% -fill white -opaque white +dither -colors 64 -strip -define png:compression-level=9 'PNG8:src/assets/images/trio-engine-realtime-inference-review-fig-02.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 84ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a2a5a5-b2fc-7902-8959-7113d8ba576e/exec-7dd78028-17b8-48a9-8c8f-7b3f32b289cb.png' -background white -alpha remove -alpha off -resize 1184x666 -gravity center -extent 1280x720 -fuzz 2% -fill white -opaque white +dither -colors 64 -strip -define png:compression-level=9 'PNG8:src/assets/images/trio-engine-realtime-inference-review-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 132ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "stat -f '%N %z' src/assets/images/trio-engine-realtime-inference-review-fig-0{1,2,3}.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/trio-engine-realtime-inference-review-fig-01.png 47558
+src/assets/images/trio-engine-realtime-inference-review-fig-02.png 56440
+src/assets/images/trio-engine-realtime-inference-review-fig-03.png 91803
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f  %m  %wx%h  corner=%[pixel:p{0,0}]\\n' src/assets/images/trio-engine-realtime-inference-review-fig-0{1,2,3}.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+trio-engine-realtime-inference-review-fig-01.png  PNG  1280x720  corner=srgb(255,255,255)
+trio-engine-realtime-inference-review-fig-02.png  PNG  1280x720  corner=srgb(255,255,255)
+trio-engine-realtime-inference-review-fig-03.png  PNG  1280x720  corner=srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick '/Users/jason/.codex/generated_images/01a2a5a5-b2fc-7902-8959-7113d8ba576e/exec-7dd78028-17b8-48a9-8c8f-7b3f32b289cb.png' -background white -alpha remove -alpha off -resize 1184x666 -gravity center -extent 1280x720 -fuzz 2% -fill white -opaque white +dither -colors 32 -strip -define png:compression-level=9 'PNG8:src/assets/images/trio-engine-realtime-inference-review-fig-03.png'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 84ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %m %wx%h %b %[pixel:p{0,0}]\\n' src/assets/images/trio-engine-realtime-inference-review-fig-0{1,2,3}.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+trio-engine-realtime-inference-review-fig-01.png PNG 1280x720 47558B srgb(255,255,255)
+trio-engine-realtime-inference-review-fig-02.png PNG 1280x720 56440B srgb(255,255,255)
+trio-engine-realtime-inference-review-fig-03.png PNG 1280x720 69384B srgb(255,255,255)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+已生成并核验 3 张小 M 正文配图，均为白底 **1280 × 720（16:9）PNG**，每张都小于 90 KB。
+
+| 配图 | 内容 | 文件大小 |
+|---|---|---:|
+| [图 1 · 音频交付截止时间](/Users/jason/Dev/mycelium/blog/src/assets/images/trio-engine-realtime-inference-review-fig-01.png) | 小 M 把多个计算阶段对齐到同一个音频交付时刻。 | 47.6 KB |
+| [图 2 · 统一调度与准入](/Users/jason/Dev/mycelium/blog/src/assets/images/trio-engine-realtime-inference-review-fig-02.png) | 小 M 在同一块调度板上安排任务，同时控制新会话的入口。 | 56.4 KB |
+| [图 3 · 通话结果统计](/Users/jason/Dev/mycelium/blog/src/assets/images/trio-engine-realtime-inference-review-fig-03.png) | 接线板显示已连接会话，账册分别记录准时、迟到、拒接和失败。 | 69.4 KB |
+hook: Stop
+hook: Stop Completed
+tokens used
+46,557
+已生成并核验 3 张小 M 正文配图，均为白底 **1280 × 720（16:9）PNG**，每张都小于 90 KB。
+
+| 配图 | 内容 | 文件大小 |
+|---|---|---:|
+| [图 1 · 音频交付截止时间](/Users/jason/Dev/mycelium/blog/src/assets/images/trio-engine-realtime-inference-review-fig-01.png) | 小 M 把多个计算阶段对齐到同一个音频交付时刻。 | 47.6 KB |
+| [图 2 · 统一调度与准入](/Users/jason/Dev/mycelium/blog/src/assets/images/trio-engine-realtime-inference-review-fig-02.png) | 小 M 在同一块调度板上安排任务，同时控制新会话的入口。 | 56.4 KB |
+| [图 3 · 通话结果统计](/Users/jason/Dev/mycelium/blog/src/assets/images/trio-engine-realtime-inference-review-fig-03.png) | 接线板显示已连接会话，账册分别记录准时、迟到、拒接和失败。 | 69.4 KB |
