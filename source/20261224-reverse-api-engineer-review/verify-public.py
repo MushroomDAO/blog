@@ -24,6 +24,6 @@ for slug in slugs:
  for p in sorted(images):
   a,d=get(BASE+html.unescape(p));
   if p==hero: assert hashlib.sha256(d).hexdigest()==expected_hero_hash,'Live hero bytes differ from final frontmatter asset'
-  assert a.status==200 and a.headers.get('Content-Type','').startswith('image/');assets.append({'url':BASE+p,'status':a.status,'contentType':a.headers['Content-Type'],'bytes':len(d)})
+  assert a.status==200 and a.headers.get('Content-Type','').startswith('image/'), {'url':BASE+p,'status':a.status,'contentType':a.headers.get('Content-Type'),'bytes':len(d)};assets.append({'url':BASE+p,'status':a.status,'contentType':a.headers['Content-Type'],'bytes':len(d)})
  out['articles'].append({'slug':slug,'url':BASE+route,'title':actual,'heroSha256':expected_hero_hash,'liveHeroBytesMatchFinalAsset':True,'listRank':links.index(route)+1,'carouselRank':slides.index(route)+1,'images':assets})
 Path(__file__).with_name('public-verification.json').write_text(json.dumps(out,ensure_ascii=False,indent=2));print(json.dumps(out,ensure_ascii=False))

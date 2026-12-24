@@ -2168,3 +2168,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 ## 2026-12-24 Trio Engine retry recheck
 - Existing Bloghttps://blog.mushroom.cv/blog/trio-engine-realtime-inference-review/ and KB reused;no redeploy/indexwrite/imagegeneration. Livearticle/5assets/exacthero/6FAQ/body and1127unrelatedinputsunchanged.
 - Read-only token preflight still40164 ip223.204.68.48. No M2 thisretry;previoussingle M2failure retained,automaticretry paused. Remote draft/published lists remaininaccessible,no creationcredential. Currentreceipt and curatedKBreadbackverified;future workonlymissingWeChatafterwhitelistfix.
+
+
+## 2026-12-24 Reverse API Engineer
+- Published https://blog.mushroom.cv/blog/reverse-api-engineer-typed-client-privacy-review/;Production9e87cba0;KBverified. ActualsingleM2processfailed40164 ip223.204.68.48,no draftcredential;automaticretrypaused.
+- Pinned2fdabfae MIT0.19.0/Python>=3.11;publicREADME/LICENSE/TOMLonly. Informational own/authorizedinterface maintenance, no operationalthirdpartyworkflow/install/browsercapture/replay/model/clientexecution/functionality/privacytest. Browser/modelbackends distinct,ChromeMCPnoHAR,isolatedmode documentedlimits(paths/keysretainpersonalinfo) notverifiedguarantee.
+- FLUXweightsmissing;matchingqualifiedbrowserworkflowphoto reused+3originalLittleMfigures. Initialassetresponsecheckfailed,readonlyrepeatall5assets200/exacthero;noextra deploy.6FAQ/1128priorinputs/routespreserved,2languagevectors/publicsearchandcuratedKBsource/finalreceiptsverified.
