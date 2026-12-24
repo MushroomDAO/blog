@@ -2174,3 +2174,9 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - Published https://blog.mushroom.cv/blog/reverse-api-engineer-typed-client-privacy-review/;Production9e87cba0;KBverified. ActualsingleM2processfailed40164 ip223.204.68.48,no draftcredential;automaticretrypaused.
 - Pinned2fdabfae MIT0.19.0/Python>=3.11;publicREADME/LICENSE/TOMLonly. Informational own/authorizedinterface maintenance, no operationalthirdpartyworkflow/install/browsercapture/replay/model/clientexecution/functionality/privacytest. Browser/modelbackends distinct,ChromeMCPnoHAR,isolatedmode documentedlimits(paths/keysretainpersonalinfo) notverifiedguarantee.
 - FLUXweightsmissing;matchingqualifiedbrowserworkflowphoto reused+3originalLittleMfigures. Initialassetresponsecheckfailed,readonlyrepeatall5assets200/exacthero;noextra deploy.6FAQ/1128priorinputs/routespreserved,2languagevectors/publicsearchandcuratedKBsource/finalreceiptsverified.
+
+
+## 2026-12-24 Inferrax
+- Published https://blog.mushroom.cv/blog/inferrax-rust-metal-local-inference-review/;Production4fd6795c;KBverified. SingleM2processfailed40164 ip223.204.68.48,no draftcredential;automaticretry paused,onlyM2afterwhitelistfix.
+- Pinned73e86594 MIT0.1.0;Cargo metadata+nativebuild+existingCLIhelp/version1testpassed2filtered. Host26.6.2/SDK26.5/Rust1.98.1. Offlinecachegapresolvedonline;initialparentmanifestplacementwasourharnesserror,corrected/notrepobug. No modeldownload/inference/GPUbenchmark/APIorallformatvalidation. AuthorM5MaxvsProfitbudgetdistinguished;23.19GiB arithmeticonly,decodevsTTFT andMLXformatvsruntime/text-onlylimitsretained.
+- FLUXmodelmissing;matchingqualifiedlocalcomputerphoto reused+3originalLittleMfigures.5liveassets/exacthero/6FAQ/1129priorinputs/routespreserved;2languagevectors/publicsearchandcuratedKBsource/smoke/finalreceiptsverified.

@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "inferrax-rust-metal-local-inference-review",
+    "query": "Inferrax Rust Metal bounded MoE expert memory",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "inferrax-rust-metal-local-inference-review",
+          "title": "Inferrax：Rust与Metal引擎的专家缓存和内存边界",
+          "url": "/blog/inferrax-rust-metal-local-inference-review/",
+          "language": "zh",
+          "excerpt": "Inferrax：Rust与Metal引擎的专家缓存和内存边界 Inferrax是面向Apple Silicon的Rust与Metal本地推理引擎，以有上限的MoE专家缓存控制常驻内存。本文核对23GiB配置的组成、M5 Max官方测试与M5 Pro容量推断的区别，并完成本机CLI帮助和版本检查，说明首字延迟、模型格式及文本接口的实际边界。 本地AI Apple Silicon MoE Rust 推理引擎 开源 为什么专家缓存值得单独关注？ “约23GiB跑95B”具体包括什么？ 解码更快，首字一定更快吗？ Rust加Metal意味着哪些平台条件？ 本机",
+          "score": 0.62408704
+        },
+        {
+          "article_id": "exxperts-local-first-ai-agent-approval-gated-memory-teardown",
+          "title": "exxperts, Torn Down: A Local-First AI Colleague Whose Memory Needs Your Approval — and How Local \"Nothing Leaves Your Machine\" Really Is",
+          "url": "/blog/exxperts-local-first-ai-agent-approval-gated-memory-teardown/",
+          "language": "en",
+          "excerpt": "exxperts, Torn Down: A Local-First AI Colleague Whose Memory Needs Your Approval — and How Local \"Nothing Leaves Your Machine\" Really Is exxperts is an Apache-2.0 desktop AI assistant (357 stars) open-sourced by German consultancy EXXETA: memory lives in local Markdown files, eve",
+          "score": 0.4794756
+        },
+        {
+          "article_id": "ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda",
+          "title": "Ferrum: One Rust Binary for Local LLM Inference, Sharing One Runtime Across Metal and CUDA",
+          "url": "/blog/ferrum-infer-rs-rust-single-binary-local-llm-metal-cuda/",
+          "language": "en",
+          "excerpt": "Ferrum: One Rust Binary for Local LLM Inference, Sharing One Runtime Across Metal and CUDA sizzlecar/ferrum-infer-rs is a pure-Rust local inference engine: one binary, no Python runtime, with Apple Silicon Metal and NVIDIA CUDA served by the same runtime behind OpenAI-compatible ",
+          "score": 0.4771487
+        },
+        {
+          "article_id": "ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust",
+          "title": "ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust",
+          "url": "/blog/ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust/",
+          "language": "en",
+          "excerpt": "ai-memory-long-term-memory-coding-agents-claude-codex-handoff-rust akitaonrails/ai-memory is a Rust-based long-term memory solution for AI coding agents — 3,953 stars, MIT license. Core capability: lifecycle hooks auto-capture the essence of each Claude Code/Codex/Cursor session;",
+          "score": 0.47257757
+        },
+        {
+          "article_id": "magnitude-yc-s25-self-optimizing-inference-engine",
+          "title": "Magnitude：把MoE分层放进显存、内存和SSD，边界在哪？",
+          "url": "/blog/magnitude-yc-s25-self-optimizing-inference-engine/",
+          "language": "zh",
+          "excerpt": "Magnitude：把MoE分层放进显存、内存和SSD，边界在哪？ Magnitude用Rust引擎与Seismic编译运行时，把稀疏MoE专家分层放在GPU、RAM和NVMe。本文核对热点缓存、预取、本机算子优化、只读权重流、平台兼容及Agent连接，解释为什么约5%激活、只读和跨平台都需要具体条件，官方吞吐也不等于任务完成速度。 本地推理 Rust MoE Apple Silicon CUDA AI Agent 本地部署 三层放置，究竟搬的是什么？ “每个token只激活5%”是固定规则吗？ 本机编译，优化了哪一层？ 只读SSD，是否等于整机零写入？",
+          "score": 0.4682777
+        },
+        {
+          "article_id": "exo-self-improving-harness-runtime-boundaries",
+          "title": "Exo: Self-Improving Harnesses and Runtime Boundaries",
+          "url": "/blog/exo-self-improving-harness-runtime-boundaries/",
+          "language": "en",
+          "excerpt": "Exo: Self-Improving Harnesses and Runtime Boundaries Explore Exo’s self-improving harness research and current MIT runtime, with scoped cost results, recovery limits, module trust and local unit-check evidence. Exo Agent Harness 自改进 Braintrust 开源 What does the research agent impr",
+          "score": 0.4672066
+        },
+        {
+          "article_id": "qwen3-8-27b-uncensored-mlx-abliterated-gated-deltanet-vision",
+          "title": "qwen3-8-27b-uncensored-mlx-abliterated-gated-deltanet-vision",
+          "url": "/blog/qwen3-8-27b-uncensored-mlx-abliterated-gated-deltanet-vision/",
+          "language": "en",
+          "excerpt": "qwen3-8-27b-uncensored-mlx-abliterated-gated-deltanet-vision OrcaRouter's abliterated (refusal-removed) MLX quantization of Qwen3.8-27B — 672 likes, trending. Architecture: 64-layer hybrid (48 Gated DeltaNet linear attention + 1 full attention every 4 layers), native vision-langu",
+          "score": 0.4602561
+        },
+        {
+          "article_id": "mr-boxington-rust-cargo-shared-cache",
+          "title": "mr boxington：让 Rust 工作区共享 Cargo 编译缓存",
+          "url": "/blog/mr-boxington-rust-cargo-shared-cache/",
+          "language": "zh",
+          "excerpt": "mr boxington：让 Rust 工作区共享 Cargo 编译缓存 mr boxington 的 mbx 为 Rust 项目复用 Cargo 编译产物，管理 target 目录并协调并行构建。本文核对安装与缓存原理，在 Mac 验证不同路径源码副本的命中、修改后的正确输出和清理预览，区分共享缓存、Cargo 新鲜度与私有增量状态，说明工作树、CI、磁盘预算及调试信息路径的使用边界。 Rust Cargo mr boxington 构建缓存 开发工具 mbx 怎样复用编译工作？ 共享缓存、增量状态与 target 是一回事吗？ 在 Mac 上怎样先试",
+          "score": 0.4566394
+        },
+        {
+          "article_id": "edge0-35b-a3b-ssd-expert-offload-prerouter-mac",
+          "title": "Edge0-35B-A3B 拆解：35B MoE「3GB 内存跑 15 tok/s」，靠的是砍掉一半专家和预测路由",
+          "url": "/blog/edge0-35b-a3b-ssd-expert-offload-prerouter-mac/",
+          "language": "zh",
+          "excerpt": "Edge0-35B-A3B 拆解：35B MoE「3GB 内存跑 15 tok/s」，靠的是砍掉一半专家和预测路由 Edge0-35B-A3B 把 Qwen3.5-35B-A3B 做成 4-bit 专家放 SSD、按需读入：官方称峰值内存 2.9GiB、M4 Pro 24GB 上 14.9–17.7 tok/s、质量比 fp16 低 3.9 分。拆开看，它把每 token 激活专家从 8 个减到 4 个，并用 prerouter 预测结果直接替代原路由；3GB 只算 MLX 分配器峰值，不含页缓存。我们在 16GB M4 Mac mini 上实测 SSD",
+          "score": 0.45119563
+        },
+        {
+          "article_id": "macaron-ai-mind-lab-lora-rl-agent-ecosystem",
+          "title": "Macaron AI 的开源版图：用 LoRA-RL 让 Personal Agent 真正「持续学习」",
+          "url": "/blog/macaron-ai-mind-lab-lora-rl-agent-ecosystem/",
+          "language": "zh",
+          "excerpt": "Macaron AI 的开源版图：用 LoRA-RL 让 Personal Agent 真正「持续学习」 Macaron AI 旗下的 Mind Lab 开源了一整套围绕 LoRA-RL 持续学习的 Agent 基础设施——从万亿参数 RL 训练平台 MinT，到自我进化框架 MetaClaw，再到终身记忆系统 SimpleMem，构成了目前最完整的 Personal Agent 持续学习技术栈。GitHub 组织 aiming-lab，总 Star 超 22k。 Macaron AI Mind Lab LoRA-RL 持续学习 Personal Age",
+          "score": 0.4435362
+        }
+      ]
+    }
+  }
+]
