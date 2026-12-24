@@ -10,6 +10,7 @@ updatedDate: "2026-12-24"
 category: "Tech-News"
 tags: ["推理引擎", "实时语音", "开源", "GPU", "AI基础设施"]
 heroImage: "../../assets/images/openvino-inference-deployment-device-boundaries-guide-banner.jpg"
+lastPublishedAt: "2026-12-24T01:26:15Z"
 ---
 
 > **一句话结论**：Trio Engine的价值主张，是让实时模型的各个计算阶段共同围绕交付时间调度；判断收益时，应看满足延迟要求的有效通话容量，而不只看吞吐或同时在线人数。
