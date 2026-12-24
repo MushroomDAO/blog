@@ -10,6 +10,7 @@ updatedDate: "2026-12-24"
 category: "Tech-News"
 tags: ["AI设计", "设计工具", "AI Agent", "DESIGN.md", "自托管", "开源"]
 heroImage: "../../assets/images/designpod-ai-design-workspace-self-host-review-banner.jpg"
+lastPublishedAt: "2026-12-24T16:13:45Z"
 ---
 
 > **一句话结论**：DesignPod值得关注的是把参考、规范、编辑与资产回收放进连续工作流；采用前，应分别确认输出能怎样修改、模型请求去哪里，以及桌面端和自托管分别需要维护什么。
