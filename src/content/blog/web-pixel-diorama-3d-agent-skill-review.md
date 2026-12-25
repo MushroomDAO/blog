@@ -10,6 +10,7 @@ updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["Agent Skills", "AI编程", "Three.js", "WebGL", "开源工具"]
 heroImage: "../../assets/images/web-pixel-diorama-3d-agent-skill-review-banner.jpg"
+lastPublishedAt: "2026-12-25T14:53:14Z"
 ---
 
 > **一句话结论**：Web Pixel Diorama 是把三种浏览器微缩场景渲染路线、材质经验与验收方法整理给 Coding Agent 的 Skill 和参考模板，适合有前端基础的创作者继续搭建，不能当成下载即运行的完整展厅。
