@@ -1,0 +1,5 @@
+# Local Model Station source review
+Jamorx/local-model-station pinned2f3272ba6fd16cccaf219794b8e9a122dd37c69e,0.1.0alpha, Apache2selfcode. Source intake saved before writing; exactprimaryURL/entity no localBlog/M2/memory hits, remoteledger40164 gap retained.8selectedupstreamtests via inprocessASGITestClient/tempdirs, modelprobesmocked/executionoff/authdependencyoverridden, allpassed; notfullsuite/notmodel/memorypressure/authcallbackUItest. No modeldownloads, generation, engine installation or externalDSH/Codexwakeups.
+Reproduce: fetch fixedcommit to isolatedcheckout, Python3.12venv install requirements-test.txt, run smoke-check.py CHECKOUT VENV_PYTHON. Existingfixtures onlytempjobs/dummy modeldirectories.
+Sourcehero/UI disqualified asmostlytext. FLUXmodelmissing; directly reused qualified matching physicalcomputerphoto.3newLittleMbodyfiguresviewed. MissingWeChatdraftgetsoneactualM2processafterBlog;on40164 pauseautomaticretry.
+Localdistbaseline absent beforebuild (our archiveharness fileerror, notupstreamissue). Publicsitemap baseline captured instead beforedeployment; canonical publisher independently guards all live routes.
