@@ -10,7 +10,7 @@ updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["Deskflow", "DDC/CI", "macOS", "Windows", "开源工具", "桌面效率"]
 heroImage: "../../assets/images/deskflow-ddc-monitor-keyboard-sharing-banner.jpg"
-lastPublishedAt: "2026-10-29T04:35:51Z"
+lastPublishedAt: "2026-12-25T02:16:26Z"
 ---
 
 > **一句话结论**：Deskflow DDC v0.5.0 把显示器输入切换、键鼠共享和跨系统文件传输集中到一个局域网工具里；能否替你省下显示器按键，仍取决于接线、显示器固件与切屏模式。
