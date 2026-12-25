@@ -10,6 +10,7 @@ updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["lemo-animi", "AI视频", "Agent Skills", "创意编程", "动画制作"]
 heroImage: "../../assets/images/lemo-animi-stop-motion-skill-review-banner.jpg"
+lastPublishedAt: "2026-12-25T14:37:48Z"
 ---
 
 > **一句话结论**：lemo-animi把角色和布景的外观交给生图模型，再用代码控制姿态、镜头与停格节奏，形成可审片返修的定格短片流程；它需要生图权限和运行依赖，许可也不等于不限用途的免费商用。
