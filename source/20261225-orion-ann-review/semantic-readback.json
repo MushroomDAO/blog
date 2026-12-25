@@ -1,0 +1,38 @@
+[
+  {
+    "id": "3a45c1dc8aa5987d08266cbf6b4eb4f9031695afa758aacc",
+    "metadata": {
+      "article_id": "orion-ann-admission-aware-vector-search-review",
+      "content_hash": "ff60ccf2d8d1f472",
+      "excerpt": "Orion 向量检索：少走无效图边，少算完整距离 Orion 是 Rust 编写的 CPU 向量检索引擎，用进队活跃度协调图遍历，并通过距离级联过滤候选。本文核对技术报告、同图对照与召回率口径，在 Apple Silicon 上用官方 Python 轮子完成八项小规模功能检查，同时说明十亿向量的内存门槛与未复现的性能结论。 向量数据库 RAG Rust Python 开源工具 Orion 为什么关注“进队”，而不只关注距离？ 距离级联怎样减少另一种浪费？ 报告中的加速倍数，应该怎样读？ 个人电脑能从哪里开始复现？ “一条命令跑实验”省掉了什么？ 十亿规模",
+      "language": "zh",
+      "tags": [
+        "向量数据库",
+        "RAG",
+        "Rust",
+        "Python",
+        "开源工具"
+      ],
+      "title": "Orion 向量检索：少走无效图边，少算完整距离",
+      "url": "/blog/orion-ann-admission-aware-vector-search-review/"
+    }
+  },
+  {
+    "id": "e04ff68c5d80967b639c01319813914df4214bb7586eef3a",
+    "metadata": {
+      "article_id": "orion-ann-admission-aware-vector-search-review",
+      "content_hash": "88ee061cad5f4951",
+      "excerpt": "Orion ANN: Admission-Aware CPU Vector Search Review Orion's admission-aware graph search, distance cascades and recall-aware benchmarks, with eight Python smoke checks and billion-vector memory limits. 向量数据库 RAG Rust Python 开源工具 Why use candidate admissions as a progress signal? ",
+      "language": "en",
+      "tags": [
+        "向量数据库",
+        "RAG",
+        "Rust",
+        "Python",
+        "开源工具"
+      ],
+      "title": "Orion ANN: Admission-Aware CPU Vector Search",
+      "url": "/blog/orion-ann-admission-aware-vector-search-review/"
+    }
+  }
+]

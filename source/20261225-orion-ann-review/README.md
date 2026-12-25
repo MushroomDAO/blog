@@ -7,3 +7,5 @@ Reviewed source/docs/report; official PyPI0.1.0 binary used separately in isolat
 Banner: no usable non-text source artwork for this topic, local FLUX model unavailable. Legacy generic infrastructure pool fails provenance and size, not used; reused qualified localCPU photograph rapid-mlx by direct reference, no resigning or bypass. Three original LittleM figures planned.
 
 Full external report captures are private in /tmp/mycelium-orion-ann for this review; public archive stores the URL, author/title, capture hashes and original summary. No full-report republication.
+
+Final: Production1a48957c, main0f4fa6b6. Blog list4/carousel1, five assets/exact hero bytes/sixFAQ verified, 1,134 prior Markdown inputs and1,135 prior routes preserved. One M2 attempt created exactly one canonical draft, complete remote body/fields/cover/threeimages verified. Two semantic vectors/publicsearch verified after normal propagation, no repeated upsert. Final curated KB SQL receipt and robot validator passed. Three LittleM illustrations root-reviewed; qualified reused photo directreference.
