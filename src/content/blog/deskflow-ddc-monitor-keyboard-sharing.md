@@ -1,264 +1,210 @@
 ---
-title: "Deskflow DDC：两台电脑共用显示器和键鼠，怎样接线与配置？"
-titleEn: "Deskflow DDC: Share One Monitor, Keyboard and Mouse"
-description: "Deskflow DDC 将局域网键鼠共享与显示器 DDC/CI 输入切换结合，让两台电脑共用一块屏幕、一套键鼠。本文基于 0.2.3 README、发布记录和源码，说明 Mac 与 Windows 的硬件条件、接线、配对、跨屏模式和故障恢复，并记录17项前端测试与网页构建结果，区分自动化验证和双机实测。"
-descriptionEn: "Deskflow DDC combines LAN input sharing with DDC/CI monitor switching. Learn Mac and Windows setup, pairing, recovery limits, licensing and source checks."
-wechatTitle: "两台电脑共用一套屏幕键鼠，怎么接？"
-wechatDigest: "Deskflow DDC把键鼠共享和输入源切换接起来，先看接线、Mac支持范围与故障恢复限制。"
+title: "Deskflow DDC v0.5.0：一屏双机切换与跨系统文件共享"
+titleEn: "Deskflow DDC v0.5.0: Monitor Switching and File Sharing"
+description: "Deskflow DDC v0.5.0 集中处理显示器切换、局域网键鼠共享与跨系统文件复制。本文核对对端代理 DDC、Signal Switch、短码配对和平台限制，说明 Intel Mac 实验性支持、Ubuntu Beta，以及兼容性文档尚缺具体实测型号的情况。"
+descriptionEn: "Review Deskflow DDC v0.5.0 monitor switching, peer DDC proxy and file sharing, with platform limits, licensing and clearly stated hardware verification gaps."
+wechatTitle: "Deskflow DDC：一屏双机与文件共享"
+wechatDigest: "v0.5.0新增对端代理与短码配对，跨系统文件复制仍需核对接线和平台条件。"
 pubDate: "2026-10-29"
-updatedDate: "2026-10-29"
+updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["Deskflow", "DDC/CI", "macOS", "Windows", "开源工具", "桌面效率"]
 heroImage: "../../assets/images/deskflow-ddc-monitor-keyboard-sharing-banner.jpg"
 lastPublishedAt: "2026-10-29T04:35:51Z"
 ---
 
-Deskflow DDC 面向一个具体问题：工作 Mac 和 Windows 电脑摆在同一张桌上，怎样共用一块显示器、一套键盘鼠标？它用 Deskflow 在局域网共享输入，用 DDC/CI 切换显示器输入源，再协调两边的状态。它不传输桌面视频，也不需要把两台电脑的视频压缩成远程画面。
+> **一句话结论**：Deskflow DDC v0.5.0 把显示器输入切换、键鼠共享和跨系统文件传输集中到一个局域网工具里；能否替你省下显示器按键，仍取决于接线、显示器固件与切屏模式。
 
-这是一套有明确硬件前提的桌面工具。显示器必须支持相应 DDC/CI 指令，两台电脑各自接视频线。当前 Mac 支持范围是 Apple Silicon、macOS 14 及以上；仓库尚未提供 Intel Mac 的 DDC 后端。
+Deskflow DDC 解决的是 Mac 与 Windows 共用一块显示器、一套键鼠的桌面问题。它是 Fantasy1316 维护的独立开源项目，与 Deskflow 官方无隶属关系；原创应用代码采用 MIT，内置引擎和其他组件另有许可证。
+
+本文沿用原文章链接，更新至 2026-12-22 发布的 v0.5.0，核对日期为 2026-12-25。固定提交：`e3ad56cf627e233c611405bba9f4f24dd15d24f0`。以下功能来自该版本的发布说明与文档，并非我们的双机实测。
 
 源码：https://github.com/Fantasy1316/deskflow-ddc
 
-本文核对日期为 2026-10-29，版本为 0.2.3，固定提交为 `b0bb9d8b60f00d26e24469ebf6c72e730a5331de`。它是独立项目，与 Deskflow 官方无隶属关系。
+版本说明：https://github.com/Fantasy1316/deskflow-ddc/releases/tag/v0.5.0
 
-## 它怎样把“换画面”和“换键鼠”接起来？
+官方文档：https://fantasy1316.github.io/deskflow-ddc/
 
-通常这两件事分别处理：显示器按键决定显示哪个视频输入，键鼠共享软件决定操作哪台电脑。如果只切一边，就可能看着 Windows，却把键盘输入送给 Mac。
+## 一次快捷键怎样同时切画面与键鼠？
 
-Deskflow DDC 分成三条路径：
+两台电脑仍要分别用视频线接到显示器的不同输入接口。画面直接走各自的视频连接；内置 Deskflow 1.27.0 通过局域网共享键鼠，应用再协调显示器输入源。它不传输另一台电脑的桌面视频，也不负责转发 USB 摄像头等外设。
 
-| 路径 | 实际做什么 | 前提 |
+默认 Windows 快捷键是 `Ctrl + Alt + F10`，Mac 对应 `Ctrl + Option + F10`，功能键设置可能还需要 `Fn`。界面按钮和托盘菜单也能触发切换。提供端是连接实体键鼠的电脑，与它运行哪个系统无关。
+
+![小M分别连接两条视频线与局域网键鼠通道，强调画面和输入需要协调切换](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-01.png)
+
+v0.5.0 的控制中心改用 React 19、Tailwind v4 与 Radix UI，提供双机拓扑、快捷控制、诊断日志和中英文界面，支持浅色、深色及跟随系统主题。它改变了配置和观察状态的方式，但漂亮界面本身不能证明显示器切换一定成功。
+
+## Mac 这端不能 DDC，也能使用吗？
+
+新版提供三种可组合的路径，但每条都有条件：
+
+| 方式 | 实际作用 | 要先确认什么 |
 |---|---|---|
-| 视频 | 两台电脑分别直连显示器不同输入接口 | 两条可用的视频连接 |
-| 键鼠与剪贴板 | 内置 Deskflow 1.27.0 在电脑间传输 | 局域网可达、权限和端口正常 |
-| 输入源控制 | DDC/CI 写入 VCP `0x60` | 显示器与整条连接链路支持 |
+| DDC/CI | 经视频连接向显示器发送输入源指令 | 显示器、驱动、线材与扩展坞允许 DDC 通信 |
+| Peer DDC Proxy | 委托支持 DDC 的另一台电脑统一切换 | 显示器也能从非活动输入口接收 DDC；不能只验证当前亮屏一侧 |
+| Signal Switch | 暂时断开本机视频输出，让显示器自动选源 | 显示器开启自动选源，并满足各平台输出布局限制 |
 
-应用采用 Rust、Tauri 2 和 Vue 3。Mac 的 DDC 助手基于 m1ddc；键鼠引擎以独立进程随应用分发，因此不必再单独安装 Deskflow。它没有把显示器、键鼠接口变成一个通用硬件 KVM：USB 外设转发、文件传输和视频串流都不在当前功能内。
+Signal Switch 在 Mac 上要求保留内置屏或另一块活动屏幕，不支持镜像输出；Windows 仅支持单块活动外接显示输出，多屏、镜像或内置屏场景不支持；Ubuntu 暂不支持这种方式。它不是所有接线问题的通用解法。
 
-![小M把画面线路和键鼠线路分别接到同一桌面，强调两种切换需要协调](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-01.png)
+两端可以分别选不同方式。例如 Mac 的扩展坞不透传 DDC，而 Windows 可以，就先评估对端代理；只有显示器和屏幕布局符合条件时，再考虑混合 Signal Switch。DDC 模式与 Signal 模式对显示器“自动选源”的要求不同，应按所选路径配置。
 
-最关键的实现细节出现在 `runtime/switch_flow.rs`：日志把“指令被接受”和“画面已确认”分开，发送完成时仍记录 `pictureVerified: false`。因此界面显示指令已发送，不等于软件看见并确认显示器真的切过去了。源码还会根据最近的画面来源，决定由本机还是请求对端发送 DDC 指令；发送失败后将来源标为不确定，需要恢复提供端画面再重新连接。
+## v0.5.0 的文件复制有什么边界？
 
-源码位置：https://github.com/Fantasy1316/deskflow-ddc/blob/b0bb9d8b60f00d26e24469ebf6c72e730a5331de/src-tauri/src/runtime/switch_flow.rs
+旧稿针对 v0.2.3 写过“没有文件传输”，这一点已经过时。当前文档支持在 Finder 或资源管理器复制文件、文件夹，切换到另一端后粘贴；前提是共享连接就绪且开启剪贴板共享。
 
-## 哪些设备适合，哪些要先核对？
+单次复制超过 **100 MB** 时，项目提示改用手动文件发送面板。该面板文档标注支持超过 4 GiB 的文件、单批最多 100,000 项、最多 4 个并发任务。这些是项目的功能边界说明，不是本次测得的吞吐或稳定性结果。
 
-| 环节 | 当前支持与要求 |
-|---|---|
-| Mac | Apple Silicon，macOS 14+；暂不支持 Intel Mac DDC 控制 |
-| Windows | Windows 10/11 x64，安装 Microsoft Edge WebView2 Runtime |
-| 显示器 | 在菜单里启用 DDC/CI，并支持输入源切换 |
-| 连接 | 两台电脑分别接不同视频输入；扩展坞、转接器与线材可能影响 DDC |
-| 网络 | 控制 TCP 49729、键鼠 TCP 24801；mDNS 发现用 UDP 5353 |
+它仍不支持拖着文件跨屏幕边缘后直接松手放下，也不支持符号链接、目录联接等特殊文件系统对象。不要把“复制粘贴文件”和完整的跨设备拖放体验混为一谈。
 
-键鼠所在的电脑是“提供端”，另一台是“接收端”，角色与操作系统无关。可以是 Mac 提供给 Windows，也可以反过来；README 也支持范围内的 Mac/Mac、Windows/Windows 组合。
+作者介绍文件传输使用独立加密流和后台网络优先级，以减少大文件传输对键鼠的影响。我们没有测量不同 Wi-Fi、文件大小下的鼠标延迟，不能把“照样丝滑”写成保证。实际部署还要为应用的临时文件传输端口放行局域网通信。
 
-官方没有在 README 给出最低内存容量、显卡型号或吞吐指标，不能据此编造一个内存门槛。实际选型首先看系统版本和 DDC 链路，而非追求更强 GPU。
+## 平台、配对与升级要核对什么？
 
-mDNS 通常只适用于同一子网。访客网络、客户端隔离或 VPN 可能使自动发现失效；可解析主机名、手工备用 IP 是项目提供的兜底方式，但仍需网络互通。
-
-## 第一次安装，按什么顺序做？
-
-### 1. 先确认物理画面能切换
-
-给两台电脑分别接视频线，在显示器菜单启用 DDC/CI。先确保使用显示器实体按键可以切到两台电脑的画面，再进行软件配置。
-
-在两端的“显示器与输入”扫描并选择同一块共用显示器，分别填写本机和另一台的输入值。**不要凭 HDMI、DP 的名称猜数值**。README 的 `3` 和 `1` 只是示例：如果实测 A 对应 3、B 对应 1，A 就填本机 3、对端 1，B 反着填。两端扫描到的显示器 ID 不必相同。
-
-停止共享后，可用“单独测试显示器切换”验证映射；这个按钮会立即改变真实画面，需保留通过实体按键恢复的办法。
-
-### 2. 两端安装同一个版本
-
-官方 Release 当前提供 Apple Silicon Mac ZIP 和 Windows x64 便携 ZIP；Windows 便携目录里的 DLL 与 `resources` 必须一起保留。先停止旧版或独立 Deskflow，避免端口与输入捕获冲突。
-
-Mac 按系统提示授予辅助功能、输入监控等必要权限。主应用检测通过，不代表内置键鼠引擎也获得了权限。Windows 则需允许所用网络的防火墙通信，并满足 WebView2 要求。
-
-本次 v0.2.3 在 10 月 28 日重新发布，作者明确要求：即使安装过此前的 0.2.3，也应重新下载并同时更新两端。Mac 构建使用 ad-hoc 签名、未经 Apple 公证，Windows 未配置发行签名；安装时应核对可信来源和 Release 的校验文件，而不是把来源提示误当成完整安全审计。
-
-下载与更新说明：https://github.com/Fantasy1316/deskflow-ddc/releases/tag/v0.2.3
-
-### 3. 配对，然后再试双向切换
-
-实体键鼠所在端选择“连接在这台电脑”，先让显示器显示它的画面，点击“开始等待连接”。另一端查找设备或填写主机名/IP，输入提供端的配对码，配对并开始共享。等待工作台显示引擎就绪，再测试切换。
-
-默认快捷键是 Mac `Ctrl + Option + F10`、Windows `Ctrl + Alt + F10`。Mac 是否加 `Fn` 取决于功能键设置。重新配对设备、重建配对码或导入旧版配置后，不能继续假定旧凭据有效。
-
-![小M先检查两条视频连接和输入编号，再用配对钥匙接通两台电脑](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-02.png)
-
-## 鼠标滑到边缘，就一定切画面吗？
-
-默认不会。默认模式保留手动切换画面，减少误触边缘造成的输入源跳转。两端都只有共用显示器时，主要通过按钮或快捷键切换。
-
-有独立屏幕时，可以让键鼠移到另一台电脑，而共用显示器继续显示原来的画面。例如 Windows 占用共用显示器，MacBook 仍有内置屏，就可以滑回 Mac 内置屏工作。应把内置屏选为独立屏幕，不能误选共用显示器。
-
-需要自动跟随时，可显式开启“跟随键鼠切换画面”；另一个模式则在目标有独立屏幕时仅转移键鼠，否则切画面。应根据实际桌面布局选择，而不是统一开启自动模式。
-
-跨系统复制、粘贴还可开启“统一常用快捷键”：Mac Command 与 Windows Ctrl 对应。它会交换相关组合键，并不自动把 `Command + Tab` 和 `Alt + Tab` 等所有系统操作变成同一套规则。
-
-## 真正需要注意的限制是什么？
-
-作者在 README 和 Release 均保留了“输入被捕获后无法点击或打字”的报告，完整触发条件尚未确定。0.2.3 的退出清理与守护进程改进，不能解释成已根治该问题。
-
-关闭窗口只是隐藏到托盘，后台共享继续。需要释放输入，应选择“停止共享”；结束程序则选择“退出”。如果还可操作另一台电脑，可优先在那里停止共享。
-
-内置返回提供端快捷键是 Windows `Ctrl + Alt + Esc`、Mac 提供端 `Ctrl + Command + Esc`，但它只请求转移键鼠，不保证恢复显示器输入，且引擎无响应时也可能失效。项目尚未提供独立于引擎的紧急停止机制。第一次测试应保留可用的另一端或管理途径，而非立即替换唯一工作入口。
-
-![小M保留显示器实体按键和可操作的另一端作为恢复路径，区分隐藏窗口与停止共享](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-03.png)
-
-剪贴板共享可以关闭并设置容量；图片与富文本兼容性取决于两端系统和 Deskflow。日志包含设备名和局域网地址，反馈前应检查，不公开配对码或私钥。应用不提供云中转，但“局域网直连”本身不代表完成了独立安全审计。
-
-## 本次核验了什么，哪些仍未实测？
-
-固定提交在隔离源码目录完成以下检查，未修改上游代码或本机输入权限：
-
-| 检查 | 结果 | 能说明什么 |
+| 平台 | v0.5.0 文档支持范围 | 状态与前提 |
 |---|---|---|
-| 锁定依赖安装 | `pnpm install --frozen-lockfile --ignore-scripts` 成功 | 依赖可按锁文件解析，不运行安装脚本 |
-| 前端测试 | 6 个文件、17 项全部通过 | 配置、配对校验、协议夹具、修饰键设置和状态草稿的既有检查通过 |
-| 前端生产构建 | `pnpm build:web` 成功 | Vue 类型检查和 Vite 打包通过 |
-| 双机真实切屏 | 未测试 | 不宣称兼容某款显示器、成功率或切换延迟 |
-| 原生应用与系统事件 | 未测试 | 不宣称完成 Mac/Windows 安装、权限、休眠或退出回归 |
+| macOS | macOS 14+，Apple Silicon / Intel | Intel 仍是实验性支持，待实机验证；下载对应架构 |
+| Windows | Windows 10/11 x64 | Microsoft Edge WebView2 Runtime |
+| Ubuntu | Ubuntu 24.04，x86_64 / ARM64，X11 | Beta；不能推断 Wayland / XWayland 完整共享可用 |
 
-构建说明要求 Node.js 22.13+、pnpm 11、Rust 1.90+，再加目标系统的 Tauri 环境。源码打包还需准备内置引擎，这不同于仅构建前端：
+这修正了旧版文章中“不支持 Intel Mac”的判断，但也不能把实验性支持写成与 Apple Silicon 同等成熟。
 
-```sh
-pnpm install --frozen-lockfile
-pnpm prepare:engine
-pnpm pack:mac
-# Windows 构建机使用 pnpm pack:win
-```
+首次配对改用 6 位数字短码，3 分钟有效；已有配置与配对信息按升级说明保留。完整共享的两端应同时升级到 v0.5.0。使用 Windows 安全桌面后台服务的用户，还需同步更新该服务；此功能用于在正常认证界面传递输入，不替代系统登录认证。
 
-首次准备引擎会联网下载并核对固定资源。若只是使用工具，直接选择对应 Release 更省事。不要把前端测试通过写成整套双机硬件路径已经验证。
+![小M先检查两端视频连接和输入源，再进行设备配对](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-02.png)
 
-## 许可证和适用场景怎样判断？
+我们建议先用实体按键确认两台电脑都能显示，再检测固件声明的输入源、实际测试双向切换，最后配对共享。不要根据“HDMI 1”字样猜所有显示器都采用同一个数值，也不要只测一个方向就收起备用输入设备。
 
-原创应用代码是 MIT；随包 Deskflow 保留 GPL-2.0-only 与 OpenSSL 例外，其他组件也有各自声明。重新分发完整安装包时，不能仅凭仓库 MIT 标签忽略随包源码与许可材料。
+## “社区兼容清单”能直接作为购买依据吗？
 
-第三方声明：https://github.com/Fantasy1316/deskflow-ddc/blob/b0bb9d8b60f00d26e24469ebf6c72e730a5331de/THIRD_PARTY_NOTICES.md
+我们打开了固定提交的 `docs/COMPATIBILITY.md`。它包含品牌建议、线材提醒和输入源编码参考，但 **Verified Monitors 具体型号表仍显示等待社区提交**。因此，现有文档不能证明某个具体型号已经由社区完成双向验证。
 
-它适合已经有两台电脑、一块支持 DDC 的显示器，希望减少手动切换的桌面。若要远程看视频、传文件、切 USB 摄像头或获得硬件级独立切换，应按这些需求选择其他路径。Deskflow DDC 的实际收益，是把两条已有能力协调成一个操作流程；成败仍取决于显示器、连接链路和输入恢复是否可靠。
+兼容性文件：https://github.com/Fantasy1316/deskflow-ddc/blob/e3ad56cf627e233c611405bba9f4f24dd15d24f0/docs/COMPATIBILITY.md
 
-延伸阅读：[OpenDisplay 第二屏项目](https://blog.mushroom.cv/blog/opendisplay-free-open-source-sidecar-iphone-ipad-second-monitor/)。评估多设备桌面时，可以分别检查视频连接、屏幕扩展与输入控制的需求。
+例如文件说明 Apple Studio Display 与 Pro Display XDR 只有一个视频输入，无法实现这里的多输入切换。更一般地，是否能从非活动端口接收 DDC、深度休眠如何处理，都可能决定代理模式能否成立。选型应核对“型号 + 固件 + 接口 + 线材 + 双向行为”，而不是只看品牌。
+
+![小M保留显示器实体按键，并区分隐藏应用窗口与停止共享](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-03.png)
+
+## 本次核验了什么？
+
+Mycelium Protocol 本次核对了 v0.5.0 发布记录、固定提交 README、许可证与兼容性文件，并逐项纠正旧稿的框架、平台和文件传输信息。我们没有安装新版原生应用、改变输入权限，或测量真实显示器切换、文件吞吐、锁屏输入与休眠恢复。
+
+原稿在 2026-10-29 对 v0.2.3 执行的 17 项前端测试与网页构建，只是历史证据，不能作为 v0.5.0 回归通过的结论。新版发布说明提到修复 Mac 共享内存耗尽与 Windows 会话跟随问题，本次也没有独立复现验证。
+
+项目称共享通过局域网点对点加密连接完成，无云端中转；这不等于所有软件更新、下载或网络活动均离线。本文未进行独立安全审计。原创应用 MIT 与内置 Deskflow 的 GPL-2.0-only WITH OpenSSL Exception 等许可应分别阅读，不能把完整安装包的所有组件一概标成 MIT。
+
+第三方声明：https://github.com/Fantasy1316/deskflow-ddc/blob/e3ad56cf627e233c611405bba9f4f24dd15d24f0/THIRD_PARTY_NOTICES.md
+
+对一屏双机用户，新版最值得评估的是对端代理能否覆盖原来不通的 DDC 链路，以及文件剪贴板能否减少来回传文件的步骤。先在自己的完整接线环境中验证这两件事，再决定是否把它作为日常桌面的主要切换入口。
 
 ## 常见问题
 
-### 可以不接两条视频线吗？
+### 它可以替代视频线或硬件 KVM 吗？
 
-不能靠这个工具代替视频连接。它切换已有显示器输入，不传送另一台的桌面画面。
+两台电脑仍需各自连接显示器视频输入。它协调画面与键鼠，不能因此推断支持 USB 外设透传或远程视频串流。
 
-### Intel Mac 能直接使用完整功能吗？
+### Intel Mac 和 Ubuntu 都已稳定支持吗？
 
-当前支持范围不包括 Intel Mac 的 DDC 后端，不能因为 Deskflow 本身跨平台就推断封装应用也全部支持。
+文档列出 Intel Mac 实验性支持和 Ubuntu 24.04 X11 Beta。两者都不应表述为已完成所有硬件、休眠和输入场景验证。
 
-### 有独立屏幕时能只切键鼠吗？
+### 单端 DDC 不通就一定能靠对端代理吗？
 
-可以按布局和模式配置，并正确选择独立屏幕；实际睡眠、热插拔和 DPI 行为仍受系统与引擎限制。
+不一定。对端必须能控制显示器，且显示器要允许从非活动输入口接收 DDC。还需在自己的接线与固件环境验证双向切换。
+
+---
 
 > © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
 
 <!--EN-->
 
-Deskflow DDC coordinates two separate operations: sharing a keyboard and mouse over a LAN, and selecting the physical video input on a shared monitor. It addresses a practical Mac/Windows desk setup without streaming either computer's desktop video.
+> **TL;DR**: Deskflow DDC v0.5.0 coordinates monitor input switching, shared keyboard/mouse input and cross-system file transfer over a LAN. Whether it replaces your monitor buttons depends on the complete display connection and switching mode.
 
-This review covers version 0.2.3 at commit `b0bb9d8b60f00d26e24469ebf6c72e730a5331de`, checked on October 29, 2026. It is an independent project, unaffiliated with the Deskflow maintainers.
+Deskflow DDC addresses a two-computer, one-monitor desk. It is an independent Fantasy1316 project, unaffiliated with the Deskflow maintainers. Original application code is MIT; bundled components retain their own licenses.
+
+This update retains the original article URL. It covers v0.5.0, released on December 22, 2026, at commit `e3ad56cf627e233c611405bba9f4f24dd15d24f0`, checked December 25. Capabilities below are documented features, not fresh dual-computer measurements.
 
 Repository: https://github.com/Fantasy1316/deskflow-ddc
 
-## What travels over each connection?
+Release: https://github.com/Fantasy1316/deskflow-ddc/releases/tag/v0.5.0
 
-Each computer connects directly to a different monitor input. The bundled Deskflow 1.27.0 process transfers keyboard, mouse and clipboard data over the network. DDC/CI writes VCP `0x60` to select a monitor input. The Rust/Tauri 2/Vue 3 application coordinates these paths; the Mac DDC helper is based on m1ddc.
+Documentation: https://fantasy1316.github.io/deskflow-ddc/
 
-This does not provide USB peripheral forwarding, file transfer or desktop-video transport. Both physical video connections remain necessary.
+## What does one shortcut actually switch?
 
-![XiaoM coordinates separate video and input routes on a two-computer desk](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-01.png)
+Each computer still connects directly to a different monitor video input. Video stays on those physical connections; bundled Deskflow 1.27.0 shares keyboard/mouse input over the LAN, while the application coordinates monitor selection. It neither streams desktop video nor forwards arbitrary USB peripherals.
 
-A useful source detail is that `runtime/switch_flow.rs` records `pictureVerified: false` after accepting a display command. A successful write is not independent confirmation of what the physical screen now shows. The runtime uses the last known picture source to choose a local write or a peer request; failure leaves the picture state uncertain and requires recovery before sharing restarts.
+The defaults are `Ctrl + Alt + F10` on Windows and `Ctrl + Option + F10` on Mac, possibly with `Fn` depending on function-key settings. The provider is whichever computer has the physical keyboard and mouse, regardless of OS.
 
-Source: https://github.com/Fantasy1316/deskflow-ddc/blob/b0bb9d8b60f00d26e24469ebf6c72e730a5331de/src-tauri/src/runtime/switch_flow.rs
+![XiaoM separates physical video connections from LAN input sharing](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-01.png)
 
-## Which hardware is supported?
+The redesigned Control Center uses React 19, Tailwind v4 and Radix UI, with device topology, quick actions, diagnostics, Chinese/English localization and light/dark/system themes. UI readiness should not be mistaken for independent confirmation that a physical display switched.
 
-| Component | Requirement |
-|---|---|
-| Mac | Apple Silicon, macOS 14 or newer; no Intel Mac DDC backend currently |
-| Windows | Windows 10/11 x64 and Microsoft Edge WebView2 Runtime |
-| Monitor | DDC/CI enabled, with input-source switching support |
-| Cabling | Separate video connections from both computers |
-| Network | TCP 49729 for control, TCP 24801 for input, UDP 5353 for mDNS |
+## Can a computer without working DDC still participate?
 
-The computer with the physical keyboard and mouse is the provider, regardless of operating system. Compatible Mac/Mac and Windows/Windows pairings are also documented. The README gives no minimum RAM or GPU specification; monitor and connection compatibility are the important prerequisites.
+Three paths are documented. Native DDC/CI sends monitor input commands through the video connection. Peer DDC Proxy delegates both directions to a DDC-capable peer, but the monitor must accept DDC from an inactive input. Signal Switch temporarily disconnects local video output so the monitor selects another signal automatically.
 
-Docks, adapters and cables can interrupt DDC. mDNS discovery generally stays within a subnet; a resolvable hostname or backup IP can help when discovery fails, but cannot replace network reachability.
+Signal Switch has platform-specific limits. Mac requires an internal or another active screen and excludes mirrored outputs. Windows supports only one active external output, excluding multiple screens, mirroring and internal-screen layouts. Ubuntu does not support Signal Switch. Monitor auto-selection settings must match the chosen method.
 
-## How should the first setup proceed?
+The peers can choose different methods. A dock that blocks Mac DDC may make peer proxy worth evaluating, but neither proxy nor mixed signal switching guarantees compatibility with every monitor firmware.
 
-First verify both video inputs with the monitor's physical controls. Enable DDC/CI, scan the shared display on each computer, and enter the verified local and peer input values. Do not infer numeric codes solely from connector names. The README's values 3 and 1 are examples, not universal HDMI or DisplayPort mappings. The two systems may assign different monitor IDs.
+## What changed for file sharing?
 
-Install the same release on both ends and stop any older or standalone Deskflow instance. Keep the Windows portable package's DLLs and resources intact. Grant the necessary macOS accessibility/input-monitoring permissions; the app and bundled engine may require separate attention. Allow the appropriate Windows firewall communication and install WebView2 when needed.
+The old v0.2.3 article said file transfer was absent. That statement no longer applies. Current documentation describes copying files/folders in Finder or Explorer and pasting on the other computer when sharing and clipboard synchronization are enabled.
 
-Version 0.2.3 was republished on October 28. Its release explicitly requests re-downloading both packages even when the previous 0.2.3 was installed. The Mac build uses ad-hoc signing without Apple notarization; Windows lacks a release signature. Use the official package and checksum files, without treating a checksum as a full security audit.
+Copies above 100 MB prompt use of the manual transfer panel. Its documented limits include files larger than 4 GiB, up to 100,000 items per batch and four concurrent tasks. These are documented capabilities, not our throughput or reliability measurements. Cross-screen drag-and-drop and special filesystem objects such as symlinks or directory junctions are not supported.
 
-Release: https://github.com/Fantasy1316/deskflow-ddc/releases/tag/v0.2.3
+The author describes a separate encrypted streaming channel and background network priority to reduce input contention. We did not measure mouse latency during transfers or validate performance across Wi-Fi conditions. Application firewall rules must also accommodate dynamically assigned file-transfer TCP ports.
 
-On the provider, choose the local keyboard role and wait for connections while its video is visible. On the receiver, discover the provider or enter its hostname/IP, supply the pairing code, and start sharing. Wait for the input engine to become ready before trying both directions.
+## Which platforms and upgrade conditions apply?
 
-Default shortcuts are `Ctrl + Option + F10` on Mac and `Ctrl + Alt + F10` on Windows. Mac function-key settings may also require `Fn`.
+| Platform | Documented target | Qualification |
+|---|---|---|
+| macOS | 14+, Apple Silicon and Intel | Intel remains experimental and awaits hardware validation |
+| Windows | 10/11 x64 | Requires Microsoft Edge WebView2 Runtime |
+| Ubuntu | 24.04, x86_64 / ARM64, X11 | Beta; no inference of full Wayland/XWayland support |
 
-![XiaoM checks both video cables and real input values before pairing the computers](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-02.png)
+Intel support supersedes the old article's unsupported status without establishing full parity. Initial pairing now uses a six-digit code valid for three minutes. Upgrade guidance says existing configuration and pairing credentials are retained. Upgrade both peers to v0.5.0 and update the Windows secure-desktop background service when used. That service forwards input to normal authentication screens; it does not replace OS authentication.
 
-## Does moving the pointer always change the picture?
+![XiaoM checks video connections and actual input values before pairing](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-02.png)
 
-No. Manual video switching is the default, reducing accidental input changes at screen edges. Optional modes can make video follow input, or transfer only input when the target has a separate visible screen.
+First confirm both pictures with physical monitor controls, then detect input values and test both switching directions. Do not assume connector labels imply universal numeric codes, or remove your recovery input path after testing only one direction.
 
-For example, a MacBook's internal display may remain usable while Windows occupies the shared monitor. Select that internal display as the independent screen; do not mistakenly select the shared monitor. Cross-system modifier mapping can align common Command/Ctrl shortcuts, but does not make every operating-system shortcut identical.
+## Does the compatibility page contain verified model reports?
 
-## What limitations matter during actual use?
+At this pinned revision, `docs/COMPATIBILITY.md` includes brand guidance and reference codes, but its Verified Monitors table still says it is waiting for community reports. It cannot substantiate a claim that a particular monitor model has already passed community verification.
 
-The README and release retain reports of captured input becoming unable to click or type. The full cause is unresolved. Version 0.2.3's exit cleanup and engine guard should not be described as a complete fix.
+Compatibility: https://github.com/Fantasy1316/deskflow-ddc/blob/e3ad56cf627e233c611405bba9f4f24dd15d24f0/docs/COMPATIBILITY.md
 
-Closing the window only hides the application in the tray. Select **Stop sharing** to release sharing, or **Quit** to end the app. If another computer remains controllable, stopping sharing there is the documented first option.
+The document notes that Apple Studio Display and Pro Display XDR have a single video input, so they cannot perform this multi-input switching. For other displays, evaluate model, firmware, interface, cable and both switching directions together, especially inactive-port DDC behavior.
 
-The bundled return shortcuts are `Ctrl + Alt + Esc` on Windows and `Ctrl + Command + Esc` for a Mac provider. They request input transfer, do not guarantee monitor restoration, and may fail when the engine is unresponsive. There is no engine-independent emergency stop yet. Keep an operable recovery path for initial trials.
+![XiaoM retains physical monitor controls and distinguishes hiding the window from stopping sharing](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-03.png)
 
-![XiaoM keeps physical display controls and the other computer available for recovery](../../assets/images/deskflow-ddc-monitor-keyboard-sharing-fig-03.png)
+## What did this review independently verify?
 
-Clipboard sharing is optional and capacity-limited; image/rich-text compatibility depends on the engine and systems. Diagnostic logs include device names and LAN addresses. Do not publish pairing secrets or private keys. Direct LAN operation removes the project's cloud relay requirement, but is not evidence of an independent security audit.
+Mycelium Protocol checked the v0.5.0 release, pinned README, license and compatibility document. We did not install the native application, change input permissions, or measure monitor switching, file throughput, lock-screen input or sleep recovery.
 
-## What was independently checked?
+The 17 frontend tests and web build reported in the October 29 review applied to v0.2.3 only. They are historical evidence, not a successful v0.5.0 regression run. Release claims about shared-memory and Windows session fixes were not independently reproduced here.
 
-A clean isolated checkout installed its locked JavaScript dependencies with scripts disabled. All **17 existing frontend tests across six files passed**. `pnpm build:web` passed Vue type checking and the Vite production build. These checks cover configuration, pairing validation, protocol fixtures, modifier settings and frontend draft/state behavior.
+The project describes encrypted peer-to-peer LAN sharing without a cloud relay. This does not imply that downloads, updates or every network activity are offline. No independent security audit was performed. Original MIT application code does not replace the bundled Deskflow GPL-2.0-only WITH OpenSSL Exception and dependency notices.
 
-No native application was installed or exercised. No dual-computer display switch, DDC hardware compatibility, input permission, sleep/resume path or latency measurement was tested. Those paths must not be inferred from frontend checks.
+Notices: https://github.com/Fantasy1316/deskflow-ddc/blob/e3ad56cf627e233c611405bba9f4f24dd15d24f0/THIRD_PARTY_NOTICES.md
 
-Source builds require Node.js 22.13+, pnpm 11, Rust 1.90+ and the target platform's Tauri prerequisites. Preparing and packaging the bundled engine is separate from a web build:
-
-```sh
-pnpm install --frozen-lockfile
-pnpm prepare:engine
-pnpm pack:mac
-# On a Windows build host: pnpm pack:win
-```
-
-## How do licensing and suitability affect adoption?
-
-Original application code uses MIT. Bundled Deskflow retains GPL-2.0-only with its OpenSSL exception; dependencies retain their own terms. The MIT label does not replace the source and license materials required for the bundled components.
-
-Notices: https://github.com/Fantasy1316/deskflow-ddc/blob/b0bb9d8b60f00d26e24469ebf6c72e730a5331de/THIRD_PARTY_NOTICES.md
-
-This is a focused coordination tool for an existing two-computer, DDC-compatible desk. Its practical value depends on reliable monitor control and input recovery, rather than a novel video or USB transport layer.
+The useful adoption questions are whether peer proxy covers your previously broken DDC path and whether file clipboard sharing removes repetitive transfers. Validate those in the actual desk setup before relying on the application as the primary switching path.
 
 ## FAQ
 
-### Can it replace a video cable?
+### Does it replace video cables or every hardware KVM feature?
 
-No. It switches physical monitor inputs and transfers input events, not desktop video.
+No. Each computer still needs a physical monitor video connection. Arbitrary USB forwarding and remote video streaming are not implied.
 
-### Does Deskflow support imply Intel Mac support here?
+### Are Intel Mac and Ubuntu fully validated?
 
-No. This wrapper currently lacks an Intel Mac DDC backend.
+No. The documentation labels Intel Mac experimental and Ubuntu 24.04 X11 Beta. Complete hardware, sleep and input validation should not be assumed.
 
-### Can a separate display keep its picture while input moves?
+### Does peer proxy always fix a blocked DDC connection?
 
-Yes, the documented modes support that arrangement when the independent screen is correctly selected. Actual sleep, hotplug and DPI behavior still depends on the platform and engine.
+No. The peer must control the display, and the display must accept commands from an inactive input. Test both directions with the actual firmware and cables.
+
+---
 
 > © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.

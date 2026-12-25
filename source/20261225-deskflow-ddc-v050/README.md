@@ -1,0 +1,2 @@
+# Deskflow DDC v0.5.0 update
+Existing route and qualified matching hero/three illustrations reused. Source tag pinned e3ad56cf627e233c611405bba9f4f24dd15d24f0, release published 2026-12-22. README/license/notices/compatibility snapshots archived. Compatibility model table empty at this pin. No native app install or double-computer/hardware/security test. October 17 frontend tests apply only to 0.2.3. Source saved in MemPalace and SQL read back before article writing. Old M2 credential retained; current read-only query blocked40164; no duplicate creation or blind update.
