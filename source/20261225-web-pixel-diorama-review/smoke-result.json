@@ -1,0 +1,16 @@
+{
+  "passed": 9,
+  "checks": [
+    "hub synthetic HTML served",
+    "bare scene redirect preserves query",
+    "scene directory index served",
+    "binary stream bytes and cache headers",
+    "JavaScript MIME and no-cache",
+    "unlisted scene 404",
+    "missing asset 404",
+    "AST parse record_showcase_3x4.py",
+    "AST parse verify_vs_ref.py"
+  ],
+  "unmodifiedServerSha256": "6b667b37d92f8c58466b9cfa8a033e4d41b5e26e82c1ccff3049e0c5e1ab2767",
+  "scope": "Unmodified Node server with temporary synthetic HTML/JS/binary files and 2 Python AST parses. No real gallery, Chrome, browser/WebGL, shader/GPU/FPS/VRAM, Blender bake, 3DGS generator, audio or recording execution."
+}
