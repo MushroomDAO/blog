@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-25T02:23:27.810229+00:00",
+  "scope": "Static public metadata/header checks only; no native binaries installed/executed, no inference/learning/performance/security test",
+  "memoryDimension": 256,
+  "float32VectorPayloadBytes": 1024,
+  "backendEnum": [
+    "APPLE_METAL",
+    "CPU_SIMD",
+    "OPENVINO",
+    "CUDA",
+    "VULKAN"
+  ],
+  "modelCatalogEntries": 19,
+  "githubReleaseAssetCount": 15,
+  "pypi": {
+    "chronos-learn": {
+      "wheels": 4,
+      "files": [
+        "chronos_learn-0.7.0-py3-none-macosx_14_0_arm64.whl",
+        "chronos_learn-0.7.0-py3-none-manylinux_2_34_aarch64.whl",
+        "chronos_learn-0.7.0-py3-none-manylinux_2_38_x86_64.whl",
+        "chronos_learn-0.7.0-py3-none-win_amd64.whl"
+      ]
+    },
+    "chronos-infer": {
+      "wheels": 4,
+      "files": [
+        "chronos_infer-0.7.0-py3-none-macosx_14_0_arm64.whl",
+        "chronos_infer-0.7.0-py3-none-manylinux_2_34_aarch64.whl",
+        "chronos_infer-0.7.0-py3-none-manylinux_2_38_x86_64.whl",
+        "chronos_infer-0.7.0-py3-none-win_amd64.whl"
+      ]
+    }
+  },
+  "licenseScope": "Apache2 wrappers/headers, proprietary compiled native internals; no reverse engineering",
+  "documentationDrift": "Root README lists CUDA/Vulkan, Infer README matrix omits them; release26 models vs pinnedcatalog19 not assumed all validated"
+}

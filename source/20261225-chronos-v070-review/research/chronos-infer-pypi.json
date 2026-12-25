@@ -1,0 +1,162 @@
+{
+  "info": {
+    "author": "AtomGradient",
+    "author_email": null,
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Operating System :: MacOS :: MacOS X",
+      "Operating System :: Microsoft :: Windows",
+      "Operating System :: POSIX :: Linux",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12"
+    ],
+    "description": "# Chronos Infer\n\nRun a language model on a Mac, an iPhone, a Windows or Linux PC, or an\nArm Linux board. Chronos runs inference locally. You can add image questions,\nspeech recognition and speech synthesis where the device supports them.\n\n## Choose a target\n\n| Device | Inference backend | Tasks | Integration |\n| --- | --- | --- | --- |\n| Mac with Apple silicon | Metal or CPU | Text, plus images and speech on Metal | Python, Swift, C, C++ |\n| iPhone or iPad with arm64 | Metal | Text, images and speech | Swift, C, C++ |\n| Windows x86-64 | CPU or Intel OpenVINO | Text, plus speech on OpenVINO | Python, C, C++ |\n| Linux x86-64 | CPU or Intel OpenVINO | Text, plus speech on OpenVINO | Python, C, C++ |\n| Linux arm64 | Arm NEON CPU | Text | Python, C, C++ |\n\nSpeech includes transcription and synthesis. The watchOS package provides\non-device learning only. It does not run a model.\n\n## Generate your first answer\n\nInstall the inference package in a fresh Python environment. The example\nuses a local Qwen3.5 model on Apple silicon or a supported CPU.\n\n```sh\npython -m pip install chronos-infer==0.7.0\n```\n\nModel weights are separate. Place the complete `Qwen3.5-Chronos-0.8B-4bit` directory\nin your working directory or change the path below. The session picks a backend\nand prints its name alongside the answer.\n\n```python\nfrom chronos_infer import LLMSession\n\nwith LLMSession.open(\"./Qwen3.5-Chronos-0.8B-4bit\", disable_thinking=True) as model:\n    prompt = model.format_capsule_prompt(None, \"What is the capital of Japan? Give only the city name.\")\n    print(model.generate(prompt, max_new_tokens=128).text.strip())\n    print(model.info()[\"backend_name\"])\n```\n\nExpect a city name such as `Tokyo` and the name of the active backend.\nTo select the CPU explicitly, pass `backend=\"cpu\"` to `LLMSession.open`.\nOn a supported Intel build, use\n`LLMSession.open_openvino(\"./Qwen3.5-Chronos-0.8B-OpenVINO-INT4\")` with the\ncorresponding OpenVINO files.\n\n## Use an image or speech model\n\nEach Apple Metal example opens its own local model directory. Choose the\nsession for your input. The image example reads an image supplied with\nthe request.\n\n```python\nfrom chronos_infer import VLMSession\n\nwith VLMSession.open_apple(\"./Qwen3.5-Chronos-2B-VLM-4bit\") as model:\n    result = model.describe(\"What is printed on this sign?\", image_path=\"sign.png\")\n    print(result.text)\n```\n\nFor speech synthesis, the output contains floating-point PCM samples and\ntheir sample rate.\n\n```python\nfrom chronos_infer import TTSSession\n\nwith TTSSession.open_apple(\"./Qwen3-Chronos-TTS-0.6B\") as model:\n    audio = model.synthesize(\"Your parcel has arrived.\", voice_id=\"serena\", language=\"english\")\n    print(len(audio.pcm), audio.sample_rate_hz)\n```\n\nFor recognition, use a 16 kHz mono WAV with 16-bit PCM samples.\n\n```python\nimport struct\nimport wave\n\nfrom chronos_infer import ASRSession\n\nwith wave.open(\"speech.wav\", \"rb\") as source:\n    if (source.getframerate(), source.getnchannels(), source.getsampwidth()) != (16000, 1, 2):\n        raise ValueError(\"Expected 16 kHz mono 16-bit PCM audio\")\n    pcm = source.readframes(source.getnframes())\nsamples = [value / 32768 for (value,) in struct.iter_unpack(\"<h\", pcm)]\nwith ASRSession.open_apple(\"./Qwen3-Chronos-ASR-0.6B\") as model:\n    print(model.transcribe(samples, language=\"english\").text)\n```\n\nFor an Intel OpenVINO build, select `ASRSession.open_openvino` or\n`TTSSession.open_openvino` and the matching OpenVINO model.\nIf you lower a session's `max_new_tokens`, set the same or a smaller\ntoken limit on each request.\n\n## What to expect from memory in 0.7.0\n\nA visual model can answer questions about the image you supply. Text search\nfor images in long-term paged memory is outside this release's supported\nscope. For stored facts, ask about a named entity. Unkeyed corrections and\nretrieving two facts from separate stores with no shared terms are experimental.\nWhen no records are selected, Split-Prefill continues with an empty capsule\non supported backends.\n\n## Optional memory and migration\n\nInstall `chronos-learn==0.7.0` alongside `chronos-infer` to use\n`ChronosBrain`. This example stores an observation and moves it to a\nnew directory. Use a fresh directory for the example and supply a private\npassphrase when prompted.\n\n```python\nfrom getpass import getpass\n\nfrom chronos_infer import ChronosBrain\n\npassphrase = getpass(\"Bundle passphrase: \")\n\nwith ChronosBrain.open(\n    \"./Qwen3.5-Chronos-0.8B-4bit\",\n    v9rk_path=\"./Qwen3.5-Chronos-0.8B-4bit/chronos_coupling.v9rk\",\n    state_dir=\"./mem\",\n) as brain:\n    brain.remember(\"Lab-7 cryogenic freezer setpoint is -80C.\", topic=\"lab7_freezer\")\n    brain.save()\n    reply = brain.ask(\"What is the Lab-7 freezer setpoint?\")\n    print(reply.answer)\n\n    brain.export_bundle(\"./brain.chronos-bundle\", passphrase=passphrase)\n\nChronosBrain.import_bundle(\"./brain.chronos-bundle\", \"./restored_mem\", passphrase=passphrase)\n```\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": "inference, edge-ai, metal, openvino, llm, vlm, asr, tts, chronos",
+    "license": "Apache-2.0",
+    "license_expression": null,
+    "license_files": null,
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "chronos-infer",
+    "package_url": "https://pypi.org/project/chronos-infer/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/chronos-infer/",
+    "project_urls": null,
+    "provides_extra": [
+      "learn"
+    ],
+    "release_url": "https://pypi.org/project/chronos-infer/0.7.0/",
+    "requires_dist": [
+      "chronos-learn>=0.7.0; extra == \"learn\""
+    ],
+    "requires_python": ">=3.10",
+    "summary": "Chronos Infer SDK: standalone native multimodal inference (LLM, VLM, ASR, TTS) with dual-stream hidden tap.",
+    "version": "0.7.0",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 45654791,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "atomgradient"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7aacaf0d25001de8200a3fa6bb05c5b15e21daa769207112d1ec7cd7b0f1f55d"
+      },
+      "digests": {
+        "blake2b_256": "45bab87742f22b3fe630ce4fde6debad5d3cae04015c957d4b0d0c8168a69dd3",
+        "md5": "fe60a1e68a2a2b902f2bc582100274b5",
+        "sha256": "0a2035241d96cb2ec0fd102dffa626cdca2a8896f8b4221ce3b0dda52b15f73f"
+      },
+      "downloads": -1,
+      "filename": "chronos_infer-0.7.0-py3-none-macosx_14_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "fe60a1e68a2a2b902f2bc582100274b5",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 39202258,
+      "upload_time": "2026-12-24T12:09:54",
+      "upload_time_iso_8601": "2026-12-24T12:09:54.778778Z",
+      "url": "https://files.pythonhosted.org/packages/45/ba/b87742f22b3fe630ce4fde6debad5d3cae04015c957d4b0d0c8168a69dd3/chronos_infer-0.7.0-py3-none-macosx_14_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7aacaf0d25001de8200a3fa6bb05c5b15e21daa769207112d1ec7cd7b0f1f55d"
+      },
+      "digests": {
+        "blake2b_256": "8cb99ea1364e76701ed0f3df87f4335fb59a87d3f82124cfe0668a50f66bfd4e",
+        "md5": "0981fce3b325a001044eb4d4ff930dc5",
+        "sha256": "a6311e0e4310b58c327f29ba1c5cf277204823dbe438637287e2d7754ca9101c"
+      },
+      "downloads": -1,
+      "filename": "chronos_infer-0.7.0-py3-none-manylinux_2_34_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "0981fce3b325a001044eb4d4ff930dc5",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 1165949,
+      "upload_time": "2026-12-24T12:10:13",
+      "upload_time_iso_8601": "2026-12-24T12:10:13.118029Z",
+      "url": "https://files.pythonhosted.org/packages/8c/b9/9ea1364e76701ed0f3df87f4335fb59a87d3f82124cfe0668a50f66bfd4e/chronos_infer-0.7.0-py3-none-manylinux_2_34_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7aacaf0d25001de8200a3fa6bb05c5b15e21daa769207112d1ec7cd7b0f1f55d"
+      },
+      "digests": {
+        "blake2b_256": "0899753c2b0319f09d912ff6fb462be1f2201752ba1297b680921ccb1a246b8b",
+        "md5": "f7ede0d391b03046879ea3d7da5c2b6d",
+        "sha256": "db264e97505281039f37e0573103ff529cd4f2c3ae10de6d27e2e622c02c49bc"
+      },
+      "downloads": -1,
+      "filename": "chronos_infer-0.7.0-py3-none-manylinux_2_38_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "f7ede0d391b03046879ea3d7da5c2b6d",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 53887517,
+      "upload_time": "2026-12-24T12:10:10",
+      "upload_time_iso_8601": "2026-12-24T12:10:10.608743Z",
+      "url": "https://files.pythonhosted.org/packages/08/99/753c2b0319f09d912ff6fb462be1f2201752ba1297b680921ccb1a246b8b/chronos_infer-0.7.0-py3-none-manylinux_2_38_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7aacaf0d25001de8200a3fa6bb05c5b15e21daa769207112d1ec7cd7b0f1f55d"
+      },
+      "digests": {
+        "blake2b_256": "a6c51b79fdb07fd99a5bb2e857d6d9a67edd52339fd04460fd01ff9f4660f53c",
+        "md5": "8e1d01b6696c396a00672f40513f3640",
+        "sha256": "b954d2fe75e31dbacb0ffa032e7672744ec9d81b36bb02041e2361de54d84d20"
+      },
+      "downloads": -1,
+      "filename": "chronos_infer-0.7.0-py3-none-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "8e1d01b6696c396a00672f40513f3640",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 46134256,
+      "upload_time": "2026-12-24T12:10:26",
+      "upload_time_iso_8601": "2026-12-24T12:10:26.198634Z",
+      "url": "https://files.pythonhosted.org/packages/a6/c5/1b79fdb07fd99a5bb2e857d6d9a67edd52339fd04460fd01ff9f4660f53c/chronos_infer-0.7.0-py3-none-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

@@ -1,0 +1,1658 @@
+{
+  "schema": "chronos.v9.phase1_lockless_model_manifest.v1",
+  "chronos_mark": "Shuhong_5201314",
+  "manifest_version": 1,
+  "phase": "phase1_lockless",
+  "colock_enforcement_default": 0,
+  "colock_env_flag": "V9_COLOCK_ENFORCE_COMPAT=0",
+  "bound_version_contract": "contracts/version_contract.v1.json",
+  "version_contract_sha256": "0abb944cba96f0e7f74ba5356faeaf864f931cd6e268549237f4bd7c1ad68406",
+  "default_model_id": "AtomGradient/Qwen3.5-Chronos-0.8B-4bit",
+  "default_model_slug": "Qwen3.5-Chronos-0.8B-4bit",
+  "anchor_calibration_schema": "chronos.v9.z256_teacher_calibration.v1",
+  "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14",
+  "d_z": 256,
+  "v9rk_magic_hex": "0x4B523956",
+  "v9rk_bridge_defaults": {
+    "filename": "chronos_coupling.v9rk",
+    "nominal_mb": 3.5,
+    "d_z": 256,
+    "magic_hex": "0x4B523956",
+    "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14",
+    "purpose": "precompiled_coordinate_bridge_for_hc_to_em_coupling",
+    "required_for_standalone_infer": false,
+    "required_for_learn_coupling": true
+  },
+  "distribution": {
+    "publish_status": "local_staging_ready_wave4_mvp",
+    "public_upload_deferred_to": "wave4_human_approved",
+    "models": {
+      "huggingface_base_url": "https://huggingface.co/AtomGradient",
+      "modelscope_base_url": "https://modelscope.cn/models/AtomGradIent",
+      "huggingface_collections": {
+        "qwen3_5_chronos": "https://huggingface.co/collections/AtomGradient/qwen35-chronos-6b2152963c143dbe89a0e333",
+        "qwen3_8_chronos": "https://huggingface.co/collections/AtomGradient/qwen38-chronos-6b2abc71f41efe989d641367",
+        "gemma_4_chronos": "https://huggingface.co/collections/AtomGradient/gemma-4-chronos-6b22aa47c9a22ef7bb2872b4"
+      },
+      "local_staging_dir": ".local/staging/models",
+      "env_overrides": [
+        "CHRONOS_LOCAL_MODEL_STAGING_DIR",
+        "CHRONOS_STAGING_MODELS_DIR",
+        "CHRONOS_MODEL_BASE_URL",
+        "CHRONOS_MODEL_MIRROR",
+        "CHRONOS_MODEL_MANIFEST"
+      ],
+      "isomorphic_layout": {
+        "local_staging": ".local/staging/models/{model_slug}/{filename}",
+        "loopback_http": "http://127.0.0.1:<port>/models/{model_slug}/{filename}",
+        "huggingface_https": "https://huggingface.co/AtomGradient/{model_slug}/resolve/{revision}/{filename}",
+        "modelscope_https": "https://modelscope.cn/models/AtomGradIent/{model_slug}/resolve/{revision}/{filename}"
+      }
+    },
+    "releases": {
+      "github_releases_base_url": "https://github.com/AtomGradient/chronos-kit/releases",
+      "local_staging_dir": ".local/staging/releases",
+      "env_overrides": [
+        "CHRONOS_LOCAL_RELEASE_STAGING_DIR",
+        "CHRONOS_RELEASE_BASE_URL",
+        "CHRONOS_CLI_DIST_DIR"
+      ],
+      "isomorphic_layout": {
+        "local_staging": ".local/staging/releases/{platform_id}/{artifact_filename}",
+        "loopback_http": "http://127.0.0.1:<port>/releases/{platform_id}/{artifact_filename}",
+        "github_https": "https://github.com/AtomGradient/chronos-kit/releases/download/{tag}/{artifact_filename}"
+      }
+    }
+  },
+  "models": [
+    {
+      "model_id": "AtomGradient/Qwen3.5-Chronos-0.8B-4bit",
+      "model_slug": "Qwen3.5-Chronos-0.8B-4bit",
+      "modality": "llm",
+      "tier": "0.8B",
+      "arch_tag": "0_8b",
+      "default_first_run": true,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 1024,
+      "num_hidden_layers": 24,
+      "vocab_size": 248320,
+      "approx_size_mb": 430,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors"
+      ],
+      "optional_files": [
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "model.safetensors.index.json",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 3.5,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 1024,
+        "d_z": 256,
+        "bytes": 4584774,
+        "sha256": "175eb7ce5962f744cbd77e8a38ef4c869c771ac5bd16989e5efc65284eba95e8",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-0.8B-4bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.5-0.8B-4bit"
+      },
+      "openvino_variant": {
+        "model_id": "AtomGradient/Qwen3.5-Chronos-0.8B-OpenVINO-INT4",
+        "model_slug": "Qwen3.5-Chronos-0.8B-OpenVINO-INT4",
+        "modality": "llm",
+        "weight_format": "standard_unpermuted_openvino_int4",
+        "colock_required": false,
+        "hidden_size": 1024,
+        "approx_size_mb": 950,
+        "hardware_families": [
+          "intel_openvino"
+        ],
+        "backends": [
+          "openvino_cpu"
+        ],
+        "required_files": [
+          "config.json",
+          "tokenizer.json",
+          "openvino_language_model.xml",
+          "openvino_language_model.bin"
+        ],
+        "optional_files": [
+          "generation_config.json",
+          "tokenizer_config.json",
+          "chat_template.jinja",
+          "openvino_text_embeddings_model.xml",
+          "openvino_text_embeddings_model.bin",
+          "openvino_tokenizer.xml",
+          "openvino_tokenizer.bin",
+          "chronos_coupling.v9rk"
+        ],
+        "v9rk_bridge": {
+          "filename": "chronos_coupling.v9rk",
+          "nominal_mb": 3.5,
+          "magic_hex": "0x4B523956",
+          "flags": 457,
+          "d_em": 1024,
+          "d_z": 256,
+          "bytes": 4584774,
+          "sha256": "175eb7ce5962f744cbd77e8a38ef4c869c771ac5bd16989e5efc65284eba95e8",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "mirrors": {
+          "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-0.8B-OpenVINO-INT4",
+          "local_staging_relpath": ".local/staging/models/Qwen3.5-0.8B-OpenVINO-INT4"
+        },
+        "legacy_slug": "Qwen3.5-0.8B-OpenVINO-INT4",
+        "legacy_model_id": "AtomGradient/Qwen3.5-0.8B-OpenVINO-INT4"
+      },
+      "legacy_slug": "Qwen3.5-0.8B-4bit",
+      "legacy_model_id": "AtomGradient/Qwen3.5-0.8B-4bit"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.5-Chronos-2B-4bit",
+      "model_slug": "Qwen3.5-Chronos-2B-4bit",
+      "modality": "llm",
+      "tier": "2B",
+      "arch_tag": "2b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2048,
+      "num_hidden_layers": 24,
+      "vocab_size": 248320,
+      "approx_size_mb": 1096,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ],
+      "optional_files": [
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 6.1,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2048,
+        "d_z": 256,
+        "bytes": 8006982,
+        "sha256": "bb7561bfbbd52769941bda5d7095f6fb8dccdd765015f034fb93886b55c9d183",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-2B-4bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.5-2B-4bit"
+      },
+      "openvino_variant": {
+        "model_id": "AtomGradient/Qwen3.5-Chronos-2B-OpenVINO-INT4",
+        "model_slug": "Qwen3.5-Chronos-2B-OpenVINO-INT4",
+        "modality": "llm",
+        "weight_format": "standard_unpermuted_openvino_int4",
+        "colock_required": false,
+        "hidden_size": 2048,
+        "hardware_families": [
+          "intel_openvino"
+        ],
+        "backends": [
+          "openvino_cpu"
+        ],
+        "required_files": [
+          "config.json",
+          "tokenizer.json",
+          "openvino_language_model.xml",
+          "openvino_language_model.bin"
+        ],
+        "v9rk_bridge": {
+          "filename": "chronos_coupling.v9rk",
+          "nominal_mb": 6.1,
+          "magic_hex": "0x4B523956",
+          "flags": 457,
+          "d_em": 2048,
+          "d_z": 256,
+          "bytes": 8006982,
+          "sha256": "bb7561bfbbd52769941bda5d7095f6fb8dccdd765015f034fb93886b55c9d183",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "mirrors": {
+          "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-2B-OpenVINO-INT4",
+          "local_staging_relpath": ".local/staging/models/Qwen3.5-2B-OpenVINO-INT4"
+        },
+        "legacy_slug": "Qwen3.5-2B-OpenVINO-INT4",
+        "legacy_model_id": "AtomGradient/Qwen3.5-2B-OpenVINO-INT4"
+      },
+      "legacy_slug": "Qwen3.5-2B-4bit",
+      "legacy_model_id": "AtomGradient/Qwen3.5-2B-4bit"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.5-Chronos-2B-VLM-4bit",
+      "model_slug": "Qwen3.5-Chronos-2B-VLM-4bit",
+      "modality": "llm_vlm",
+      "tier": "2B",
+      "arch_tag": "2b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2048,
+      "num_hidden_layers": 24,
+      "vocab_size": 248320,
+      "approx_size_mb": 1765,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ],
+      "optional_files": [
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "video_preprocessor_config.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 297
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 6.1,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2048,
+        "d_z": 256,
+        "bytes": 8006982,
+        "sha256": "bb7561bfbbd52769941bda5d7095f6fb8dccdd765015f034fb93886b55c9d183",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 6.3,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 2048,
+        "d_z": 256,
+        "bytes": 6603732,
+        "sha256": "b6fb608cebdeb1a0401ccc79c867041b34ecaebba24eedb44848bdd226017e50",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-2B-VLM-4bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.5-2B-VLM-4bit"
+      },
+      "openvino_variant": {
+        "model_id": "AtomGradient/Qwen3.5-Chronos-2B-VLM-OpenVINO-INT4",
+        "model_slug": "Qwen3.5-Chronos-2B-VLM-OpenVINO-INT4",
+        "modality": "llm_vlm",
+        "weight_format": "standard_unpermuted_openvino_int4",
+        "colock_required": false,
+        "hidden_size": 2048,
+        "approx_size_mb": 2334,
+        "hardware_families": [
+          "intel_openvino"
+        ],
+        "backends": [
+          "openvino_cpu"
+        ],
+        "required_files": [
+          "config.json",
+          "preprocessor_config.json",
+          "tokenizer.json",
+          "openvino_vision_embeddings_model.xml",
+          "openvino_vision_embeddings_model.bin",
+          "openvino_vision_embeddings_pos_model.xml",
+          "openvino_vision_embeddings_pos_model.bin",
+          "openvino_vision_embeddings_merger_model.xml",
+          "openvino_vision_embeddings_merger_model.bin",
+          "openvino_text_embeddings_model.xml",
+          "openvino_text_embeddings_model.bin",
+          "openvino_language_model.xml",
+          "openvino_language_model.bin",
+          "openvino_tokenizer.xml",
+          "openvino_tokenizer.bin",
+          "openvino_detokenizer.xml",
+          "openvino_detokenizer.bin"
+        ],
+        "optional_files": [
+          "generation_config.json",
+          "tokenizer_config.json",
+          "processor_config.json",
+          "chat_template.jinja",
+          "chronos_coupling.v9rk",
+          "chronos_coupling_vision.v9rk"
+        ],
+        "v9rk_bridge": {
+          "filename": "chronos_coupling.v9rk",
+          "nominal_mb": 6.1,
+          "magic_hex": "0x4B523956",
+          "flags": 457,
+          "d_em": 2048,
+          "d_z": 256,
+          "bytes": 8006982,
+          "sha256": "bb7561bfbbd52769941bda5d7095f6fb8dccdd765015f034fb93886b55c9d183",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "vision_v9rk_bridge": {
+          "filename": "chronos_coupling_vision.v9rk",
+          "nominal_mb": 6.3,
+          "magic_hex": "0x4B523956",
+          "flags": 89,
+          "modality_kind": 1,
+          "d_em": 2048,
+          "d_z": 256,
+          "bytes": 6603732,
+          "sha256": "b6fb608cebdeb1a0401ccc79c867041b34ecaebba24eedb44848bdd226017e50",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "mirrors": {
+          "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-2B-VLM-OpenVINO-INT4",
+          "local_staging_relpath": ".local/staging/models/Qwen3.5-Chronos-2B-VLM-OpenVINO-INT4"
+        },
+        "legacy_slug": "Qwen3.5-2B-VLM-OpenVINO-INT4",
+        "legacy_model_id": "AtomGradient/Qwen3.5-2B-VLM-OpenVINO-INT4"
+      },
+      "legacy_slug": "Qwen3.5-2B-VLM-4bit",
+      "legacy_model_id": "AtomGradient/Qwen3.5-2B-VLM-4bit"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.5-Chronos-4B-4bit",
+      "model_slug": "Qwen3.5-Chronos-4B-4bit",
+      "modality": "llm",
+      "tier": "4B",
+      "arch_tag": "4b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2560,
+      "num_hidden_layers": 32,
+      "vocab_size": 248320,
+      "approx_size_mb": 2401,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors"
+      ],
+      "optional_files": [
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "model.safetensors.index.json",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 7.5,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2560,
+        "d_z": 256,
+        "bytes": 9718086,
+        "sha256": "cc2a405fb487decb43e0958d2cca7cfe013446a1b783ba2168d5a71ad8ab87fb",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-4B-4bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.5-4B-4bit"
+      },
+      "openvino_variant": {
+        "model_id": "AtomGradient/Qwen3.5-Chronos-4B-OpenVINO-INT4",
+        "model_slug": "Qwen3.5-Chronos-4B-OpenVINO-INT4",
+        "modality": "llm",
+        "weight_format": "standard_unpermuted_openvino_int4",
+        "colock_required": false,
+        "hidden_size": 2560,
+        "hardware_families": [
+          "intel_openvino"
+        ],
+        "backends": [
+          "openvino_cpu"
+        ],
+        "required_files": [
+          "config.json",
+          "tokenizer.json",
+          "openvino_language_model.xml",
+          "openvino_language_model.bin"
+        ],
+        "v9rk_bridge": {
+          "filename": "chronos_coupling.v9rk",
+          "nominal_mb": 7.5,
+          "magic_hex": "0x4B523956",
+          "flags": 457,
+          "d_em": 2560,
+          "d_z": 256,
+          "bytes": 9718086,
+          "sha256": "cc2a405fb487decb43e0958d2cca7cfe013446a1b783ba2168d5a71ad8ab87fb",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "mirrors": {
+          "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-4B-OpenVINO-INT4",
+          "local_staging_relpath": ".local/staging/models/Qwen3.5-4B-OpenVINO-INT4"
+        },
+        "legacy_slug": "Qwen3.5-4B-OpenVINO-INT4",
+        "legacy_model_id": "AtomGradient/Qwen3.5-4B-OpenVINO-INT4"
+      },
+      "legacy_slug": "Qwen3.5-4B-4bit",
+      "legacy_model_id": "AtomGradient/Qwen3.5-4B-4bit"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.5-Chronos-4B-VLM-4bit",
+      "model_slug": "Qwen3.5-Chronos-4B-VLM-4bit",
+      "modality": "llm_vlm",
+      "tier": "4B",
+      "arch_tag": "4b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2560,
+      "num_hidden_layers": 32,
+      "vocab_size": 248320,
+      "approx_size_mb": 3079,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ],
+      "optional_files": [
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "video_preprocessor_config.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 297
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 7.5,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2560,
+        "d_z": 256,
+        "bytes": 9718086,
+        "sha256": "cc2a405fb487decb43e0958d2cca7cfe013446a1b783ba2168d5a71ad8ab87fb",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 7.6,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 2560,
+        "d_z": 256,
+        "bytes": 7985108,
+        "sha256": "0971d00e9c9f282c6dd43051a5f2776744f082bc666c21e4f4177b785a1613c6",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-4B-VLM-4bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.5-4B-VLM-4bit"
+      },
+      "openvino_variant": {
+        "model_id": "AtomGradient/Qwen3.5-Chronos-4B-VLM-OpenVINO-INT4",
+        "model_slug": "Qwen3.5-Chronos-4B-VLM-OpenVINO-INT4",
+        "modality": "llm_vlm",
+        "weight_format": "standard_unpermuted_openvino_int4",
+        "colock_required": false,
+        "hidden_size": 2560,
+        "approx_size_mb": 3674,
+        "hardware_families": [
+          "intel_openvino"
+        ],
+        "backends": [
+          "openvino_cpu"
+        ],
+        "required_files": [
+          "config.json",
+          "preprocessor_config.json",
+          "tokenizer.json",
+          "openvino_vision_embeddings_model.xml",
+          "openvino_vision_embeddings_model.bin",
+          "openvino_vision_embeddings_pos_model.xml",
+          "openvino_vision_embeddings_pos_model.bin",
+          "openvino_vision_embeddings_merger_model.xml",
+          "openvino_vision_embeddings_merger_model.bin",
+          "openvino_text_embeddings_model.xml",
+          "openvino_text_embeddings_model.bin",
+          "openvino_language_model.xml",
+          "openvino_language_model.bin",
+          "openvino_tokenizer.xml",
+          "openvino_tokenizer.bin",
+          "openvino_detokenizer.xml",
+          "openvino_detokenizer.bin"
+        ],
+        "optional_files": [
+          "generation_config.json",
+          "tokenizer_config.json",
+          "processor_config.json",
+          "chat_template.jinja",
+          "chronos_coupling.v9rk",
+          "chronos_coupling_vision.v9rk"
+        ],
+        "v9rk_bridge": {
+          "filename": "chronos_coupling.v9rk",
+          "nominal_mb": 7.5,
+          "magic_hex": "0x4B523956",
+          "flags": 457,
+          "d_em": 2560,
+          "d_z": 256,
+          "bytes": 9718086,
+          "sha256": "cc2a405fb487decb43e0958d2cca7cfe013446a1b783ba2168d5a71ad8ab87fb",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "vision_v9rk_bridge": {
+          "filename": "chronos_coupling_vision.v9rk",
+          "nominal_mb": 7.6,
+          "magic_hex": "0x4B523956",
+          "flags": 89,
+          "modality_kind": 1,
+          "d_em": 2560,
+          "d_z": 256,
+          "bytes": 7985108,
+          "sha256": "0971d00e9c9f282c6dd43051a5f2776744f082bc666c21e4f4177b785a1613c6",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "mirrors": {
+          "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-4B-VLM-OpenVINO-INT4",
+          "local_staging_relpath": ".local/staging/models/Qwen3.5-Chronos-4B-VLM-OpenVINO-INT4"
+        },
+        "legacy_slug": "Qwen3.5-4B-VLM-OpenVINO-INT4",
+        "legacy_model_id": "AtomGradient/Qwen3.5-4B-VLM-OpenVINO-INT4"
+      },
+      "legacy_slug": "Qwen3.5-4B-VLM-4bit",
+      "legacy_model_id": "AtomGradient/Qwen3.5-4B-VLM-4bit"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.5-Chronos-9B-4bit",
+      "model_slug": "Qwen3.5-Chronos-9B-4bit",
+      "modality": "llm",
+      "tier": "9B",
+      "arch_tag": "9b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 4096,
+      "num_hidden_layers": 32,
+      "vocab_size": 248320,
+      "approx_size_mb": 5076,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ],
+      "optional_files": [
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 11.4,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 4096,
+        "d_z": 256,
+        "bytes": 14851398,
+        "sha256": "a8a50256b36801a28c02c011f0464de441d7ee4be272410282a7dc592e7b48c5",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-9B-4bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.5-9B-4bit"
+      },
+      "legacy_slug": "Qwen3.5-9B-4bit",
+      "legacy_model_id": "AtomGradient/Qwen3.5-9B-4bit"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.5-Chronos-9B-VLM-4bit",
+      "model_slug": "Qwen3.5-Chronos-9B-VLM-4bit",
+      "modality": "llm_vlm",
+      "tier": "9B",
+      "arch_tag": "9b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 4096,
+      "num_hidden_layers": 32,
+      "vocab_size": 248320,
+      "approx_size_mb": 5999,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ],
+      "optional_files": [
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "video_preprocessor_config.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 333
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 11.4,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 4096,
+        "d_z": 256,
+        "bytes": 14851398,
+        "sha256": "a8a50256b36801a28c02c011f0464de441d7ee4be272410282a7dc592e7b48c5",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 11.5,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 4096,
+        "d_z": 256,
+        "bytes": 12129236,
+        "sha256": "e067af17c8321e5b40be293bb8470429deae6fbbd98cc5dc94b67dc063404645",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.5-Chronos-9B-VLM-4bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.5-9B-VLM-4bit"
+      },
+      "legacy_slug": "Qwen3.5-9B-VLM-4bit",
+      "legacy_model_id": "AtomGradient/Qwen3.5-9B-VLM-4bit"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.8-Chronos-27B-8bit",
+      "model_slug": "Qwen3.8-Chronos-27B-8bit",
+      "modality": "llm",
+      "tier": "27B",
+      "arch_tag": "qwen38_27b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_8bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 8,
+      "quantization_group_size": 64,
+      "hidden_size": 5120,
+      "num_hidden_layers": 64,
+      "vocab_size": 248320,
+      "approx_size_mb": 27294,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00006.safetensors",
+        "model-00002-of-00006.safetensors",
+        "model-00003-of-00006.safetensors",
+        "model-00004-of-00006.safetensors",
+        "model-00005-of-00006.safetensors",
+        "model-00006-of-00006.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 17.7,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 5120,
+        "d_z": 256,
+        "bytes": 18580806,
+        "sha256": "f1dab916f998cd6b24fc61b5c89bd2ed45cc75738f4021b7c613fc5d03da27cd",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.8-Chronos-27B-8bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.8-Chronos-27B-8bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.8-Chronos-27B-VLM-8bit",
+      "model_slug": "Qwen3.8-Chronos-27B-VLM-8bit",
+      "modality": "llm_vlm",
+      "tier": "27B",
+      "arch_tag": "qwen38_27b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_8bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 8,
+      "quantization_group_size": 64,
+      "hidden_size": 5120,
+      "num_hidden_layers": 64,
+      "vocab_size": 248320,
+      "approx_size_mb": 28186,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00006.safetensors",
+        "model-00002-of-00006.safetensors",
+        "model-00003-of-00006.safetensors",
+        "model-00004-of-00006.safetensors",
+        "model-00005-of-00006.safetensors",
+        "model-00006-of-00006.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "video_preprocessor_config.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 333
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 17.7,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 5120,
+        "d_z": 256,
+        "bytes": 18580806,
+        "sha256": "f1dab916f998cd6b24fc61b5c89bd2ed45cc75738f4021b7c613fc5d03da27cd",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 14.2,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 5120,
+        "d_z": 256,
+        "bytes": 14891988,
+        "sha256": "a73fb77609ec4c34763e34dcdc95a729fa97537b9cee7abc9f428c4203195189",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3.8-Chronos-27B-VLM-8bit",
+        "local_staging_relpath": ".local/staging/models/Qwen3.8-Chronos-27B-VLM-8bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Qwen3-Chronos-ASR-0.6B",
+      "model_slug": "Qwen3-Chronos-ASR-0.6B",
+      "modality": "asr",
+      "tier": "0.6B",
+      "arch_tag": "asr_0_6b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_8bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 8,
+      "approx_size_mb": 640,
+      "hardware_families": [
+        "apple_metal"
+      ],
+      "backends": [
+        "metal",
+        "accelerate"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors"
+      ],
+      "optional_files": [
+        "preprocessor_config.json",
+        "tokenizer_config.json",
+        "generation_config.json",
+        "model.safetensors.index.json",
+        "chronos_coupling.v9rk"
+      ],
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3-Chronos-ASR-0.6B",
+        "local_staging_relpath": ".local/staging/models/Qwen3-ASR-0.6B"
+      },
+      "openvino_variant": {
+        "model_id": "AtomGradient/Qwen3-Chronos-ASR-0.6B-OpenVINO-INT8",
+        "model_slug": "Qwen3-Chronos-ASR-0.6B-OpenVINO-INT8",
+        "modality": "asr",
+        "weight_format": "standard_unpermuted_openvino_int8",
+        "colock_required": false,
+        "approx_size_mb": 960,
+        "hardware_families": [
+          "intel_openvino"
+        ],
+        "backends": [
+          "openvino_cpu"
+        ],
+        "required_files": [
+          "config.json",
+          "preprocessor_config.json",
+          "tokenizer.json",
+          "openvino_encoder_model.xml",
+          "openvino_encoder_model.bin",
+          "openvino_decoder_model.xml",
+          "openvino_decoder_model.bin",
+          "openvino_tokenizer.xml",
+          "openvino_tokenizer.bin"
+        ],
+        "mirrors": {
+          "huggingface": "https://huggingface.co/AtomGradient/Qwen3-Chronos-ASR-0.6B-OpenVINO-INT8",
+          "local_staging_relpath": ".local/staging/models/Qwen3-ASR-0.6B-OpenVINO-INT8"
+        },
+        "optional_files": [
+          "chronos_coupling.v9rk"
+        ],
+        "v9rk_bridge": {
+          "filename": "chronos_coupling.v9rk",
+          "nominal_mb": 3.6,
+          "magic_hex": "0x4B523956",
+          "flags": 105,
+          "modality_kind": 2,
+          "d_em": 1024,
+          "d_z": 256,
+          "bytes": 3840980,
+          "sha256": "fbc7d81f693bfc93132176a5806b17fe81eb47fcaad351a1b53266b1d5cfaf72",
+          "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+        },
+        "legacy_slug": "Qwen3-ASR-0.6B-OpenVINO-INT8",
+        "legacy_model_id": "AtomGradient/Qwen3-ASR-0.6B-OpenVINO-INT8"
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 3.6,
+        "magic_hex": "0x4B523956",
+        "flags": 105,
+        "modality_kind": 2,
+        "d_em": 1024,
+        "d_z": 256,
+        "bytes": 3840980,
+        "sha256": "fbc7d81f693bfc93132176a5806b17fe81eb47fcaad351a1b53266b1d5cfaf72",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "legacy_slug": "Qwen3-ASR-0.6B",
+      "legacy_model_id": "AtomGradient/Qwen3-ASR-0.6B"
+    },
+    {
+      "model_id": "AtomGradient/Qwen3-Chronos-TTS-0.6B",
+      "model_slug": "Qwen3-Chronos-TTS-0.6B",
+      "modality": "tts",
+      "tier": "0.6B",
+      "arch_tag": "tts_0_6b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_6bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 6,
+      "approx_size_mb": 580,
+      "hardware_families": [
+        "apple_metal"
+      ],
+      "backends": [
+        "metal",
+        "accelerate"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors",
+        "speech_tokenizer/config.json",
+        "speech_tokenizer/model.safetensors"
+      ],
+      "optional_files": [
+        "preprocessor_config.json",
+        "tokenizer_config.json",
+        "generation_config.json",
+        "model.safetensors.index.json"
+      ],
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Qwen3-Chronos-TTS-0.6B",
+        "local_staging_relpath": ".local/staging/models/Qwen3-TTS-0.6B"
+      },
+      "openvino_variant": {
+        "model_id": "AtomGradient/Qwen3-Chronos-TTS-0.6B-OpenVINO-INT8",
+        "model_slug": "Qwen3-Chronos-TTS-0.6B-OpenVINO-INT8",
+        "modality": "tts",
+        "weight_format": "standard_unpermuted_openvino_int8",
+        "colock_required": false,
+        "approx_size_mb": 1080,
+        "hardware_families": [
+          "intel_openvino"
+        ],
+        "backends": [
+          "openvino_cpu"
+        ],
+        "required_files": [
+          "config.json",
+          "tokenizer.json",
+          "openvino_talker_language_model.xml",
+          "openvino_talker_language_model.bin",
+          "predictor-split-int8-v2/trunk.xml",
+          "predictor-split-int8-v2/trunk.bin",
+          "codec-stateful-fp16-v2/stateful_decoder.xml",
+          "codec-stateful-fp16-v2/stateful_decoder.bin"
+        ],
+        "mirrors": {
+          "huggingface": "https://huggingface.co/AtomGradient/Qwen3-Chronos-TTS-0.6B-OpenVINO-INT8",
+          "local_staging_relpath": ".local/staging/models/Qwen3-TTS-0.6B-OpenVINO-INT8"
+        },
+        "legacy_slug": "Qwen3-TTS-0.6B-OpenVINO-INT8",
+        "legacy_model_id": "AtomGradient/Qwen3-TTS-0.6B-OpenVINO-INT8"
+      },
+      "legacy_slug": "Qwen3-TTS-0.6B",
+      "legacy_model_id": "AtomGradient/Qwen3-TTS-0.6B"
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-E2B-4bit",
+      "model_slug": "Gemma-4-Chronos-E2B-4bit",
+      "modality": "llm",
+      "tier": "E2B",
+      "arch_tag": "gemma4_e2b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 1536,
+      "num_hidden_layers": 35,
+      "vocab_size": 262144,
+      "approx_size_mb": 2520,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "model.safetensors.index.json",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 5.6,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 1536,
+        "d_z": 256,
+        "bytes": 6391110,
+        "sha256": "f4858a44aed13403c6fca38c7296a3a19eac3f832270e8d70bb341083d84a77d",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-E2B-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-E2B-4bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-E4B-4bit",
+      "model_slug": "Gemma-4-Chronos-E4B-4bit",
+      "modality": "llm",
+      "tier": "E4B",
+      "arch_tag": "gemma4_e4b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2560,
+      "num_hidden_layers": 42,
+      "vocab_size": 262144,
+      "approx_size_mb": 4045,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "model.safetensors.index.json",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 8.7,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2560,
+        "d_z": 256,
+        "bytes": 9876806,
+        "sha256": "00a4246aa4bb4e54b4c8ce1a561391abb6d0e1148df8fb631e9d0df89488de5e",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-E4B-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-E4B-4bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-26B-A4B-4bit",
+      "model_slug": "Gemma-4-Chronos-26B-A4B-4bit",
+      "modality": "llm",
+      "tier": "26B-A4B",
+      "arch_tag": "gemma4_26b_a4b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2816,
+      "num_hidden_layers": 30,
+      "vocab_size": 262144,
+      "approx_size_mb": 13585,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00003.safetensors",
+        "model-00002-of-00003.safetensors",
+        "model-00003-of-00003.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 9.4,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2816,
+        "d_z": 256,
+        "bytes": 10748230,
+        "sha256": "e8898546f9e3f83d7ea88c8f253c1397fe754bd766cd69cc181971f0d222c71a",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-26B-A4B-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-26B-A4B-4bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-E2B-VLM-4bit",
+      "model_slug": "Gemma-4-Chronos-E2B-VLM-4bit",
+      "modality": "llm_vlm",
+      "tier": "E2B",
+      "arch_tag": "gemma4_e2b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 1536,
+      "num_hidden_layers": 35,
+      "vocab_size": 262144,
+      "approx_size_mb": 2844,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "processor_config.json",
+        "model.safetensors.index.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 661
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 5.6,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 1536,
+        "d_z": 256,
+        "bytes": 6391110,
+        "sha256": "f4858a44aed13403c6fca38c7296a3a19eac3f832270e8d70bb341083d84a77d",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 4.6,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 1536,
+        "d_z": 256,
+        "bytes": 5222356,
+        "sha256": "6643e262c942c43ec81616581d3f203f5ff2cf7d6e5744f9c8162709562505ef",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-E2B-VLM-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-E2B-VLM-4bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-E4B-VLM-4bit",
+      "model_slug": "Gemma-4-Chronos-E4B-VLM-4bit",
+      "modality": "llm_vlm",
+      "tier": "E4B",
+      "arch_tag": "gemma4_e4b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2560,
+      "num_hidden_layers": 42,
+      "vocab_size": 262144,
+      "approx_size_mb": 4371,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "processor_config.json",
+        "model.safetensors.index.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 661
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 8.7,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2560,
+        "d_z": 256,
+        "bytes": 9876806,
+        "sha256": "00a4246aa4bb4e54b4c8ce1a561391abb6d0e1148df8fb631e9d0df89488de5e",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 7.1,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 2560,
+        "d_z": 256,
+        "bytes": 7985108,
+        "sha256": "d8ff22bd5d23dfca222a3f9fbfd296aef43363fafce321f3b66cbfeb93a5c007",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-E4B-VLM-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-E4B-VLM-4bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-26B-A4B-VLM-4bit",
+      "model_slug": "Gemma-4-Chronos-26B-A4B-VLM-4bit",
+      "modality": "llm_vlm",
+      "tier": "26B-A4B",
+      "arch_tag": "gemma4_26b_a4b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 2816,
+      "num_hidden_layers": 30,
+      "vocab_size": 262144,
+      "approx_size_mb": 14679,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00003.safetensors",
+        "model-00002-of-00003.safetensors",
+        "model-00003-of-00003.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "processor_config.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 358
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 9.4,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 2816,
+        "d_z": 256,
+        "bytes": 10748230,
+        "sha256": "e8898546f9e3f83d7ea88c8f253c1397fe754bd766cd69cc181971f0d222c71a",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 7.7,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 2816,
+        "d_z": 256,
+        "bytes": 8675796,
+        "sha256": "1c977e0103c260833ca7c9f886f70154782a8cc80d18314390fe8e031fbe03da",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-26B-A4B-VLM-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-26B-A4B-VLM-4bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-31B-4bit",
+      "model_slug": "Gemma-4-Chronos-31B-4bit",
+      "modality": "llm",
+      "tier": "31B",
+      "arch_tag": "gemma4_31b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 5376,
+      "num_hidden_layers": 60,
+      "vocab_size": 262144,
+      "approx_size_mb": 16517,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "chronos_coupling.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": false,
+        "vision_tower_tensor_count": 0
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 18.6,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 5376,
+        "d_z": 256,
+        "bytes": 19462470,
+        "sha256": "497ec0e4e48759031dfe62aacffc31482440313980e804b16d95b22bb27795f6",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-31B-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-31B-4bit"
+      }
+    },
+    {
+      "model_id": "AtomGradient/Gemma-4-Chronos-31B-VLM-4bit",
+      "model_slug": "Gemma-4-Chronos-31B-VLM-4bit",
+      "modality": "llm_vlm",
+      "tier": "31B",
+      "arch_tag": "gemma4_31b",
+      "default_first_run": false,
+      "weight_format": "standard_unpermuted_safetensors_4bit",
+      "colock_required": false,
+      "colock_mode": "compat",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "hidden_size": 5376,
+      "num_hidden_layers": 60,
+      "vocab_size": 262144,
+      "approx_size_mb": 17621,
+      "hardware_families": [
+        "apple_metal",
+        "arm_cpu_simd",
+        "intel_cpu_simd"
+      ],
+      "backends": [
+        "metal",
+        "cpu_simd"
+      ],
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ],
+      "optional_files": [
+        "generation_config.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "processor_config.json",
+        "chronos_coupling.v9rk",
+        "chronos_coupling_vision.v9rk"
+      ],
+      "vision_tower": {
+        "has_vision_config": true,
+        "vision_tower_tensors_present": true,
+        "vision_tower_tensor_count": 358
+      },
+      "v9rk_bridge": {
+        "filename": "chronos_coupling.v9rk",
+        "nominal_mb": 18.6,
+        "magic_hex": "0x4B523956",
+        "flags": 457,
+        "d_em": 5376,
+        "d_z": 256,
+        "bytes": 19462470,
+        "sha256": "497ec0e4e48759031dfe62aacffc31482440313980e804b16d95b22bb27795f6",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "vision_v9rk_bridge": {
+        "filename": "chronos_coupling_vision.v9rk",
+        "nominal_mb": 14.9,
+        "magic_hex": "0x4B523956",
+        "flags": 89,
+        "modality_kind": 1,
+        "d_em": 5376,
+        "d_z": 256,
+        "bytes": 15582676,
+        "sha256": "23531efec181586788733a49e114753e3a3d9ac0841e15b327bfb6cb18e5447e",
+        "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+      },
+      "mirrors": {
+        "huggingface": "https://huggingface.co/AtomGradient/Gemma-4-Chronos-31B-VLM-4bit",
+        "local_staging_relpath": ".local/staging/models/Gemma-4-Chronos-31B-VLM-4bit"
+      }
+    }
+  ],
+  "shared_epistemic_fast_kernel": {
+    "filename": "chronos_epistemic_fast_kernel.v9ek",
+    "magic_hex": "0x4B453956",
+    "quant_mode": 1,
+    "num_layers": 2,
+    "bytes": 1733912,
+    "sha256": "b5df2e663a0bc0be5952cfc28a9c7ed97b693e4a79e329679174074bd1ccb2da",
+    "anchor_calibration_sha256": "e29348e8b34774917197c28af67c8f5eaf565dd1336716fa79ae916897ecfa14"
+  }
+}

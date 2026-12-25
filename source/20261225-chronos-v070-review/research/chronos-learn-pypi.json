@@ -1,0 +1,158 @@
+{
+  "info": {
+    "author": "AtomGradient",
+    "author_email": null,
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Operating System :: MacOS :: MacOS X",
+      "Operating System :: Microsoft :: Windows",
+      "Operating System :: POSIX :: Linux",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12"
+    ],
+    "description": "# `chronos-learn` — Standalone On-Device Continual Learning SDK\n\nLightweight (`~1.5 MiB`) pure continual-learning Python wheel bundling only the\nsymbol-stripped `libchronos_learn` C ABI (42 symbols), public header\n`chronos_learn.h`, and the Phase-1 lockless model catalog. Zero inference\ndependency and zero internal test bridges.\n\n## Zero-Config Persistent Memory (Any External LLM)\n\n```python\nfrom chronos_learn import ChronosMemory\n\nwith ChronosMemory(state_dir=\"./mem\") as mem:\n    mem.remember(\"Lab-7 cryogenic freezer setpoint updated to -80C.\", topic=\"lab7_freezer\")\n    mem.save()\n    ans = mem.ask(\"What is the Lab-7 freezer setpoint?\", llm=lambda prompt: my_llm(prompt))\n```\n\n## Correct a single property\n\nChoose a stable `spatial_locus` for each property. Use the same source, scope\nand precision for both observations. A topic can group several properties.\n\n```python\nfrom chronos_learn import ChronosMemory\n\nwith ChronosMemory() as mem:\n    mem.remember(\"Freezer in Lab 7\", spatial_locus=\"freezer/location\")\n    mem.remember(\"Setpoint -75 C\", spatial_locus=\"freezer/setpoint\")\n    change = mem.remember(\"Setpoint -80 C\", spatial_locus=\"freezer/setpoint\")\n    assert change[\"relation_to_prior\"] == 4\n    page = mem.introspect(include_cold=False)[\"snapshot\"][\"memories_page\"]\n    assert {row[\"text\"] for row in page[\"items\"]} == {\"Freezer in Lab 7\", \"Setpoint -80 C\"}\n```\n\nAutomatic interpretation of unkeyed corrections is experimental in 0.7.0.\nFor example, if one person leads two projects, give each project its own\nproperty key. Otherwise the second assignment may wait for confirmation.\n\nWith a model bridge, an unkeyed owner statement can produce an unresolved\nproposal to confirm or replace an earlier statement. A receipt with\n`relation_to_prior == 5` means undecided. To inspect such proposals, call\n`introspect(include_cold=True)` and look for `status == \"pending_confirmation\"`.\nThe original remains available by `origin_event_id`. The proposal contributes\nno confirmations and stays out of routed answers, including historical recall.\nWithout a model, distinct free-text observations can coexist.\n\n## Reading from two stores\n\nIn 0.7.0, `route_federated` can return zero, one or both sources. Check\n`world_slot_count` and `self_slot_count` before relying on both sources.\nInclude the entity name in the question. Retrieving both memories from\nunkeyed descriptions with no shared terms is experimental. An empty result\ndoes not establish that an event never occurred.\n\nFinding past images by text in paged memory is outside the supported scope.\n\n## Zero-Raw-Key Cross-Machine / Cross-Device Migration\n\n```python\nfrom chronos_learn import ChronosMemory\n\n# 1) Passphrase mode (PBKDF2-HMAC-SHA256-600K + ChaCha20-Poly1305)\nwith ChronosMemory(state_dir=\"./mem\") as src:\n    src.export_bundle(\"./lab7.chronos-bundle\", passphrase=\"correct-horse-battery-staple\")\nChronosMemory.import_bundle(\"./lab7.chronos-bundle\", \"./restored_mem\", passphrase=\"correct-horse-battery-staple\")\n\n# 2) Device-to-device X25519 mode (zero passphrase, zero raw key exposure)\npeer_pk = ChronosMemory.device_public_key()  # run on destination device -> \"chrpk1_...\"\nwith ChronosMemory(state_dir=\"./mem\") as src:\n    src.export_bundle(\"./peer.chronos-bundle\", peer_pubkey=peer_pk)\nChronosMemory.import_bundle(\"./peer.chronos-bundle\", \"./peer_mem\")\n```\n\n## 5-Second Zero-Download A/B Demo\n\n```bash\npython -m chronos_learn.demo\n```\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": "continual-learning, memory, edge-ai, chronos, bitemporal",
+    "license": "Apache-2.0",
+    "license_expression": null,
+    "license_files": null,
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "chronos-learn",
+    "package_url": "https://pypi.org/project/chronos-learn/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/chronos-learn/",
+    "project_urls": null,
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/chronos-learn/0.7.0/",
+    "requires_dist": null,
+    "requires_python": ">=3.10",
+    "summary": "Chronos Learn SDK: lightweight standalone on-device continual learning (H/C) with zero inference dependency.",
+    "version": "0.7.0",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 45654765,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "atomgradient"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "f2080de433043baa65bd6a6b18875da535bac9c33901fa53f8f80ace2d8bf58c"
+      },
+      "digests": {
+        "blake2b_256": "29c8185660469a7e631fbef2f603da0008265d1b6de9a9f240f3be64b0f867a1",
+        "md5": "eb508ac467cb22e2d7a8f2c36ad6aee7",
+        "sha256": "d5aadda3f6acae61180e2382d4fbdda4b4a0bdc559aeadd50ec68e476c158eee"
+      },
+      "downloads": -1,
+      "filename": "chronos_learn-0.7.0-py3-none-macosx_14_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "eb508ac467cb22e2d7a8f2c36ad6aee7",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 1496087,
+      "upload_time": "2026-12-24T12:09:37",
+      "upload_time_iso_8601": "2026-12-24T12:09:37.518075Z",
+      "url": "https://files.pythonhosted.org/packages/29/c8/185660469a7e631fbef2f603da0008265d1b6de9a9f240f3be64b0f867a1/chronos_learn-0.7.0-py3-none-macosx_14_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "f2080de433043baa65bd6a6b18875da535bac9c33901fa53f8f80ace2d8bf58c"
+      },
+      "digests": {
+        "blake2b_256": "8a4def31a0668d4cddfba275a57febef01049b4d4eb68d169abb2fa3acd6902a",
+        "md5": "2e440f68fd48862a1aea67e39e2c1ff7",
+        "sha256": "419956156c9d93afda354b9c5dffe9994ed280a8cfb686d253e3dd6fc00f8ca9"
+      },
+      "downloads": -1,
+      "filename": "chronos_learn-0.7.0-py3-none-manylinux_2_34_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "2e440f68fd48862a1aea67e39e2c1ff7",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 1925348,
+      "upload_time": "2026-12-24T12:09:41",
+      "upload_time_iso_8601": "2026-12-24T12:09:41.375825Z",
+      "url": "https://files.pythonhosted.org/packages/8a/4d/ef31a0668d4cddfba275a57febef01049b4d4eb68d169abb2fa3acd6902a/chronos_learn-0.7.0-py3-none-manylinux_2_34_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "f2080de433043baa65bd6a6b18875da535bac9c33901fa53f8f80ace2d8bf58c"
+      },
+      "digests": {
+        "blake2b_256": "5075d195e3e1dc9b6f3c105a96b260f18ee4e1f9ea39a900c24b416609fe29da",
+        "md5": "5b1a15734cb33f2b39d873b7d070d870",
+        "sha256": "59155b2cee26d6214901e056bcdb445b4fc595c83f3c2279581ac0f03e3780d5"
+      },
+      "downloads": -1,
+      "filename": "chronos_learn-0.7.0-py3-none-manylinux_2_38_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "5b1a15734cb33f2b39d873b7d070d870",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 1987864,
+      "upload_time": "2026-12-24T12:09:39",
+      "upload_time_iso_8601": "2026-12-24T12:09:39.871458Z",
+      "url": "https://files.pythonhosted.org/packages/50/75/d195e3e1dc9b6f3c105a96b260f18ee4e1f9ea39a900c24b416609fe29da/chronos_learn-0.7.0-py3-none-manylinux_2_38_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "f2080de433043baa65bd6a6b18875da535bac9c33901fa53f8f80ace2d8bf58c"
+      },
+      "digests": {
+        "blake2b_256": "89ca70e0248653d6a0fdd9e00cfb3099fd08d97043ce76229544601658e8c816",
+        "md5": "12b788553852921ab11510f7a623480b",
+        "sha256": "42b3a5e1c6ca571d4c17f29bc6ba02f2f5a23f6936e2974deaa759e97e164d3e"
+      },
+      "downloads": -1,
+      "filename": "chronos_learn-0.7.0-py3-none-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "12b788553852921ab11510f7a623480b",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 1682622,
+      "upload_time": "2026-12-24T12:09:43",
+      "upload_time_iso_8601": "2026-12-24T12:09:43.452915Z",
+      "url": "https://files.pythonhosted.org/packages/89/ca/70e0248653d6a0fdd9e00cfb3099fd08d97043ce76229544601658e8c816/chronos_learn-0.7.0-py3-none-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

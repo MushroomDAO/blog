@@ -1,0 +1,6 @@
+Article: Chronos v0.7.0: 256-dimensional memory and native edge SDKs.
+Three images, each one idea, white background, 16:9, Little M red mushroom cap/white dots/cream stalk, black handdrawn outlines, orange/blue sparse accents, almost no labels.
+1. A tiny wearable and low-power board gather small observations in a small memory notebook while a larger computer separately runs a model. Little M keeps the memory notebook distinct from the inference machine. Core: learning/memory can be separate from large-model inference; watchOS learns only.
+2. Little M places a compact 256-cell symbolic memory card (do not draw256cells or text) into different shaped device slots, but checks the actual matching connector. Core: shared256drepresentation is not universal backend/model compatibility. Minimal optional labels256/Metal/CPU.
+3. Little M corrects ONE marked property card (freezer temperature) while leaving its location card untouched, keeping the older corrected card in a reversible tray. Core: stable property keys and explicit revisions, not magical self-improvement. No false speedup charts, no people, no audio, no banners.
+Save separate files src/assets/images/chronos-v070-edge-memory-native-sdk-review-fig-01.png through03.png, each<90KB. Use image_gen for each. Never create programmatic drawings as substitute.
