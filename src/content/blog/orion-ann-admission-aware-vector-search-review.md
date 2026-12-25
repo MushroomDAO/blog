@@ -10,6 +10,7 @@ updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["向量数据库", "RAG", "Rust", "Python", "开源工具"]
 heroImage: "../../assets/images/rapid-mlx-apple-silicon-local-ai-inference-banner.jpg"
+lastPublishedAt: "2026-12-25T16:12:41Z"
 ---
 
 > **一句话结论**：Orion 用候选点“还能不能进入队列”的信号，协调图搜索与距离计算，尝试减少 CPU 向量检索的无效工作；报告值得研究，但速度倍数必须连同召回率、图结构和硬件条件一起读。
