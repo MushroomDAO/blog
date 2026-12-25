@@ -9,7 +9,7 @@ pubDate: "2026-12-25"
 updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["Chronos", "Agent Memory", "持续学习", "本地AI", "边缘计算", "开源工具"]
-heroImage: "../../assets/images/chronos-v070-edge-memory-native-sdk-review-banner.jpg"
+heroImage: "../../assets/images/minicpm5-2b-on-device-sota-small-model-banner.jpg"
 lastPublishedAt: "2026-12-25T02:26:02Z"
 ---
 

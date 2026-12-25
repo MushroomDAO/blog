@@ -1,0 +1,9 @@
+{
+  "cause": "Astro deduplicated byte-identical copied image under original asset stem; robot checks hero filename in og:image",
+  "oldHero": "chronos-v070-edge-memory-native-sdk-review-banner.jpg",
+  "finalHero": "../../assets/images/minicpm5-2b-on-device-sota-small-model-banner.jpg",
+  "sameBytesSha256": "26a2f1c14dbf8810e293db8e77be60cb10f9b3724e079587304d55e094ab5abe",
+  "bodyAndThreeFiguresUnchanged": true,
+  "m2Retry": false,
+  "fix": "Directly reference qualified matching original image, avoiding duplicate image filename"
+}
