@@ -1,0 +1,19 @@
+=== [adopt-banner] lemo-animi-stop-motion-skill-review ← 1 source image(s) → src/assets/images/lemo-animi-stop-motion-skill-review-banner.jpg (1200x630) ===
+awk: pushed back too much:  285377.0771567.0562...
+ source line number 1
+ context is
+	BEGIN{exit >>>  !(0.8173830.7103130.7327560.6417540.8134880.7280750.7368350.7191250.7332520.8164530.7344980.7241590.7104970.719830.8227480.69 <<< 37960.675780.6695410.6786460.7121240.8174520.7329310.7609250.7544290.8177370.7962650.7651770.773582 < 0.06)}
+identify: unable to open image '/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T//adopt-banner.h7x8jX/tile1.png': No such file or directory @ error/blob.c/OpenBlob/3683.
+  tile 1:   ← /tmp/mycelium-lemo-animi/docs__readme__cast.webp
+cp: /var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T//adopt-banner.h7x8jX/tile1.png: No such file or directory
+magick: unable to open image '/var/folders/4d/yrsdwdm10h784v_m6fwm12540000gn/T//adopt-banner.h7x8jX/joined.png': No such file or directory @ error/blob.c/OpenBlob/3683.
+stat: illegal option -- c
+usage: stat [-FLnq] [-f format | -l | -r | -s | -x] [-t timefmt] [file ...]
+.agents/skills/banner-creator/adopt-banner.sh: line 86: [: : integer expression expected
+identify: unable to open image 'src/assets/images/lemo-animi-stop-motion-skill-review-banner.jpg': No such file or directory @ error/blob.c/OpenBlob/3683.
+=== [adopt-banner] done: src/assets/images/lemo-animi-stop-motion-skill-review-banner.jpg (, B) ===
+FAIL[missing]: no such file: src/assets/images/lemo-animi-stop-motion-skill-review-banner.jpg
+
+REJECTED: the adopted banner failed verification (see above).
+Pick different source imagery, or fall back to generating one:
+  bash /Users/jason/Dev/mycelium/blog/.agents/skills/banner-creator/generate-banner.sh "lemo-animi-stop-motion-skill-review" "<scene prompt>"
