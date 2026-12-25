@@ -10,6 +10,7 @@ updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["Local Model Station", "Apple Silicon", "本地AI", "Agent", "任务调度", "开源工具"]
 heroImage: "../../assets/images/rapid-mlx-apple-silicon-local-ai-inference-banner.jpg"
+lastPublishedAt: "2026-12-25T09:53:09Z"
 ---
 
 > **一句话结论**：Local Model Station 把本地生成任务变成可持久化、按内存门槛排队、批次结束再回调的工作流，适合想让规划用的大模型与媒体模型轮流使用同一台 Mac 的开发者；模型和引擎仍需自己准备。
