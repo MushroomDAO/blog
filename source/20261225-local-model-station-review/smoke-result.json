@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-25T09:50:30.428339+00:00",
+  "sourceCommit": "2f3272ba6fd16cccaf219794b8e9a122dd37c69e",
+  "tests": 8,
+  "passed": 8,
+  "runner": "upstream unittest via in-process FastAPI TestClient",
+  "isolation": "TemporaryDirectory jobs and model placeholders, execution disabled, model availability probe mocked, test authentication dependency overridden",
+  "scope": [
+    "default enqueue-only health",
+    "cancel/retry retains original",
+    "pause/resume persistence",
+    "queue ordering and partial batch failures",
+    "manual pause timeout accounting",
+    "running builtin pause rejected without signaling",
+    "paused queue capacity",
+    "old paused task history"
+  ],
+  "excluded": [
+    "real model or engine execution",
+    "media generation",
+    "memory admission under physical pressure",
+    "actual DSH/Codex webhook delivery",
+    "browser UI",
+    "authentication verification",
+    "production directories",
+    "model downloads"
+  ],
+  "note": "httpx TestClient deprecation warning retained; selected tests only, not full suite"
+}
