@@ -10,39 +10,31 @@ Current branch main is up to date.
 [2/5] building…
 └─────────────────────────────────────────────────────────────────────────┘
 
-Finished in 4.816 seconds
+Finished in 5.088 seconds
   ✓ route built: /blog/chronos-v070-edge-memory-native-sdk-review/
 [3/5] committing article to git…
-[main 0c9d43f7] feat(blog): publish chronos-v070-edge-memory-native-sdk-review
- 1 file changed, 1 insertion(+)
+[main 60efcee2] feat(blog): publish chronos-v070-edge-memory-native-sdk-review
+ 1 file changed, 1 insertion(+), 1 deletion(-)
   ✓ committed
   推送到 origin main…
 remote: 
 To https://github.com/MushroomDAO/blog.git
-   9829393d..0c9d43f7  main -> main
-  ✓ 已进 origin/main @ 0c9d43f7
+   0c9d43f7..60efcee2  main -> main
+  ✓ 已进 origin/main @ 60efcee2
 [3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
-  ✓ 线上 1138 条路由全部包含在本次构建中
-🚀 部署生产：blog-mushroom @ 0c9d43f7
+  ✓ 线上 1139 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 60efcee2
 ✨ Uploading _redirects
 ✨ Uploading Functions bundle
 🌎 Deploying...
-✨ Deployment complete! Take a peek over at https://997378c5.blog-mushroom.pages.dev
-✅ 部署完成 @ 0c9d43f7
+✨ Deployment complete! Take a peek over at https://e9785e7d.blog-mushroom.pages.dev
+✅ 部署完成 @ 60efcee2
 [4/5] validating live URL…
   https://blog.mushroom.cv/blog/chronos-v070-edge-memory-native-sdk-review/ → 200
 [4.7] updating semantic search index for chronos-v070-edge-memory-native-sdk-review…
 checking 1 article(s) (chronos-v070-edge-memory-native-sdk-review)
-diff: 2 changed/new, 0 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
-  + chronos-v070-edge-memory-native-sdk-review [zh]
-  + chronos-v070-edge-memory-native-sdk-review [en]
-embedding 2 changed record(s) (calls Workers AI)...
-  verifying batch order on 2 samples...
-  batch order verified OK
-  embedding incremental 1-2/2...
-TARGET: account=7bf23342f21baa5ebfc7bc7b74f5a1f2 index=blog-search-v1 vectors=2
-  upserted 1-2/2: True
-updated manifest for 1 article(s)
+diff: 0 changed/new, 2 unchanged (wrote /Users/jason/Dev/mycelium/blog/semantic-search/eval/incremental-index-plan.json)
+nothing changed, nothing to upsert
   ✓ search index updated
 [5/5] skipped WeChat (pass --wechat to enable)
 [5.8] refreshing local knowledge base…
