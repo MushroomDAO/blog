@@ -10,7 +10,7 @@ updatedDate: "2026-12-25"
 category: "Tech-News"
 tags: ["Chronos", "Agent Memory", "持续学习", "本地AI", "边缘计算", "开源工具"]
 heroImage: "../../assets/images/minicpm5-2b-on-device-sota-small-model-banner.jpg"
-lastPublishedAt: "2026-12-25T02:26:02Z"
+lastPublishedAt: "2026-12-25T02:29:42Z"
 ---
 
 > **一句话结论**：Chronos v0.7.0 把记忆表征统一到256维，并扩展原生端侧推理入口；它值得关注的方向，是让靠近数据的设备先记录和更新事实，再按能力承担推理，但256维不等于低端设备也能跑任意大模型。
