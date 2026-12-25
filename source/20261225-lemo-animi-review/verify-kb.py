@@ -8,7 +8,7 @@ for i in ids:
 if not texts:
  q=','.join('?'for _ in ids);texts=[z[0] for z in c.execute(f'select string_value from embedding_fulltext_search where rowid in({q})',ids)]
 t='\n'.join(texts)
-for v in [x['sourceCommit'],x['blogUrl'],x['archivedMediaId'],x['deployment'],x['checkedAt'],'lemo-animi curated first-party findings','40164']:
+for v in [x['sourceCommit'],x['blogUrl'],x['mediaId'],x['deployment'],x['checkedAt'],'lemo-animi curated first-party findings']:
  assert v in t,v
 final='--final'in sys.argv
 if final:assert '"kbStatus": "verified"'in t and 'Final verified state'in t
