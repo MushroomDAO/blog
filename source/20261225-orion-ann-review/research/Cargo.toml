@@ -1,0 +1,125 @@
+# Copyright (c) Chanchunhou. All rights reserved.
+# Licensed under the MIT License.
+
+[workspace]
+exclude = ["benchmark"]
+members = [
+    "adsampling",
+    "orion-diskann",
+    "orion-logger",
+    "orion-core",
+    "orion-cli",
+    "orion-runtime",
+    "orion-diagnostics",
+    "orion-error",
+    "orion-wasm",
+    "orion-parlay",
+    "orion-py",
+    "orion-platform",
+    "orion-ssd",
+    "orion-vector",
+]
+# Python is built explicitly (or with maturin); ordinary Rust workspace builds
+# do not require a Python development environment. The extension's build.rs
+# configures runtime symbol resolution on macOS.
+default-members = [
+    "adsampling",
+    "orion-diskann",
+    "orion-logger",
+    "orion-core",
+    "orion-cli",
+    "orion-runtime",
+    "orion-diagnostics",
+    "orion-error",
+    "orion-wasm",
+    "orion-parlay",
+    "orion-platform",
+    "orion-ssd",
+    "orion-vector",
+]
+resolver = "2"
+
+[workspace.package]
+rust-version = "1.92"
+license = "MIT"
+repository = "https://github.com/ChanchunhouZEON/Orion"
+
+[workspace.dependencies]
+# Serialization
+serde = { version = "1", features = ["derive"] }
+bincode = { version = "2.0", features = ["serde"] }
+byteorder = "1"
+
+# Error handling
+thiserror = "2"
+
+# Concurrency
+rayon = "1"
+crossbeam = "0.8"
+
+# Collecions
+hashbrown = "0.15"
+
+
+# Numeric
+half = { version = "2", features = ["bytemuck"] }
+num-traits = "0.2"
+bytemuck = { version = "1", features = ["derive"] }
+ndarray = { version = "0.16", features = ["rayon", "serde"] }
+
+
+# Data structures
+bit-vec = "0.8"
+
+# Random
+rand = "0.10"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+once_cell = "1"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# I/O
+memmap2 = "0.9"
+libc = "0.2"
+
+# Async
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+
+# Progress
+indicatif = "0.17"
+
+# Table ouput
+comfy-table = "=7.1.4"
+
+# JSON
+serde_json = "1"
+
+# Test need
+approx = "0.5"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+strip = "symbols"
+panic = "abort"
+
+[profile.profiling]
+inherits = "release"
+strip = false
+debug = 2
+lto = "thin"
+codegen-units = 4
+
+# Python must be able to translate an unexpected Rust panic into an exception.
+[profile.python]
+inherits = "release"
+panic = "unwind"
+# Rust 1.92 symbol stripping can misalign Mach-O LINKEDIT tables and make
+# otherwise valid Python extensions unloadable on macOS (rust-lang/rust#157750).
+strip = "none"

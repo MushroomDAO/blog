@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-25T16:11:10.247962+00:00",
+  "sourceUrl": "https://orion-ann.com/paper",
+  "title": "Orion: Admission-Aware Cascades for Graph-Based Approximate Nearest Neighbor Search",
+  "author": "Junhao Chen",
+  "affiliation": "Sun Yat-sen University, China",
+  "publicationType": "Technical report, 2026",
+  "privateCaptureSha256": {
+    "paper-page.html": "c9bcc9d7b3947b5022e575c9fc813e9399ba60e3ef730646cd1916daff18b77e",
+    "paper.txt": "da96e9bace498c35603b3ea5b1146962961acc9b35e250efdb0546b23ae661d3"
+  },
+  "archivalScope": "Full report captures retained privately for review; public archive contains original summary and source URL, not a report republication.",
+  "independentSummary": "Graph traversal uses admission activity to coordinate exploration/refinement/early exit. Distance cascade separates cheap rejection, admission and exact finalist scoring. Six-benchmark reported throughput ratios against ParlayANN 1.12–1.76, Vamana2.5–7.1,USearchHNSW3.8–8.1 are author results, not local reproduction. ParlayANN controlled comparison uses bit-identical graphs. Other dataset/target and runtime conditions must be retained; current README includes eight datasets and threshold-selected points, a separate comparison scope."
+}
