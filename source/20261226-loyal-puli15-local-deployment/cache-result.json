@@ -1,0 +1,8 @@
+{
+  "passed": 2,
+  "checks": [
+    "full cache+GQA prefill/decode",
+    "sliding cache+GQA prefill/decode"
+  ],
+  "scope": "Synthetic FP16 zero K/V and small GQA, same runtime cache/mask/attention interfaces as official runner. No checkpoint/model inference or capacity benchmark."
+}

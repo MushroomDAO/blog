@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "loyal-puli-15-local-mac-install-guide",
+    "query": "Loyal Puli 1.5 MLX Mac packed ternary install disk context",
+    "found": true,
+    "response": {
+      "results": [
+        {
+          "article_id": "loyal-puli-15-local-mac-install-guide",
+          "title": "Loyal Puli 1.5: A Practical Local Mac Install Guide",
+          "url": "/blog/loyal-puli-15-local-mac-install-guide/",
+          "language": "en",
+          "excerpt": "Loyal Puli 1.5: A Practical Local Mac Install Guide Install Loyal Puli 1.5 with the right packed backend, pinned files and checksums. Includes Mac runtime checks, disk guards and clear full-inference limits. 本地AI MLX Apple Silicon 模型量化 部署 Which backend keeps the model small? What",
+          "score": 0.67256564
+        },
+        {
+          "article_id": "step5-preview-vllm-verl-deployment",
+          "title": "Step-5 Preview 部署指南：vLLM 专用镜像与 verl RL 边界",
+          "url": "/blog/step5-preview-vllm-verl-deployment/",
+          "language": "zh",
+          "excerpt": "Step-5 Preview 部署指南：vLLM 专用镜像与 verl RL 边界 Step-5 Preview 已提供 vLLM 专用镜像与部署配方，FP8 示例采用四张 B300 或八张 H200。本文核对模型页、镜像与 verl 强化学习 PR，解释 TP、EP、DP、长上下文与 NVFP4 的配置差异，给出接口验收步骤，并区分可下载权重、定制推理环境与仍处于草稿阶段的 LoRA 强化学习实现。 Step-5 Preview vLLM verl MoE 模型部署 强化学习 Step-5 Preview 是多大的模型？ 应该选择哪种硬件与并行方式？ ",
+          "score": 0.51300496
+        },
+        {
+          "article_id": "specialized-inference-engines-rise-hardware-specific-llm-optimization",
+          "title": "Splash 1.4.0 更新：Mac 推理加速与六引擎对照",
+          "url": "/blog/specialized-inference-engines-rise-hardware-specific-llm-optimization/",
+          "language": "zh",
+          "excerpt": "Splash 1.4.0 更新：Mac 推理加速与六引擎对照 Splash 1.4.0 为 Apple Silicon 增加 Qwen3.8-Flash-Next、专家与 PLE 的 SSD 流式加载及长上下文支持。本文复核官方同机 Q2_0 对照，区分解码、预填充、缓存首字延迟和并发总吞吐，核对120tok/s的来源，并说明量化精度、内存预算、磁盘读写及可重复性的代价。 推理引擎 LLM WASM 性能优化 Apple Silicon NVIDIA AMD 开源工具 Splash 1.4.0 的速度数字，到底测了什么？ 为什么要把专家、PLE 和 KV",
+          "score": 0.5026596
+        },
+        {
+          "article_id": "ling-3-0-flash-inclusionai-moe-coding-model-mac-openrouter-guide",
+          "title": "Ling 3.0 Flash 初测：让人意外的编程模型——124B MoE，每 token 只激活 5B 参数",
+          "url": "/blog/ling-3-0-flash-inclusionai-moe-coding-model-mac-openrouter-guide/",
+          "language": "zh",
+          "excerpt": "Ling 3.0 Flash 初测：让人意外的编程模型——124B MoE，每 token 只激活 5B 参数 蚂蚁集团 inclusionAI 于 7 月 23 日发布 Ling 3.0 Flash：124B MoE 架构，每 token 激活 5.1B 参数，256K 上下文，在 OpenRouter 永久免费。编程性能超预期，可通过 MLX 在 Mac 统一内存上本地运行。本文整理模型规格、技术架构、Mac 本地部署和 API 接入方式。 一、模型规格 二、背后的公司：蚂蚁集团 inclusionAI 三、为什么编程能力超预期 四、在 Mac 上运",
+          "score": 0.50068486
+        },
+        {
+          "article_id": "wwdc26-mlx-local-agentic-ai-mac-engineering-guide",
+          "title": "WWDC26 正式讲了：Mac 本地跑完整 Agent Loop，四层技术栈手把手搭建",
+          "url": "/blog/wwdc26-mlx-local-agentic-ai-mac-engineering-guide/",
+          "language": "zh",
+          "excerpt": "WWDC26 正式讲了：Mac 本地跑完整 Agent Loop，四层技术栈手把手搭建 Apple MLX 团队在 WWDC26 Session 232 中讲透了在 Mac 本地运行 AI Agent 的完整技术栈：MLX → MLX-LM → MLX-LM Server → Agent 框架，三步起服务，六个开源框架横向对比，支持多 Mac 分布式推理。本文对原始 session 做深度解析，附完整工程落地代码。 MLX Apple Silicon Agent Loop WWDC26 本地推理 开源 AI Engineering 工程实践 一、苹果官方",
+          "score": 0.48659202
+        },
+        {
+          "article_id": "apple-container-native-linux-vm-mac-silicon-guide",
+          "title": "Apple's Native Container Tool: One VM Per Container, Mac Local Dev Is Being Rewritten at the Foundation",
+          "url": "/blog/apple-container-native-linux-vm-mac-silicon-guide/",
+          "language": "en",
+          "excerpt": "Apple's Native Container Tool: One VM Per Container, Mac Local Dev Is Being Rewritten at the Foundation Apple open-sourced 'container' — a native Linux container runtime written in Swift, no Docker Desktop needed, runs directly on Apple Silicon hardware virtualization with one in",
+          "score": 0.48487327
+        },
+        {
+          "article_id": "espa-lumi-tiered-memory-local-agent-review",
+          "title": "ESPA与LUMI：1.6T本地推理，先看完整配置",
+          "url": "/blog/espa-lumi-tiered-memory-local-agent-review/",
+          "language": "zh",
+          "excerpt": "ESPA与LUMI：1.6T本地推理，先看完整配置 ESPA结合LUMI分层专家缓存、增量上下文与合并检索，让超出设备内存的MoE模型参与本地助手任务。本文核对24GB显存之外的主机缓存和SSD需求、Full与Performance模式、iPhone源码缺口及许可范围，并执行10项模拟检索测试和构建输入检查，区分论文成绩与实际验证。 AI Agent 本地推理 MoE 端侧AI 隐私保护 把三种重复工作放在一起看 24GB GPU并不是完整硬件清单 Full、Performance与数值一致性不能混读 本地助手不自动等于所有流程离线 公开仓库与可独立构建",
+          "score": 0.48339432
+        },
+        {
+          "article_id": "m1-max-64gb-local-ai-model-selection-memory-guide",
+          "title": "M1 Max 64GB 本地AI完整方案：Qwen3选型、内存管理与多模型调度",
+          "url": "/blog/m1-max-64gb-local-ai-model-selection-memory-guide/",
+          "language": "zh",
+          "excerpt": "M1 Max 64GB 本地AI完整方案：Qwen3选型、内存管理与多模型调度 持续更新：M1 Max 64GB MacBook 本地AI最佳组合方案。涵盖 Apple Intelligence 3B 复用、Qwen3-30B-A3B/27B/32B 全8bit部署、oMLX多模型调度、48GB可用内存边界测算与系统精简。 M1Max 本地模型 Qwen3 oMLX 内存管理 Apple Intelligence LLM 隐私AI 一、核心硬件与基础定位 二、Apple Intelligence 原生 3B 模型利用方案 三、Qwen3 三大主力模型差异",
+          "score": 0.48004282
+        },
+        {
+          "article_id": "vorssaint-utils-macos-menu-bar-toolkit",
+          "title": "Vorssaint: A Modular Mac Menu Bar Toolkit",
+          "url": "/blog/vorssaint-utils-macos-menu-bar-toolkit/",
+          "language": "en",
+          "excerpt": "Vorssaint: A Modular Mac Menu Bar Toolkit Explore Vorssaint's modular Mac menu bar tools, verified v3.4.1 DMG, Apple Silicon support, audio version gates, permissions and local-first network limits. Vorssaint macOS Apple Silicon 菜单栏工具 开源软件 效率工具 Which everyday jobs does it cover? ",
+          "score": 0.47955486
+        },
+        {
+          "article_id": "apex-35b-v1-local-research-model",
+          "title": "Apex-35B：科研编程模型的能力、部署与 Mac 内存账",
+          "url": "/blog/apex-35b-v1-local-research-model/",
+          "language": "zh",
+          "excerpt": "Apex-35B：科研编程模型的能力、部署与 Mac 内存账 Apex-35B-V1.0 基于 Qwen3.6-35B-A3B 继续训练，提供 35B 总参数、约 3B 激活与 262K 共享上下文，面向编程、工具调用和科研工作流。本文核对官方评测、递归自改进的实际含义、BF16 与 GGUF 下载、聊天模板和部署细节，并根据真实量化文件大小分析 Mac 内存条件，明确本地未运行模型。 Apex-35B MoE local-LLM research-agents Apple-Silicon open-weights 所谓科研能力，具体体现在哪里？ 评测表",
+          "score": 0.4774997
+        }
+      ]
+    }
+  }
+]
