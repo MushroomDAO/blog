@@ -10,7 +10,7 @@ updatedDate: "2026-12-26"
 category: "Tech-News"
 tags: ["AI编程", "Agent", "MCP", "开源工具"]
 heroImage: "../../assets/images/dsh-remote-deepseek-harness-mobile-tailscale-pwa-mac-banner.jpg"
-lastPublishedAt: "2026-12-26T02:33:13Z"
+lastPublishedAt: "2026-12-26T02:36:37Z"
 ---
 
 > **一句话结论**：Alma 把编程 Agent 的会话、等待确认的事项和手机访问集中到一个工作台，适合需要来回照看多个任务的开发者。
