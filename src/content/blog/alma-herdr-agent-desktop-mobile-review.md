@@ -25,7 +25,7 @@ lastPublishedAt: "2026-12-26T02:33:13Z"
 
 这个分工决定了它的主要价值：降低人切换任务的成本。把多个任务摆在一起，并不直接证明任务成功率提高，也不意味着可以无限并行。需要多少人工确认，仍取决于具体任务、权限设置和底层 Agent。
 
-![Alma 官方 herdr 桌面截图：任务状态列表与会话输入区](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-02.webp)
+![Alma 官方 herdr 桌面截图：任务状态列表与会话输入区](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-02.jpg)
 
 *图：项目官方截图，用于说明布局；不是本文运行结果。截图中的操作与测试文字属于项目演示。*
 
@@ -43,7 +43,7 @@ Skills 可以承载重复工作说明，MCP 可以连接外部工具。它们扩
 
 本地记忆也要拆开看：保存位置与处理位置是两个问题。记忆提取、向量化、查询改写等后台步骤可能使用配置的模型。即便聊天和记忆保存在本机，接入在线模型后仍可能产生请求和费用。
 
-![Alma 官方桌面助手截图：聊天、侧栏与工具入口](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-01.webp)
+![Alma 官方桌面助手截图：聊天、侧栏与工具入口](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-01.jpg)
 
 *图：官方桌面助手示意。画面中的模型名称与回答仅为演示，不代表推荐或实测。*
 
@@ -55,7 +55,7 @@ Skills 可以承载重复工作说明，MCP 可以连接外部工具。它们扩
 
 多电脑连接支持 Alma 配对，能直接走局域网时优先直连，否则使用中继。另一条 SSH 路径要求免密 SSH 与 Herdr Core，文档目前将远端目标限定为 macOS、Linux，且部分工作树和模型选择功能尚未提供。远端主机持续工作时，本地客户端休眠才不必等同于任务停止。
 
-![Alma 官方 iPhone 截图：按待处理、工作中和已完成分组的 Agent 会话](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-03.webp)
+![Alma 官方 iPhone 截图：按待处理、工作中和已完成分组的 Agent 会话](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-03.jpg)
 
 *图：官方移动端示意，不能据此推断手机在本地执行大模型推理。*
 
@@ -125,7 +125,7 @@ When several agents are running, finding the task that needs attention becomes w
 
 The underlying agents continue to run in herdr. Alma presents their output and status and forwards input. Existing agent runtimes, credentials and provider conditions still matter. The practical benefit is a more manageable queue of human attention. A consolidated interface alone does not establish higher task success rates or unlimited useful concurrency.
 
-![Official Alma herdr desktop screenshot showing task status and conversation input](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-02.webp)
+![Official Alma herdr desktop screenshot showing task status and conversation input](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-02.jpg)
 
 *Official project screenshot, not a result from our execution. Commands shown inside it are part of the author's demonstration.*
 
@@ -143,7 +143,7 @@ Skills package reusable instructions, while MCP connects tools and services. Nei
 
 Local memory has a similar distinction: storage location and processing location are separate. Extraction, embeddings and query rewriting may use configured models. Chats can stay in a local database while related processing still makes online requests and incurs costs.
 
-![Official Alma desktop assistant screenshot with chat, sidebar and tool controls](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-01.webp)
+![Official Alma desktop assistant screenshot with chat, sidebar and tool controls](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-01.jpg)
 
 *Official illustrative screen. Its model label and answer are not recommendations or results measured for this review.*
 
@@ -155,7 +155,7 @@ The host doing the work must remain available. Documentation explicitly says the
 
 Multi-computer pairing uses a direct LAN connection when possible and a relay otherwise. A separate SSH path needs passwordless SSH and Herdr Core. The documented remote targets for that path are macOS and Linux, with some worktree and model-selection options not yet available. A remote task can outlive the local client's sleep when its remote host keeps running.
 
-![Official Alma iPhone screenshot grouping agent sessions by attention and progress](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-03.webp)
+![Official Alma iPhone screenshot grouping agent sessions by attention and progress](../../assets/images/alma-herdr-agent-desktop-mobile-review-fig-03.jpg)
 
 *Official mobile illustration, not evidence of on-phone model inference.*
 
