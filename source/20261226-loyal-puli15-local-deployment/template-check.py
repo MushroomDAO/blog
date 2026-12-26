@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,hashlib
+from transformers import AutoTokenizer
+p=Path('/tmp/mycelium-puli15/packed');t=AutoTokenizer.from_pretrained(p,local_files_only=True,trust_remote_code=False);msgs=[{'role':'user','content':'用一句话解释为什么冰会浮在水上。'}];a=t.apply_chat_template(msgs,tokenize=False,reasoning_effort='low',add_generation_prompt=True);b=t.apply_chat_template(msgs,tokenize=False,reasoning_effort='high',add_generation_prompt=True);assert a!=b
+schema={'type':'function','function':{'name':'get_weather','description':'Get weather for a city.','parameters':{'type':'object','properties':{'city':{'type':'string'}},'required':['city']}}};c=t.apply_chat_template(msgs,tools=[schema],tokenize=False,reasoning_effort='low',add_generation_prompt=True);assert 'get_weather'in c
+ids=t.apply_chat_template(msgs,tokenize=True,return_dict=False,reasoning_effort='low',add_generation_prompt=True);assert len(ids)>0
+cfg=json.loads((p/'config.json').read_text())['text_config'];B=2*cfg['num_key_value_heads']*cfg['head_dim']*2;f=cfg['layer_types'].count('full_attention');s=cfg['layer_types'].count('sliding_attention')
+x={'tokenizerLoadedLocally':True,'lowHighTemplatesDiffer':True,'toolSchemaRendered':True,'chinesePromptTokens':len(ids),'toolExecutionTested':False,'inferenceTested':False,'kvCacheArithmeticGiB':{str(n):(B*(f*n+s*min(n,cfg['sliding_window'])))/2**30 for n in[4096,8192,32768,131072]},'kvScope':'One sequence FP16 K+V tensor capacity from runner,13full/39sliding2048/2KVheads/128D. Arithmetic only; not peak memory or allocator/activation/weight/workspace budget.'};Path('/tmp/mycelium-puli15/template-result.json').write_text(json.dumps(x,indent=2)+'\n');print(json.dumps(x))

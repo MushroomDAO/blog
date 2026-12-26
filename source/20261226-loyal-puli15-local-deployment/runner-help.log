@@ -1,0 +1,22 @@
+usage: puli_mlx.py [-h] [--file FILE] [--strength {low,medium,high,xhigh}]
+                   [--max-tokens MAX_TOKENS] [--temperature TEMPERATURE]
+                   [--seed SEED] [--raw]
+                   [prompt]
+
+Run Loyal Puli 1.5 on a Mac with Apple silicon. The ternary weights stay at 2
+bits each in memory.
+
+positional arguments:
+  prompt
+
+options:
+  -h, --help            show this help message and exit
+  --file FILE           read the prompt from a file
+  --strength {low,medium,high,xhigh}
+                        how hard Puli 1.5 thinks first
+  --max-tokens MAX_TOKENS
+  --temperature TEMPERATURE
+                        0 always takes the top token; 1.0 is the model's own
+                        sampling setting
+  --seed SEED
+  --raw                 print the thinking and special tokens too

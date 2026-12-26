@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "target": "/private/tmp/mycelium-puli15/guarded-install-target",
+  "volumeProbe": "/private/tmp/mycelium-puli15",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.14",
+  "ramGiB": 16.0,
+  "freeGiB": 5.25,
+  "requiredFreeGiB": 20,
+  "policy": "20GiB is deployment headroom, not an official model minimum. Download about6.98GB; memory and disk are separate.",
+  "errors": [
+    "Need 20GiB free on target volume before install; no cleanup is performed."
+  ]
+}

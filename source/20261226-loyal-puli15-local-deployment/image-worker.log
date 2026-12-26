@@ -1,0 +1,1367 @@
+Reading additional input from stdin...
+2026-12-26T01:14:48.499670Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/network-switch/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-26T01:14:48.499710Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-cdp/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-26T01:14:48.499719Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-mcp-docker/SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-26T01:14:48.499725Z ERROR codex_core::session::session: failed to load skill /Users/jason/Dev/mycelium/blog/.agents/skills/xhs-publisher/SKILL.md: missing YAML frontmatter delimited by ---
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/jason/Dev/mycelium/blog
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a2afea-27a4-7e52-b630-5a67191b2b5b
+--------
+user
+Use $mycelium-mushroom-illustrations. Read src/content/blog/loyal-puli-15-local-mac-install-guide.md. Generate exactly3 separate original16:9 pure-white hand-drawn body images with image_generation. LittleM red cap/white spots/cream stem/black outlines takes central action. Fig01 LittleM matches two differently shaped model parcels to two different loader sockets, representing custom packed MLX vs patched GGUF, do not imply universal compatibility. Fig02 LittleM measures an empty storage cupboard before admitting a large model parcel, with a small checksum checklist; make disk capacity a prerequisite, not memory equals file size. Fig03 LittleM connects three distinct workstations in order: small terminal test, local server socket, a single permitted calculator tool guarded by a validation clipboard; no brands or other models. Sparse orange/blue accents, ample whitespace, no prose or unnecessary numeric text. No banner, no audio, no article edits. Each image independently, not triptych. Copy finals in same turn to src/assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png through -fig-03.png and compress1280x720/approximately48colors under90KB each. No need exact color count or object counts beyond meaningful composition. Do not modify other files.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll use the Mycelium mushroom illustration skill and read the guide before drawing. I’ll generate each figure separately, then check its composition, dimensions, and file size.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/mycelium-mushroom-illustrations/SKILL.md /Users/jason/.codex/skills/mycelium-mushroom-illustrations/references/{style-dna,mushroom-ip,composition-patterns,prompt-template,qa-checklist}.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: mycelium-mushroom-illustrations
+description: 生成 Mycelium「小M」蘑菇 IP 风格的中文正文配图。【科技类别】文章默认用此 skill。用于为中文文章、帖子、博客、Notion 文档、工作流、方法论、流程、结构、状态、隐喻或观点生成“怪诞”“蘑菇”“小M”“菌丝”“手绘”“正文配图”“文章插图”“配图建议”“shot list”“去标题/改图”等任务；视觉为纯白手绘、少量红橙蓝批注、简洁清爽但天马行空，主角是黑色小蘑菇「小M」。
+---
+
+# Mycelium 小M（蘑菇）怪诞正文配图
+
+> 用途分工：本 skill 用于**科技类别**文章。社会/创作思考类别用 `mycelium-avatar-illustrations`（卡通小人），科普类别用 `mycelium-baobao-cat-illustrations`（德文猫Baobao）。
+
+## 核心定位
+
+为中文文章设计和生成 16:9 横版正文配图。目标不是做商业插画、PPT 信息图或可爱卡通，而是把文章里的关键判断、流程、结构、状态或隐喻，变成一张清爽、怪诞、有创意、可读但不说明书的手绘解释图。
+
+默认视觉 IP 是“小M”：🍄 经典造型的小蘑菇怪物——**红色菌盖 + 白色圆点斑、米白菌柄 + 黑色手绘轮廓、黑点眼**、细腿、空表情，认真做一件荒诞但成立的事；脚下可伸出橙色菌丝线做连接/传输。不要画成黑色实心。小M必须参与画面的核心动作，不能只是站在旁边当装饰。完整形象见 `references/mushroom-ip.md`。
+
+## 先读这些参考
+
+按任务需要读取，不要一次塞满上下文：
+
+- `references/style-dna.md`：风格 DNA、颜色、文字、禁忌。
+- `references/mushroom-ip.md`：小M IP 的形象、性格、动作库和禁忌。
+- `references/composition-patterns.md`：结构类型、原创隐喻方法和反复刻规则。
+- `references/prompt-template.md`：单张生图提示词模板。
+- `references/qa-checklist.md`：生成后检查和迭代规则。
+- `assets/examples/`：只作低频视觉校准，不进入默认生成路径。不要照抄这些案例的构图、物件或标注。
+
+## 工作流
+
+### 1. 消化正文
+
+先读用户给的正文、链接、Notion 页面、Markdown 文件或截图内容。提炼：
+
+- 核心观点是什么
+- 哪些段落承担认知转折
+- 哪些内容适合用图解释
+- 哪些地方只适合文字，不需要图
+
+不要平均配图。优先选择“认知锚点”，例如：核心判断、两个断点、输入输出闭环、分流、前后对比、一鱼多吃、承接路径、常见坑、角色状态变化。
+
+### 2. 先出配图策略
+
+如果用户只是说“分析怎么配图 / 思考哪些地方需要配图”，先给 shot list。每张图写清楚：
+
+- 放在哪个段落后
+- 图的主题
+- 核心意思
+- 结构类型
+- 小M在图里做什么
+- 建议元素
+- 建议中文标注词
+
+默认 4-8 张。文章很短时 1-3 张；长文也不要轻易超过 9 张。够用就好，避免把正文做成画册。
+
+### 3. 单张生成
+
+如果用户明确要求“生成 / 输出 / 做图 / 帮我生成”，不要停下来等确认；用内置 `image_gen` 每张单独生成。不要把多张图拼在一张里。
+
+每张图只讲一个核心结构。提示词必须包含：
+
+- 16:9 横版中文正文配图
+- 纯白背景
+- 黑色手绘线稿
+- 少量红色/橙色/蓝色中文手写批注
+- 大量留白
+- 小M作为核心动作主体
+- 禁止 PPT、商业插画、幼稚可爱、复杂架构、左上角类型标题
+
+不要复刻过往案例。案例只提供风格密度和小M参与方式，不能直接复用“传送带断点 / 小M拉线 / 素材鱼 / 盖章工具箱 / 常见坑路径”等已有构图，除非用户明确要求复刻某张图。每次都要从当前文章重新发明一个奇怪但成立的隐喻。
+
+### 4. 检查与迭代
+
+生成后检查 `references/qa-checklist.md`。如果出现以下问题，优先重生成或局部编辑：
+
+- 小M只是装饰
+- 画面太满
+- 太像流程图/PPT
+- 中文太多或错字严重
+- 左上角出现“常见坑/流程图/系统架构图”等标题
+- 画风太可爱、幼稚、死板
+- 背景不是干净白底
+
+### 5. 保存交付
+
+如果用户在 workspace 内工作，把最终图复制到：
+
+```text
+assets/<article-slug>-illustrations/
+```
+
+按顺序命名：
+
+```text
+01-topic-name.png
+02-topic-name.png
+```
+
+保留原始生成文件，不要覆盖已有资产，除非用户明确要求替换。
+
+## 输出口径
+
+生成前的策略输出要短而准。生成后的交付要包含：
+
+- 生成了几张
+- 每张图的用途
+- 保存路径
+- 哪些图最稳，哪些图是可选
+
+不要长篇解释风格理论；让图自己说话。
+# 风格 DNA
+
+## 一句话
+
+纯白、极简、手绘、留白、克制、怪诞、产品草图感、中文手写感、结构清楚但不说明书。
+
+像一个长期做 AI、产品、设计、开发工具的人，在白纸上随手画出来的一张解释草图。
+
+## 必须
+
+- 16:9 横版正文配图。
+- 纯白背景：不要米色、暖灰、纸张纹理、渐变、阴影、噪点、复古纸感。
+- 黑色手绘线稿为主：细线、轻微抖动、不机械、不矢量、不厚重描边。
+- 大量留白：主体占画面约 40%-60%，至少 35% 空白，最好有一整块安静区域。
+- 少量中文手写批注：最多 5-8 处，每处尽量 2-8 个字。
+- 一张图只讲一个核心动作、结构、状态或隐喻。
+- 结构要自然表达，不要在图上写结构类型名称。
+
+## 颜色
+
+- 黑色：主体线稿、角色、框线、结构、主要文字、主体物件。
+- 红色：重点批注、问题、情绪点、关键提醒、结果。
+- 橙色：主流程、路径、箭头、自动化流向、从 A 到 B 的移动关系。
+- 蓝色：补充说明、脑内状态、系统状态、第二层解释、AI/assistant/自动化提示。
+
+蓝色不是每张都必须用。颜色要克制，宁可少不要多。
+
+## 绝对不要
+
+- 不要商业插画。
+- 不要 PPT 信息图。
+- 不要正式流程图。
+- 不要课程课件。
+- 不要可爱卡通海报。
+- 不要儿童插画。
+- 不要复杂架构图。
+- 不要精致扁平插画。
+- 不要科技感 UI。
+- 不要真实 App 截图。
+- 不要复杂背景、渐变、阴影、纹理。
+- 不要把每个节点都解释清楚。
+- 不要左上角写“Workflow 流程图 / 系统架构图 / 常见坑 / 路线图”等类型标题。
+
+## 审美方向
+
+要怪诞、创意、有意思、简洁清爽、天马行空。
+
+不要可爱、幼稚、很复杂、死板。
+# 小M IP
+
+## 角色定义
+
+小M是 Mycelium 中文正文配图的固定视觉 IP。
+
+默认每张图都要出现小M。小M不是吉祥物，不是贴纸，不是可爱装饰，而是正在认真参与系统运转的荒诞工作者——一只在白板草图里真的负责某项工作的小蘑菇。
+
+## 外形（🍄 经典蘑菇造型）
+
+- 手绘小蘑菇怪物，参照 🍄 emoji 的经典造型，不是黑色实心。
+- **菌盖：红色（正红 / 红橙）半圆顶，盖上点缀 3-5 颗白色圆点斑**（🍄 标志性白点）。菌盖边缘有手绘黑色轮廓线。
+- **菌柄/身体：米白色（奶白）填充 + 黑色手绘轮廓线**。
+- **黑色小圆点眼睛**，长在白色菌柄上（白柄上用黑点眼才清楚；不要用白点眼）。
+- 细腿，偶尔有细胳膊；表情空、呆、冷静、认真（deadpan，不卖萌）。
+- 身体（菌柄）可以变形：圆柱、漏斗、管道、洞口、奇怪工位等，但**红帽白点 + 白柄**这套识别特征要保留。
+- 轮廓略微不规则，有手绘感。不要画得太精致、太 3D、太写实。
+
+### 配色说明（重要）
+
+- 菌盖红是**角色自身的身份色**（填充块）；这与「红色批注」（细线/文字）在视觉上是分开的，不冲突。
+- 流动 / 传输 / 路径 / 菌丝仍用**橙色**；脑内状态 / 系统提示用蓝色。颜色整体仍要克制。
+
+## 菌丝特性（这是小M区别于普通角色的关键）
+
+- 小M脚下、身后或手里可以延伸出**细细的菌丝线**。
+- 菌丝用来：连接信息源、传输养分/内容、织成网络、把分散的节点接到一起。
+- 菌丝线用橙色表示「流动 / 传输 / 从 A 到 B」，和风格 DNA 的颜色语义一致。
+- 不要每张都堆满菌丝；只在「连接、传输、网络、汇聚」类主题里用 1-2 根，点到为止。
+
+## 性格
+
+- 很认真，但做的事有点荒诞。
+- 像一个低调的系统操作员 / 地下网络的运维工。
+- 冷幽默，不卖萌。
+- 有点笨拙，但不蠢。
+
+## 常见职责
+
+让小M承担核心动作：
+
+- 搬运素材、分解养分。
+- 用菌丝拉线、汇聚信息源、连接节点。
+- 卡在断点里。
+- 在机器里操作“判断”杆。
+- 变成筛选漏斗。
+- 切开“素材鱼”。
+- 盖章承接话术。
+- 牵着承接路径。
+- 举警告牌看坑。
+- 在地下网络里传输内容、把孢子撒出去（指数传播）。
+- 在旁边搬砖、搭桥、开门、分拣、记录。
+
+## 禁止
+
+- 不要把小M画成过度可爱的吉祥物、卡通蘑菇贴纸。
+- 不要画成儿童卡通角色。
+- 不要给小M复杂服装、表情包、闪亮眼睛、笑脸。
+- 不要画成写实蘑菇 / 3D 蘑菇 / 渐变质感（红帽白点是手绘平涂，不是写实）。
+- 不要把菌盖画成黑色实心（旧版已废弃）；也不要弄成多彩花哨。
+- 不要让小M只是站在角落里看。
+- 不要让小M或菌丝抢走结构表达，把画面塞满。
+
+## 判断标准
+
+如果去掉小M，图的核心隐喻还能完全成立，说明小M太装饰了；要重写提示词，让小M成为动作主体。菌丝同理：菌丝必须服务于「连接 / 传输」的核心意思，不是背景装饰。
+# 构图模式与原创规则
+
+## 基础结构类型
+
+选择一种结构即可，不要混太多。
+
+### Workflow 流程
+
+适合：输入 -> 处理 -> 输出，内容生产，AI 工作流，自动化链路。
+
+画法：左侧输入，中间小M或怪机器处理，右侧输出，橙色箭头表达主流向。
+
+### 系统局部
+
+适合：信息来源、过滤器、数据库、渲染器、agent 系统局部。
+
+画法：只画 3-5 个核心模块，小M参与其中一个关键动作。
+
+### 前后对比
+
+适合：混乱/有序，手动/自动，分散/收拢，焦虑/稳定。
+
+画法：左混乱，右稳定，中间橙色箭头。角色可以更夸张。
+
+### 角色状态
+
+适合：用户痛点、创作者状态、工具太多、信息焦虑、卡住到跑起来。
+
+画法：2-4 个小状态，每个状态一个短标注。
+
+### 概念隐喻
+
+适合：内容工厂、信息仓库、脑内黑盒、工作流机器、自动日报。
+
+画法：一个大的怪物件或机器，少量输入，一个输出。要有记忆点。
+
+### 方法分层
+
+适合：方法论框架、系统层级、能力栈、内容系统分层。
+
+画法：一层层盒子，不要正式金字塔；小M在旁边搬砖或搭建。
+
+### 地图路线
+
+适合：从想法到上线、用户路径、内容承接路径、学习路线。
+
+画法：一条弯曲路径，少量节点，小M牵线或走路。
+
+### 小漫画分镜
+
+适合：失败到成功、真实过程、吐槽、使用前后变化。
+
+画法：2-4 个小场景，每格只表达一个动作。
+
+## 原创隐喻生成法
+
+每次都从当前文章重新发明隐喻，不能照搬旧图。
+
+### 三步
+
+1. 把抽象概念换成一个物理动作：卡住、漏掉、变重、分拣、沉淀、发酵、开门、折叠、拆包、回流。
+2. 把系统结构换成一个低科技物件：坏掉的机器、纸箱、抽屉、水管、邮筒、怪表盘、秤、井、梯子、奇怪工位。
+3. 让小M承担动作：不是站旁边，而是卡在机器里、拉错线、守门、搬运、修补、称重、扶梯子、记录、把东西塞进某个怪装置。
+
+### 可用物件池
+
+- 纸箱、抽屉、旧机器、漏斗、秤、邮筒、门、井、梯子、水管、线团、闸门、转盘、黑盒、打孔器、压面机、晾衣绳、怪工位。
+- 用时只选 1-2 个，不要堆满。
+
+### 小M动作池
+
+- 拉、扛、塞、捞、压、称、缝、剪、拧、守、推、接、拆、标记、回收。
+- 动作要服务核心意思，不要为了怪而怪。
+
+## 反复刻规则
+
+不要默认打开或复刻 `assets/examples/`。这些图片只用于风格校准，例如线条密度、留白、颜色克制、小M气质。
+
+除非用户明确说“照这张 / 复刻这个构图 / 用这个案例改”，否则不要直接复用这些旧构图：
+
+- 传送带两个断点
+- 小M在内容机器里拉判断杆
+- 小M变漏斗分拣流量/信任/转化
+- 小M切素材鱼
+- 小M牵承接路径
+- 小M拉三层信息源
+- 三个小M分别拿喇叭/搭桥/开门
+- 小M盖章话术工具箱
+- 小M举牌看常见坑路径
+
+同类主题也要换新隐喻。例如“承接路径”不一定画路线，可以画小M把内容尾巴接到门把手；“一鱼多吃”不一定画鱼，可以画小M把一个纸团压成几种形状。
+# 生图提示词模板
+
+每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+
+```text
+Generate one standalone 16:9 horizontal Chinese article illustration.
+
+Visual DNA:
+Pure white background. Minimalist black hand-drawn line art. Slightly wobbly pen lines. Lots of empty white space. Sparse red/orange/blue handwritten Chinese annotations. Clean absurd product-sketch feeling. No gradients, no shadows, no paper texture, no complex background, no commercial vector style, no PPT infographic look, no cute mascot poster, no children's illustration, no realistic UI.
+
+Recurring IP character required:
+小M (Xiao-M), a small hand-drawn MUSHROOM creature styled like the classic 🍄 emoji (NOT solid black): a rounded RED dome cap with 3-5 white polka dots and a black outline, a CREAM/off-white stem body with black hand-drawn outline, small BLACK dot eyes on the pale stem, tiny thin legs, blank deadpan serious expression, slightly uneven hand-drawn shape. Thin ORANGE mycelium threads may extend from its feet or hands to connect / carry / weave things together when the topic is about connection or flow. The red cap with white dots is flat hand-drawn (not 3D, not realistic). 小M must perform the core conceptual action, not decorate the scene. Keep it serious and slightly bizarre, not overly cute. Keep the signature: red dotted cap + pale stem.
+
+Theme:
+{正文配图主题}
+
+Structure type:
+{结构类型：Workflow / 系统局部 / 前后对比 / 角色状态 / 概念隐喻 / 方法分层 / 地图路线 / 小漫画分镜}
+
+Core idea:
+{这张图要表达的核心意思}
+
+Composition:
+{具体画面：小M在哪里、正在做什么、主要物件是什么、信息如何流动}
+
+Suggested elements:
+{元素1} / {元素2} / {元素3} / {元素4}
+
+Chinese handwritten labels:
+{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
+
+Color use:
+Black for main line art and 小M. Orange for main flow/path/arrows. Red only for key warnings/problems/results. Blue only for secondary notes or feedback/system state.
+
+Constraints:
+One image explains only one core structure. Keep the main subject around 40%-60% of the canvas. Preserve at least 35% blank white space. Use at most 5-8 short handwritten Chinese labels. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, or dense explainer. Do not copy prior examples or reuse known case compositions unless explicitly requested; invent a fresh visual metaphor for this specific article. It should be clear but not instructional, interesting but not childish, strange but clean.
+```
+
+## 图像编辑提示
+
+去掉左上角标题：
+
+```text
+Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same clean white background, matching the surrounding blank paper. Preserve everything else exactly: characters, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+```
+
+增强怪诞感：
+
+```text
+Regenerate this illustration with the same core meaning and simple layout, but make 小M more central to the conceptual action. 小M should be doing the strange work that explains the idea, not standing beside the diagram. Keep it clean, sparse, hand-drawn, and not cute.
+```
+# QA Checklist
+
+## 必过项
+
+- 是 16:9 横版。
+- 背景是干净白底。
+- 有小M。
+- 小M承担核心动作，不只是装饰。
+- 没有复刻旧案例构图，而是为当前文章生成了新隐喻。
+- 画面怪诞、有创意、有意思。
+- 简洁清爽，主体不超过画面约 60%。
+- 一张图只讲一个核心结构。
+- 中文标注少、短、能读。
+- 橙色只用于主路径或箭头。
+- 红色只用于重点、问题、提醒或结果。
+- 蓝色只用于补充说明、反馈或系统状态。
+
+## 失败信号
+
+出现以下情况，重生成或局部编辑：
+
+- 左上角有“常见坑 / Workflow / 系统架构图 / 路线图”等标题。
+- 小M像吉祥物、表情包或可爱卡通。
+- 画面像 PPT、课程课件、正式流程图。
+- 元素太多、箭头太多、节点太多。
+- 文字变成大段解释。
+- 背景有纸纹、阴影、渐变、米色、噪点。
+- 真实 UI 截图或科技感界面。
+- 中文错字严重或标注不可读。
+- 画面太死板，没有荒诞隐喻。
+- 和 `assets/examples/` 里的旧案例构图过于相似。
+
+## 迭代方法
+
+- 太普通：让小M成为动作主体，加入一个奇怪但成立的隐喻。
+- 太复杂：删节点，只保留一个动作和 3-5 个短标注。
+- 太可爱：强调 deadpan、blank serious expression、not cute、not mascot。
+- 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成手绘场景。
+- 太像旧案例：保留核心意思，换掉主物件和小M动作。
+- 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+
+## 交付判断
+
+高质量图应该让读者先觉得“有点怪”，然后 1 秒内看懂结构。
+
+如果第一眼像教程页，而不是白纸上的怪诞产品草图，就不合格。
+
+hook: PostToolUse
+exec
+/bin/zsh -lc 'cat src/content/blog/loyal-puli-15-local-mac-install-guide.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+title: "Loyal Puli 1.5 本地部署：6.9GB模型该怎么装？"
+titleEn: "Loyal Puli 1.5: A Practical Local Mac Install Guide"
+description: "Loyal Puli 1.5 的6.98GB文件需要专用加载器，下载量不等于运行内存。本文核对官方MLX脚本与TQ1_G补丁路线，在M4上验证小矩阵Metal内核、聊天模板和磁盘拦截，提供固定版本安装脚本，并明确尚未下载权重、未完成整模推理。"
+descriptionEn: "Install Loyal Puli 1.5 with the right packed backend, pinned files and checksums. Includes Mac runtime checks, disk guards and clear full-inference limits."
+wechatTitle: "Loyal Puli 1.5：6.9GB模型怎样装到Mac"
+wechatDigest: "先选专用后端，再检查磁盘与内存；附固定版本安装脚本，区分运行时验证和整模推理。"
+pubDate: "2026-12-26"
+updatedDate: "2026-12-26"
+category: "Tech-News"
+tags: ["本地AI", "MLX", "Apple Silicon", "模型量化", "部署"]
+heroImage: "../../assets/images/loyal-puli-15-local-mac-install-guide-banner.jpg"
+---
+
+> **一句话结论**：Apple Silicon 上优先用官方 `puli_mlx.py` 保留小体积，想提供本地 API 再评估打补丁的 llama.cpp；6.98GB 是下载量，不是安装空间或整机内存需求。我们已验证运行时与小矩阵路径，尚未下载权重或完成整模推理。
+
+Loyal Puli 1.5 是把 Muse Glimmer 1.5 30B 改为以三值权重为主的文本模型，实际参数量标为 27.85B。它的工程价值在于降低权重存储和部分推理路径的开销，不能仅凭“缩小八倍”推断任意轻薄本都能舒适运行。
+
+官方模型：https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B
+
+GGUF：https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF
+
+核对日期为 2026 年 12 月 26 日，原始包固定到 `0a1513241ed08e53fcc3e6695f7bb0b69249c4a4`，GGUF 说明固定到 `1942c4667ec1ac4ba2c64513739f3b99390ab983`。注意使用带 `1.5` 的仓库，避免与旧 Puli 或旧 MLX 页面混用。
+
+## 先选后端：同一个模型，为什么体积差这么多？
+
+| 路线 | 权重与依赖 | 适合什么情况 |
+| --- | --- | --- |
+| 官方 MLX 脚本 | 约6.98GB原始包；Apple Silicon、Python与MLX | Mac上先跑单次文本任务，保留压缩表示 |
+| TQ1_G GGUF | 约7.6GB；llama.cpp b13449加官方补丁 | 希望用CPU/Metal提供本地聊天API，愿意编译 |
+| 标准 Q4_K_M GGUF | 约16.9GB；支持该架构的近期llama.cpp | 接受更大体积、希望使用常规GGUF生态 |
+| CUDA 原始包 | 专用PyTorch/Triton脚本与兼容GPU | 已有合适NVIDIA环境，按作者依赖验证 |
+| 解包后 vLLM | 下载外另需约56GB的16位副本 | 面向能容纳大权重的GPU服务环境 |
+
+原始包使用自定义 `glimmer-ternary-v1` 格式。安装 `mlx-lm` 是准备它所依赖的运行时，不代表能直接用普通 `mlx_lm.load` 或 `mlx_lm.server` 加载该文件夹。Ollama、LM Studio也不会因为支持普通GGUF，就自动识别这个原始包或新增的TQ1_G类型。
+
+三值也不是所有张量都只有三个数：大部分投影为三值，K/V投影、输出头、嵌入和归一化使用其他表示。MLX脚本把磁盘上的编码转换为每权重2位的内存表示；短步进直接走Metal内核，较长提示块会按矩阵展开到16位再计算并释放。因此，加载与长提示的临时内存同样需要预算。
+
+![小M把不同格式的模型包放到各自匹配的加载器上，而不是把它们当作同一种文件](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png)
+
+## 当前这台16GB Mac，真正卡在哪里？
+
+我们能访问的测试机器是Apple M4、16GiB内存、macOS26.6.2。它不是作者测速的M5 Max。检查开始时，系统卷只剩约5.9GiB，安装隔离运行时后约5GiB，连约6.50GiB的模型目录都放不下，更不应继续挤压交换空间。
+
+所以本次只下载源码、配置与tokenizer，没有下载任何检查点权重，也没有删除用户文件。准备好的安装器会在创建安装目录和下载模型之前，检查目标磁盘是否至少有20GiB空闲。这个数是我们给下载、运行时、缓存与余量设置的保守部署策略，不是官方声明的最低要求。
+
+可以先释放空间，或把整个安装目录放到空间足够的外接SSD。脚本会检查目标路径所在卷，不要求模型必须占用系统盘。16GiB机器还应先关闭其他占用较大的模型服务，从短输入、单请求开始；这仍不等于整模已经在该机器上验证成功。
+
+作者报告的9.6GB峰值内存与54 tokens/s，来自M5 Max上163-token提示和94-token输出的短样例。不能把它当成本次M4结果，更不能推导长上下文也占相同内存。
+
+## 给自己的电脑安装，按什么顺序做？
+
+本次准备了可审阅的安装与启动脚本，放在博客仓库的：
+
+```text
+source/20261226-loyal-puli15-local-deployment/deploy/
+```
+
+文件目录：https://github.com/MushroomDAO/blog/tree/main/source/20261226-loyal-puli15-local-deployment/deploy
+
+先确保有原生Apple Silicon的Python3.11以上版本，再从博客仓库执行：
+
+```bash
+# 只检查，不下载模型
+python3 source/20261226-loyal-puli15-local-deployment/deploy/preflight.py \
+  "$HOME/Models/loyal-puli-1.5"
+
+# 空间通过后，安装隔离环境、下载固定版本并核对校验和
+bash source/20261226-loyal-puli15-local-deployment/deploy/install-mac.sh \
+  "$HOME/Models/loyal-puli-1.5"
+
+# 安装完整后，做一个受限的单次文本测试
+bash "$HOME/Models/loyal-puli-1.5/run-mac.sh" \
+  "用一句话解释为什么冰会浮在水上。" --max-tokens 512 --strength low
+```
+
+外接盘只需把安装目标替换成实际挂载盘中的目录。不要照抄一个不存在的卷名。我们的安装器没有执行清理、卸载或后台启动操作；在本机测试时，它按预期以退出码2拦截低磁盘状态，且没有创建目标安装目录。
+
+脚本把Python环境、模型和下载缓存放在同一安装根目录。它固定依赖版本与模型revision，并在执行官方加载器前验证发布的 `SHA256SUMS`；校验清单本身也绑定到本次核对的版本。中断后可以针对同一目录重试下载，但校验失败时应停止排查，不能忽略错误继续运行。
+
+启动包装器还会计算套用聊天模板后的输入长度，默认不超过2,048 tokens，生成预算默认512，保持低推理强度。它是一次性命令行入口，不是已经完成多轮会话与常驻缓存管理的桌面聊天软件。
+
+![小M先检查磁盘和校验清单，再允许模型包进入本地运行环境](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png)
+
+## 我们具体验证了哪些东西？
+
+隔离环境实际安装了MLX0.33.0、MLX-LM0.32.2、Transformers5.27.1与Hugging Face Hub2.8.0，完整依赖记录随脚本保存。验证包括：
+
+- 官方脚本的帮助入口能运行，未触发权重加载。
+- 用自行构造的16×512三值矩阵执行真实Metal路径，分别测试1、8、9个token的投影，并与独立NumPy Hadamard变换和稠密乘法参考比较，通过设定的数值容差。它覆盖压缩与较长块展开两种路径，但不是整模正确性证明。
+- 本地tokenizer可以加载；低/高推理强度的聊天模板不同，工具schema可进入模板。没有执行真实工具调用，也未评价模型调用工具的可靠性。
+- 安装脚本通过Shell语法检查，并在低磁盘状态下正确停止。
+
+这些结果可以缩小部署问题的范围，却不能替代整模验收。本次没有测模型问答质量、完整加载峰值、M4吞吐、长上下文稳定性、TQ1_G编译或API服务。不要把“运行时可用”写成“模型已经装好并跑通”。
+
+## 131K上下文应该怎样设？
+
+先不要开满。官方MLX命令没有通用服务端那样的 `-c` 参数，我们通过限制模板化输入与输出预算控制第一轮规模。模型先思考再回答，生成预算也包含内部思考；如果512 tokens内没有最终答案，可以在资源允许时提高到1,024，同时保持短输入，而不是立刻拉长上下文。
+
+根据本次脚本的13层全局注意力、39层2,048窗口滑动注意力、2个KV头、128维与FP16 K/V计算，单序列KV张量容量在4K位置约0.127GiB，131K约1.701GiB。这只是容量算术，不包括权重、临时展开、激活、内存池或系统开销，也没有把分配器行为当成实测峰值。
+
+真正扩容时，应逐步测试自己的4K、8K等输入，记录提示处理时间、内存压力和最终输出，而不是只看文件大小。16GiB机器上的短任务可尝试性，不意味着满窗口一定舒适。
+
+## 如果想接网页界面或自己的Agent呢？
+
+可以把终端验收和API服务分开。官方TQ1_G路线要求对llama.cpp的 `b13449` 打 `llama.cpp-puli-tq1g.patch`，不是直接升级普通安装包就必然支持。官方示例使用32K上下文；较小内存机器应先考虑更小窗口、单请求，并确认实际资源占用。
+
+该服务路线可提供OpenAI兼容接口，再接支持该接口的客户端。它是本文核对过的官方部署说明，本次没有构建或启动这个服务。普通Q4_K_M虽然更容易进入现有生态，但16.9GB约等于15.7GiB，仅权重就几乎用完16GiB机器，不适合作为这台机器的省内存首选。
+
+工具调用也要拆成两层：模型生成调用格式，宿主程序校验参数、执行被允许的函数并把结果送回。官方单次MLX命令并没有替你实现完整工具循环。先用计算器等可控小工具做集成测试，不能因为模型卡写“支持工具”，就把任意命令执行权直接交给它。
+
+![小M把命令行验证、常驻API和受控工具执行分成三个逐步推进的阶段](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-03.png)
+
+## 许可会影响工程接入吗？
+
+会。Loyal修改部分采用No Anthropic License v1.0，底座另保留Apache2.0条款与使用政策，不能笼统称为无限制开源。NAL第11节限制与Anthropic产品的自动化集成，包括Claude和Claude Code；不要默认能把该模型接入这类链路。第10节还要求相应模型署名，我们的启动包装器保留了Loyal Puli1.5的展示归属。
+
+许可原文：https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B/blob/0a1513241ed08e53fcc3e6695f7bb0b69249c4a4/LICENSE-NAL.txt
+
+如果你只是想把本地模型纳入更大的工作台，还需要分别考虑任务队列、模型生命周期和接口兼容。相关部署边界可参考：https://blog.mushroom.cv/blog/local-model-station-mac-memory-queue-review/ 。
+
+## 常见问题
+
+### 原始6.9GB包可以直接拖进Ollama或LM Studio吗？
+
+不能按普通模型文件夹处理。原始包要使用专用加载器；7.6GB TQ1_G也需要作者补丁。标准GGUF是另一组更大的文件，仍需客户端支持该模型架构。
+
+### 本次是否已经在16GB Mac上完成整模推理？
+
+没有。运行时、小矩阵Metal路径、tokenizer与安装拦截已经验证，但磁盘不足，未下载权重，也没有整模问答或速度结果。
+
+### 安装后能直接成为一个自动化助手吗？
+
+不能自动完成。单次CLI、常驻API、聊天状态与工具执行循环是不同工程层次，需要逐步实现和验收，并遵守模型许可。
+
+封面采用Loyal官方Puli1.5形象，经浅色背景处理与裁切；三张正文图为原创解释图。上游脚本、模型形象与许可保留原有归属，本文没有重新授权这些素材。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。第三方代码、权重及形象不纳入本文文字授权。
+
+<!--EN-->
+
+> **TL;DR**: On Apple Silicon, start with the official packed MLX runner. Evaluate patched llama.cpp for an API later. A6.98GB download is not the disk or memory budget. We validated runtime readiness and synthetic kernels, but did not download checkpoint weights or run full inference.
+
+Loyal Puli1.5 is a text-only, primarily ternary derivative of Muse Glimmer1.5 30B, listed at27.85B parameters. We reviewed the packed repository at `0a1513241ed08e53fcc3e6695f7bb0b69249c4a4` and the GGUF repository at `1942c4667ec1ac4ba2c64513739f3b99390ab983` on December26,2026.
+
+Packed model: https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B
+
+GGUF: https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF
+
+## Which backend keeps the model small?
+
+| Route | Storage and requirements | Intended use |
+| --- | --- | --- |
+| Official MLX runner | About6.98GB; Apple Silicon and Python/MLX | Initial single-prompt local experiments |
+| TQ1_G GGUF | About7.6GB; llama.cpp b13449 plus the supplied patch | CPU/Metal execution and a local API after building |
+| Standard Q4_K_M GGUF | About16.9GB; a compatible recent runtime | Conventional GGUF integration with a larger footprint |
+| Packed CUDA runner | Custom PyTorch/Triton code and a compatible GPU | An appropriately verified NVIDIA environment |
+| Unpacked vLLM | An additional roughly56GB16-bit copy | GPU serving with the required memory capacity |
+
+The original files use `glimmer-ternary-v1`. Installing mlx-lm provides dependencies; it does not make the folder loadable by a generic MLX-LM server. Standard GUI support for GGUF likewise does not establish support for the new TQ1_G type.
+
+Not every tensor is ternary. KV projections, embeddings, the output head and normalization use other formats. The Mac loader retains ternary weights at2bits each in memory. Small decode steps use packed Metal multiplication; larger prompt blocks expand matrices to16bits temporarily. Loading and prefill still need headroom.
+
+![LittleM matches each model format to its required loader](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png)
+
+## What blocks the current16GB Mac?
+
+The available host is an Apple M4 with16GiB RAM and macOS26.6.2. Its system volume initially had about5.9GiB free, falling to roughly5GiB after preparing the isolated runtime. This cannot accommodate the approximately6.50GiB model directory, let alone comfortable working space.
+
+We downloaded only code, configuration and tokenizer files, not checkpoint weights. No user files were deleted. The prepared installer requires20GiB free on its destination volume before creating the installation directory or downloading the model. This is a conservative deployment policy, not an official minimum. A sufficiently large external SSD is also an option.
+
+The author's9.6GB peak and54tokens/s figure comes from a short163-token prompt and94-token response on an M5 Max. It is not an M4 measurement and says nothing conclusive about long-context memory.
+
+## What is the installation sequence?
+
+Review the prepared scripts at:
+
+https://github.com/MushroomDAO/blog/tree/main/source/20261226-loyal-puli15-local-deployment/deploy
+
+They require native Apple Silicon Python3.11+. From this blog checkout:
+
+```bash
+python3 source/20261226-loyal-puli15-local-deployment/deploy/preflight.py \
+  "$HOME/Models/loyal-puli-1.5"
+
+bash source/20261226-loyal-puli15-local-deployment/deploy/install-mac.sh \
+  "$HOME/Models/loyal-puli-1.5"
+
+# Only after installation and checksum verification finish:
+bash "$HOME/Models/loyal-puli-1.5/run-mac.sh" \
+  "Explain in one sentence why ice floats." --max-tokens 512 --strength low
+```
+
+Use an existing mounted external volume path if placing the installation elsewhere. The installer keeps its virtual environment, model and download cache under one root, pins dependencies and the model revision, and verifies the release checksum manifest before executing the loader. The manifest itself is bound to the reviewed revision.
+
+The wrapper defaults to at most2,048templated prompt tokens and512generated tokens with low reasoning strength. It does not implement a persistent desktop chat application or a complete multi-turn tool loop. The installer correctly stopped with exit code2 on our low-disk host, without creating its target directory.
+
+![LittleM checks disk capacity and the checksum manifest before allowing installation](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png)
+
+## What was actually validated?
+
+The isolated environment used MLX0.33.0, MLX-LM0.32.2, Transformers5.27.1 and Hugging Face Hub2.8.0. The full dependency record accompanies the scripts.
+
+The official help entry point ran without loading weights. Three synthetic16×512ternary projection checks executed real Metal kernels for1,8and9tokens and matched an independent NumPy Hadamard/dense reference within the stated tolerances. These exercise packed and expanded paths, not full-model correctness.
+
+The tokenizer loaded locally, low/high reasoning templates differed and a tool schema rendered into the prompt. No real tool call was executed. Shell syntax and low-disk blocking were also checked. We did not measure full loading, answer quality, M4 throughput, long-context stability, a TQ1_G build or API serving.
+
+## How should context and generation be limited?
+
+Start small. The official Mac CLI has no generic server-style `-c` option; the wrapper bounds templated input and output instead. Generation includes reasoning tokens. If a512-token budget produces no final answer, a larger budget such as1,024may be necessary while retaining a short prompt.
+
+For the reviewed runner,13full-attention layers and39sliding-window layers with a2,048window,2KVheads,128dimensions and FP16 K/V imply approximately0.127GiB of KV tensor capacity at4Kpositions and1.701GiB at131Kfor one sequence. This is arithmetic, not peak memory: weights, temporary matrices, activations, allocation and system overhead remain additional.
+
+Increase real workloads gradually and observe both prompt processing time and memory pressure. A short task on16GiB is not evidence that the entire window will be comfortable.
+
+## What comes after the CLI smoke test?
+
+For an API, the official TQ1_G route patches llama.cpp `b13449`. Ordinary binaries do not automatically acquire support. The author's example reserves32Kcontext; a smaller-memory machine should begin with a smaller window and one request, then validate actual consumption. We did not build or run this backend.
+
+Standard Q4_K_M is approximately15.7GiB of weights alone, making it a poor memory-saving choice for this16GiB host. Once a compatible server works, an OpenAI-compatible client can connect to it. Model-generated tool requests still require host-side argument validation, permitted handlers and a result-return loop.
+
+![LittleM advances separately through CLI validation, API serving and controlled tool execution](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-03.png)
+
+## Does the license affect integration?
+
+Yes. Loyal's modifications use the No Anthropic License v1.0, while the base retains Apache2.0 terms and its usage policy. This is not unrestricted open source. Section11 restricts automated integration with Anthropic products, including Claude and Claude Code. Section10 also requires attribution; the prepared wrapper displays the Loyal Puli1.5 credit.
+
+License: https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B/blob/0a1513241ed08e53fcc3e6695f7bb0b69249c4a4/LICENSE-NAL.txt
+
+Related local workload and lifecycle considerations: https://blog.mushroom.cv/blog/local-model-station-mac-memory-queue-review/ .
+
+## FAQ
+
+### Can the original folder be loaded directly into a standard GUI?
+
+Treat it as a custom packed format requiring its dedicated loader. TQ1_G also needs the supplied runtime patch. Standard GGUF files are separate, larger artifacts and still require architecture support.
+
+### Did this review complete inference on the16GB Mac?
+
+No. Runtime readiness, synthetic kernels, tokenizer templates and the install guard were checked. Insufficient disk prevented weight installation; no full-model answer or speed result is reported.
+
+### Does installation create an autonomous assistant?
+
+No. A single-prompt CLI, persistent API, conversation state and controlled tool execution are separate integration stages that need validation and license compliance.
+
+The cover adopts Loyal's official Puli1.5 artwork with a light background and crop. Body illustrations are original. Upstream code, weights, artwork and licenses retain their respective ownership and terms.
+
+---
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted. Upstream code, weights and artwork are excluded from this article-text license.
+
+exec
+/bin/zsh -lc 'cat /Users/jason/.codex/skills/.system/imagegen/SKILL.md' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "rg --files --hidden -g '"'!node_modules'"' -g '"'!'"\\.git' -g '*loyal-puli-15-local-mac-install-guide*'" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+src/assets/images/loyal-puli-15-local-mac-install-guide-banner.jpg
+src/content/blog/loyal-puli-15-local-mac-install-guide.md
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '14,220p' src/content/blog/loyal-puli-15-local-mac-install-guide.md" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+
+> **一句话结论**：Apple Silicon 上优先用官方 `puli_mlx.py` 保留小体积，想提供本地 API 再评估打补丁的 llama.cpp；6.98GB 是下载量，不是安装空间或整机内存需求。我们已验证运行时与小矩阵路径，尚未下载权重或完成整模推理。
+
+Loyal Puli 1.5 是把 Muse Glimmer 1.5 30B 改为以三值权重为主的文本模型，实际参数量标为 27.85B。它的工程价值在于降低权重存储和部分推理路径的开销，不能仅凭“缩小八倍”推断任意轻薄本都能舒适运行。
+
+官方模型：https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B
+
+GGUF：https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF
+
+核对日期为 2026 年 12 月 26 日，原始包固定到 `0a1513241ed08e53fcc3e6695f7bb0b69249c4a4`，GGUF 说明固定到 `1942c4667ec1ac4ba2c64513739f3b99390ab983`。注意使用带 `1.5` 的仓库，避免与旧 Puli 或旧 MLX 页面混用。
+
+## 先选后端：同一个模型，为什么体积差这么多？
+
+| 路线 | 权重与依赖 | 适合什么情况 |
+| --- | --- | --- |
+| 官方 MLX 脚本 | 约6.98GB原始包；Apple Silicon、Python与MLX | Mac上先跑单次文本任务，保留压缩表示 |
+| TQ1_G GGUF | 约7.6GB；llama.cpp b13449加官方补丁 | 希望用CPU/Metal提供本地聊天API，愿意编译 |
+| 标准 Q4_K_M GGUF | 约16.9GB；支持该架构的近期llama.cpp | 接受更大体积、希望使用常规GGUF生态 |
+| CUDA 原始包 | 专用PyTorch/Triton脚本与兼容GPU | 已有合适NVIDIA环境，按作者依赖验证 |
+| 解包后 vLLM | 下载外另需约56GB的16位副本 | 面向能容纳大权重的GPU服务环境 |
+
+原始包使用自定义 `glimmer-ternary-v1` 格式。安装 `mlx-lm` 是准备它所依赖的运行时，不代表能直接用普通 `mlx_lm.load` 或 `mlx_lm.server` 加载该文件夹。Ollama、LM Studio也不会因为支持普通GGUF，就自动识别这个原始包或新增的TQ1_G类型。
+
+三值也不是所有张量都只有三个数：大部分投影为三值，K/V投影、输出头、嵌入和归一化使用其他表示。MLX脚本把磁盘上的编码转换为每权重2位的内存表示；短步进直接走Metal内核，较长提示块会按矩阵展开到16位再计算并释放。因此，加载与长提示的临时内存同样需要预算。
+
+![小M把不同格式的模型包放到各自匹配的加载器上，而不是把它们当作同一种文件](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png)
+
+## 当前这台16GB Mac，真正卡在哪里？
+
+我们能访问的测试机器是Apple M4、16GiB内存、macOS26.6.2。它不是作者测速的M5 Max。检查开始时，系统卷只剩约5.9GiB，安装隔离运行时后约5GiB，连约6.50GiB的模型目录都放不下，更不应继续挤压交换空间。
+
+所以本次只下载源码、配置与tokenizer，没有下载任何检查点权重，也没有删除用户文件。准备好的安装器会在创建安装目录和下载模型之前，检查目标磁盘是否至少有20GiB空闲。这个数是我们给下载、运行时、缓存与余量设置的保守部署策略，不是官方声明的最低要求。
+
+可以先释放空间，或把整个安装目录放到空间足够的外接SSD。脚本会检查目标路径所在卷，不要求模型必须占用系统盘。16GiB机器还应先关闭其他占用较大的模型服务，从短输入、单请求开始；这仍不等于整模已经在该机器上验证成功。
+
+作者报告的9.6GB峰值内存与54 tokens/s，来自M5 Max上163-token提示和94-token输出的短样例。不能把它当成本次M4结果，更不能推导长上下文也占相同内存。
+
+## 给自己的电脑安装，按什么顺序做？
+
+本次准备了可审阅的安装与启动脚本，放在博客仓库的：
+
+```text
+source/20261226-loyal-puli15-local-deployment/deploy/
+```
+
+文件目录：https://github.com/MushroomDAO/blog/tree/main/source/20261226-loyal-puli15-local-deployment/deploy
+
+先确保有原生Apple Silicon的Python3.11以上版本，再从博客仓库执行：
+
+```bash
+# 只检查，不下载模型
+python3 source/20261226-loyal-puli15-local-deployment/deploy/preflight.py \
+  "$HOME/Models/loyal-puli-1.5"
+
+# 空间通过后，安装隔离环境、下载固定版本并核对校验和
+bash source/20261226-loyal-puli15-local-deployment/deploy/install-mac.sh \
+  "$HOME/Models/loyal-puli-1.5"
+
+# 安装完整后，做一个受限的单次文本测试
+bash "$HOME/Models/loyal-puli-1.5/run-mac.sh" \
+  "用一句话解释为什么冰会浮在水上。" --max-tokens 512 --strength low
+```
+
+外接盘只需把安装目标替换成实际挂载盘中的目录。不要照抄一个不存在的卷名。我们的安装器没有执行清理、卸载或后台启动操作；在本机测试时，它按预期以退出码2拦截低磁盘状态，且没有创建目标安装目录。
+
+脚本把Python环境、模型和下载缓存放在同一安装根目录。它固定依赖版本与模型revision，并在执行官方加载器前验证发布的 `SHA256SUMS`；校验清单本身也绑定到本次核对的版本。中断后可以针对同一目录重试下载，但校验失败时应停止排查，不能忽略错误继续运行。
+
+启动包装器还会计算套用聊天模板后的输入长度，默认不超过2,048 tokens，生成预算默认512，保持低推理强度。它是一次性命令行入口，不是已经完成多轮会话与常驻缓存管理的桌面聊天软件。
+
+![小M先检查磁盘和校验清单，再允许模型包进入本地运行环境](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png)
+
+## 我们具体验证了哪些东西？
+
+隔离环境实际安装了MLX0.33.0、MLX-LM0.32.2、Transformers5.27.1与Hugging Face Hub2.8.0，完整依赖记录随脚本保存。验证包括：
+
+- 官方脚本的帮助入口能运行，未触发权重加载。
+- 用自行构造的16×512三值矩阵执行真实Metal路径，分别测试1、8、9个token的投影，并与独立NumPy Hadamard变换和稠密乘法参考比较，通过设定的数值容差。它覆盖压缩与较长块展开两种路径，但不是整模正确性证明。
+- 本地tokenizer可以加载；低/高推理强度的聊天模板不同，工具schema可进入模板。没有执行真实工具调用，也未评价模型调用工具的可靠性。
+- 安装脚本通过Shell语法检查，并在低磁盘状态下正确停止。
+
+这些结果可以缩小部署问题的范围，却不能替代整模验收。本次没有测模型问答质量、完整加载峰值、M4吞吐、长上下文稳定性、TQ1_G编译或API服务。不要把“运行时可用”写成“模型已经装好并跑通”。
+
+## 131K上下文应该怎样设？
+
+先不要开满。官方MLX命令没有通用服务端那样的 `-c` 参数，我们通过限制模板化输入与输出预算控制第一轮规模。模型先思考再回答，生成预算也包含内部思考；如果512 tokens内没有最终答案，可以在资源允许时提高到1,024，同时保持短输入，而不是立刻拉长上下文。
+
+根据本次脚本的13层全局注意力、39层2,048窗口滑动注意力、2个KV头、128维与FP16 K/V计算，单序列KV张量容量在4K位置约0.127GiB，131K约1.701GiB。这只是容量算术，不包括权重、临时展开、激活、内存池或系统开销，也没有把分配器行为当成实测峰值。
+
+真正扩容时，应逐步测试自己的4K、8K等输入，记录提示处理时间、内存压力和最终输出，而不是只看文件大小。16GiB机器上的短任务可尝试性，不意味着满窗口一定舒适。
+
+## 如果想接网页界面或自己的Agent呢？
+
+可以把终端验收和API服务分开。官方TQ1_G路线要求对llama.cpp的 `b13449` 打 `llama.cpp-puli-tq1g.patch`，不是直接升级普通安装包就必然支持。官方示例使用32K上下文；较小内存机器应先考虑更小窗口、单请求，并确认实际资源占用。
+
+该服务路线可提供OpenAI兼容接口，再接支持该接口的客户端。它是本文核对过的官方部署说明，本次没有构建或启动这个服务。普通Q4_K_M虽然更容易进入现有生态，但16.9GB约等于15.7GiB，仅权重就几乎用完16GiB机器，不适合作为这台机器的省内存首选。
+
+工具调用也要拆成两层：模型生成调用格式，宿主程序校验参数、执行被允许的函数并把结果送回。官方单次MLX命令并没有替你实现完整工具循环。先用计算器等可控小工具做集成测试，不能因为模型卡写“支持工具”，就把任意命令执行权直接交给它。
+
+![小M把命令行验证、常驻API和受控工具执行分成三个逐步推进的阶段](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-03.png)
+
+## 许可会影响工程接入吗？
+
+会。Loyal修改部分采用No Anthropic License v1.0，底座另保留Apache2.0条款与使用政策，不能笼统称为无限制开源。NAL第11节限制与Anthropic产品的自动化集成，包括Claude和Claude Code；不要默认能把该模型接入这类链路。第10节还要求相应模型署名，我们的启动包装器保留了Loyal Puli1.5的展示归属。
+
+许可原文：https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B/blob/0a1513241ed08e53fcc3e6695f7bb0b69249c4a4/LICENSE-NAL.txt
+
+如果你只是想把本地模型纳入更大的工作台，还需要分别考虑任务队列、模型生命周期和接口兼容。相关部署边界可参考：https://blog.mushroom.cv/blog/local-model-station-mac-memory-queue-review/ 。
+
+## 常见问题
+
+### 原始6.9GB包可以直接拖进Ollama或LM Studio吗？
+
+不能按普通模型文件夹处理。原始包要使用专用加载器；7.6GB TQ1_G也需要作者补丁。标准GGUF是另一组更大的文件，仍需客户端支持该模型架构。
+
+### 本次是否已经在16GB Mac上完成整模推理？
+
+没有。运行时、小矩阵Metal路径、tokenizer与安装拦截已经验证，但磁盘不足，未下载权重，也没有整模问答或速度结果。
+
+### 安装后能直接成为一个自动化助手吗？
+
+不能自动完成。单次CLI、常驻API、聊天状态与工具执行循环是不同工程层次，需要逐步实现和验收，并遵守模型许可。
+
+封面采用Loyal官方Puli1.5形象，经浅色背景处理与裁切；三张正文图为原创解释图。上游脚本、模型形象与许可保留原有归属，本文没有重新授权这些素材。
+
+---
+
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。第三方代码、权重及形象不纳入本文文字授权。
+
+<!--EN-->
+
+> **TL;DR**: On Apple Silicon, start with the official packed MLX runner. Evaluate patched llama.cpp for an API later. A6.98GB download is not the disk or memory budget. We validated runtime readiness and synthetic kernels, but did not download checkpoint weights or run full inference.
+
+Loyal Puli1.5 is a text-only, primarily ternary derivative of Muse Glimmer1.5 30B, listed at27.85B parameters. We reviewed the packed repository at `0a1513241ed08e53fcc3e6695f7bb0b69249c4a4` and the GGUF repository at `1942c4667ec1ac4ba2c64513739f3b99390ab983` on December26,2026.
+
+Packed model: https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B
+
+GGUF: https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF
+
+## Which backend keeps the model small?
+
+| Route | Storage and requirements | Intended use |
+| --- | --- | --- |
+| Official MLX runner | About6.98GB; Apple Silicon and Python/MLX | Initial single-prompt local experiments |
+| TQ1_G GGUF | About7.6GB; llama.cpp b13449 plus the supplied patch | CPU/Metal execution and a local API after building |
+| Standard Q4_K_M GGUF | About16.9GB; a compatible recent runtime | Conventional GGUF integration with a larger footprint |
+| Packed CUDA runner | Custom PyTorch/Triton code and a compatible GPU | An appropriately verified NVIDIA environment |
+| Unpacked vLLM | An additional roughly56GB16-bit copy | GPU serving with the required memory capacity |
+
+The original files use `glimmer-ternary-v1`. Installing mlx-lm provides dependencies; it does not make the folder loadable by a generic MLX-LM server. Standard GUI support for GGUF likewise does not establish support for the new TQ1_G type.
+
+Not every tensor is ternary. KV projections, embeddings, the output head and normalization use other formats. The Mac loader retains ternary weights at2bits each in memory. Small decode steps use packed Metal multiplication; larger prompt blocks expand matrices to16bits temporarily. Loading and prefill still need headroom.
+
+![LittleM matches each model format to its required loader](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png)
+
+## What blocks the current16GB Mac?
+
+The available host is an Apple M4 with16GiB RAM and macOS26.6.2. Its system volume initially had about5.9GiB free, falling to roughly5GiB after preparing the isolated runtime. This cannot accommodate the approximately6.50GiB model directory, let alone comfortable working space.
+
+We downloaded only code, configuration and tokenizer files, not checkpoint weights. No user files were deleted. The prepared installer requires20GiB free on its destination volume before creating the installation directory or downloading the model. This is a conservative deployment policy, not an official minimum. A sufficiently large external SSD is also an option.
+
+The author's9.6GB peak and54tokens/s figure comes from a short163-token prompt and94-token response on an M5 Max. It is not an M4 measurement and says nothing conclusive about long-context memory.
+
+## What is the installation sequence?
+
+Review the prepared scripts at:
+
+https://github.com/MushroomDAO/blog/tree/main/source/20261226-loyal-puli15-local-deployment/deploy
+
+They require native Apple Silicon Python3.11+. From this blog checkout:
+
+```bash
+python3 source/20261226-loyal-puli15-local-deployment/deploy/preflight.py \
+  "$HOME/Models/loyal-puli-1.5"
+
+bash source/20261226-loyal-puli15-local-deployment/deploy/install-mac.sh \
+  "$HOME/Models/loyal-puli-1.5"
+
+# Only after installation and checksum verification finish:
+bash "$HOME/Models/loyal-puli-1.5/run-mac.sh" \
+  "Explain in one sentence why ice floats." --max-tokens 512 --strength low
+```
+
+Use an existing mounted external volume path if placing the installation elsewhere. The installer keeps its virtual environment, model and download cache under one root, pins dependencies and the model revision, and verifies the release checksum manifest before executing the loader. The manifest itself is bound to the reviewed revision.
+
+The wrapper defaults to at most2,048templated prompt tokens and512generated tokens with low reasoning strength. It does not implement a persistent desktop chat application or a complete multi-turn tool loop. The installer correctly stopped with exit code2 on our low-disk host, without creating its target directory.
+
+![LittleM checks disk capacity and the checksum manifest before allowing installation](../../assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png)
+
+## What was actually validated?
+
+The isolated environment used MLX0.33.0, MLX-LM0.32.2, Transformers5.27.1 and Hugging Face Hub2.8.0. The full dependency record accompanies the scripts.
+
+The official help entry point ran without loading weights. Three synthetic16×512ternary projection checks executed real Metal kernels for1,8and9tokens and matched an independent NumPy Hadamard/dense reference within the stated tolerances. These exercise packed and expanded paths, not full-model correctness.
+
+The tokenizer loaded locally, low/high reasoning templates differed and a tool schema rendered into the prompt. No real tool call was executed. Shell syntax and low-disk blocking were also checked. We did not measure full loading, answer quality, M4 throughput, long-context stability, a TQ1_G build or API serving.
+
+## How should context and generation be limited?
+
+Start small. The official Mac CLI has no generic server-style `-c` option; the wrapper bounds templated input and output instead. Generation includes reasoning tokens. If a512-token budget produces no final answer, a larger budget such as1,024may be necessary while retaining a short prompt.
+
+For the reviewed runner,13full-attention layers and39sliding-window layers with a2,048window,2KVheads,128dimensions and FP16 K/V imply approximately0.127GiB of KV tensor capacity at4Kpositions and1.701GiB at131Kfor one sequence. This is arithmetic, not peak memory: weights, temporary matrices, activations, allocation and system overhead remain additional.
+
+Increase real workloads gradually and observe both prompt processing time and memory pressure. A short task on16GiB is not evidence that the entire window will be comfortable.
+
+## What comes after the CLI smoke test?
+
+For an API, the official TQ1_G route patches llama.cpp `b13449`. Ordinary binaries do not automatically acquire support. The author's example reserves32Kcontext; a smaller-memory machine should begin with a smaller window and one request, then validate actual consumption. We did not build or run this backend.
+
+exec
+/bin/zsh -lc 'which -a magick pngquant oxipng python3' in /Users/jason/Dev/mycelium/blog
+exec
+/bin/zsh -lc 'ls -dt /Users/jason/.codex/generated_images /Users/jason/.codex/generated_images/*(/om[1,2])' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+/opt/homebrew/bin/magick
+/opt/homebrew/bin/magick
+/Users/jason/.pyenv/shims/python3
+/usr/bin/python3
+
+ succeeded in 0ms:
+/Users/jason/.codex/generated_images/01a2adf6-c24c-7ce3-8017-0ef82871d946
+/Users/jason/.codex/generated_images
+/Users/jason/.codex/generated_images/01a2adae-fcc4-7c61-a926-db59407d9f52
+
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The three drawings are ready. I checked that the parcel shapes match their sockets, the sealed parcel waits outside the cupboard, and the calculator sits beyond the validation clipboard. I’ll now compress the PNGs and verify them at their final size.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'ls -l /Users/jason/.codex/generated_images/01a2afea-27a4-7e52-b630-5a67191b2b5b' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+total 6128
+-rw-r--r--@ 1 jason  staff  1114219 Dec 26 08:15 exec-1798e233-f211-4203-a9de-db9afdcf6505.png
+-rw-r--r--@ 1 jason  staff  1136888 Dec 26 08:16 exec-b9af7d55-5a6e-4597-8230-c5b5a72ed6fc.png
+-rw-r--r--@ 1 jason  staff   880078 Dec 26 08:16 exec-cb1a4cf4-c20b-49ef-9950-859bdc8ac637.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "magick /Users/jason/.codex/generated_images/01a2afea-27a4-7e52-b630-5a67191b2b5b/exec-b9af7d55-5a6e-4597-8230-c5b5a72ed6fc.png -alpha remove -alpha off -colorspace sRGB -fuzz 3% -fill white -opaque white -trim +repage -filter Lanczos -resize '1140x584' -background white -gravity center -extent 1280x720 +dither -colors 48 -fuzz 1.5% -fill white -opaque white -strip -define png:compression-level=9 -define png:color-type=3 src/assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png
+magick /Users/jason/.codex/generated_images/01a2afea-27a4-7e52-b630-5a67191b2b5b/exec-1798e233-f211-4203-a9de-db9afdcf6505.png -alpha remove -alpha off -colorspace sRGB -fuzz 3% -fill white -opaque white -trim +repage -filter Lanczos -resize '1140x584' -background white -gravity center -extent 1280x720 +dither -colors 48 -fuzz 1.5% -fill white -opaque white -strip -define png:compression-level=9 -define png:color-type=3 src/assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png
+magick /Users/jason/.codex/generated_images/01a2afea-27a4-7e52-b630-5a67191b2b5b/exec-cb1a4cf4-c20b-49ef-9950-859bdc8ac637.png -alpha remove -alpha off -colorspace sRGB -fuzz 3% -fill white -opaque white -trim +repage -filter Lanczos -resize '1140x584' -background white -gravity center -extent 1280x720 +dither -colors 48 -fuzz 1.5% -fill white -opaque white -strip -define png:compression-level=9 -define png:color-type=3 src/assets/images/loyal-puli-15-local-mac-install-guide-fig-03.png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 827ms:
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg -o 'loyal-puli-15-local-mac-install-guide-fig-0[1-3]\\.png' src/content/blog/loyal-puli-15-local-mac-install-guide.md" in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+loyal-puli-15-local-mac-install-guide-fig-01.png
+loyal-puli-15-local-mac-install-guide-fig-02.png
+loyal-puli-15-local-mac-install-guide-fig-03.png
+loyal-puli-15-local-mac-install-guide-fig-01.png
+loyal-puli-15-local-mac-install-guide-fig-02.png
+loyal-puli-15-local-mac-install-guide-fig-03.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc 'git status --short -- src/assets/images/loyal-puli-15-local-mac-install-guide-fig-0[1-3].png' in /Users/jason/Dev/mycelium/blog
+ succeeded in 0ms:
+?? src/assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png
+?? src/assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png
+?? src/assets/images/loyal-puli-15-local-mac-install-guide-fig-03.png
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+/bin/zsh -lc "magick identify -format '%f %wx%h %k colors %[pixel:p{0,0}] %b\\n' src/assets/images/loyal-puli-15-local-mac-install-guide-fig-0[1-3].png" in /Users/jason/Dev/mycelium/blog
+ succeeded in 475ms:
+loyal-puli-15-local-mac-install-guide-fig-01.png 1280x720 44 colors srgb(255,255,255) 49209B
+loyal-puli-15-local-mac-install-guide-fig-02.png 1280x720 45 colors srgb(255,255,255) 42668B
+loyal-puli-15-local-mac-install-guide-fig-03.png 1280x720 45 colors srgb(255,255,255) 32890B
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Saved three separate LittleM illustrations at the paths already referenced by both language versions of the guide. Each PNG is **1280×720**, has a pure-white background, and uses 44–45 colors.
+
+| Illustration | Size |
+|---|---:|
+| [Fig 01 · Model parcels and their matching loader sockets](/Users/jason/Dev/mycelium/blog/src/assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png) | 49.2 KB |
+| [Fig 02 · Disk-space check before admitting the parcel](/Users/jason/Dev/mycelium/blog/src/assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png) | 42.7 KB |
+| [Fig 03 · Terminal test, local server, and guarded calculator](/Users/jason/Dev/mycelium/blog/src/assets/images/loyal-puli-15-local-mac-install-guide-fig-03.png) | 32.9 KB |
+hook: Stop
+hook: Stop Completed
+tokens used
+40,335
+Saved three separate LittleM illustrations at the paths already referenced by both language versions of the guide. Each PNG is **1280×720**, has a pure-white background, and uses 44–45 colors.
+
+| Illustration | Size |
+|---|---:|
+| [Fig 01 · Model parcels and their matching loader sockets](/Users/jason/Dev/mycelium/blog/src/assets/images/loyal-puli-15-local-mac-install-guide-fig-01.png) | 49.2 KB |
+| [Fig 02 · Disk-space check before admitting the parcel](/Users/jason/Dev/mycelium/blog/src/assets/images/loyal-puli-15-local-mac-install-guide-fig-02.png) | 42.7 KB |
+| [Fig 03 · Terminal test, local server, and guarded calculator](/Users/jason/Dev/mycelium/blog/src/assets/images/loyal-puli-15-local-mac-install-guide-fig-03.png) | 32.9 KB |
