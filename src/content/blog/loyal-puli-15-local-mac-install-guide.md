@@ -10,6 +10,7 @@ updatedDate: "2026-12-26"
 category: "Tech-News"
 tags: ["本地AI", "MLX", "Apple Silicon", "模型量化", "部署"]
 heroImage: "../../assets/images/loyal-puli-15-local-mac-install-guide-banner.jpg"
+lastPublishedAt: "2026-12-26T01:18:16Z"
 ---
 
 > **一句话结论**：Apple Silicon 上优先用官方 `puli_mlx.py` 保留小体积，想提供本地 API 再评估打补丁的 llama.cpp；6.98GB 是下载量，不是安装空间或整机内存需求。我们已验证运行时与小矩阵路径，尚未下载权重或完成整模推理。
