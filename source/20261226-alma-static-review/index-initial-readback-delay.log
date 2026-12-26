@@ -1,0 +1,7 @@
+  embedding publication-single-input 1-1/1...
+  embedding publication-single-input 1-1/1...
+Traceback (most recent call last):
+  File "/Users/jason/Dev/mycelium/blog/source/20261226-alma-static-review/index-publication.py", line 42, in <module>
+    assert {x['id']for x in read}==set(ids),'stored records not visible yet'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: stored records not visible yet

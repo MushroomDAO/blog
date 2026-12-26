@@ -8,7 +8,7 @@ Only public README/docs/license/package metadata and official images reviewed. N
 
 Dedup: exact source/entity only original bot KB intake; current 20 drafts have no match; published-list API 48001 unauthorized, no prior credential/local ledger/article to imply an existing publication.
 
-Images: official website/assets/site screenshots at source pin; 3 webp figures compressed with ImageMagick, original screenshots retained in bot media. Official OG candidate rejected as mostly marketing text. Hero reuses existing signed 1200x630 photograph-style network artwork, matching cross-device agent connections. No model-generated imagery this session. Manual image inspection, dimensions/size/provenance/hash checked. No visual-model validation.
+Images: official website/assets/site screenshots at source pin; 3 official figures converted/compressed to final JPEG with ImageMagick, original screenshots retained in bot media. Official OG candidate rejected as mostly marketing text. Hero reuses existing signed 1200x630 photograph-style network artwork, matching cross-device agent connections. No model-generated imagery this session. Manual image inspection, dimensions/size/provenance/hash checked. No visual-model validation.
 
 Index: canonical BLOG_SKIP_INDEX=1 avoids its automatic extra model batch-order experiment. Normal publication indexing will use one actual article-language input per embedding request, never comparison/probe inputs. Only stored Vectorize/KV records read back; no model-based public search test. This is production index maintenance, not a model trial.
 
