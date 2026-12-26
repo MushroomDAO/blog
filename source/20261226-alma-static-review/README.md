@@ -13,3 +13,5 @@ Images: official website/assets/site screenshots at source pin; 3 webp figures c
 Index: canonical BLOG_SKIP_INDEX=1 avoids its automatic extra model batch-order experiment. Normal publication indexing will use one actual article-language input per embedding request, never comparison/probe inputs. Only stored Vectorize/KV records read back; no model-based public search test. This is production index maintenance, not a model trial.
 
 Licensing: upstream MIT and third-party notices archived. Browser extension privacy policy scope kept separate from app telemetry and model-provider data flow.
+
+Image format correction: initial WeChat uploadimg rejected WebP with40005; same draft was created but lacked valid bodyimage URLs. Converted official screenshots to JPEG with ImageMagick, corrected final blog paths and redeployed, then updated existing draft in place. No duplicate draft/add. Initial failed image log and first freeze/deployment retained.
