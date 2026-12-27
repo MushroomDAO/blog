@@ -5,6 +5,11 @@ Readback calls access stored Vectorize/KV records only. Repeated runs skip uncha
 from pathlib import Path
 import importlib.util,json,time,urllib.request,os,datetime
 root=Path(__file__).resolve().parents[2];out=Path(__file__).parent
+import re
+for line in (root/'.env').read_text().splitlines():
+ match=re.match(r'^([A-Z_]+)=(.*)$',line)
+ if match:os.environ[match[1]]=match[2].strip().strip("\"'")
+assert os.environ.get('CLOUDFLARE_ACCOUNT_ID') and os.environ.get('CLOUDFLARE_REGISTRAR_TOKEN'), 'Production index environment missing'
 spec=importlib.util.spec_from_file_location('inc',root/'semantic-search/scripts/incremental-index.py');inc=importlib.util.module_from_spec(spec);spec.loader.exec_module(inc)
 s='bloodshot-blood-code-first-film-studio-review';bvi=inc.bvi;mf=inc.mf
 ns=mf.find_or_create_namespace(create_if_missing=False);records=inc.build_records(inc.load_articles([s]));changed,unchanged,cache=inc.diff_against_manifest(records,ns)
