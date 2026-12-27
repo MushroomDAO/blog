@@ -10,6 +10,7 @@ updatedDate: "2026-12-27"
 category: "Tech-News"
 tags: ["Agent", "论文阅读", "RSI", "递归自我改进", "工程实践"]
 heroImage: "../../assets/images/openrsi-index-research-agent-benchmark-guide-banner.jpg"
+lastPublishedAt: "2026-12-27T06:04:16Z"
 ---
 
 > **一句话结论**：RSI Paper Tracking 把递归自我改进研究整理成日报、精读摘要与提示词材料，适合用来发现线索；阅读时仍要回到原文，确认究竟什么在改进、证据能支持多大的结论。
