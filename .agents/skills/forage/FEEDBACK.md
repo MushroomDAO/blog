@@ -2276,3 +2276,14 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - New WeChat draft prCUE631thH1cmNLi42prCyiKPvOTuuxHZy5x4SXjCWSV4-FnfwfytwPnY53uk2L; full canonical body/fields/cover/3bodyimages verified, exactly one matching draft among 16. Published-list48001 retained in inventory; no previous credential to duplicate. No mass send.
 - Curated correction KB SQLreadback 15 chunks plus permanentban3chunks; ordinary production article-language indexing2single-real-inputrequests, Vectorize/KV stored-record readback, zero modelvalidation/publicsearchprobes.
 - No MCP/propertydata queries, OAuth app/client/account/config changes, credentials used for GSC, model/runtime download/install/inference/eval/benchmark or image/visualmodel calls. Static public documents and public social post only. Full page captures private; public metadata/digests and short primary quote.
+
+
+## 2026-12-27 — Nano Code2Video / 70e0fe97-ad58-41a7-930f-9c00b5627653
+
+- Published bilingual static review: https://blog.mushroom.cv/blog/nano-code2video-skill-slurm-harness-review/
+- Pinned ea6433f3a0481e274e93792c0ca027e27c7577f1 via connected GitHub fetch_file; browser page open failed but repository/API metadata and connector file reads succeeded. Separate single-agent skill, Linux/Slurm/sharedstorage/Blender harness and root existing-project product mode. v0.1.0RC publicationdatepending/exact-public-layout real-session E2Epending, author-tested environment only. Source Skill archived as SKILL.source.txt, not activated or installed.
+- Contract-lock-preview source linkage, file-based scheduler/state/handoffs/frame receipts, missing verdicts and open findings analyzed from docs. Paidmodeldefaults/openweightsuntested and serial/concurrency cost limits stated. RelayStation15sec/USD376.60modelcost/22.81GPUhours are author metadata, not ourmeasurement or single-skill quote. Apache2 root/harness and separate bundled NOTICE terms.
+- Production f7e5b9f7, carousel rank 1, blog rank 5, 5 imageURLs/exacthero and6FAQ verified; 1,143 prior articles/routes preserved. Reused matching signed 3D/render illustration cover and3original code-native diagrams. No official film images/media fetched.
+- New WeChat draft prCUE631thH1cmNLi42prC93mmNxBcPyZdoDWH2_O9HhesI9EP1EehXy_IUZ6q2I; canonical body/fields/cover/3bodyimages verified, exactly one match among 17 current drafts. Published-list48001 recorded; no old creation credential. No mass send.
+- Curated KB SQL readback 15 chunks plus permanentban3chunks; normal production article index2single-real-inputrequests and stored Vectorize/KV readback, zero modelvalidation/publicsearchprobes. Original task receipt updated.
+- No source-project/compiler/renderer/runtime/model installation/execution, agent sessions, tests/smokes/dryruns/evaluation/benchmark, film code, audio/video/music downloads/playback/rendering, image/visionmodel calls or delegated work. Permanent user model-experiment ban observed.
