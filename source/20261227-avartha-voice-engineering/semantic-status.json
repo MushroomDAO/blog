@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-27T04:31:21.555000+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "345982f651fe4e1ab208d43d2a093d945d231079543039a2",
+      "metadata": {
+        "article_id": "avartha-ava-voice-agent-engineering-guide",
+        "content_hash": "44f4d49400b1c1bb",
+        "excerpt": "Avartha 与 Ava 工程学习指南：从语音打断到确认后执行 核对 Avartha 融资时间线，区分 Ava 使用开放权重模型与整个平台开源。整理官方技术文章、Sarathi-Serve、Pipecat 和 τ-bench 代码入口，并提供事件契约、后台任务版本、语音打断与确认后执行的工程设计路线及静态资料包。 Agent 语音AI AI基础设施 开源工具 工程实践 先校正新闻：55 天和“开源”分别指什么？ 实际能读到哪些文档与代码？ 最值得借鉴的，是让不同工作拥有不同响应路径 1. 打断先停播，再判断用户的意思 2. 会话协调器保留解释权，后台任",
+        "language": "zh",
+        "tags": [
+          "Agent",
+          "语音AI",
+          "AI基础设施",
+          "开源工具",
+          "工程实践"
+        ],
+        "title": "Avartha 与 Ava 工程学习指南：从语音打断到确认后执行",
+        "url": "/blog/avartha-ava-voice-agent-engineering-guide/"
+      }
+    },
+    {
+      "id": "492739b1078cef8899670062be42b62cb652e16f5fd7aad8",
+      "metadata": {
+        "article_id": "avartha-ava-voice-agent-engineering-guide",
+        "content_hash": "f29b7ffc781d44da",
+        "excerpt": "Avartha and Ava: A Voice-Agent Engineering Guide Study Avartha and Ava through official docs and public code, with a model-free design kit for interruptions, worker lifecycles and confirmed business actions. Agent 语音AI AI基础设施 开源工具 工程实践 What do “55 days” and “open” actually establ",
+        "language": "en",
+        "tags": [
+          "Agent",
+          "语音AI",
+          "AI基础设施",
+          "开源工具",
+          "工程实践"
+        ],
+        "title": "Avartha and Ava: A Voice-Agent Engineering Guide",
+        "url": "/blog/avartha-ava-voice-agent-engineering-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "44f4d49400b1c1bb",
+      "en": "f29b7ffc781d44da"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-27T04:29:28Z"
+  }
+}
