@@ -1,0 +1,7 @@
+# Agent WeChat product overview — 2026-12-27
+
+Source https://github.com/thisnick/agent-wechat commit103dbd28c7517830a9ed0e344775e98c9a363add. Public README/license/metadata only; no protocol/crypto/authentication implementation, key extraction, cryptanalysis, installation, connection, account access, client execution, message sending or model experiments. Raw README retained privately; no installation/protocol tutorial republished. Article limited to non-operational product description and ordinary application-layer state, permissions, draft review and recovery design. Proposed workflow clearly identified as our general design, not source-level or runtime proof. No live chat/media or model data accessed. No crypto claims or security-test guarantees.
+
+Exact dedup only original raw botKB; genericLinux falsepositives excluded; no localarticle/M2/curatedrecord. Current12draftsnohit, publishedAPI48001 unauthorized. Source KB mined before article, SQLreadback verified. MIT code license distinct from Tencent endorsement/service terms. No old/new performance comparison.
+
+Signed existing conversation-themed hero reused directly, rootviewed1200x630<99KB;3originalcode-nativeSVG/PillowJPGdiagrams rootviewed<90KiB. No new image model, visual model or model verification. No source video/music fetched. CanonicalBLOG_SKIP_INDEX=1 avoids automatic model batch-order experiment; only normal single-record production article index writes and stored-record readback, no public semantic query. Normal requested KB storage allowed.
