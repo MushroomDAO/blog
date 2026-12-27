@@ -10,6 +10,7 @@ tags: ["Google Search Console", "MCP", "SEO", "OAuth", "AI Overviews"]
 heroImage: "../../assets/images/google-search-trends-mcp-guide-banner.jpg"
 wechatTitle: "GSC MCP 将撤下，正式 API 怎么接"
 wechatDigest: "别再照搬五分钟接入：核对撤下表态、AI数据边界，以及正式API和OAuth的正确关系。"
+lastPublishedAt: "2026-12-27T13:57:56Z"
 ---
 
 > **一句话结论**：这条消息已有重要后续：John Mueller 表示 Search Console 的未公开 MCP 会被撤下；长期集成应围绕正式 API，而不是把它当作刚发布的稳定入口。
