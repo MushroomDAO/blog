@@ -10,6 +10,7 @@ tags: ["Nano Code2Video", "NVIDIA", "Coding Agents", "Blender", "Slurm"]
 heroImage: "../../assets/images/personal-website-blender-webgl-ten-universes-render-pipeline-banner.jpg"
 wechatTitle: "Nano Code2Video：先分清两条路线"
 wechatDigest: "单Agent视频Skill与Slurm集群Harness不是一回事：看镜头规格、版本证据和研究预览的边界。"
+lastPublishedAt: "2026-12-27T14:11:36Z"
 ---
 
 > **一句话结论**：Nano Code2Video 值得研究的是用代码组织视频制作的约束与交付；先分清单 Agent Skill 和集群 Harness，才能判断哪些思想适合自己的项目。
