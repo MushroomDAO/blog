@@ -2266,3 +2266,13 @@ Published namiagent-python-agent-loop-memory-tutorial-review; source aa1143/Nami
 - WeChat new draft prCUE631thH1cmNLi42prAG0vb46rdOFBYTjvntk-KrPPWiejRWIAbTLx-DoEyOg; server body/fields/cover/3 images verified, exactly one canonical draft among 15; published-list interface 48001, no old credential to duplicate. No mass send.
 - Curated KB SQL readback verified (13 chunks), ledger synchronized. Normal production article indexing: two single-real-input requests, stored Vectorize/KV readback; zero model validation/search probes. Initial index storage environment omission corrected before embedding; no model experiment.
 - agent-reach unavailable; Jina fallback + pinned raw docs. No project/compiler/denoiser/model install/run, source-film/audio/video/music fetch/playback, rendering, benchmark or image-model calls. Permanent no-model-experiments ban observed.
+
+
+## 2026-12-27 — GSC MCP / eab88b76-1f83-41fa-bf57-832f8504c7d3
+
+- Published bilingual correction and documented API design: https://blog.mushroom.cv/blog/google-search-console-mcp-withdrawal-api-guide/
+- John Mueller Dec24 direct Bluesky record and parent context confirm intended removal, not a verified already-offline endpoint. Official Dec9 AI API announcement and current API/OAuth/limits/resource documentation reviewed; MCP product list lacks GSC. Historical two tools/GENERATIVE_AI attributed to community, not live discovery here. REST generativeAi versus OAuthreadonly separated; no AIposition/querydata, overall alreadyincludesAI, pagination/CTR/quotas covered.
+- Exact source-post/MCP-URL dedup found no previous publication; robot broadGoogle hits unrelated. Production 454766f0, carousel rank 1, blog rank 4, 6 imageURLs/exacthero bytes and6FAQ verified; 1,142 prior articles/routes preserved. Existing qualified searchanalytics laptop illustration plus3original code-native diagrams, no generation model.
+- New WeChat draft prCUE631thH1cmNLi42prCyiKPvOTuuxHZy5x4SXjCWSV4-FnfwfytwPnY53uk2L; full canonical body/fields/cover/3bodyimages verified, exactly one matching draft among 16. Published-list48001 retained in inventory; no previous credential to duplicate. No mass send.
+- Curated correction KB SQLreadback 15 chunks plus permanentban3chunks; ordinary production article-language indexing2single-real-inputrequests, Vectorize/KV stored-record readback, zero modelvalidation/publicsearchprobes.
+- No MCP/propertydata queries, OAuth app/client/account/config changes, credentials used for GSC, model/runtime download/install/inference/eval/benchmark or image/visualmodel calls. Static public documents and public social post only. Full page captures private; public metadata/digests and short primary quote.
