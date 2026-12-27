@@ -1,294 +1,241 @@
 ---
-title: "《Agentic AI 漫游指南》：最完整的 Agent 全栈工程书，MCP/A2A/RAG 全覆盖"
-titleEn: "The Hitchhiker's Guide to Agentic AI: The Most Comprehensive Agent Engineering Reference of 2026"
-description: "Haggai Roitman 在 arXiv 发布《Agentic AI 漫游指南》（arXiv:2606.24937），这是一本覆盖 LLM 基础、RLHF/GRPO 对齐、RAG 记忆系统、MCP/A2A 多 Agent 协议到生产部署的完整工程参考书。核心论点：构建优秀 Agent 系统，需要理解每一层管线，不能只懂一层。"
-descriptionEn: "Haggai Roitman's 'The Hitchhiker's Guide to Agentic AI' (arXiv:2606.24937) is a full-stack practitioner's reference covering LLM foundations, RLHF/GRPO alignment, RAG and memory systems, MCP/A2A multi-agent protocols, and production deployment. Core thesis: building great agentic systems requires understanding every layer of the pipeline."
+title: "《Agentic AI 漫游指南》中文版：PDF与阅读路线"
+titleEn: "Agentic AI Guide: Chinese PDFs and Reading Routes"
+description: "找到两份《The Hitchhiker's Guide to Agentic AI》中文PDF及GitHub仓库，核对实际文件、599/662页与版次差异，并给出面向工程师的阅读路线。"
+descriptionEn: "Two verified Chinese PDFs and GitHub repositories for The Hitchhiker's Guide to Agentic AI, with physical page counts, edition differences and a practical reading plan."
 pubDate: "2026-06-28"
-updatedDate: "2026-06-28"
+updatedDate: "2026-12-27"
 category: "Tech-News"
-tags: ["Agentic AI", "MCP", "RAG", "多智能体", "强化学习", "Agent设计模式", "工程指南", "开源"]
-heroImage: "../../assets/images/hitchhikers-guide-agentic-ai-book-banner.jpg"
+tags: ["Agentic AI", "MCP", "RAG", "中文资源", "工程指南"]
+heroImage: "../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-banner.jpg"
+wechatTitle: "Agentic AI 漫游指南：中文版 PDF 在哪"
+wechatDigest: "两份中文PDF已核验：先看下载入口，再分清译本标签、书内版次和arXiv版本。"
 ---
 
-> **一句话定位**：这是 Agentic AI 领域的《设计数据密集型应用》（DDIA）——不介绍某个框架，而是提供一套跨越全部技术层次的系统性工程思维框架，免费开放在 arXiv。
+> **一句话结论**：已找到两份可直接下载的中文 PDF 及对应 GitHub 仓库；它们的书内版次不同，也不能当作当前英文最新版的同步翻译，下载前先分清版本。
 
----
+Haggai Roitman 的 *The Hitchhiker's Guide to Agentic AI: From Foundations to Systems*，中文常译为《智能体 AI 漫游指南：从基础到系统》。这次更新保留原文章地址，补上经过文件核验的中文获取入口，以及适合工程师按问题阅读的方法。
 
-## 论文信息
+**核对范围（2026-12-27）**：读取仓库 README、许可、译者声明、发布资产和英文 arXiv 记录；实际下载两份 PDF，用系统原生 PDFKit 解析页数，并抽查封面、目录及若干正文页的中文文本。**未通读或逐段校对全部译文，未运行书中代码、模型、训练、推理或评测，也未调用模型验证。** 封面和三张工程图均为示意素材，不是书籍内页的再版。
 
-arXiv：https://arxiv.org/abs/2606.24937
+## 中文 PDF 和仓库在哪里？
 
-作者：Haggai Roitman（2026 年 6 月 22 日，v1.2.2）
+### 1. Chasing1020：发布页提供现成 PDF
 
-分类：cs.AI / cs.CL / cs.IR / cs.LG
+仓库：
+https://github.com/Chasing1020/agentic-ai-guide-zh
 
----
+中文 PDF，译本发布标签 **v1.1.0**：
+https://github.com/Chasing1020/agentic-ai-guide-zh/releases/download/v1.1.0/agentic-ai-guide-zh-v1.1.0.pdf
 
-## 这本书是什么
+发布页：
+https://github.com/Chasing1020/agentic-ai-guide-zh/releases/tag/v1.1.0
 
-书名致敬道格拉斯·亚当斯的《银河系漫游指南》，副标题是「From Foundations to Systems（从基础到系统）」。
+下载后的实际文件是中文译本，封面标注 **Version 1.3**，原生 PDF 解析得到 **599 个物理页面**。这里使用实际文件页数；它与 README 的“598 页”描述或印刷页码不应直接混为一谈。
 
-这不是一篇普通的学术论文，而是一本以 arXiv 预印本形式发布的**工程师参考书**（v1.2.2 说明它在持续更新）。全书覆盖从 Transformer 底层原理到多 Agent 生产部署的完整技术栈。
+仓库明确说明这是非官方、经过 AI 辅助的中文翻译，原作者没有官方背书或逐字审定。源码核对固定在提交 `8b501a279fe7d0633ceff4075d4912455899ecfe`；发布资产按上面的 v1.1.0 标签识别。
 
-**核心论点**：
+### 2. AndyBoWu：仓库直接包含中文 PDF
 
-> *构建优秀的 Agentic 系统，需要理解整个管线的每一层——而不只是某一层。*
+仓库：
+https://github.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn
 
-这句话直指当前「Agent 开发者」的常见误区：很多人只会调 API，不理解为什么模型有时候会失控、幻觉、或者工具调用出错。只有理解底层，才能在出问题时真正修好它。
+固定提交的中文 PDF：
+https://raw.githubusercontent.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn/541b1bcf16c3916e048c3983345d4b9848d7a99c/agentic-ai-zh-cn.pdf
 
----
+这份文件实际有 **662 个物理页面**，封面注明基于 **arXiv:2606.24937v1、原书 Version 1.2.2**，由 Andy Bo Wu 翻译与编辑。仓库同时提供 LaTeX 源码、术语表和构建说明；获取现成 PDF 不需要自己编译。
 
-## 四大章节结构
+NOTICE 声明译者取得原作者许可，相关沟通记录由译者私下保留。本文可以核对这份公开声明，但没有独立核验私人授权记录，也不将其表述为原作者逐字审核的“官方中文版”。
 
-### 第一部分：LLM 基础层（Substrate）
+![两份中文PDF与当前英文原稿的版次和实际页数](../../assets/images/hitchhikers-guide-agentic-ai-book-fig-01.jpg)
 
-把 LLM 当成 Agentic 系统的底层基础设施来讲，而不是关注点：
+两份文件都核对过中文封面、目录和正文抽样，不只是搜索结果中带有“中文版”的标题。但抽样不能证明无漏译、无误译，也不能证明与英文最新版本完全对应。
 
-- **Transformer 架构**：注意力机制、位置编码、KV-Cache 工作原理
-- **GPU 系统**：从工程角度理解内存带宽瓶颈、显卡并行策略
-- **训练与微调**：SFT（监督微调）、LoRA（低秩适配）、MoE（混合专家架构）
-- **模型压缩**：量化（INT4/INT8/FP8）、剪枝、蒸馏
-- **推理优化**：Speculative Decoding、Continuous Batching、Flash Attention
+## 版本号为什么容易看错？
 
-这一部分的意图很明确：不要把 LLM 当作黑盒，理解它如何工作才能在 Agentic 场景下做出正确的工程决策（比如：什么时候用 MoE vs Dense，为什么长上下文推理代价高）。
+| 标识 | 本次核对到的值 | 表示什么 |
+| --- | --- | --- |
+| Chasing1020 的发布标签 | v1.1.0 | 中文仓库发布资产的标签 |
+| 该 PDF 封面的书内版次 | Version 1.3 | 这份 PDF 标注的书籍版本 |
+| AndyBoWu PDF 的书内版次 | Version 1.2.2 | 对应的原书版本，封面另注明 arXiv v1 |
+| 当前英文 arXiv 记录 | v4，2026-12-07 修订 | 预印本的第四次版本记录，Comments 标为书籍 version 1.5 |
 
-### 第二部分：对齐与推理层
+英文原稿记录：
+https://arxiv.org/abs/2606.24937
 
-让模型「更聪明、更听话、更善于推理」的技术栈——这是 Agentic 行为质量的直接来源：
+固定的当前英文修订：
+https://arxiv.org/abs/2606.24937v4
 
-**对齐技术演化路线：**
-```
-RLHF（人类反馈强化学习）
-  → PPO（近端策略优化，OpenAI RLHF 基础方法）
-  → DPO（直接偏好优化，无需奖励模型）
-  → DPO 变体（SimPO、IPO、KTO 等）
-  → GRPO（分组相对策略优化，DeepSeek R1 使用）
-```
+**译本标签、书内版次、arXiv 修订号是三种编号。** v1.1.0 不能理解成“原书只有 1.1.0”，arXiv v4 也不是“这本书的 Version 4”。页数还会受版面、字体、封面和前言排版影响，因此 662 页不等于比 599 页更新。
 
-**推理能力增强：**
-- 奖励建模（Reward Modeling）：如何训练判断哪个回答更好的评判者
-- 大型推理模型的 RL：从 o1 到 DeepSeek R1 的技术路线
-- **Chain-of-Thought**：思维链的训练与提示设计
-- **Test-Time Scaling**：推理时用更多计算换更好结果（Best-of-N、MCTS、CLR）
+![译本发布标签、书内版次与arXiv修订号需要分别记录](../../assets/images/hitchhikers-guide-agentic-ai-book-fig-02.jpg)
 
-### 第三部分：Agentic AI 核心（全书重心）
+读到协议接口、框架示例或快速演进的部署建议时，先记下译本来源与书内版本，再对照新版英文原稿和相关项目文档。不能只凭 GitHub 最近有提交，就认定全书已同步。
 
-**单 Agent 系统：**
+## 这本书适合怎样使用？
 
-**1. Agentic 训练与轨迹 RL**
+从中文仓库目录和英文原稿摘要看，它的跨度较大：从 LLM 与 GPU 系统基础，经过强化学习、对齐、推理与评估，再进入 RAG、记忆、编排、MCP/A2A、多智能体和交互界面。
 
-不同于传统的单轮问答 RL，Agent 训练需要处理多步轨迹（trajectory）：
-- 每个动作的奖励不是即时的，是延迟的
-- 需要在整条行动序列上分配信用（credit assignment）
-- Trajectory-based RL = 把 Agent 完成一个完整任务的过程作为 RL 学习单元
+它适合帮助读者把分散概念放进同一张系统地图。一个应用问题可能同时涉及检索质量、状态管理、模型能力和工具权限；只盯着某个框架的 API，往往难以判断问题属于哪一层。
 
-**2. RAG 与 Agentic RAG**
+但覆盖范围大，不等于每段内容都已独立验证，也不意味着每个人都必须从第一页读到最后一页。本次没有对代码、算法或译文准确性做复现背书。
 
-```
-传统 RAG：问题 → 检索 → 增强上下文 → 生成
+### 应用工程师：先从系统问题读起
 
-Agentic RAG：
-  问题 → Agent 决定是否检索 → 决定检索什么
-       → 评估检索质量 → 决定是否重新检索
-       → 综合多次检索结果 → 生成
-```
+可先看 RAG、记忆、编排、工具接口与评估相关部分，带着具体问题阅读：
 
-Agentic RAG 让检索变成 Agent 的一个工具，而不是固定的前处理步骤。
+- 检索返回的证据，怎样进入回答与后续动作？
+- 临时上下文、持久状态和长期记忆分别保存什么？
+- 哪些步骤由程序控制，哪些决定交给模型？
+- 工具失败或任务中断后，系统留下什么可检查的记录？
 
-**3. 四种记忆系统**
+碰到上下文长度、推理成本或能力边界时，再回查基础章节。先定位问题，再补足依赖，比为了通读而匆忙跳过不懂的段落更有收获。
 
-| 记忆类型 | 实现方式 | 特点 |
-|---|---|---|
-| In-Context | 系统提示 / 对话历史 | 速度最快，容量受 context window 限制 |
-| External | 向量数据库 / 结构化 DB | 容量无限，需检索开销 |
-| Episodic | 历史对话/任务记录库 | 可召回过去经历，适合跨会话记忆 |
-| Semantic | 知识图谱 / 实体关系库 | 结构化知识，适合推理和关联查询 |
+### 关注训练方法的读者：比较问题设定
 
-**4. Agent Harness 设计与上下文管理**
+阅读 SFT、奖励模型、PPO、DPO、GRPO 等内容时，可以做一张方法对照表：输入数据是什么、优化目标是什么、依赖什么反馈、作者讨论了哪些限制。不要仅按方法名称排出一条“新算法必然替代旧算法”的路线。
 
-Harness = Agent 的执行框架（工具调用顺序、报错重试逻辑、任务拆解策略）。本书专门讨论了 harness 的设计决策：
-- 什么时候固定 harness，什么时候让模型自己决定（参见 Ornith-1.0 的自搭脚手架方案）
-- Context Window 管理：如何在长任务中不丢失关键信息
-- 提示工程的系统性设计
+这里给的是文档阅读方法，不是模型实验计划。本次不会为检查书中示例而安装运行时、下载权重、调用模型或跑评测。
 
-**5. Agent 设计模式分类学**
+### 技术负责人：把概念落到边界与证据
 
-书中给出了一套 Agent 设计模式的分类体系，包括：
-- ReAct（推理 + 行动循环）
-- Plan-and-Execute（先规划再执行）
-- Reflection（自我反思与修正）
-- Critique-and-Revise（批评与修订）
-- 工具增强型 Agent
-- 多 Agent 委托模式
+讨论多 Agent 或工具协议时，优先记录职责、权限、状态所有者、失败处理和人类介入点。区分作者的教学说明、文献结果与自己项目已经具备的能力，避免把“书里出现了”当成工程验收结果。
 
----
+![根据问题选择阅读入口，再核对版本和整理有边界的笔记](../../assets/images/hitchhikers-guide-agentic-ai-book-fig-03.jpg)
 
-**多 Agent 系统：**
+## 如何整理可追溯的读书笔记？
 
-**MCP（Model Context Protocol）**
+每条笔记可以保留五项：中文术语与英文原词、所用译本及版次、PDF 物理页与章节位置、自己的理解、仍未解决的问题。若中文表达不通顺，先找到英文原词与原段落，再判断是术语选择、翻译问题还是自己缺少前置知识。
 
-MCP 是当前最主流的 Agent 工具接入协议，由 Anthropic 主导设计。书中从协议设计原理讲起：
-- 为什么需要 MCP（标准化工具描述格式）
-- MCP Server / Client 架构
-- 工具定义、资源访问、提示模板三类能力
-- 与 Function Calling 的区别和演化关系
+这也方便向译者反馈。仅写“某算法更好”“某框架最完整”，没有版本和适用条件，后来很难判断结论是否仍成立。
 
-**A2A（Agent-to-Agent 通信协议）**
+## 许可与“官方中文版”要分开看
 
-Google 主导的多 Agent 通信协议：
-- Agent 之间如何发现彼此（Agent Discovery）
-- 任务委托与结果回传机制
-- 与 MCP 的分工：MCP 是 Agent-to-Tool，A2A 是 Agent-to-Agent
+原稿和这两份译本均标明 **CC BY-SA 4.0**。分享或改编相关书籍材料时，要保留原作者 Haggai Roitman 与相应译者的署名、许可链接和修改说明，并遵循相同方式共享要求。本文没有把完整译文或书中配图重新发布到博客。
 
-**多 Agent 架构拓扑**
+开放许可、译者声明获得许可、原作者逐段审核、官方中文版，是不同的事实。Chasing1020 与 AndyBoWu 项目都提醒读者：不要据此推断官方背书或逐字审定。
 
-| 架构 | 结构 | 适用场景 |
-|---|---|---|
-| 集中式（Centralized）| 一个 Orchestrator 调度所有 Worker | 任务流程固定、易追踪 |
-| 去中心化（Decentralized）| Agent 之间平等通信、互相委托 | 分布式问题、容错需求高 |
-| 分层式（Hierarchical）| Manager Agent → Sub-Agent 树 | 复杂任务分解、大规模 Agent 集群 |
+https://creativecommons.org/licenses/by-sa/4.0/
 
-### 第四部分：生产部署
+本文是原创资源核验与阅读建议，下面的文章许可不替代书籍及译文自身的许可。
 
-- **Agent 开发框架**：LangChain、LlamaIndex、AutoGen、CrewAI、LangGraph 等的对比与选型
-- **Agentic UI 设计**：面向 AI Agent 的界面设计原则（流式输出、工具调用可视化、用户介入点设计）
-- **评测方法论**：Agentic 任务的评测为什么比传统 NLP 难，以及 SWE-Bench / Terminal-Bench 类评测的设计逻辑
-- **生产部署**：延迟、成本、可观测性、回滚策略
+## 常见问题
 
----
+### 找到的确实是中文 PDF，而不是英文原稿吗？
 
-## 为什么值得读
+是。两份实际文件均由原生 PDFKit 解析，并抽查了中文封面、目录和正文；物理页数分别是 599 与 662。未进行全书逐段翻译校对。
 
-**它的独特之处：**
+### 哪份对应最新英文 Version 1.5？
 
-1. **全栈视角**：从 GPU 内存带宽到 A2A 协议，把整条管线打通讲清楚
-2. **每章结构一致**：理论 → 实现 → 代码示例 → 一手文献
-3. **持续更新**：v1.2.2 说明作者在根据最新进展修订，不是一次性出版物
-4. **免费开放**：arXiv 可直接下载 PDF，无需购买
+本次核验的两份都不能如此标注。Chasing1020 文件封面为 1.3，AndyBoWu 文件封面为 1.2.2；当前英文 arXiv v4 的 Comments 为 version 1.5。
 
-**与其他资料的对比：**
+### 需要安装模型或编译 LaTeX 才能阅读吗？
 
-| 资料 | 优势 | 局限 |
-|---|---|---|
-| 本书 | 全栈贯穿，工程导向 | 仍是预印本，部分章节可能未完善 |
-| LangChain 文档 | 框架具体，直接可用 | 与框架强绑定，不讲原理 |
-| DeepSeek R1 论文 | RL 技术细节深入 | 只覆盖单一技术点 |
-| Anthropic MCP 规范 | MCP 协议最权威 | 只覆盖协议层，不讲系统架构 |
+不需要。可直接下载现成 PDF。LaTeX 源码用于编辑排版，与阅读文件或运行模型是不同事项。
 
----
+## 核对来源
 
-## 适合哪些人读
+- Chasing1020 中文仓库：https://github.com/Chasing1020/agentic-ai-guide-zh
+- 译本发布页：https://github.com/Chasing1020/agentic-ai-guide-zh/releases/tag/v1.1.0
+- Chasing1020 许可声明：https://github.com/Chasing1020/agentic-ai-guide-zh/blob/8b501a279fe7d0633ceff4075d4912455899ecfe/LICENSE
+- AndyBoWu 中文仓库：https://github.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn
+- AndyBoWu 译者声明：https://github.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn/blob/541b1bcf16c3916e048c3983345d4b9848d7a99c/NOTICE.md
+- 英文原稿与版本记录：https://arxiv.org/abs/2606.24937
 
-**强烈推荐**：
-- 想构建 Agent 应用但总感觉哪里说不清楚的工程师
-- 想系统理解 RLHF → DPO → GRPO 演化路线的研究者
-- 做 Multi-Agent 系统架构决策的技术负责人
-
-**可选择性阅读**：
-- 已经非常熟悉 LLM 基础的研究者（可跳过第一部分）
-- 只需要某个具体技术点（直接跳到对应章节）
-
----
-
-## 获取方式
-
-**PDF 直接下载**：https://arxiv.org/pdf/2606.24937
-
-**引用格式**：
-```
-Roitman, H. (2026). The Hitchhiker's Guide to Agentic AI: 
-From Foundations to Systems. arXiv:2606.24937 [cs.AI]
-```
-
----
-
-> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接。
+> © 2026 Author: Mycelium Protocol. 本文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权——欢迎转载和引用，须注明作者姓名及原文链接，不得去除署名后以原创发布。
 
 <!--EN-->
 
-> **In one line**: This is the "Designing Data-Intensive Applications" for Agentic AI — not a framework tutorial, but a systematic engineering framework spanning every technical layer. Free on arXiv.
+> **TL;DR**: Two Chinese PDFs and their repositories have been verified as actual Chinese documents. Keep translation-release labels, cover editions and arXiv revisions separate; neither verified PDF should be advertised as synchronized with the latest English edition.
 
----
+This updates the existing article about Haggai Roitman's *The Hitchhiker's Guide to Agentic AI: From Foundations to Systems*, retaining its original URL and publication date.
 
-## Paper Info
+**Scope, December 27, 2026:** We checked repository documentation, licenses, translator notices, release assets and the English arXiv record. Both PDFs were downloaded and parsed with native Apple PDFKit, including physical page counts and sampled Chinese title, contents and body pages. We did not audit every translated line, run book examples, install models, or conduct training, inference or evaluation experiments. The illustrations are original diagrams and an existing reading-themed cover, not reproduced book pages.
 
-arXiv: https://arxiv.org/abs/2606.24937
+## Where to get the Chinese PDFs
 
-Author: Haggai Roitman (June 22, 2026, v1.2.2)
+### Chasing1020 edition
 
----
+Repository:
+https://github.com/Chasing1020/agentic-ai-guide-zh
 
-## What This Book Is
+PDF from translation release **v1.1.0**:
+https://github.com/Chasing1020/agentic-ai-guide-zh/releases/download/v1.1.0/agentic-ai-guide-zh-v1.1.0.pdf
 
-Named after "The Hitchhiker's Guide to the Galaxy," with the subtitle "From Foundations to Systems." It's not a typical academic paper — it's an engineering practitioner's reference book published as a continuously-updated arXiv preprint (v1.2.2).
+The downloaded file has **599 physical PDF pages** and prints **Version 1.3** on its cover. The README's 598-page description is not an independently measured physical count. This is an unofficial, AI-assisted translation; it does not claim official endorsement or line-by-line review by the original author. Source review used commit `8b501a279fe7d0633ceff4075d4912455899ecfe`.
 
-**Core thesis**:
+### Andy Bo Wu edition
 
-> *Building great agentic systems requires understanding every layer of the pipeline — not just one.*
+Repository:
+https://github.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn
 
-This directly targets a common failure mode: developers who can only call APIs but don't understand why agents occasionally hallucinate, lose context, or mis-invoke tools. Understanding the foundations is what lets you fix real production problems.
+PDF pinned to the reviewed commit:
+https://raw.githubusercontent.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn/541b1bcf16c3916e048c3983345d4b9848d7a99c/agentic-ai-zh-cn.pdf
 
----
+This file has **662 physical PDF pages**. Its cover identifies **book Version 1.2.2**, based on **arXiv:2606.24937v1**. The repository also supplies LaTeX source, a glossary and build documentation; none is required merely to read the PDF.
 
-## Four-Part Structure
+Its NOTICE says the translator obtained author permission and retains correspondence privately. We verified that statement, not the private record, and do not present it as an officially endorsed or line-by-line-approved edition.
 
-### Part 1: LLM Substrate
+![Verified Chinese PDFs compared with the current English revision](../../assets/images/hitchhikers-guide-agentic-ai-book-fig-01.jpg)
 
-Treats LLMs as infrastructure, not the primary focus:
-- Transformer architecture (attention, positional encoding, KV-cache)
-- GPU systems (memory bandwidth bottlenecks, parallelism strategies)
-- Training and fine-tuning: SFT, LoRA, MoE
-- Model compression: quantization (INT4/INT8/FP8), pruning, distillation
-- Inference optimization: Speculative Decoding, Continuous Batching, Flash Attention
+## Understand the version labels
 
-### Part 2: Alignment and Reasoning Layer
+| Label | Verified value | Meaning |
+| --- | --- | --- |
+| Chasing1020 asset release | v1.1.0 | Translation repository release tag |
+| Its PDF cover | Version 1.3 | Stated book edition |
+| Andy Bo Wu PDF cover | Version 1.2.2 | Stated source edition, also identifying arXiv v1 |
+| Current English record | arXiv v4, revised December 7, 2026 | Comments identify book version 1.5 |
 
-The technology stack that makes models smarter, more controllable, and better at reasoning:
+https://arxiv.org/abs/2606.24937v4
 
-**Alignment evolution:**
-```
-RLHF → PPO → DPO (+ variants: SimPO, IPO, KTO)
-     → GRPO (used by DeepSeek R1)
-```
+Page counts depend on layout and front matter too. A longer PDF is not necessarily newer, and a recently updated repository does not establish that every chapter follows the latest English text.
 
-**Reasoning enhancement:**
-- Reward modeling
-- RL for large reasoning models (o1, DeepSeek R1 lineage)
-- Chain-of-Thought training and prompting
-- Test-time scaling (Best-of-N, MCTS, CLR)
+![Translation release, book edition and arXiv revision are different identifiers](../../assets/images/hitchhikers-guide-agentic-ai-book-fig-02.jpg)
 
-### Part 3: Agentic AI (Main Focus)
+## A reading route for engineers
 
-**Single-Agent:**
-- Agentic training with trajectory-based RL (reward across full task sequences, not per-step)
-- RAG vs Agentic RAG (retrieval as an agent tool, not a fixed preprocessing step)
-- Four memory types: in-context / external / episodic / semantic
-- Agent harness design and context management
-- Design pattern taxonomy (ReAct, Plan-and-Execute, Reflection, Critique-and-Revise, etc.)
+The translated repository's contents and original abstract span LLM and GPU foundations, reinforcement learning and alignment, reasoning, evaluation, retrieval, memory, orchestration, protocols, multi-agent systems and interfaces. That breadth can help locate which layer owns a problem; it does not certify every claim or example.
 
-**Multi-Agent:**
-- **MCP (Model Context Protocol)**: Agent-to-Tool standardization, by Anthropic
-- **A2A (Agent-to-Agent)**: inter-agent discovery and task delegation, by Google
-- Architectures: centralized (orchestrator + workers) / decentralized (peer-to-peer) / hierarchical (manager → sub-agent trees)
+Application engineers can begin with retrieval, memory, orchestration, tools and evaluation. Ask how evidence enters an answer, where persistent state lives, which decisions belong to code, and what remains after failure. Backfill foundations when a concrete question requires them.
 
-### Part 4: Production Deployment
+Readers studying training methods can compare data requirements, optimization objectives, feedback and limitations across SFT, reward modeling, PPO, DPO and GRPO. Names alone do not establish a universal progression of better methods. This is a reading plan, not an experiment plan.
 
-- Framework comparison: LangChain, LlamaIndex, AutoGen, CrewAI, LangGraph
-- Agentic UI design principles (streaming output, tool call visualization, human-in-the-loop touchpoints)
-- Evaluation methodology (why agentic task evaluation is harder than traditional NLP benchmarks)
-- Production: latency, cost, observability, rollback strategies
+Technical leads can record responsibilities, permissions, state ownership, recovery and human intervention points. Distinguish teaching examples and cited research from capabilities accepted in their own systems.
 
----
+![Choose a question, compare editions and write bounded notes](../../assets/images/hitchhikers-guide-agentic-ai-book-fig-03.jpg)
 
-## Why It's Worth Reading
+For each note, retain the English term, translation source and edition, physical PDF page and section, your interpretation, and unresolved questions. This makes later discussion and translation feedback more precise than unsupported claims that a method or framework is simply best.
 
-1. **Full-stack perspective**: from GPU memory bandwidth to A2A protocol — one coherent thread
-2. **Consistent chapter structure**: theory → implementation → code → primary literature
-3. **Living document**: v1.2.2 means the author is actively updating it
-4. **Free**: PDF directly downloadable from arXiv
+## Licensing and endorsement
 
-**Download**: https://arxiv.org/pdf/2606.24937
+The original and both translations identify **CC BY-SA 4.0**. Sharing or adapting relevant book material requires credit to Haggai Roitman and the translator, a license link, modification notices and compliance with ShareAlike. This article does not republish the translated book or its figures.
 
----
+An open license, a translator's permission claim, official endorsement and a full accuracy review are distinct facts. This article is original resource verification and reading advice; its own license does not replace the books' terms.
 
-> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Free to share and adapt with attribution.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+## FAQ
+
+### Were these actual Chinese files?
+
+Yes. Native PDF parsing and sampled title, contents and body pages confirmed Chinese text, with 599 and 662 physical pages. This is not a full translation audit.
+
+### Does either verified PDF match English Version 1.5?
+
+We cannot label either that way. Their covers state 1.3 and 1.2.2, while the English arXiv v4 record identifies version 1.5.
+
+### Must I install a model or compile LaTeX to read them?
+
+No. Download the existing PDFs. Editing or building the source and executing model examples are separate activities, none performed here.
+
+## Sources
+
+- Chasing1020 repository: https://github.com/Chasing1020/agentic-ai-guide-zh
+- Translation release: https://github.com/Chasing1020/agentic-ai-guide-zh/releases/tag/v1.1.0
+- Translation license: https://github.com/Chasing1020/agentic-ai-guide-zh/blob/8b501a279fe7d0633ceff4075d4912455899ecfe/LICENSE
+- Andy Bo Wu repository: https://github.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn
+- Translator notice: https://github.com/AndyBoWu/hitchhikers-guide-agentic-ai-zh-cn/blob/541b1bcf16c3916e048c3983345d4b9848d7a99c/NOTICE.md
+- Original and revision history: https://arxiv.org/abs/2606.24937
+
+> © 2026 Author: Mycelium Protocol. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to share and adapt with attribution. You must credit the author and link to the original; removing attribution and republishing as original is not permitted.
