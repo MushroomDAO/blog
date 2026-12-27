@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=hitchhikers-guide-agentic-ai-book
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Agentic AI 漫游指南：中文版 PDF 在哪」(26 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 5.110 seconds
+  ✓ route built: /blog/hitchhikers-guide-agentic-ai-book/
+[3/5] committing article to git…
+[main 65c1d4e5] feat(blog): publish hitchhikers-guide-agentic-ai-book
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   8e8a33c9..65c1d4e5  main -> main
+  ✓ 已进 origin/main @ 65c1d4e5
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1151 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 65c1d4e5
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://9fc8f168.blog-mushroom.pages.dev
+✅ 部署完成 @ 65c1d4e5
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/hitchhikers-guide-agentic-ai-book/ → 200
+[4.7] updating semantic search index for hitchhikers-guide-agentic-ai-book…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/hitchhikers-guide-agentic-ai-book/
