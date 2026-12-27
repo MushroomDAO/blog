@@ -10,6 +10,7 @@ updatedDate: "2026-12-27"
 category: "Tech-News"
 tags: ["Agent", "语音AI", "AI基础设施", "开源工具", "工程实践"]
 heroImage: "../../assets/images/avartha-ava-voice-agent-engineering-guide-banner.jpg"
+lastPublishedAt: "2026-12-27T04:27:31Z"
 ---
 
 > **一句话结论**：借鉴 Ava，先把语音打断、后台查询和业务提交拆成有明确状态的路径，再考虑推理基础设施；现有公开资料足以支持架构学习，但不能直接拼成一套自托管 Ava。
