@@ -1,0 +1,8 @@
+event,guard,state_update,allowed_effect
+speech_started,session active,stop playback and preserve acknowledged prefix,clear queued output and request task cancellation
+intent_changed,accepted semantic change,increment intent_revision and invalidate old plans,no external write
+worker_result,result revision equals active revision,store current evidence,propose plan only
+worker_result,result revision differs,record discarded result,no speech or external write from stale result
+action_confirmed,exact plan plus active revision plus fresh quote plus unused token,consume confirmation token,issue idempotent write
+action_committed,verified downstream receipt,record operation result,report receipt without inventing rollback
+disconnected,any nonterminal session,stop playback and reconcile pending operations,no new unconfirmed write

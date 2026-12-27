@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed session event envelope",
+  "type": "object",
+  "required": [
+    "event_id",
+    "session_id",
+    "event_type",
+    "intent_revision",
+    "monotonic_ms",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "enum": [
+        "speech_started",
+        "asr_partial",
+        "asr_final",
+        "intent_changed",
+        "playback_progress",
+        "worker_started",
+        "worker_result",
+        "plan_presented",
+        "action_confirmed",
+        "action_committed",
+        "disconnected"
+      ]
+    },
+    "intent_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "monotonic_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "worker_id": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Application-specific payload needs its own schema. This envelope alone does not validate action permission or payload semantics."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "notice": "Illustrative authored events only; not executed or measured. No real airport API or model is called.",
+  "events": [
+    {
+      "event_id": "e1",
+      "session_id": "fictional-session",
+      "event_type": "intent_changed",
+      "intent_revision": 7,
+      "monotonic_ms": 0,
+      "payload": {
+        "airport": "JFK"
+      }
+    },
+    {
+      "event_id": "e2",
+      "session_id": "fictional-session",
+      "event_type": "worker_started",
+      "intent_revision": 7,
+      "monotonic_ms": 100,
+      "payload": {
+        "worker_id": "quote-7",
+        "mode": "read-only"
+      }
+    },
+    {
+      "event_id": "e3",
+      "session_id": "fictional-session",
+      "event_type": "speech_started",
+      "intent_revision": 7,
+      "monotonic_ms": 200,
+      "payload": {
+        "effect": "stop playback only"
+      }
+    },
+    {
+      "event_id": "e4",
+      "session_id": "fictional-session",
+      "event_type": "intent_changed",
+      "intent_revision": 8,
+      "monotonic_ms": 300,
+      "payload": {
+        "airport": "EWR"
+      }
+    },
+    {
+      "event_id": "e5",
+      "session_id": "fictional-session",
+      "event_type": "worker_result",
+      "intent_revision": 7,
+      "monotonic_ms": 400,
+      "payload": {
+        "worker_id": "quote-7",
+        "decision": "discard-stale"
+      }
+    },
+    {
+      "event_id": "e6",
+      "session_id": "fictional-session",
+      "event_type": "plan_presented",
+      "intent_revision": 8,
+      "monotonic_ms": 500,
+      "payload": {
+        "plan_id": "p8",
+        "quote_version": "q8",
+        "operation_id": "op8"
+      }
+    },
+    {
+      "event_id": "e7",
+      "session_id": "fictional-session",
+      "event_type": "action_confirmed",
+      "intent_revision": 8,
+      "monotonic_ms": 600,
+      "payload": {
+        "plan_id": "p8",
+        "quote_version": "q8",
+        "operation_id": "op8",
+        "confirmation_token": "fictional-single-use-token"
+      }
+    }
+  ]
+}
