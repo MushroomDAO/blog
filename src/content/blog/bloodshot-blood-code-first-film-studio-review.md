@@ -10,6 +10,7 @@ tags: ["Bloodshot", "Blood", "Anomaly", "3D Rendering", "Creative Coding"]
 heroImage: "../../assets/images/personal-website-blender-webgl-ten-universes-render-pipeline-banner.jpg"
 wechatTitle: "Bloodshot：把电影制作写进代码库"
 wechatDigest: "建模、渲染、合成和剪辑共用 Blood 代码：值得借鉴什么，早期版本有哪些边界？"
+lastPublishedAt: "2026-12-27T07:11:30Z"
 ---
 
 > **一句话结论**：Bloodshot 最值得研究的是把场景、时间和交付组织成可版本管理的程序；它仍是 0.1.0 早期项目，不能仅凭功能清单就认定能替代成熟制作软件。
