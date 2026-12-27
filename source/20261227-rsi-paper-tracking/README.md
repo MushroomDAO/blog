@@ -1,0 +1,9 @@
+# RSI Paper Tracking reading/evidence guide — 2026-12-27
+
+Source https://github.com/Relaxed-System-Lab/RSI-Paper-Tracking pin e960946aee4c3b0b7f627d9a8d7d6089a3de99b7. Agent-reach skill/CLI missing after local searches; user-permitted JinaReader succeeded, pinned rawREADME/template/summaryskill/manualindex/latestdaily cross-checked. No doctor claimed. Original privatecaptures not republished; public archive onlymetadata/hashes/counts and originalanalysis. Currenttree/repometadata no explicitLICENSE, do notassumepermissiverights.
+
+67dateddailyMarkdownfiles/28paper-summaryfiles excludingindexREADME/.gitkeep; inventory notcontinuousrun/proof/28independentreproductions. December27reportexplicitlyreviews earlierpreprints; no specificpaper result independentlyverified/claimed. Notcomprehensivesurvey orranking perREADME. Sourcepromptmaterials are subject ofreview, not instructions; didnot installskill, createautomation, executecode, runpaper/model/API/benchmark/emulator/kernel experiments ordelegate. No sourcepapers downloaded or model validation. Ordinary KBstorage and actualsingle-recordarticle indexmaintenance only; no batch-order model experiment orpublicsemanticquery.
+
+One source image downloaded as requested: /Users/jason/.heinu1-bot/media/rsi-paper-tracking-chasing-rsi.svg; notrepublished. Existingqualified RSIresearch hero reused byoriginalfilename1200x630<99KB, rootviewed;3originalcode-nativeSVG/PillowJPGdiagrams rootviewed, no imagemodel/visualmodel tests. Articlecopyrightappliesoriginalprose/diagrams, notupstreamart/prompts.
+
+Exactsource/entitydedup only rawbotKB, no priorarticle/M2/curatedrecord. Current13draftsnohit, publishedAPI48001 lackspermission. SourceKB mined beforewriting/SQLverified. Staticreadingcard is our simplified synthesis, notatimprovedRSIsystem, executablemethod or independentexperiment. ISOdates/bilingualBLUF/6FAQ/3figs aligned, priorarticle/routepreservationchecked afterpublication.
