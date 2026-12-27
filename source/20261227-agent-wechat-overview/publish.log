@@ -1,0 +1,40 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=agent-wechat-shared-backend-interface-review
+[1/5] validating frontmatter & SEO…
+    [WARN ] title-length: title 中文长度 40 > 36
+  score: 95 (0 errors, 1 warns)
+  ✓ 公众号标题「Agent WeChat：四个入口共用后端」(21 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 5.332 seconds
+  ✓ route built: /blog/agent-wechat-shared-backend-interface-review/
+[3/5] committing article to git…
+[main b971fdbc] feat(blog): publish agent-wechat-shared-backend-interface-review
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   a0815e15..b971fdbc  main -> main
+  ✓ 已进 origin/main @ b971fdbc
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1146 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ b971fdbc
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://06c0b85f.blog-mushroom.pages.dev
+✅ 部署完成 @ b971fdbc
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/agent-wechat-shared-backend-interface-review/ → 200
+[4.7] updating semantic search index for agent-wechat-shared-backend-interface-review…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/agent-wechat-shared-backend-interface-review/
