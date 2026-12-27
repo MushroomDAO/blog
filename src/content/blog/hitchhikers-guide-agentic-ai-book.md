@@ -10,6 +10,7 @@ tags: ["Agentic AI", "MCP", "RAG", "中文资源", "工程指南"]
 heroImage: "../../assets/images/ahrefs-chatgpt-citations-data-reading-guide-banner.jpg"
 wechatTitle: "Agentic AI 漫游指南：中文版 PDF 在哪"
 wechatDigest: "两份中文PDF已核验：先看下载入口，再分清译本标签、书内版次和arXiv版本。"
+lastPublishedAt: "2026-12-27T16:26:48Z"
 ---
 
 > **一句话结论**：已找到两份可直接下载的中文 PDF 及对应 GitHub 仓库；它们的书内版次不同，也不能当作当前英文最新版的同步翻译，下载前先分清版本。
