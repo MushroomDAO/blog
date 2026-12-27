@@ -10,6 +10,7 @@ updatedDate: "2026-12-27"
 category: "Tech-News"
 tags: ["Agent", "开源工具", "微信", "Rust", "工程实践"]
 heroImage: "../../assets/images/usechat-wechat-agent-runtime-banner.jpg"
+lastPublishedAt: "2026-12-27T05:28:22Z"
 ---
 
 > **一句话结论**：Agent WeChat 将桌面、命令行、应用接口和 Agent 插件放在同一套后端上，值得借鉴的是让不同入口共享状态与操作规则，而不是各做一套互不相认的自动化。
