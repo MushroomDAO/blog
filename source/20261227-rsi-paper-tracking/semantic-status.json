@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-27T06:08:29.714030+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "af93e9dd2312fd88da01d13298b298820de5c01a0e98439b",
+      "metadata": {
+        "article_id": "rsi-paper-tracking-reading-evidence-guide",
+        "content_hash": "0f01445e0f9c1922",
+        "excerpt": "RSI Paper Tracking：把论文追踪变成可追溯的阅读记录 介绍 Relaxed-System-Lab 的 RSI Paper Tracking：日报归档、人工精读索引及跟踪与总结提示词材料。依据固定提交核对文件数量和交付边界，说明怎样区分报告日期、论文版本、作者实验与独立复现，并建立自己的证据阅读卡；仅作静态资料研究。 Agent 论文阅读 RSI 递归自我改进 工程实践 仓库实际交付了什么？ 先分清：日报日期、论文日期和发现日期 一张阅读卡，先回答四个问题 怎样使用摘要，而不把摘要当作最终证据？ 模板和 skill 的边界也应写进笔记 常见",
+        "language": "zh",
+        "tags": [
+          "Agent",
+          "论文阅读",
+          "RSI",
+          "递归自我改进",
+          "工程实践"
+        ],
+        "title": "RSI Paper Tracking：把论文追踪变成可追溯的阅读记录",
+        "url": "/blog/rsi-paper-tracking-reading-evidence-guide/"
+      }
+    },
+    {
+      "id": "6331d0bed9fbdc7be0080e0142e8a2ce4dbce2a563fe19f9",
+      "metadata": {
+        "article_id": "rsi-paper-tracking-reading-evidence-guide",
+        "content_hash": "7ddf2bc32d5c294d",
+        "excerpt": "RSI Paper Tracking: A Guide to Reading the Evidence Explore RSI Paper Tracking's reports, summaries and prompt materials, with a practical reading card for source dates, improvement claims and evidence boundaries. Agent 论文阅读 RSI 递归自我改进 工程实践 What does the repository deliver? Separ",
+        "language": "en",
+        "tags": [
+          "Agent",
+          "论文阅读",
+          "RSI",
+          "递归自我改进",
+          "工程实践"
+        ],
+        "title": "RSI Paper Tracking: A Guide to Reading the Evidence",
+        "url": "/blog/rsi-paper-tracking-reading-evidence-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "0f01445e0f9c1922",
+      "en": "7ddf2bc32d5c294d"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-27T06:06:03Z"
+  }
+}
