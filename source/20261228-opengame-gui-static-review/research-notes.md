@@ -10,3 +10,5 @@ Dedup genericOpenGame/databaseovermatch, exactrepoURLabsent. Differentnexu-io/op
 Two stills downloaded to botmedia, no audio/video/poster. Official collage rejected due visible characters/faces; source map cropped to panel, no recognizable people. Dimensions/size/provenance and framing manuallychecked without model/Vision/OCR. Original3SVG/Pillow diagrams, not generated using models; userban supersedes default illustration-generation and modelinspection. Sourcepicturelicence/notice retained.
 
 No sourceproject/CLI/runtime/model install/load/run, agent/MCPsessions, APIprobes/evals/benchmarks/tests. Examples unexecuted. Ordinary authorized KB storage and single-real-input finalarticlelanguage indexing only, no extra model validation/searchprobes. An initial metadata-freeze helper syntax error was corrected before deployment; content and images unaffected.
+
+Public verification: initial CDN window returned HTTP200 with homepage title; unmodified retry returned correct article title, first carousel/list position and5imageHTTP200 checks, exact hero bytes. No second deployment needed.
