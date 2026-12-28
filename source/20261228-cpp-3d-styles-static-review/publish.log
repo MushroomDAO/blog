@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=cpp-3d-styles-code-animation-reference-guide
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「630种动画风格，配方怎样变成自己的画面」(20 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.565 seconds
+  ✓ route built: /blog/cpp-3d-styles-code-animation-reference-guide/
+[3/5] committing article to git…
+[main 84fc7717] feat(blog): publish cpp-3d-styles-code-animation-reference-guide
+ 1 file changed, 1 insertion(+)
+  ✓ committed
+  推送到 origin main…
+remote: 
+To https://github.com/MushroomDAO/blog.git
+   7f517df8..84fc7717  main -> main
+  ✓ 已进 origin/main @ 84fc7717
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1153 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 84fc7717
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+✅ 部署完成 @ 84fc7717
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/cpp-3d-styles-code-animation-reference-guide/ → 200
+[4.7] updating semantic search index for cpp-3d-styles-code-animation-reference-guide…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/cpp-3d-styles-code-animation-reference-guide/

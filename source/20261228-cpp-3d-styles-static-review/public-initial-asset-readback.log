@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/jason/Dev/mycelium/blog/source/20261228-cpp-3d-styles-static-review/verify-public.py", line 26, in <module>
+    if p==hero: assert hashlib.sha256(d).hexdigest()==expected_hero_hash,'Live hero bytes differ from final frontmatter asset'
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Live hero bytes differ from final frontmatter asset

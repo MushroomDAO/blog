@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "21d98c164488e72c8a36d21b4824247d39ea9118",
+  "files": [
+    {
+      "path": "examples/wet-enamel/enamel.hpp",
+      "blobSha": "08b44a32b5c0bf6e2c847ddda74153feb521fa1c",
+      "sourceURL": "https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/examples/wet-enamel/enamel.hpp"
+    },
+    {
+      "path": "examples/wet-enamel/lamp.hpp",
+      "blobSha": "01a8473b7a6e17fc04647d82edc2f37e920f53e2",
+      "sourceURL": "https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/examples/wet-enamel/lamp.hpp"
+    },
+    {
+      "path": "examples/wet-enamel/main.cpp",
+      "blobSha": "d394538fd16f6e773141546000f764dc7feac08a",
+      "sourceURL": "https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/examples/wet-enamel/main.cpp"
+    }
+  ],
+  "observations": [
+    "enamel::sample takes a local Point and stable part identifier, not camera/time.",
+    "Blade::surface transforms its point with local() then calls enamel::sample(uv,id).",
+    "Frame::shutter applies the blade rotation to the sampled slope before lighting."
+  ],
+  "scope": "Static reading of explicitly silent visual-only example; no compilation, test execution, model or motion verification. No musical source fetched."
+}

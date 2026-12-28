@@ -9,3 +9,5 @@ Concretevisualsource: enamel sample onlyPoint andstablepartID; lampBlade.surface
 No project/agent/skill/runtime/model install/load/run, no PythonstylesCLIexecution/extraction, compiler/render/test/benchmark/eval, samplefilm/video/audio/music/score retrieval/playback/reproduction or thirdparty footage fetch. OrdinaryauthorizedKB andfinalarticleproductionindex only, oneactualarticlelanguage perrequest and no extra modelvalidation/search probes. Userpermanentmodelban enforced.
 
 Dedup: exactsourceURL no priorarticle/localM2/KBpublication; onlybotrawKBsource intake entityhit, notpublication. Fresh19drafts noexacthit;freepublish48001retained. Firstlocalpreflighthelper regex had anunescapedslash; corrected beforearticlewriting and successfully queriedremoteinventory. No failed mutation or duplicate draft.
+
+Public firstassetreadback hash mismatched during initialverification. A separate unchanged URL fetch then matched source and dist SHA256 exactly with identicaldecodedpixels. Full unmodified retry verifiedarticle title, carousel1/list1 and5imageHTTP200 checks plus exacthero bytes. Initialfailurelogretained; no assetchange or seconddeployment was needed.
