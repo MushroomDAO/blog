@@ -1,0 +1,106 @@
+{
+  "checkedAt": "2026-12-28T09:23:02.433Z",
+  "sourceUrl": "https://github.com/petergpt/cpp-3d-styles",
+  "sourceCommit": "21d98c164488e72c8a36d21b4824247d39ea9118",
+  "recipeDirectoryGitTreeSha": "a0dd3d52a5e7299a6870b44b4f4895ed3ab2f794",
+  "recipeFiles": 630,
+  "numberRange": [
+    1,
+    630
+  ],
+  "missingNumbers": [],
+  "truncated": false,
+  "sampleMappings": [
+    {
+      "number": 113,
+      "stableId": "67a",
+      "style": "Bauhaus",
+      "entry": {
+        "main": "main.cpp:5",
+        "shared": "Pass the frame number to each Atelier subclass and call its own print so the finish after develop is preserved.",
+        "start": "ballet.hpp:156",
+        "keep": "Keep sunwheel and the working hand on the same rotor and top angle so the crank follows the leading spoke throughout the turn.",
+        "change": "Rescore the hip and freeToe cues in perform, preserving the slack correction that limits extension from the planted toe."
+      },
+      "recipeFields": [
+        "family",
+        "mood",
+        "scale",
+        "camera",
+        "movement",
+        "light",
+        "tags",
+        "signature",
+        "form",
+        "surface",
+        "optics",
+        "timing",
+        "frame",
+        "check",
+        "bypass",
+        "source"
+      ]
+    },
+    {
+      "number": 503,
+      "stableId": "126c",
+      "style": "Wet streets at night",
+      "entry": {
+        "keep": "Keep the matched shutter samples in Night::expose and bind the moving source to the same body in both cameras.",
+        "change": "Replace Car::render in coach.hpp, then move the source and contact patches in Night::road to match the new vehicle.",
+        "shared": "film.hpp supplies the triangle rasteriser and buffers, city.hpp places lights and tracks, and blocks.hpp builds the surrounding street.",
+        "start": "coach.hpp:46",
+        "main": "main.cpp:205"
+      },
+      "recipeFields": [
+        "family",
+        "mood",
+        "scale",
+        "camera",
+        "movement",
+        "light",
+        "tags",
+        "signature",
+        "form",
+        "surface",
+        "optics",
+        "timing",
+        "frame",
+        "check",
+        "bypass",
+        "source"
+      ]
+    },
+    {
+      "number": 630,
+      "stableId": "158b",
+      "style": "Liquid motion graphics",
+      "entry": {
+        "keep": "Use one shared volume constraint for every lobe and let the two ends of the bridge release on different frames.",
+        "change": "Adjust the centre paths, the neck thickness and the free oscillation to suggest another liquid.",
+        "shared": "The same implicit envelope supplies the ray intersections, the pressure integral and the surface normals.",
+        "start": "main.cpp:9",
+        "main": "main.cpp:135"
+      },
+      "recipeFields": [
+        "family",
+        "mood",
+        "scale",
+        "camera",
+        "movement",
+        "light",
+        "tags",
+        "signature",
+        "form",
+        "surface",
+        "optics",
+        "timing",
+        "frame",
+        "check",
+        "bypass",
+        "source"
+      ]
+    }
+  ],
+  "scope": "Pinned Git metadata and JSON reads only. No project instructions activated, no code extraction/renderer/model/agent execution, no audio/video/music/score retrieval."
+}
