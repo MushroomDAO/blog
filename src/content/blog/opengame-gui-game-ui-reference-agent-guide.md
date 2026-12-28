@@ -10,6 +10,7 @@ updatedDate: "2026-12-28"
 category: "Tech-News"
 tags: ["OpenGame GUI", "游戏开发", "UI设计", "mcp", "coding agent"]
 heroImage: "../../assets/images/opengame-gui-game-ui-reference-agent-guide-banner.jpg"
+lastPublishedAt: "2026-12-28T01:00:27Z"
 ---
 
 > **一句话结论**：OpenGame GUI 是供创作者和编程 Agent 检索的游戏界面参考库。官方仓库已找到，目录包含 15,112 张 AI 生成参考；公共检索免账号，但收藏库需登录，API 也有明确限流。
