@@ -10,6 +10,7 @@ updatedDate: "2026-12-28"
 category: "Tech-News"
 tags: ["cpp-3d-styles", "C++", "3D动画", "coding agent", "程序化渲染"]
 heroImage: "../../assets/images/cpp-3d-styles-code-animation-reference-guide-banner.jpg"
+lastPublishedAt: "2026-12-28T09:27:41Z"
 ---
 
 > **一句话结论**：cpp-3d-styles 把 630 个动画风格条目与视觉配方、C++ 代码对应起来，能帮助创作者明确画面和动作要求；六秒指示例片长，不是生成耗时，“改几行”也需要保留场景里的运动与光照关系。
