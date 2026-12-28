@@ -10,6 +10,7 @@ updatedDate: "2026-12-28"
 category: "Tech-News"
 tags: ["营销工程师", "AI营销", "coding agent", "工作流", "Marketing Engineer"]
 heroImage: "../../assets/images/growth-lab-tsingyuai-claude-code-codex-end-to-end-growth-agent-banner.jpg"
+lastPublishedAt: "2026-12-28T13:16:07Z"
 ---
 
 > **一句话结论**：营销工程师的价值，是把客户判断转成别人也能使用、维护和衡量的系统。Greg 的原帖、Asa 的中文译文与课程仓库都已找到；学习时先分清资料版本和数据口径，再做一个小而可交接的业务闭环。
