@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-28T01:14:44.633354+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "076f8952ef253d9d64dc311034e4820017d1c280c5c4cc5c",
+      "metadata": {
+        "article_id": "openhack-local-security-review-data-boundaries",
+        "content_hash": "e947f7f0a07f5cb3",
+        "excerpt": "OpenHack：本地安全审查，源码仍可能出机 OpenHack 把安全审查记录、发现与配置保存在本机，但模型供应商仍会处理所需源码片段。本文核对官方仓库、v2.1.1发布信息和固定版本文档，拆解本地与离线、AI发现与运行证据、开源与推理成本、AGPL与历史MIT版本的区别，为团队评估源码审查工具提供数据治理和整改记录框架。 OpenHack 代码审查 数据隐私 coding agent 开源工具 OpenHack 是哪一种工具？ “本地”到底指哪些数据，哪些仍可能出机？ “Validated”能否直接进入修复结论？ 开源是否意味着没有推理费用？ v2.",
+        "language": "zh",
+        "tags": [
+          "OpenHack",
+          "代码审查",
+          "数据隐私",
+          "coding agent",
+          "开源工具"
+        ],
+        "title": "OpenHack：本地安全审查，源码仍可能出机",
+        "url": "/blog/openhack-local-security-review-data-boundaries/"
+      }
+    },
+    {
+      "id": "3bb8bbcb5afbdf3e07b02d63aa01b34cc2195b9f5125a9ad",
+      "metadata": {
+        "article_id": "openhack-local-security-review-data-boundaries",
+        "content_hash": "e242ec124281ac7b",
+        "excerpt": "OpenHack: Local Security Review and Data Boundaries Review OpenHack's local storage, provider data flow, source-finding evidence, cost controls and AGPL licensing through a static, defensive engineering assessment. OpenHack 代码审查 数据隐私 coding agent 开源工具 What kind of product is Open",
+        "language": "en",
+        "tags": [
+          "OpenHack",
+          "代码审查",
+          "数据隐私",
+          "coding agent",
+          "开源工具"
+        ],
+        "title": "OpenHack: Local Security Review and Data Boundaries",
+        "url": "/blog/openhack-local-security-review-data-boundaries/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "e947f7f0a07f5cb3",
+      "en": "e242ec124281ac7b"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-28T01:12:49Z"
+  }
+}
