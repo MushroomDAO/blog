@@ -10,6 +10,7 @@ updatedDate: "2026-12-28"
 category: "Tech-News"
 tags: ["OpenHack", "代码审查", "数据隐私", "coding agent", "开源工具"]
 heroImage: "../../assets/images/code-review-graph-tirth8205-blast-radius-token-reduction-banner.jpg"
+lastPublishedAt: "2026-12-28T01:11:04Z"
 ---
 
 > **一句话结论**：OpenHack 是把安全审查与发现管理放在本机的 AI 工具，但“本地”不等于源码不出机，也不等于审查结论已经被运行证实。团队评估时，应先确认数据流、证据等级、费用与版本许可。
