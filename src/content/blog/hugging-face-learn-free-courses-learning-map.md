@@ -10,6 +10,7 @@ updatedDate: "2026-12-28"
 category: "Tech-News"
 tags: ["Hugging Face", "AI Agent", "开源教育", "LLM", "学习路线"]
 heroImage: "../../assets/images/rlhf-book-chinese-post-training-learning-guide-banner.jpg"
+lastPublishedAt: "2026-12-28T13:32:19Z"
 ---
 
 > **一句话结论**：Hugging Face Learn 是免费的AI学习目录，目前有12门课程和一本实战手册；先按目标选主线，再查算力费用与维护状态，比一次收藏13个入口更有用。
