@@ -10,6 +10,7 @@ updatedDate: "2026-12-28"
 category: "Tech-News"
 tags: ["AI Agent", "AI课程", "产品开发", "开源教育", "提示词工程"]
 heroImage: "../../assets/images/rlhf-book-chinese-post-training-learning-guide-banner.jpg"
+lastPublishedAt: "2026-12-28T13:50:02Z"
 ---
 
 > **一句话结论**：张滚滚的AI技能树用107集中文短课串起八阶段入门路线，适合建立从AI使用到小工具开发的全局认识；真正的学习成果，应是一份能解释需求、数据、异常和交接方式的产品设计。
