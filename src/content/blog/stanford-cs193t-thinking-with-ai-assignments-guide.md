@@ -10,6 +10,7 @@ updatedDate: "2026-12-28"
 category: "Tech-News"
 tags: ["Stanford", "AI Agent", "AI课程", "批判性思维", "人机协作"]
 heroImage: "../../assets/images/rlhf-book-chinese-post-training-learning-guide-banner.jpg"
+lastPublishedAt: "2026-12-28T14:30:03Z"
 ---
 
 > **一句话结论**：斯坦福CS193T公开了作业说明，值得借鉴的是它如何要求学生解释目标、检查证据、记录失败，并保留自己的判断；公开自学材料与校内助教、成绩和学分是不同的事。
