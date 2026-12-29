@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-29T07:35:39.583363+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 2,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "d1c6ee0ee2aed1065f5f296ffec3cf13729d8ad42e5bfb9d",
+      "metadata": {
+        "article_id": "postrouter-draft-fill-publishing-workflow-review",
+        "content_hash": "7f60ac54d4b23590",
+        "excerpt": "PostRouter：把多平台草稿交给扩展，把发布留给人 PostRouter是MIT开源的多平台内容管理工具，通过浏览器扩展填充草稿与附件，保留人工发布。本文静态核对仓库、扩展与Cloudflare配置，拆解草稿交接、历史回收、自部署域名和可选AI评分，解释填充成功与发布成功的区别，给出内容工作流的工程借鉴。 PostRouter 内容工作流 浏览器扩展 Cloudflare 开源工具 一个工作台，十个平台，都代表什么？ 草稿如何从后台交到浏览器？ 为什么填充成功，不能算发布成功？ 自部署需要核对哪些组件？ AI评分能解决哪一段工作？ 常见问题 日历排",
+        "language": "zh",
+        "tags": [
+          "PostRouter",
+          "内容工作流",
+          "浏览器扩展",
+          "Cloudflare",
+          "开源工具"
+        ],
+        "title": "PostRouter：把多平台草稿交给扩展，把发布留给人",
+        "url": "/blog/postrouter-draft-fill-publishing-workflow-review/"
+      }
+    },
+    {
+      "id": "ce3d225c074243379e03fd590aa329aac2071da35b3cc6a8",
+      "metadata": {
+        "article_id": "postrouter-draft-fill-publishing-workflow-review",
+        "content_hash": "e917c18735306578",
+        "excerpt": "PostRouter: Draft Handoffs with Manual Publishing A static review of PostRouter's draft handoffs, manual publishing boundary, extension configuration, Cloudflare deployment and optional AI curation. PostRouter 内容工作流 浏览器扩展 Cloudflare 开源工具 What does platform support establish? A dr",
+        "language": "en",
+        "tags": [
+          "PostRouter",
+          "内容工作流",
+          "浏览器扩展",
+          "Cloudflare",
+          "开源工具"
+        ],
+        "title": "PostRouter: Draft Handoffs with Manual Publishing",
+        "url": "/blog/postrouter-draft-fill-publishing-workflow-review/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "7f60ac54d4b23590",
+      "en": "e917c18735306578"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-29T07:34:46Z"
+  }
+}
