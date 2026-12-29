@@ -10,6 +10,7 @@ updatedDate: "2026-12-29"
 category: "Tech-News"
 tags: ["AI Agent", "浏览器自动化", "Blood Browser", "开源工具", "性能分析"]
 heroImage: "../../assets/images/obscura-rust-headless-browser-ai-agent-web-scraping-mcp-banner.jpg"
+lastPublishedAt: "2026-12-29T00:59:27Z"
 ---
 
 > **一句话结论**：Blood Browser提供了轻量网页处理引擎的另一种选择，但“26MB”“29MB内存”和“兼容旧脚本”分别有版本、负载与接口范围，不能合并成一个通用的Chrome替代承诺。
