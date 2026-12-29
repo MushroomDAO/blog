@@ -10,6 +10,7 @@ updatedDate: "2026-12-29"
 category: "Tech-News"
 tags: ["QuantDinger", "量化研究", "Agent工程", "研究方法", "开源工具"]
 heroImage: "../../assets/images/alphasift-auditable-stock-screening-agent-guide-banner.jpg"
+lastPublishedAt: "2026-12-29T15:35:49Z"
 ---
 
 > **一句话结论**：QuantDinger提供研究到执行的量化软件工作流；其论文重点审计方向字段、比较基线与样本结构，现有记录不能单独归因LLM贡献，也不能证明投资收益。
