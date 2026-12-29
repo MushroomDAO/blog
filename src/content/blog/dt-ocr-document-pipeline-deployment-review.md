@@ -10,6 +10,7 @@ updatedDate: "2026-12-29"
 category: "Tech-News"
 tags: ["OCR", "文档解析", "DT-OCR", "Qwen3.5", "工程设计"]
 heroImage: "../../assets/images/indra-ocr-cpu-document-parsing-banner.jpg"
+lastPublishedAt: "2026-12-29T03:56:25Z"
 ---
 
 > **一句话结论**：DT-OCR-1.0是读取文本、表格和公式图块的轻量识别器；把整页PDF变成可用文档，还需要布局检测、渲染、服务和后处理。
