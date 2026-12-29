@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/jason/Dev/mycelium/blog/source/20261229-blood-browser-static-review/verify-public.py", line 27, in <module>
+    assert a.status==200 and a.headers.get('Content-Type','').startswith('image/'), {'url':BASE+p,'status':a.status,'contentType':a.headers.get('Content-Type'),'bytes':len(d)};assets.append({'url':BASE+p,'status':a.status,'contentType':a.headers['Content-Type'],'bytes':len(d)})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'url': 'https://blog.mushroom.cv/_astro/blood-browser-size-memory-compatibility-review-fig-01.Cc9VKmD8_Z1wUflL.webp', 'status': 200, 'contentType': 'text/html; charset=utf-8', 'bytes': 1441898}

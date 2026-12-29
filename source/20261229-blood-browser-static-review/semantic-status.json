@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-29T01:02:32.146126+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "cfcc2965749c53b301a57f085d507d0f557a64b7e28411ef",
+      "metadata": {
+        "article_id": "blood-browser-size-memory-compatibility-review",
+        "content_hash": "76701780092bd57e",
+        "excerpt": "Blood Browser：26MB之外，看懂内存与兼容性 Blood Browser是Context.dev用Blood编写的无头浏览器，提供内容提取与自动化接口。本文静态核对26MB体积、933页内存数据、真实页面回放及兼容性报告，区分基准版本与当前发布，说明npx下载、Windows功能限制和接入前的数据检查，避免把协议兼容误当成完整Chrome替代。 AI Agent 浏览器自动化 Blood Browser 开源工具 性能分析 先把三个数字拆开 933页测试，测的是什么？ 接上CDP，是否就能保留全部Chrome行为？ npx“免安装”实际上省",
+        "language": "zh",
+        "tags": [
+          "AI Agent",
+          "浏览器自动化",
+          "Blood Browser",
+          "开源工具",
+          "性能分析"
+        ],
+        "title": "Blood Browser：26MB之外，看懂内存与兼容性",
+        "url": "/blog/blood-browser-size-memory-compatibility-review/"
+      }
+    },
+    {
+      "id": "4f9800be9b94adc0c8552ec2316b599216c8f07374b8216a",
+      "metadata": {
+        "article_id": "blood-browser-size-memory-compatibility-review",
+        "content_hash": "287e5a634fa7264a",
+        "excerpt": "Blood Browser: Size, Memory and Compatibility Limits Read Blood Browser's size, memory and compatibility claims in context, including benchmark workloads, platform limits, npm packaging and integration boundaries. AI Agent 浏览器自动化 Blood Browser 开源工具 性能分析 Separate download size, pr",
+        "language": "en",
+        "tags": [
+          "AI Agent",
+          "浏览器自动化",
+          "Blood Browser",
+          "开源工具",
+          "性能分析"
+        ],
+        "title": "Blood Browser: Size, Memory and Compatibility Limits",
+        "url": "/blog/blood-browser-size-memory-compatibility-review/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "76701780092bd57e",
+      "en": "287e5a634fa7264a"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-29T01:01:00Z"
+  }
+}
