@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-29T15:40:10.688132+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 2,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "c834b1ca0e34f6e2160fd0a6697ee026ad884785fe7a6fdf",
+      "metadata": {
+        "article_id": "quantdinger-ssrn-forecast-audit-engineering-review",
+        "content_hash": "91466e798c62e9e6",
+        "excerpt": "QuantDinger：读懂SSRN论文里的命中率与基线 QuantDinger把AI研究、策略、回测与执行放进自托管工作流。本文核对SSRN编号7829718的DOI元数据及作者论文存档，解释方向命中率、合并与逐市场基线、重复报告和记忆实验的证据边界，并梳理研究报告、订单意图与成交记录应如何分别追溯，不把软件能力写成收益证明。 QuantDinger 量化研究 Agent工程 研究方法 开源工具 SSRN 7829718对应哪篇论文？ 65.18%应该和谁比较？ 方向、交易动作与收益，怎样分开看？ “结果记忆”在论文里完成验证了吗？ QuantDing",
+        "language": "zh",
+        "tags": [
+          "QuantDinger",
+          "量化研究",
+          "Agent工程",
+          "研究方法",
+          "开源工具"
+        ],
+        "title": "QuantDinger：读懂SSRN论文里的命中率与基线",
+        "url": "/blog/quantdinger-ssrn-forecast-audit-engineering-review/"
+      }
+    },
+    {
+      "id": "fe20ab30896bb648ee9c85ef1fd8d25671efca92ac3927bc",
+      "metadata": {
+        "article_id": "quantdinger-ssrn-forecast-audit-engineering-review",
+        "content_hash": "ba63a2c024e37db9",
+        "excerpt": "QuantDinger: Forecast Accuracy, Baselines and Evidence A static review of QuantDinger and its forecast audit: DOI identity, baseline choice, sample dependence, unrun memory experiments and execution evidence. QuantDinger 量化研究 Agent工程 研究方法 开源工具 Identify the paper before interpreti",
+        "language": "en",
+        "tags": [
+          "QuantDinger",
+          "量化研究",
+          "Agent工程",
+          "研究方法",
+          "开源工具"
+        ],
+        "title": "QuantDinger: Forecast Accuracy, Baselines and Evidence",
+        "url": "/blog/quantdinger-ssrn-forecast-audit-engineering-review/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "91466e798c62e9e6",
+      "en": "ba63a2c024e37db9"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-29T15:39:11Z"
+  }
+}
