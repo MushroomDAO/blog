@@ -10,6 +10,7 @@ updatedDate: "2026-12-29"
 category: "Tech-News"
 tags: ["PostRouter", "内容工作流", "浏览器扩展", "Cloudflare", "开源工具"]
 heroImage: "../../assets/images/postiz-agentic-social-media-scheduling-open-source-banner.jpg"
+lastPublishedAt: "2026-12-29T07:33:36Z"
 ---
 
 > **一句话结论**：PostRouter把素材、草稿和平台版本集中管理，再由浏览器扩展填入发布页；最终的发布动作仍留给用户。
