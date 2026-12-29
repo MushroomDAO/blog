@@ -10,6 +10,7 @@ updatedDate: "2026-12-29"
 category: "Tech-News"
 tags: ["Aura Ring", "HeyPCB", "开源硬件", "智能戒指", "机械设计"]
 heroImage: "../../assets/images/hardwarebridge-ai-cores3-agent-hardware-loop-review-banner.jpg"
+lastPublishedAt: "2026-12-29T08:07:31Z"
 ---
 
 > **一句话结论**：截至2026年12月29日，Aura Ring项目与戒指、充电盒设计页均已不可公开访问；自制起步应先取得可核验的设计包，再讨论缩圈和采购。
