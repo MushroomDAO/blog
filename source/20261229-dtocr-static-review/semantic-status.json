@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-29T03:59:22.043558+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "bc72607fcbbafeb374d3c28273492028b9a94b7034c57411",
+      "metadata": {
+        "article_id": "dt-ocr-document-pipeline-deployment-review",
+        "content_hash": "444e7fa958f7e529",
+        "excerpt": "DT-OCR-1.0：0.8B识别器，整页PDF还需要什么？ 蚂蚁数科DT-OCR-1.0以约0.853B参数识别文本、表格与公式，但完整PDF解析还依赖布局检测、页面渲染和后处理。本文静态核对官方模型卡、源码与部署文档，区分权重大小和运行内存，解释评测条件、输出坐标与人工复核边界，为文档入库提供工程设计参考。 OCR 文档解析 DT-OCR Qwen3.5 工程设计 0.8B到底包括什么？ 为什么整页PDF还需要一条流水线？ 官方部署路径对电脑提出了什么要求？ 97.83分和4.09页每秒，分别说明什么？ 工程借鉴：保存证据，别只留下Markdown ",
+        "language": "zh",
+        "tags": [
+          "OCR",
+          "文档解析",
+          "DT-OCR",
+          "Qwen3.5",
+          "工程设计"
+        ],
+        "title": "DT-OCR-1.0：0.8B识别器，整页PDF还需要什么？",
+        "url": "/blog/dt-ocr-document-pipeline-deployment-review/"
+      }
+    },
+    {
+      "id": "cd7a544b85fbd3ee72312ba94a911dffca0eef25c326bbc4",
+      "metadata": {
+        "article_id": "dt-ocr-document-pipeline-deployment-review",
+        "content_hash": "d3f1ad98491d322f",
+        "excerpt": "DT-OCR-1.0: From Region Recognition to PDF Parsing A static review of DT-OCR-1.0: region recognition, PDF pipeline dependencies, benchmark conditions, deployment boundaries and traceable document outputs. OCR 文档解析 DT-OCR Qwen3.5 工程设计 What does 0.8B include? From crops to complete",
+        "language": "en",
+        "tags": [
+          "OCR",
+          "文档解析",
+          "DT-OCR",
+          "Qwen3.5",
+          "工程设计"
+        ],
+        "title": "DT-OCR-1.0: From Region Recognition to PDF Parsing",
+        "url": "/blog/dt-ocr-document-pipeline-deployment-review/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "444e7fa958f7e529",
+      "en": "d3f1ad98491d322f"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-29T03:57:48Z"
+  }
+}
