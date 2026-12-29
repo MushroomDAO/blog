@@ -1,0 +1,52 @@
+{
+  "id": "inclusionAI/DT-OCR-1.0",
+  "sha": "5013ff115d34528a2b99fe664cc7c03041f9bb15",
+  "createdAt": "2026-12-28T06:04:19.000Z",
+  "lastModified": "2026-12-28T11:20:59.000Z",
+  "gated": false,
+  "private": false,
+  "cardData": {
+    "license": "apache-2.0",
+    "pipeline_tag": "image-text-to-text",
+    "language": [
+      "en",
+      "zh"
+    ],
+    "tags": [
+      "ocr",
+      "document-parsing",
+      "table-recognition",
+      "formula-recognition",
+      "qwen3.5"
+    ]
+  },
+  "safetensors": {
+    "parameters": {
+      "BF16": 852985920
+    },
+    "total": 852985920,
+    "totalFileSize": 1706030528
+  },
+  "config": {
+    "model_type": "qwen3_5",
+    "architectures": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "dtype": "bfloat16"
+  },
+  "filesMetadataOnly": [
+    {
+      "name": "config.json",
+      "bytes": 2765
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 1706030528
+    },
+    {
+      "name": "processor_config.json",
+      "bytes": 1300
+    }
+  ],
+  "scope": "API/statictextonly, no tensorfile orweightheaderrequests."
+}
