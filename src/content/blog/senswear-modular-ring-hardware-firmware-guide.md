@@ -10,6 +10,7 @@ updatedDate: "2026-12-29"
 category: "Tech-News"
 tags: ["SensWear", "开源硬件", "智能戒指", "Zephyr", "蓝牙开发"]
 heroImage: "../../assets/images/senswear-modular-ring-hardware-firmware-guide-banner.jpg"
+lastPublishedAt: "2026-12-29T08:19:18Z"
 ---
 
 > **一句话结论**：SensWear提供可复用的主板、子板、固件和数据接口；想实现“拍完照再震一下”，还需要选择兼容配置，并补齐相机应用与结果确认逻辑。
