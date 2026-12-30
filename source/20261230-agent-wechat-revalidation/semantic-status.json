@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-30T05:53:52.993069+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "e8704d0db60d8526b8febc3142ca79763d8e945865d1d869",
+      "metadata": {
+        "article_id": "agent-wechat-shared-backend-interface-review",
+        "content_hash": "d546df06975661dd",
+        "excerpt": "Agent WeChat：一套后端连接桌面、CLI、API 与 OpenClaw 依据 thisnick/agent-wechat 的公开说明，介绍桌面、wx CLI、HTTP/WebSocket 与 OpenClaw 共用后端的产品定位，分析统一状态、权限、消息确认和事件恢复的工程价值，并区分独立客户端、官方接口与作者功能宣称；仅作静态资料核对。 Agent 开源工具 微信 Rust 工程实践 当前公开说明确认了什么？ 为什么四个入口共用后端值得关注？ 给 Agent 的能力，应当怎样分层？ 事件流如何成为可恢复的应用状态？ 采用之前，怎样区分三种信息",
+        "language": "zh",
+        "tags": [
+          "Agent",
+          "开源工具",
+          "微信",
+          "Rust",
+          "工程实践"
+        ],
+        "title": "Agent WeChat：一套后端连接桌面、CLI、API 与 OpenClaw",
+        "url": "/blog/agent-wechat-shared-backend-interface-review/"
+      }
+    },
+    {
+      "id": "9b7ebfffabfb4693b9d473c9ff986c2c67de3257d5acc9f6",
+      "metadata": {
+        "article_id": "agent-wechat-shared-backend-interface-review",
+        "content_hash": "6de3b2637b9913bf",
+        "excerpt": "Agent WeChat: Four Interfaces, One Shared Backend A static product review of Agent WeChat's shared backend for desktop, CLI, API and OpenClaw, covering state, permissions, message approval and recovery boundaries. Agent 开源工具 微信 Rust 工程实践 What does the public description establish",
+        "language": "en",
+        "tags": [
+          "Agent",
+          "开源工具",
+          "微信",
+          "Rust",
+          "工程实践"
+        ],
+        "title": "Agent WeChat: Four Interfaces, One Shared Backend",
+        "url": "/blog/agent-wechat-shared-backend-interface-review/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "d546df06975661dd",
+      "en": "6de3b2637b9913bf"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-27T05:30:10Z"
+  }
+}
