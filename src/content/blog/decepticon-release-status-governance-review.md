@@ -10,6 +10,7 @@ updatedDate: "2026-12-30"
 category: "Tech-News"
 tags: ["Decepticon", "AI Agent", "安全治理", "开源工具", "MCP"]
 heroImage: "../../assets/images/harness-adapters-in-loop-rl-tool-governance-banner.jpg"
+lastPublishedAt: "2026-12-30T01:41:31Z"
 ---
 
 > **一句话结论**：Decepticon是面向红队评估的开源自主智能体；读这个项目，首先要分清已发布版本、迁移中的源码和网站预览，再判断授权范围、数据去向与审计证据是否足够。
