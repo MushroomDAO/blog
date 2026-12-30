@@ -10,6 +10,7 @@ updatedDate: "2026-12-30"
 category: "Tech-News"
 tags: ["Omni for Mac", "macOS", "语义搜索", "MCP", "本地AI", "开源工具"]
 heroImage: "../../assets/images/adapta-self-hosted-local-knowledge-base-guide-banner.jpg"
+lastPublishedAt: "2026-12-30T07:17:40Z"
 ---
 
 > **一句话结论**：Omni是按含义查找Mac本地文件与片段的应用，也把同一索引交给CLI和MCP；它的工程价值在于统一检索与来源定位，而本地索引、OCR转写和Agent后续处理仍有不同边界。
