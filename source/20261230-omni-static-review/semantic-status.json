@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-30T07:20:27.480727+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 2,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "318cadfafbc0862f2f1017225188b439a7f1800408a974a5",
+      "metadata": {
+        "article_id": "omni-macos-local-search-mcp-boundaries-guide",
+        "content_hash": "5eb89922eadbd0b3",
+        "excerpt": "Omni for Mac：本地跨模态搜索与MCP边界 Omni在Apple Silicon Mac上按含义检索文件及片段，并把同一索引提供给CLI、MCP和HTTP接口。本文静态核对格式支持、扫描件检索与可选OCR、模型下载大小和许可，区分应用本地处理与Agent后续数据去向，说明来源定位、索引新鲜度和工具权限的接入边界。 Omni for Mac macOS 语义搜索 MCP 本地AI 开源工具 Omni怎样补充Spotlight？ 扫描件检索和OCR为什么要分开看？ 首次使用有哪些资源前提？ CLI、MCP和HTTP怎样共用同一索引？ 本地搜索是否意",
+        "language": "zh",
+        "tags": [
+          "Omni for Mac",
+          "macOS",
+          "语义搜索",
+          "MCP",
+          "本地AI",
+          "开源工具"
+        ],
+        "title": "Omni for Mac：本地跨模态搜索与MCP边界",
+        "url": "/blog/omni-macos-local-search-mcp-boundaries-guide/"
+      }
+    },
+    {
+      "id": "94d078b886de3f3056394bfdcdde1a2aa18a6c16e58b0c86",
+      "metadata": {
+        "article_id": "omni-macos-local-search-mcp-boundaries-guide",
+        "content_hash": "5ae2211fab13d72b",
+        "excerpt": "Omni for Mac: Local Search and MCP Data Boundaries A static review of Omni for Mac: cross-modal file search, passage locations, optional OCR, shared CLI/MCP access, model downloads, licensing and agent data boundaries. Omni for Mac macOS 语义搜索 MCP 本地AI 开源工具 How does Omni complemen",
+        "language": "en",
+        "tags": [
+          "Omni for Mac",
+          "macOS",
+          "语义搜索",
+          "MCP",
+          "本地AI",
+          "开源工具"
+        ],
+        "title": "Omni for Mac: Local Search and MCP Data Boundaries",
+        "url": "/blog/omni-macos-local-search-mcp-boundaries-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "5eb89922eadbd0b3",
+      "en": "5ae2211fab13d72b"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-30T07:19:22Z"
+  }
+}
