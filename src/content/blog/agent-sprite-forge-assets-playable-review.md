@@ -10,6 +10,7 @@ updatedDate: "2026-12-30"
 category: "Tech-News"
 tags: ["Agent Sprite Forge", "AI游戏开发", "2D游戏", "Agent Skills", "Codex", "开源工具"]
 heroImage: "../../assets/images/sprite-maker-sprite-studio-ai-2d-game-art-tauri-rig-animation-banner.jpg"
+lastPublishedAt: "2026-12-30T01:51:09Z"
 ---
 
 > **一句话结论**：Agent Sprite Forge把生成式美术和素材整理接到智能体工作流里，能交付精灵、地图及浏览器可玩页面；真正值得学的是它怎样区分技术检查、视觉批准和游戏验收。
