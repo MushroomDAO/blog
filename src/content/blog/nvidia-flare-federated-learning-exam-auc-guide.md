@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["NVIDIA FLARE", "联邦学习", "医疗AI", "数据隐私", "开源工具"]
 heroImage: "../../assets/images/gpuworks-gpu-pooling-sharing-network-boundaries-guide-banner.jpg"
+lastPublishedAt: "2026-12-31T03:31:24Z"
 ---
 
 > **一句话结论**：NVIDIA FLARE 支持各机构在本地训练、汇总模型更新。常被引用的 16% 和 38% 来自 EXAM 研究同一项预测的两种比较。要读懂差别，先问单院模型在哪些医院的测试集上参加了考试。
