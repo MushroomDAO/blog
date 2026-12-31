@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["Oh Story", "AI写作", "网文创作", "Agent Skills", "开源工具"]
 heroImage: "../../assets/images/hemmingway-1-27b-writing-model-benchmark-claims-teardown-banner.jpg"
+lastPublishedAt: "2026-12-31T06:16:49Z"
 ---
 
 > **一句话结论**：Oh Story 用文件分别记录故事真相、读者看过的线索和角色掌握的信息。对连载作者来说，最值得核对的是每次改稿后，角色还剩下什么理由做出下一步行动。
