@@ -2402,3 +2402,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — Oh Story 网文连载与角色状态
 - https://github.com/zenstory-ai/oh-story @ 31cd89101807a036b8be303f51dc300ccdab4cbc → https://blog.mushroom.cv/blog/oh-story-creative-workflow-guide/ Draft prCUE631thH1cmNLi42prImrX48hLeSS-ojEyCD2JvRI7TxE9BiHLkQwbcwZBQ64 (verified, no send). KB and index verified. Published list 48001. Static README, license, continuity and host documentation review. No models, installations, browser automation or project execution. Original mystery example, signed writing desk cover and original illustrations.
+
+## 2026-12-31 — Jiayi Weng 启发式学习与 RSI
+- https://github.com/Trinkle23897/beating-neural-nets @ 0a8b3111993b4d71584fcee4a73641dab42c0d54 → https://blog.mushroom.cv/blog/jiayi-weng-rsi-self-improving-systems/ Draft prCUE631thH1cmNLi42prCRfbgLzfGVwEhcy1iqFqjw_QMQdB1jcU-rhhiE2Tt3t (verified, no send). KB and index verified. Published list 48001. Static review only. Jiayi Weng May 7 and Dec 24 bilingual essays, repo READMEs, go/feedback.py and archived results/go.csv, Hyperagents abstract and prior survey. No models, game runs, verification scripts, weights or benchmark execution. Existing gear cover and original diagrams.

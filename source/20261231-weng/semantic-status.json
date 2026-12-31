@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-31T06:33:31.902702+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 2,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "2607685d48fd5ac429c73d4a4c08b26754246601d3f8d84a",
+      "metadata": {
+        "article_id": "jiayi-weng-rsi-self-improving-systems",
+        "content_hash": "146d54a186c53add",
+        "excerpt": "翁家翌谈 RSI：让 AI 下棋，还是让它写一个棋手？ 翁家翌用围棋展示了启发式学习的思路。沿着两篇原文、反馈脚本和逐轮胜率表，拆解直接落子与编写棋手的区别，解释两个 75% 各自代表什么，以及要证明递归自我改进还缺哪一组对照。 RSI 翁家翌 启发式学习 AI Agent 递归自我改进 翁家翌提出的启发式学习，和 RSI 有什么关系？ 两个 75% 是怎么来的？ 怎样验证改进器也在进步？ 常见问题 RSI 是翁家翌新发布的平台吗？ 从 18.75% 到 75%，能说效率提高四倍吗？ 想读代码，最值得先看哪里？ 作者原文、代码与相关论文",
+        "language": "zh",
+        "tags": [
+          "RSI",
+          "翁家翌",
+          "启发式学习",
+          "AI Agent",
+          "递归自我改进"
+        ],
+        "title": "翁家翌谈 RSI：让 AI 下棋，还是让它写一个棋手？",
+        "url": "/blog/jiayi-weng-rsi-self-improving-systems/"
+      }
+    },
+    {
+      "id": "938c1d29ba8ac6ea60a56672b25627d84e93b964953e60f9",
+      "metadata": {
+        "article_id": "jiayi-weng-rsi-self-improving-systems",
+        "content_hash": "961e01eb6712b046",
+        "excerpt": "Jiayi Weng on RSI: Play a Move or Write a Go Player? Jiayi Weng’s Go experiment produced two 75% win rates. Read the feedback code and game counts to see what they tell us about recursive self-improvement. RSI 翁家翌 启发式学习 AI Agent 递归自我改进 Where does heuristic learning fit into RSI? ",
+        "language": "en",
+        "tags": [
+          "RSI",
+          "翁家翌",
+          "启发式学习",
+          "AI Agent",
+          "递归自我改进"
+        ],
+        "title": "Jiayi Weng on RSI: Play a Move or Write a Go Player?",
+        "url": "/blog/jiayi-weng-rsi-self-improving-systems/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "146d54a186c53add",
+      "en": "961e01eb6712b046"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-31T06:33:01Z"
+  }
+}
