@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-31T12:12:11.788510+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "888aa89fc89f85327876a67536320219ce53e21d956bab93",
+      "metadata": {
+        "article_id": "ai-infer-rsi-infrastructure-project-map",
+        "content_hash": "23d74ca15981eb10",
+        "excerpt": "AI Infer RSI 的 27 个项目，推理慢了先看哪一层？ 对照 tom-zju 的 AI Infer RSI 全景图和项目清单，按服务调度、现有引擎、专用引擎、算子和独立评测梳理 27 个项目。用一笔延迟账解释为什么算子快一倍，用户可能只少等 5%，以及怎样判断优化器自己有没有进步。 AI Infer RSI 推理优化 递归自我改进 推理引擎 GPU 算子 27 个项目，分别能改什么？ 算子快了一倍，用户为什么只少等 5%？ 同样叫引擎优化，什么时候值得另写一个？ 怎样看出优化器自己也进步了？ 常见问题 这 27 项都实现了递归自我改进吗？ 为什",
+        "language": "zh",
+        "tags": [
+          "AI Infer RSI",
+          "推理优化",
+          "递归自我改进",
+          "推理引擎",
+          "GPU 算子"
+        ],
+        "title": "AI Infer RSI 的 27 个项目，推理慢了先看哪一层？",
+        "url": "/blog/ai-infer-rsi-infrastructure-project-map/"
+      }
+    },
+    {
+      "id": "2f8f3df490c6540ddef2079b3f616326685fe05598a6b5e0",
+      "metadata": {
+        "article_id": "ai-infer-rsi-infrastructure-project-map",
+        "content_hash": "7bc83186f15c451f",
+        "excerpt": "AI Infer RSI: Where to Start Among 27 Inference Projects Navigate 27 AI Infer RSI projects by bottleneck, from queues to kernels. A latency example shows how to separate faster inference from better optimizers. AI Infer RSI 推理优化 递归自我改进 推理引擎 GPU 算子 What can each of the 27 projects",
+        "language": "en",
+        "tags": [
+          "AI Infer RSI",
+          "推理优化",
+          "递归自我改进",
+          "推理引擎",
+          "GPU 算子"
+        ],
+        "title": "AI Infer RSI: Where to Start Among 27 Inference Projects",
+        "url": "/blog/ai-infer-rsi-infrastructure-project-map/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "23d74ca15981eb10",
+      "en": "7bc83186f15c451f"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-31T12:10:34Z"
+  }
+}

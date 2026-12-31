@@ -2405,3 +2405,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — Jiayi Weng 启发式学习与 RSI
 - https://github.com/Trinkle23897/beating-neural-nets @ 0a8b3111993b4d71584fcee4a73641dab42c0d54 → https://blog.mushroom.cv/blog/jiayi-weng-rsi-self-improving-systems/ Draft prCUE631thH1cmNLi42prCRfbgLzfGVwEhcy1iqFqjw_QMQdB1jcU-rhhiE2Tt3t (verified, no send). KB and index verified. Published list 48001. Static review only. Jiayi Weng May 7 and Dec 24 bilingual essays, repo READMEs, go/feedback.py and archived results/go.csv, Hyperagents abstract and prior survey. No models, game runs, verification scripts, weights or benchmark execution. Existing gear cover and original diagrams.
+
+## 2026-12-31 — AI Infer RSI 项目地图
+- https://github.com/tom-zju/awesome-ai-infer-rsi @ 623411835ddf5343c25e9dd19601527d053d2f92 → https://blog.mushroom.cv/blog/ai-infer-rsi-infrastructure-project-map/ Draft prCUE631thH1cmNLi42prOJbkp5GJZzZeFtxnXP2iEJ-whHyPY2P55XOWTZh9UCf (verified, no send). KB and index verified. Published list 48001. Static review of README, map and projects.yaml. 27 unique repo URLs, display categories 4/6/5/6/6. No model or benchmark execution. Truncated link 404, corrected source downloaded via GitHub directly (agent-reach unavailable).
