@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["AI Infer RSI", "推理优化", "递归自我改进", "推理引擎", "GPU 算子"]
 heroImage: "../../assets/images/magnitude-yc-s25-self-optimizing-inference-engine-banner.jpg"
+lastPublishedAt: "2026-12-31T12:09:30Z"
 ---
 
 > **一句话结论**：读 tom-zju 的 AI Infer RSI 全景图，先找请求在哪儿花掉了时间，再看哪个项目能改动那一段。要证明优化器自己也进步了，还要看它带着同样的预算，能否解决新的问题。
