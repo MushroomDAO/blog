@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["Interax", "语音智能体", "实时交互", "Live Lecture", "A2A"]
 heroImage: "../../assets/images/nvidia-voicechat-11b-full-duplex-tool-calling-speech-agent-banner.jpg"
+lastPublishedAt: "2026-12-31T12:56:40Z"
 ---
 
 > **一句话结论**：Interax 让用户在智能体工作时继续说话、查看成果、修改要求。要让一堂课在插话之后自然接上，应用还得记住学生正看着哪一页、哪幅图，以及哪个问题尚未讲完。
