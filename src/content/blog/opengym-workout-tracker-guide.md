@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["openGym", "健身记录", "数据迁移", "自托管", "WebDAV"]
 heroImage: "../../assets/images/opengym-workout-tracker-guide-banner.jpg"
+lastPublishedAt: "2026-12-31T13:06:00Z"
 ---
 
 > **一句话结论**：openGym 可以直接在手机上记训练和体重。准备从 Strong、Hevy 或 FitNotes 搬家时，先查两边有哪些日期重叠。普通训练文件导入会跳过目标端已有训练的日期，哪怕两场训练相隔十几个小时。
