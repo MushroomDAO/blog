@@ -2396,3 +2396,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — NVIDIA FLARE 联邦学习与 EXAM 指标
 - https://github.com/NVIDIA/NVFlare @ 945a77e614c55e2ff96b8cb354e4e066ca31ee36 → https://blog.mushroom.cv/blog/nvidia-flare-federated-learning-exam-auc-guide/ Draft prCUE631thH1cmNLi42prC7Sl04SnCnzi2ssu_9bT1LQQTou5ivzaj8ti4tqFVhF (verified, no send). KB and index verified. Published list 48001. Static review of NVIDIA README, Apache 2.0 license, 2021 Clara Train lineage and EXAM Fig 2. No model installation, tests or patient data. Existing linked computing nodes artwork and original diagrams.
+
+## 2026-12-31 — Agent RSI Survey 改进器评估
+- https://github.com/DEEP-JLU/Awesome-RSI @ 40692da09914f5e10dba8a0ea6ec8b6d9fc1e051 → https://blog.mushroom.cv/blog/agent-rsi-survey-what-improves-who-drives-it/ Draft prCUE631thH1cmNLi42prFJ3JF5Jvg07xaXs39sXHM_qq-lAmwh-fT4OEXPnjxSC (verified, no send). KB and index verified. Published list 48001. Static review of 64-page arXiv v1, sections 2, 3-10 and 12 and companion README. Original citation example, no model tests. Signed spiral artwork and original diagrams.
