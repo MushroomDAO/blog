@@ -2393,3 +2393,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — DSH-Grind 教学反馈与分数复述
 - https://github.com/SenmuuuuW/dsh-Grind @ 71d59cd4f028cd6d5f5974f71ebde62ca93f2bb8 → https://blog.mushroom.cv/blog/dsh-grind-ai-tutor-pdf-lesson-guide/ Draft prCUE631thH1cmNLi42prDr-TR2iQZ0FZxzDy3pS8ZE_rfIXqO9HeIdDtHXkIlLY (verified, no send). KB and index verified. Published list 48001. Static README and license review only. No model, plugin, search or voice testing. Original fraction lesson example. MIT code excludes character art. Existing signed teaching blocks cover and three original diagrams.
+
+## 2026-12-31 — NVIDIA FLARE 联邦学习与 EXAM 指标
+- https://github.com/NVIDIA/NVFlare @ 945a77e614c55e2ff96b8cb354e4e066ca31ee36 → https://blog.mushroom.cv/blog/nvidia-flare-federated-learning-exam-auc-guide/ Draft prCUE631thH1cmNLi42prC7Sl04SnCnzi2ssu_9bT1LQQTou5ivzaj8ti4tqFVhF (verified, no send). KB and index verified. Published list 48001. Static review of NVIDIA README, Apache 2.0 license, 2021 Clara Train lineage and EXAM Fig 2. No model installation, tests or patient data. Existing linked computing nodes artwork and original diagrams.
