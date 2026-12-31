@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["DSH-Grind", "DeepSeek Harness", "AI教育", "小学数学", "开源工具"]
 heroImage: "../../assets/images/jane-street-socratic-tutor-agent-skills-guide-banner.jpg"
+lastPublishedAt: "2026-12-31T03:14:21Z"
 ---
 
 > **一句话结论**：DSH-Grind 能把一章 PDF 排成交互课。对小学老师来说，最值得借用的是课末那几分钟，收起板书，让孩子自己讲一遍，再换个条件听他怎么解释。
