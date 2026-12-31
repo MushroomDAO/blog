@@ -2408,3 +2408,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — AI Infer RSI 项目地图
 - https://github.com/tom-zju/awesome-ai-infer-rsi @ 623411835ddf5343c25e9dd19601527d053d2f92 → https://blog.mushroom.cv/blog/ai-infer-rsi-infrastructure-project-map/ Draft prCUE631thH1cmNLi42prOJbkp5GJZzZeFtxnXP2iEJ-whHyPY2P55XOWTZh9UCf (verified, no send). KB and index verified. Published list 48001. Static review of README, map and projects.yaml. 27 unique repo URLs, display categories 4/6/5/6/6. No model or benchmark execution. Truncated link 404, corrected source downloaded via GitHub directly (agent-reach unavailable).
+
+## 2026-12-31 — Interax 实时交互
+- https://github.com/Open-Interaction-Lab/Interax @ 905e1b61b9755439c98855ca504acc2728f3ee9a → https://blog.mushroom.cv/blog/interax-realtime-interaction-guide/ Draft prCUE631thH1cmNLi42prO0n6WJ5GKf377J9yJDuDKoXqFmYRn-3FL5R2HTDUVmy (verified, no send). KB and index verified. Published list 48001. Static reading of pinned README, runtime and Live Lecture docs, official essay, public welcome page only. Direct HTTPS fallback for unavailable agent-reach. No account, microphone, models, API probes or performance tests.
