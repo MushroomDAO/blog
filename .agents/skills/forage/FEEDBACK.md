@@ -2411,3 +2411,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — Interax 实时交互
 - https://github.com/Open-Interaction-Lab/Interax @ 905e1b61b9755439c98855ca504acc2728f3ee9a → https://blog.mushroom.cv/blog/interax-realtime-interaction-guide/ Draft prCUE631thH1cmNLi42prO0n6WJ5GKf377J9yJDuDKoXqFmYRn-3FL5R2HTDUVmy (verified, no send). KB and index verified. Published list 48001. Static reading of pinned README, runtime and Live Lecture docs, official essay, public welcome page only. Direct HTTPS fallback for unavailable agent-reach. No account, microphone, models, API probes or performance tests.
+
+## 2026-12-31 — openGym 训练记录迁移
+- https://github.com/DuarteSantos8/openGym @ 1160bc003c7f568482331a089dcba18e6a472036 → https://blog.mushroom.cv/blog/opengym-workout-tracker-guide/ Draft prCUE631thH1cmNLi42prO1kRwn0fk56LsrG7neqkNZloXbGhf9pvIDdVT3zsCuS (verified, no send). KB and index verified. Published list 48001. Static pinned docs, source and existing test text only. No app installation, import, sync, restore, model or API tests. Adopted official openGym social banner. Import date filter and backup conflict choices checked separately.

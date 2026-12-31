@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-31T13:08:17.383675+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "f74743ee30efc516e404ce3f29c379b2b56c67ac8ae513d5",
+      "metadata": {
+        "article_id": "opengym-workout-tracker-guide",
+        "content_hash": "e486bd5764cee5c0",
+        "excerpt": "openGym 迁移指南：换个健身 App，别漏掉晚上的训练 openGym 能在手机上独立记训练和体重，也能连接自建服务器。本文核对训练导入和备份恢复源码，用一天两练的例子解释日期冲突，比较 CSV、JSON、带媒体的 ZIP 和 WebDAV 各能带走什么。 openGym 健身记录 数据迁移 自托管 WebDAV 只想记训练，需要先架一台服务器吗？ 为什么同一天的晚练可能被跳过？ 搬家时值得抽查哪几天？ 备份里到底有什么？ 恢复旧备份，会覆盖今天刚记的训练吗？ 常见问题 openGym 能从哪些应用迁入训练？ 手机自己运行，AI 教练也一定在本地吗",
+        "language": "zh",
+        "tags": [
+          "openGym",
+          "健身记录",
+          "数据迁移",
+          "自托管",
+          "WebDAV"
+        ],
+        "title": "openGym 迁移指南：换个健身 App，别漏掉晚上的训练",
+        "url": "/blog/opengym-workout-tracker-guide/"
+      }
+    },
+    {
+      "id": "ab6197e689cc8ab4d15077227a732e3a27448052059643d3",
+      "metadata": {
+        "article_id": "opengym-workout-tracker-guide",
+        "content_hash": "58987c7f5aef2532",
+        "excerpt": "Moving to openGym Without Losing Your Evening Workout A guide to openGym for people moving workout logs from Strong or Hevy. Check same-day sessions, choose a backup format and keep exercise videos safe. openGym 健身记录 数据迁移 自托管 WebDAV Do you need a server to log a workout? Why migh",
+        "language": "en",
+        "tags": [
+          "openGym",
+          "健身记录",
+          "数据迁移",
+          "自托管",
+          "WebDAV"
+        ],
+        "title": "Moving to openGym Without Losing Your Evening Workout",
+        "url": "/blog/opengym-workout-tracker-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "e486bd5764cee5c0",
+      "en": "58987c7f5aef2532"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2026-12-31T13:07:02Z"
+  }
+}
