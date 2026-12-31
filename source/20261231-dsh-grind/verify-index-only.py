@@ -19,13 +19,14 @@ requests=0
 ids=[bvi.make_vector_id(s,r['language'],r['content_hash'])for r in records]
 url=f'https://api.cloudflare.com/client/v4/accounts/{inc.ACCOUNT_ID}/vectorize/v2/indexes/{inc.INDEX_NAME}/get_by_ids'
 read=[]
-for attempt in range(12):
+for attempt in range(15):
  req=urllib.request.Request(url,data=json.dumps({'ids':ids}).encode(),headers={'Authorization':f'Bearer {inc.TOKEN}','Content-Type':'application/json'},method='POST')
  with urllib.request.urlopen(req,timeout=40)as f:response=json.load(f)
  assert response.get('success'),response
  read=response.get('result',[])
+ print('stored count',[item['metadata']['language'] for item in read],len(read), 'of', len(ids),flush=True)
  if {x['id']for x in read}==set(ids):break
- time.sleep(5)
+ time.sleep(12)
 assert {x['id']for x in read}==set(ids),'stored records not visible yet'
 byid={x['id']:x for x in read}
 manifest=mf.read_kv_entry(ns,s)
