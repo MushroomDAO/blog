@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["RSI", "递归自我改进", "AI Agent", "Harness", "智能体评估", "AI安全"]
 heroImage: "../../assets/images/gear-rsi-agent-harness-feedback-optimization-review-banner.jpg"
+lastPublishedAt: "2026-12-31T03:52:32Z"
 ---
 
 > **一句话结论**：要证明智能体更善于改进自己，得让新旧两套改进方法从同一起点出发，给它们相当的资源，再看哪一套能在后续任务中带来更可靠的进步。
