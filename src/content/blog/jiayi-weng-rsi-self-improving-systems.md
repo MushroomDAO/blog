@@ -10,6 +10,7 @@ updatedDate: "2026-12-31"
 category: "Tech-News"
 tags: ["RSI", "翁家翌", "启发式学习", "AI Agent", "递归自我改进"]
 heroImage: "../../assets/images/exo-self-improving-harness-runtime-boundaries-banner.jpg"
+lastPublishedAt: "2026-12-31T06:32:00Z"
 ---
 
 > **一句话结论**：翁家翌让编程智能体把下围棋的经验写进一个可以独立运行的程序。这个程序对阵 Pachi 500 赢了 512 局中的 384 局。要判断智能体是否越来越会改程序，还得单独考它。
