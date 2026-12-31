@@ -2399,3 +2399,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — Agent RSI Survey 改进器评估
 - https://github.com/DEEP-JLU/Awesome-RSI @ 40692da09914f5e10dba8a0ea6ec8b6d9fc1e051 → https://blog.mushroom.cv/blog/agent-rsi-survey-what-improves-who-drives-it/ Draft prCUE631thH1cmNLi42prFJ3JF5Jvg07xaXs39sXHM_qq-lAmwh-fT4OEXPnjxSC (verified, no send). KB and index verified. Published list 48001. Static review of 64-page arXiv v1, sections 2, 3-10 and 12 and companion README. Original citation example, no model tests. Signed spiral artwork and original diagrams.
+
+## 2026-12-31 — Oh Story 网文连载与角色状态
+- https://github.com/zenstory-ai/oh-story @ 31cd89101807a036b8be303f51dc300ccdab4cbc → https://blog.mushroom.cv/blog/oh-story-creative-workflow-guide/ Draft prCUE631thH1cmNLi42prImrX48hLeSS-ojEyCD2JvRI7TxE9BiHLkQwbcwZBQ64 (verified, no send). KB and index verified. Published list 48001. Static README, license, continuity and host documentation review. No models, installations, browser automation or project execution. Original mystery example, signed writing desk cover and original illustrations.
