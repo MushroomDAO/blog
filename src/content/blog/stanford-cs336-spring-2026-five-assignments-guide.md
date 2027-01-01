@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Research"
 tags: ["Stanford", "CS336", "大模型训练", "FlashAttention", "Scaling Laws", "模型对齐"]
 heroImage: "../../assets/images/minimind-64m-llm-training-from-scratch-guide-banner.jpg"
+lastPublishedAt: "2027-01-01T01:44:52Z"
 ---
 
 同一个模型做同一套数学题，**95.75% 的输出符合格式，只有 19.64% 的答案正确**。这两个数字出自 fishedCat 的斯坦福 CS336 第五份作业。读完评分脚本的说明，再回头看第一份作业里模型学着预测下一个词元，你会发现中间隔着好几道关。
