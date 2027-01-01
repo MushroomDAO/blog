@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Tech-News"
 tags: ["Sofa Drums", "计算机视觉", "音频瞬态检测", "电子鼓", "MIDI"]
 heroImage: "../../assets/images/jav-sofa-drums-vision-audio-transient-detection-banner.jpg"
+lastPublishedAt: "2027-01-01T02:06:27Z"
 ---
 
 打开 [Jav 在 X 发布的原始视频](https://x.com/javpixel_art/status/2138019181140320747)，先看右边最上面的两行。一个写着 LEFT KICK，一个写着 RIGHT KICK。左边是客厅里的灰沙发，面前摆了几个浅色靠垫，右边却给金属乐里常听到的双踩单独留了两路。
