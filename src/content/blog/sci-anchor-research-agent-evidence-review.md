@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Research"
 tags: ["SciAnchor", "科研智能体", "证据溯源", "学术写作", "AI 审稿"]
 heroImage: "../../assets/images/sci-anchor-research-agent-evidence-review-banner.jpg"
+lastPublishedAt: "2027-01-01T01:53:44Z"
 ---
 
 一篇论文的柱状图说课程完成率是 25%，摘要里却写着 40%。两边都能找到计算脚本，两次除法也都算对了。审稿人追问一句，问题才浮出来：你们到底把谁算进了分母？
