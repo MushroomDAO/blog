@@ -2421,3 +2421,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 ## 2027-01-01 CMU 11-768 · d266791e-056d-44fa-8ca2-616e68fbdba1
 
 原址更新 https://blog.mushroom.cv/blog/cmu-11-768-ai-agents-fall-2026-neubig-openhands-harness-rl-course/ ，六张双语图串起 Harness、训练和生产安全，补充三次作业和三条岗位选读路线。首页轮播第 1，原日期列表第 514。静态核对课程资料，未运行模型。旧草稿查询返回40007，远程32份草稿中未找到，已发布列表48001无权限，当前状态未核验。保留旧凭证，未重复创建。未群发。 KB 与双语索引已回读。
+
+## 2027-01-01 — CS336 五份作业
+- https://github.com/fishedCat/CS336_spring26 @ ef664c0ee4a1524aeaa05ea345ef812c44cc6edd → https://blog.mushroom.cv/blog/stanford-cs336-spring-2026-five-assignments-guide/ Draft prCUE631thH1cmNLi42prMa-qJbwH6BgqlZnkkDlPxJTTxW1pKhyqa9pRe1IDU4A (verified, no send). KB and index verified. Published list 48001. Jina Reader fallback (agent-reach unavailable), GitHub README and five assignment notes plus prompting report, Stanford course page. Static review only. No model or repository execution. Only raw KB duplicate. Published list 48001.
