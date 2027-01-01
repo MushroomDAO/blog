@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Research"
 tags: ["Hilary Mason", "大模型预训练", "分词器", "缩放定律", "分布式训练", "Agent Skills"]
 heroImage: "../../assets/images/801-30b-pretraining-rsi-report-release-boundaries-banner.jpg"
+lastPublishedAt: "2027-01-01T02:14:04Z"
 ---
 
 同一批英文短文和 Python 代码，换一张稍大的词表，训练序列就短了约 11%。如果只够读一遍语料，你会选它吗？
