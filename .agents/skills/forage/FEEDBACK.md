@@ -2424,3 +2424,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2027-01-01 — CS336 五份作业
 - https://github.com/fishedCat/CS336_spring26 @ ef664c0ee4a1524aeaa05ea345ef812c44cc6edd → https://blog.mushroom.cv/blog/stanford-cs336-spring-2026-five-assignments-guide/ Draft prCUE631thH1cmNLi42prMa-qJbwH6BgqlZnkkDlPxJTTxW1pKhyqa9pRe1IDU4A (verified, no send). KB and index verified. Published list 48001. Jina Reader fallback (agent-reach unavailable), GitHub README and five assignment notes plus prompting report, Stanford course page. Static review only. No model or repository execution. Only raw KB duplicate. Published list 48001.
+
+## 2027-01-01 — SciAnchor 科研证据核查
+- https://github.com/SciAnchor/SciAnchor @ ea1b474c0ac356a77ddb6f527dfc3e8a2bca730f → https://blog.mushroom.cv/blog/sci-anchor-research-agent-evidence-review/ Draft prCUE631thH1cmNLi42prOAG2fjfGwa5VMa4rYWWg1eOJyVwh8CZ7UOEUJiqiMmj (verified, no send). KB and index verified. Published list 48001. Static documentation review only. No model, agent, tests or reviewer run. SciRigorBench 64 min, 35 pages and 7.30 from project README, no independent replication. Only raw KB duplicate. Published list 48001.
