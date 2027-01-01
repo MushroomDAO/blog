@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2027-01-01T01:29:42.625446+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "8e22b513a343cc6724cadbcec38bda2d8d987db2e79f5b9f",
+      "metadata": {
+        "article_id": "videochat-live-streaming-video-guide",
+        "content_hash": "776c389acad7a3be",
+        "excerpt": "VideoChat-Live：盯着一只杯子，AI 该在什么时候开口？ 南京大学等团队发布 VideoChat-Live，让视频助手一边回答一边继续观察。本文从拿起杯子的例子出发，拆解主动提醒、重复报警、视觉历史和采样节奏，解释为什么每秒采四帧推不出端到端延迟。 VideoChat-Live 流式视频理解 多模态模型 主动交互 南京大学 一句回答跨了好几秒，算几次提醒？ 每秒采四帧，能在 250 毫秒内提醒吗？ 记得最初的问题，还记得最初的画面吗？ 公开成绩应该怎么看？ 常见问题 有现成的摄像头应用吗？ 4B 版本可以直接在 Mac 上运行吗？ 已经发布技",
+        "language": "zh",
+        "tags": [
+          "VideoChat-Live",
+          "流式视频理解",
+          "多模态模型",
+          "主动交互",
+          "南京大学"
+        ],
+        "title": "VideoChat-Live：盯着一只杯子，AI 该在什么时候开口？",
+        "url": "/blog/videochat-live-streaming-video-guide/"
+      }
+    },
+    {
+      "id": "3bbb62605f4a0d284c0d6d1a21a96948b97f95be2a0fd599",
+      "metadata": {
+        "article_id": "videochat-live-streaming-video-guide",
+        "content_hash": "4385b2b1ef28287b",
+        "excerpt": "VideoChat-Live: When Should a Video Assistant Speak Up? How VideoChat-Live decides when to speak, handles repeated alerts and retains visual history, and why four samples per second tell us little about latency. VideoChat-Live 流式视频理解 多模态模型 主动交互 南京大学 How many alerts are in one lon",
+        "language": "en",
+        "tags": [
+          "VideoChat-Live",
+          "流式视频理解",
+          "多模态模型",
+          "主动交互",
+          "南京大学"
+        ],
+        "title": "VideoChat-Live: When Should a Video Assistant Speak Up?",
+        "url": "/blog/videochat-live-streaming-video-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "776c389acad7a3be",
+      "en": "4385b2b1ef28287b"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2027-01-01T01:27:43Z"
+  }
+}

@@ -2414,3 +2414,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2026-12-31 — openGym 训练记录迁移
 - https://github.com/DuarteSantos8/openGym @ 1160bc003c7f568482331a089dcba18e6a472036 → https://blog.mushroom.cv/blog/opengym-workout-tracker-guide/ Draft prCUE631thH1cmNLi42prO1kRwn0fk56LsrG7neqkNZloXbGhf9pvIDdVT3zsCuS (verified, no send). KB and index verified. Published list 48001. Static pinned docs, source and existing test text only. No app installation, import, sync, restore, model or API tests. Adopted official openGym social banner. Import date filter and backup conflict choices checked separately.
+
+## 2027-01-01 — VideoChat-Live 流式视频交互
+- https://github.com/MCG-NJU/VideoChat-Live @ 0ec0510a88908387322540d1ba1dc3ee3aa6f41e → https://blog.mushroom.cv/blog/videochat-live-streaming-video-guide/ Draft prCUE631thH1cmNLi42prDAxv281TZFR9iRAoir4vYZ5Y2UQtWFEYgILJ_OV8odL (verified, no send). KB and index verified. Published list 48001. Static pinned docs and source plus project page. No model installation, execution, dry run, API, benchmark or camera test. Author metrics only. Reused visual tracking banner and original schematics.
