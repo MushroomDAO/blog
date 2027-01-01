@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Research"
 tags: ["CMU", "AI Agents", "Harness", "OpenHands", "强化学习", "智能体评测", "生产安全"]
 heroImage: "../../assets/images/cmu-11-768-ai-agents-fall-2026-neubig-openhands-harness-rl-course-banner.jpg"
+lastPublishedAt: "2027-01-01T01:35:40Z"
 ---
 
 > **一句话结论**：读完 CMU 11-768《AI Agents》，最值得带走的习惯是给每一步动作留证据。开发时用它定位错误，训练时用它区分谁做了什么，上线时用它判断哪些决定可以交给智能体。
