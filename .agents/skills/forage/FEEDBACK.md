@@ -2417,3 +2417,7 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2027-01-01 — VideoChat-Live 流式视频交互
 - https://github.com/MCG-NJU/VideoChat-Live @ 0ec0510a88908387322540d1ba1dc3ee3aa6f41e → https://blog.mushroom.cv/blog/videochat-live-streaming-video-guide/ Draft prCUE631thH1cmNLi42prDAxv281TZFR9iRAoir4vYZ5Y2UQtWFEYgILJ_OV8odL (verified, no send). KB and index verified. Published list 48001. Static pinned docs and source plus project page. No model installation, execution, dry run, API, benchmark or camera test. Author metrics only. Reused visual tracking banner and original schematics.
+
+## 2027-01-01 CMU 11-768 · d266791e-056d-44fa-8ca2-616e68fbdba1
+
+原址更新 https://blog.mushroom.cv/blog/cmu-11-768-ai-agents-fall-2026-neubig-openhands-harness-rl-course/ ，六张双语图串起 Harness、训练和生产安全，补充三次作业和三条岗位选读路线。首页轮播第 1，原日期列表第 514。静态核对课程资料，未运行模型。旧草稿查询返回40007，远程32份草稿中未找到，已发布列表48001无权限，当前状态未核验。保留旧凭证，未重复创建。未群发。 KB 与双语索引已回读。
