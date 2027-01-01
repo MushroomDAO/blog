@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Tech-News"
 tags: ["VideoChat-Live", "流式视频理解", "多模态模型", "主动交互", "南京大学"]
 heroImage: "../../assets/images/mage-vl-local-mac-apple-silicon-image-video-banner.jpg"
+lastPublishedAt: "2027-01-01T01:26:38Z"
 ---
 
 > **一句话结论**：VideoChat-Live 让用户只提一次要求，视频助手持续观察，自行决定什么时候回应，并在回答期间继续接收画面。评价这种助手，要把漏报、抢答和重复提醒分开看。
