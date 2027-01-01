@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Tech-News"
 tags: ["Answer me with HTML", "Markdown", "Claude Code", "SVG", "Agent Skills"]
 heroImage: "../../assets/images/answer-me-with-html-markdown-agent-skill-guide-banner.jpg"
+lastPublishedAt: "2027-01-01T14:10:23Z"
 ---
 
 > **一句话结论**　Answer me with HTML 让智能体写出谁给谁发了什么，再由本地命令行工具计算箭头、间距和版面。对经常解释协议和流程的人，最值得留存的是那份能逐行核对的 Markdown 稿件。
