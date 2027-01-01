@@ -2433,3 +2433,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2027-01-01 — Hilary Mason 预训练手册
 - https://github.com/hmason/pretraining-handbook @ d6e31b88db1adaafec2bce5c6188493092a8736f → https://blog.mushroom.cv/blog/hilary-mason-llm-pretraining-handbook-guide/ Draft prCUE631thH1cmNLi42prPPiH3KFoVVHg1Qiu5GX3NIijL_aAfwGJDoDNLf00DEy (verified, no send). KB and index verified. Published list 48001. Static review of original handbook and recorded CPU tokenizer example only. No experiments, agent, model, or benchmark run. Mac Studio and NVIDIA cluster figures are planning scenarios. Only raw KB duplicate. Published list 48001.
+
+## 2027-01-01 — SenseNova Decision 4B 量化文件与接口
+- https://github.com/OpenSenseNova/SenseNova-Decision/tree/main @ e78a47b6483fc01d0c57d6d3a5146a464216d4e3 → https://blog.mushroom.cv/blog/sensenova-decision-4b-gguf-q4-q8-guide/ Draft prCUE631thH1cmNLi42prFOk5fUXw3iJZewWh9TYZSGz-tgQwbjcKYlA6_mgfLJL (verified, no send). KB and index verified. Published list 48001. Static GitHub, HF and ModelScope card and metadata review. Agent-reach unavailable. Jina Reader for first three, public README and file manifest for ModelScope. Matching Q4 manifest hashes and sizes, not local weight verification. No weight download, installation or inference. Prior matches unrelated U1/Vision and raw KB. Published list 48001.

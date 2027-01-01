@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2027-01-01T04:20:21.241993+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "21ea0ef28158742bf20e30836cb7857f02d48be504dcd1c7",
+      "metadata": {
+        "article_id": "sensenova-decision-4b-gguf-q4-q8-guide",
+        "content_hash": "96b7a051003f431b",
+        "excerpt": "SenseNova Decision 4B：Q4、Q8 文件怎么选？ 核对商汤 SenseNova Decision 4B 的 GitHub、Hugging Face 与 ModelScope 文件清单，区分原版 GGUF 和 Q4、Q8，说明视觉投影文件、五种决策输出与 256K 上下文限制。 SenseNova Decision 4B 商汤 GGUF 多模态决策 Hugging Face ModelScope 四个版本，按文件名找最稳 先看业务要收什么结果 让 Agent 帮忙之前，先把任务写清楚 常见问题 Q4 比 Q8 更适合我的电脑吗？ 只做文",
+        "language": "zh",
+        "tags": [
+          "SenseNova Decision 4B",
+          "商汤",
+          "GGUF",
+          "多模态决策",
+          "Hugging Face",
+          "ModelScope"
+        ],
+        "title": "SenseNova Decision 4B：Q4、Q8 文件怎么选？",
+        "url": "/blog/sensenova-decision-4b-gguf-q4-q8-guide/"
+      }
+    },
+    {
+      "id": "e793bcb77a955be5b82bcf5fd19a2d1edf268ee4fa1e5fde",
+      "metadata": {
+        "article_id": "sensenova-decision-4b-gguf-q4-q8-guide",
+        "content_hash": "317921ceedf06ef2",
+        "excerpt": "SenseNova Decision 4B: Which Files Do Q4 and Q8 Need? Compare SenseNova Decision 4B files on Hugging Face and ModelScope, identify the shared projector and map five decision tasks to their outputs. SenseNova Decision 4B 商汤 GGUF 多模态决策 Hugging Face ModelScope Identify the release b",
+        "language": "en",
+        "tags": [
+          "SenseNova Decision 4B",
+          "商汤",
+          "GGUF",
+          "多模态决策",
+          "Hugging Face",
+          "ModelScope"
+        ],
+        "title": "SenseNova Decision 4B: Which Files Do Q4 and Q8 Need?",
+        "url": "/blog/sensenova-decision-4b-gguf-q4-q8-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "96b7a051003f431b",
+      "en": "317921ceedf06ef2"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2027-01-01T04:18:04Z"
+  }
+}
