@@ -2430,3 +2430,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2027-01-01 — Sofa Drums 沙发电子鼓
 - https://x.com/javpixel_art/status/2138019181140320747 @ 2138019181140320747 → https://blog.mushroom.cv/blog/jav-sofa-drums-vision-audio-transient-detection/ Draft prCUE631thH1cmNLi42prDQrNPiPjftSIKuGN_DCA5qWmMZ5xnxSc3vHf5KtCC50 (verified, no send). KB and index verified. Published list 48001. Author post text and X media metadata via VX, public thread mirror and original still. No full playback, audio measurement, model or code run. No verified author repository, latency measurement or snare miss rate. Dedup hit only raw KB. Published list 48001.
+
+## 2027-01-01 — Hilary Mason 预训练手册
+- https://github.com/hmason/pretraining-handbook @ d6e31b88db1adaafec2bce5c6188493092a8736f → https://blog.mushroom.cv/blog/hilary-mason-llm-pretraining-handbook-guide/ Draft prCUE631thH1cmNLi42prPPiH3KFoVVHg1Qiu5GX3NIijL_aAfwGJDoDNLf00DEy (verified, no send). KB and index verified. Published list 48001. Static review of original handbook and recorded CPU tokenizer example only. No experiments, agent, model, or benchmark run. Mac Studio and NVIDIA cluster figures are planning scenarios. Only raw KB duplicate. Published list 48001.
