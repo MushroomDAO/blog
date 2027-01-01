@@ -10,6 +10,7 @@ updatedDate: "2027-01-01"
 category: "Tech-News"
 tags: ["SenseNova Decision 4B", "商汤", "GGUF", "多模态决策", "Hugging Face", "ModelScope"]
 heroImage: "../../assets/images/sensenova-decision-4b-gguf-q4-q8-guide-banner.jpg"
+lastPublishedAt: "2027-01-01T04:17:02Z"
 ---
 
 想找 2.76 GB 的 Q4，却在商汤的 [GGUF 文件列表](https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF/tree/main)里看到一个 9.11 GB 的 `model.gguf`。页面没找错，量化文件放在另外两个仓库。
