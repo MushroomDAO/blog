@@ -2427,3 +2427,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2027-01-01 — SciAnchor 科研证据核查
 - https://github.com/SciAnchor/SciAnchor @ ea1b474c0ac356a77ddb6f527dfc3e8a2bca730f → https://blog.mushroom.cv/blog/sci-anchor-research-agent-evidence-review/ Draft prCUE631thH1cmNLi42prOAG2fjfGwa5VMa4rYWWg1eOJyVwh8CZ7UOEUJiqiMmj (verified, no send). KB and index verified. Published list 48001. Static documentation review only. No model, agent, tests or reviewer run. SciRigorBench 64 min, 35 pages and 7.30 from project README, no independent replication. Only raw KB duplicate. Published list 48001.
+
+## 2027-01-01 — Sofa Drums 沙发电子鼓
+- https://x.com/javpixel_art/status/2138019181140320747 @ 2138019181140320747 → https://blog.mushroom.cv/blog/jav-sofa-drums-vision-audio-transient-detection/ Draft prCUE631thH1cmNLi42prDQrNPiPjftSIKuGN_DCA5qWmMZ5xnxSc3vHf5KtCC50 (verified, no send). KB and index verified. Published list 48001. Author post text and X media metadata via VX, public thread mirror and original still. No full playback, audio measurement, model or code run. No verified author repository, latency measurement or snare miss rate. Dedup hit only raw KB. Published list 48001.
