@@ -1,0 +1,68 @@
+{
+  "sourceUrl": "https://github.com/OpenSenseNova/SenseNova-Decision/tree/main",
+  "sourceCommit": "e78a47b6483fc01d0c57d6d3a5146a464216d4e3",
+  "urls": [
+    "https://github.com/OpenSenseNova/SenseNova-Decision/tree/main",
+    "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+    "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF",
+    "https://modelscope.cn/models/SenseNova/SenseNova-Decision-4B-GGUF-Q4"
+  ],
+  "scope": "Static GitHub, HF and ModelScope card and metadata review. Agent-reach unavailable. Jina Reader for first three, public README and file manifest for ModelScope. Matching Q4 manifest hashes and sizes, not local weight verification. No weight download, installation or inference. Prior matches unrelated U1/Vision and raw KB. Published list 48001.",
+  "files": {
+    "github": "ed0f5d52103998ced5dfe6b391053940f99540e4f0a90c39328a5272c332690d",
+    "cn": "d7f3af16c81742c96d3ab81a0dc6f4ccb83706a64f15783fc12ca7aaf3c1027c",
+    "ms": "bd563ac7ed8c1b24cab4d366d1427500e6c876144ee35e892e43c2959d7de998",
+    "requests": "f991dd302f9f4cf725771a93c03543ecd3022d0569bafc541a1402fae46f4ba7",
+    "build": "70ec0558903a504e9f5a5f2162ad96dc8d0e9cfa72652c61bff61d634b2c418c",
+    "validation": "a521db5298ef2d5b1526827f8d8e4b452dbccf2013bb2bee9c73011cec5cb4e4",
+    "SenseNova-Decision-4B": "291fc99df48b21f960c8cbfe38d0a1afcdaa3310f640f3b07250dd194043cd02",
+    "SenseNova-Decision-4B-GGUF": "d3dc2202fb170b8919395fbd077bb665fa90252a279d14304c6fe8441d7dd102",
+    "jina1": "b0c0bd18fa0cb1960ac70e151eb1cac991a2238827bae27c648140b5e394ca75",
+    "jina2": "b0ec188defee94c6662d7cb39fc693098adca95c828f57a94937cdeec480004f",
+    "jina3": "e5c2547e7cba79db28be8cb12cff32c09554d54e5e3b1b04a0325771ec4fb287"
+  },
+  "weights": {
+    "SenseNova-Decision-4B": {
+      "model.safetensors": [
+        9094399216,
+        "b51c62081f01ef4877d39c31ca60aa1b8573e80d4609220255e264263dd42b73"
+      ]
+    },
+    "SenseNova-Decision-4B-GGUF": {
+      "model.gguf": [
+        9112636032,
+        "efa2b4c7dce70539ffa8a43991832527cf2693b0b7a58fc6c2e7e48a1e40f8f5"
+      ]
+    },
+    "Q4": {
+      "SenseNova-Decision-4B-Q4_K_M.gguf": [
+        2762724576,
+        "d006bb664c707d8a1093708941523edfb1ae96e82b858dca798567042dbf55f4"
+      ],
+      "mmproj-SenseNova-Decision-4B-F16.gguf": [
+        672423328,
+        "8f2f44450bbca8f9e5bbc14536eb5da2447fea761cd2e236be4d4d0512a96d34"
+      ]
+    },
+    "Q8": {
+      "SenseNova-Decision-4B-Q8_0.gguf": [
+        4501916896,
+        "6754818fbe8901f0bb68eb763a49b8c33a8dfdb0a3d13584ab1fc28f9eab2559"
+      ],
+      "mmproj-SenseNova-Decision-4B-F16.gguf": [
+        672423328,
+        "8f2f44450bbca8f9e5bbc14536eb5da2447fea761cd2e236be4d4d0512a96d34"
+      ]
+    }
+  },
+  "modelScope": {
+    "SenseNova-Decision-4B-Q4_K_M.gguf": [
+      2762724576,
+      "d006bb664c707d8a1093708941523edfb1ae96e82b858dca798567042dbf55f4"
+    ],
+    "mmproj-SenseNova-Decision-4B-F16.gguf": [
+      672423328,
+      "8f2f44450bbca8f9e5bbc14536eb5da2447fea761cd2e236be4d4d0512a96d34"
+    ]
+  }
+}
