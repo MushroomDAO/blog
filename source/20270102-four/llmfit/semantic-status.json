@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2027-01-02T03:56:15.206383+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 2,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "cfc6279cf9aefb1f73c844e0a9f3ebb8e5a4ff1f2d4f7dfb",
+      "metadata": {
+        "article_id": "llmfit-memory-context-hardware-planning-guide",
+        "content_hash": "c32cbe2ee0e6acae",
+        "excerpt": "llmfit 说模型能跑，为什么还要看上下文和速度来源？ llmfit 会根据硬件和量化格式筛选本地模型。用一台统一内存电脑做纸面预算，读懂内存余量、首字等待、生成速度和四种证据来源，再看多卡规划为什么不能只加总显存。 llmfit 本地模型 内存预算 推理性能 硬件选型 先给正在工作的电脑留位置 同一列速度，背后有四种证据 到了多卡环境，总显存只回答了一个问题 常见问题 下载包大小可以直接当内存需求吗？ 只想写短邮件，也要追求最长上下文吗？ 团队转发候选名单时应该附什么？",
+        "language": "zh",
+        "tags": [
+          "llmfit",
+          "本地模型",
+          "内存预算",
+          "推理性能",
+          "硬件选型"
+        ],
+        "title": "llmfit 说模型能跑，为什么还要看上下文和速度来源？",
+        "url": "/blog/llmfit-memory-context-hardware-planning-guide/"
+      }
+    },
+    {
+      "id": "3f91e0c2bec01c95624b4b4ff49c20290f4749e11e68605e",
+      "metadata": {
+        "article_id": "llmfit-memory-context-hardware-planning-guide",
+        "content_hash": "36add98fae1ee253",
+        "excerpt": "How to read llmfit memory, context and speed estimates Read llmfit scores with a worked memory budget, distinguish first-token latency from generation speed and check whether a throughput figure was measured. llmfit 本地模型 内存预算 推理性能 硬件选型 Reserve room for the rest of the workday Fou",
+        "language": "en",
+        "tags": [
+          "llmfit",
+          "本地模型",
+          "内存预算",
+          "推理性能",
+          "硬件选型"
+        ],
+        "title": "How to read llmfit memory, context and speed estimates",
+        "url": "/blog/llmfit-memory-context-hardware-planning-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "c32cbe2ee0e6acae",
+      "en": "36add98fae1ee253"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2027-01-02T03:55:25Z"
+  }
+}

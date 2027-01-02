@@ -2439,3 +2439,10 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 
 ## 2027-01-01 — Answer me with HTML Markdown 图解
 - https://github.com/QingYunA/answer-me-with-html @ 0cb929d89232ab64a70c96620410f026a43b087a → https://blog.mushroom.cv/blog/answer-me-with-html-markdown-agent-skill-guide/ Draft prCUE631thH1cmNLi42prCki90kulCnWhSpocHvzVr0klWK_AJ1xf2ouO3kLfqIr (verified, no send). KB and index verified. Published list 48001. Static README, installation, benchmark corpus and source documentation review only. No installation, model or benchmark run. Agent-reach unavailable, Jina Reader and pinned GitHub source used. Exact duplicate check matched only raw KB. Published list 48001.
+
+## 2027-01-02 — 四仓库独立选题 7f4afd45-f6fa-4ff3-a09d-0cc268e190e2
+已验证正文、封面、索引和 KB。复用语音旧文，另外三篇远程草稿逐一验证，未群发。
+- https://blog.mushroom.cv/blog/huggingface-speech-to-speech-voice-agent-vad-stt-llm-tts-local/ recorded prCUE631thH1cmNLi42prBrCr2qizkXYmdVFhOjVBCLqpk59Oo5xD6XiYVFcbNbO 旧草稿查询返回 40007，远程草稿箱未命中，已发布列表接口 48001 无权限。当前状态未核验，保留旧凭证，未重建。
+- https://blog.mushroom.cv/blog/google-osv-scanner-dependency-maintenance-guide/ draft prCUE631thH1cmNLi42prINdy7vO_A7A3WL6eggrLlhOxVb3vCco8LQCTirPzNAi 
+- https://blog.mushroom.cv/blog/motty-ssh-sftp-ai-terminal-guide/ draft prCUE631thH1cmNLi42prCxqjDgUtEDOYqGiYCR7SmSteEdj6vWsSkJhFtiN9RNw 
+- https://blog.mushroom.cv/blog/llmfit-memory-context-hardware-planning-guide/ draft prCUE631thH1cmNLi42prJU-Pl4-dTLZuSwf9YHvS1285PawabsUg7_C0jyQnfYz 

@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2027-01-02T03:56:15.332742+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 2,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "c6ef6c375e0d09bac89a0febe7fe83c9cc064919a0b0a423",
+      "metadata": {
+        "article_id": "motty-ssh-sftp-ai-terminal-guide",
+        "content_hash": "db38d4b584fa0d4a",
+        "excerpt": "Motty 把 SSH 和 AI 放在一起，谁能按下回车？ Motty 把 SSH 终端、SFTP 文件面板、远程桌面和 AI 助手放在一个窗口。沿着一次值班交接，看看主机身份、文件替换和助手审批如何影响一次远程操作，以及哪些决定仍要人来做。 Motty SSH SFTP AI 助手 远程运维 先核对已经打开的会话 文件传完了，页面为什么没变？ 助手可以看见什么，又可以做什么？ 常见问题 Ask 和桌面 MCP 里的 Ask 是同一个设置吗？ 终端能用，文件面板为什么可能打不开？ 有了命令审批，还需要限制账号权限吗？",
+        "language": "zh",
+        "tags": [
+          "Motty",
+          "SSH",
+          "SFTP",
+          "AI 助手",
+          "远程运维"
+        ],
+        "title": "Motty 把 SSH 和 AI 放在一起，谁能按下回车？",
+        "url": "/blog/motty-ssh-sftp-ai-terminal-guide/"
+      }
+    },
+    {
+      "id": "3aca12b745ae0b9e1e379ded4e6b35ce71fe6e78a42fa9ea",
+      "metadata": {
+        "article_id": "motty-ssh-sftp-ai-terminal-guide",
+        "content_hash": "81c9cbf8a0b3f24a",
+        "excerpt": "Motty puts SSH and AI together. Who gets to press Enter? Follow an on-call handoff in Motty to see how SSH sessions, SFTP file replacement and AI command approvals interact when two people share a task. Motty SSH SFTP AI 助手 远程运维 Check the open session first The transfer finished.",
+        "language": "en",
+        "tags": [
+          "Motty",
+          "SSH",
+          "SFTP",
+          "AI 助手",
+          "远程运维"
+        ],
+        "title": "Motty puts SSH and AI together. Who gets to press Enter?",
+        "url": "/blog/motty-ssh-sftp-ai-terminal-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "db38d4b584fa0d4a",
+      "en": "81c9cbf8a0b3f24a"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2027-01-02T03:55:25Z"
+  }
+}

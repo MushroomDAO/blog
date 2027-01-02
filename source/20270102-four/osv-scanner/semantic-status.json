@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2027-01-02T03:56:15.240993+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 2,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "e2e98779675c1ed2f100936566c5cd7495b3dfe062e90677",
+      "metadata": {
+        "article_id": "google-osv-scanner-dependency-maintenance-guide",
+        "content_hash": "da29d7f77713995b",
+        "excerpt": "Google OSV-Scanner 的依赖告警，谁来修？ 一条依赖告警进了代码评审，谁来确认受影响版本，谁来决定升级范围？从 Google OSV-Scanner 的官方报告出发，拆解锁文件、镜像、离线数据和修复验收各自能回答的问题。 OSV-Scanner Google 软件供应链 依赖管理 开源软件 先把红灯放回时间线 锁文件和交付镜像各能证明什么 修复建议值得单独评审 常见问题 一条公告对应一个工单吗？ 在线查询会传出什么信息？ 离线报告需要多记什么？",
+        "language": "zh",
+        "tags": [
+          "OSV-Scanner",
+          "Google",
+          "软件供应链",
+          "依赖管理",
+          "开源软件"
+        ],
+        "title": "Google OSV-Scanner 的依赖告警，谁来修？",
+        "url": "/blog/google-osv-scanner-dependency-maintenance-guide/"
+      }
+    },
+    {
+      "id": "8a0a638ea3d82851f2fd3edb0b95624fed033020f6641100",
+      "metadata": {
+        "article_id": "google-osv-scanner-dependency-maintenance-guide",
+        "content_hash": "57e87ca7c3531c12",
+        "excerpt": "Who owns a dependency alert from Google OSV-Scanner? Use Google OSV-Scanner reports to assign dependency updates, distinguish lockfile evidence from image contents and decide when a fix is ready to close. OSV-Scanner Google 软件供应链 依赖管理 开源软件 Put the alert on a timeline Compare the ",
+        "language": "en",
+        "tags": [
+          "OSV-Scanner",
+          "Google",
+          "软件供应链",
+          "依赖管理",
+          "开源软件"
+        ],
+        "title": "Who owns a dependency alert from Google OSV-Scanner?",
+        "url": "/blog/google-osv-scanner-dependency-maintenance-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "da29d7f77713995b",
+      "en": "57e87ca7c3531c12"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2027-01-02T03:55:25Z"
+  }
+}
