@@ -10,6 +10,7 @@ pubDate: "2027-01-02"
 updatedDate: "2027-01-02"
 category: "Tech-News"
 heroImage: "../../assets/images/llmfit-memory-context-hardware-planning-guide-banner.jpg"
+lastPublishedAt: "2027-01-02T03:54:21Z"
 ---
 
 > **一句话结论**　llmfit 根据电脑的内存、处理器和显卡给本地模型排出候选名单。看中一个结果后，先记下它采用的量化格式、上下文长度和速度数据来源，才能判断这条建议是否适合自己的工作。
