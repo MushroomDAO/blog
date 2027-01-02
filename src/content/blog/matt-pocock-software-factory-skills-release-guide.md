@@ -47,7 +47,7 @@ Matt 的课程把实现与审查分开讲，也安排了运行复盘。仓库里
 
 ## 第二步，把每次运行的结果留在 GitHub
 
-![GitHub 官方示意图展示事件、执行机器、作业和步骤之间的关系](@1)
+![GitHub 官方示意图展示事件、执行机器、作业和步骤之间的关系](../../assets/images/matt-pocock-software-factory-skills-release-guide-fig-01.jpg)
 
 小团队先用 Issues 记需求与决定，用 PR 保存差异和审查意见，用 Actions 调度任务，让临时执行机完成一次工作。把日志链接、结论和下一步写回工单。换一台干净机器，接手人仍能知道上一轮排除了什么。
 
@@ -67,7 +67,7 @@ Matt 仓库的 triage-label.yml 会给新工单补上 needs-triage 标签。另�
 
 ## 第五步，让审查者独立读一遍证据
 
-![GitHub 文档中的逐行审查界面，评审人可以对具体修改提出替代写法](@2)
+![GitHub 文档中的逐行审查界面，评审人可以对具体修改提出替代写法](../../assets/images/matt-pocock-software-factory-skills-release-guide-fig-02.jpg)
 
 先让类型检查、格式检查和回归测试运行。再开一次独立审查，只交给它工单、当前差异和团队规则。这里最值得追问的是，测试有没有在比较前把两边都转换成整数？如果把 00127 和 127 都变成 127，错误实现也能拿到绿灯。
 
@@ -81,7 +81,7 @@ Matt 的 pr 技能建议交代前后证据、变更能否撤销以及影响范�
 
 ## 第七步，把合并、打标签和上线分开验收
 
-![GitHub 环境保护规则界面显示等待审批的部署任务，示意发布前的人工关口](@3)
+![GitHub 环境保护规则界面显示等待审批的部署任务，示意发布前的人工关口](../../assets/images/matt-pocock-software-factory-skills-release-guide-fig-03.jpg)
 
 查看 Matt 仓库实际的 release.yml，主分支收到推送后，Actions 用 Changesets 管理版本 PR。版本脚本同步 package.json、插件清单和市场条目里的版本号，发布命令是 npx changeset tag。这里能核实的是版本与 Git 标签流程。这份配置本身不能证明某个线上应用已经部署。
 
@@ -153,7 +153,7 @@ Preserving characters in a file and displaying them in a specific spreadsheet ar
 
 ## 2. Keep the handoff in GitHub
 
-![GitHub’s diagram connects an event with runners, jobs and steps](@1)
+![GitHub’s diagram connects an event with runners, jobs and steps](../../assets/images/matt-pocock-software-factory-skills-release-guide-fig-01.jpg)
 
 Use Issues for decisions, pull requests for changes and reviews, and Actions to schedule jobs on disposable runners. Write findings, log links and next actions back to the ticket. A fresh machine should be enough to pick up the work.
 
@@ -173,7 +173,7 @@ Ask for a failing regression test before changing the exporter. The draft PR sho
 
 ## 5. Give a fresh reviewer the evidence
 
-![GitHub’s review interface allows a reviewer to suggest a specific replacement](@2)
+![GitHub’s review interface allows a reviewer to suggest a specific replacement](../../assets/images/matt-pocock-software-factory-skills-release-guide-fig-02.jpg)
 
 Run type checks, lint and regression tests. Start an independent review with the issue, current diff and team standards. Did the test convert both values to integers before comparing them? That would make 00127 equal to 127 and let the defective implementation pass.
 
@@ -187,7 +187,7 @@ If the workflow itself breaks, open a separate maintenance issue. Pocock’s exa
 
 ## 7. Verify merge, tagging and deployment separately
 
-![GitHub environment protection rules show deployments waiting for approval](@3)
+![GitHub environment protection rules show deployments waiting for approval](../../assets/images/matt-pocock-software-factory-skills-release-guide-fig-03.jpg)
 
 In the repository’s release.yml, pushes to main invoke Changesets to manage a version PR. The version script synchronizes package.json, the plugin manifest and the marketplace entry. The publish command is npx changeset tag. This establishes a version and tagging process. An application deployment needs its own evidence.
 
