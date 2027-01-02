@@ -10,7 +10,7 @@ updatedDate: "2027-01-02"
 category: "Tech-News"
 tags: ["Matt Pocock", "Software Factory", "GitHub Actions", "Agent Skills", "持续交付"]
 heroImage: "../../assets/images/matt-pocock-software-factory-skills-release-guide-banner.jpg"
-lastPublishedAt: "2027-01-02T11:02:47Z"
+lastPublishedAt: "2027-01-02T11:04:32Z"
 ---
 
 > **一句话结论**　Matt Pocock 的软件工厂让工单、代码审查和定时事件触发一段段有终点的工作。第一周只需打通一条路径，让一张小工单变成带验收证据的草稿 PR，由人决定是否合并。
