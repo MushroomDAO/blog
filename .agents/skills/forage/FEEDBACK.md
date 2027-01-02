@@ -2446,3 +2446,6 @@ ExactsourceURLs/Chineseentity no priorarticle/M2; genericEnglishsplitterms overm
 - https://blog.mushroom.cv/blog/google-osv-scanner-dependency-maintenance-guide/ draft prCUE631thH1cmNLi42prINdy7vO_A7A3WL6eggrLlhOxVb3vCco8LQCTirPzNAi 
 - https://blog.mushroom.cv/blog/motty-ssh-sftp-ai-terminal-guide/ draft prCUE631thH1cmNLi42prCxqjDgUtEDOYqGiYCR7SmSteEdj6vWsSkJhFtiN9RNw 
 - https://blog.mushroom.cv/blog/llmfit-memory-context-hardware-planning-guide/ draft prCUE631thH1cmNLi42prJU-Pl4-dTLZuSwf9YHvS1285PawabsUg7_C0jyQnfYz 
+
+## 2027-01-02 — Matt Pocock Software Factory GitHub 发布流程
+- https://github.com/mattpocock/skills/tree/main/skills/in-progress/software-factory @ 97598d8dfc44360e2d3af93b806c4ea88ed60f93 → https://blog.mushroom.cv/blog/matt-pocock-software-factory-skills-release-guide/ Draft prCUE631thH1cmNLi42prKuzpM3Y7P_mvH0qOkRBbZzMi4agzcAP2Ytjh25Zzcib (verified, no send). KB and index verified. Published list 48001. Static docs and workflow review only. The Claude plugin v1.3.2 lists 27 skills, the tree has 39. Codila X post and $20k/month claim not verified. Eight steps are editorial synthesis. Prior grill-me and collection guides cover separate topics. Published list 48001.

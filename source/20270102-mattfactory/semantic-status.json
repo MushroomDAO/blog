@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2027-01-02T11:04:47.063045+00:00",
+  "status": "verified",
+  "scope": "Production article embeddings and stored Vectorize/KV metadata readback only; no model-based retrieval test.",
+  "productionEmbeddingRequestsThisRun": 0,
+  "extraModelValidationCalls": 0,
+  "publicSemanticSearchQueried": false,
+  "singleInputPerRequest": true,
+  "records": [
+    {
+      "id": "e7095b42dd76e701b22f5e4c4a86785c2b175a47faf72f71",
+      "metadata": {
+        "article_id": "matt-pocock-software-factory-skills-release-guide",
+        "content_hash": "3a67e7069d539068",
+        "excerpt": "Matt Pocock 的软件工厂怎么搭？从工单到发布的八步指南 核对 Matt Pocock 的 27 个插件技能、软件工厂设计文档和 GitHub Actions 配置。沿着一张导出故障工单，拆解分流、实现、独立审查、返工上限、版本发布与成本核算。 Matt Pocock Software Factory GitHub Actions Agent Skills 持续交付 先查清 27 个技能里有什么 第一步，先选一类允许自动接手的工单 第二步，把每次运行的结果留在 GitHub 第三步，做一次只读调查 第四步，让一个标签只产生一份修改 第五步，让审查",
+        "language": "zh",
+        "tags": [
+          "Matt Pocock",
+          "Software Factory",
+          "GitHub Actions",
+          "Agent Skills",
+          "持续交付"
+        ],
+        "title": "Matt Pocock 的软件工厂怎么搭？从工单到发布的八步指南",
+        "url": "/blog/matt-pocock-software-factory-skills-release-guide/"
+      }
+    },
+    {
+      "id": "00555b744b693b6aec0f851e34664090afcdf9d7243e039c",
+      "metadata": {
+        "article_id": "matt-pocock-software-factory-skills-release-guide",
+        "content_hash": "d15397bdf146bbe9",
+        "excerpt": "Matt Pocock’s Software Factory in Eight Steps Trace a CSV export bug through eight steps based on Matt Pocock’s skills, from GitHub issue triage and independent review to release tags and cost tracking. Matt Pocock Software Factory GitHub Actions Agent Skills 持续交付 What the 27 ski",
+        "language": "en",
+        "tags": [
+          "Matt Pocock",
+          "Software Factory",
+          "GitHub Actions",
+          "Agent Skills",
+          "持续交付"
+        ],
+        "title": "Matt Pocock’s Software Factory in Eight Steps",
+        "url": "/blog/matt-pocock-software-factory-skills-release-guide/"
+      }
+    }
+  ],
+  "manifest": {
+    "content_hash": {
+      "zh": "3a67e7069d539068",
+      "en": "d15397bdf146bbe9"
+    },
+    "chunking_version": "t1.3.1-article-only-v3",
+    "indexed_at": "2027-01-02T11:03:45Z"
+  }
+}

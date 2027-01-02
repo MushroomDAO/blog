@@ -1,0 +1,39 @@
+🔄 检查并同步远程主干 (git pull --rebase origin main)...
+From https://github.com/MushroomDAO/blog
+ * branch              main       -> FETCH_HEAD
+Current branch main is up to date.
+🍄 publish-blog | user=mushroom project=blog-mushroom slug=matt-pocock-software-factory-skills-release-guide
+[1/5] validating frontmatter & SEO…
+  score: 100 (0 errors, 0 warns)
+  ✓ 公众号标题「Matt 的软件工厂，八步从工单走到发布」(20 字)
+  ✓ frontmatter OK (tags=5, bilingual, banner present)
+[2/5] building…
+└─────────────────────────────────────────────────────────────────────────┘
+
+Finished in 3.635 seconds
+  ✓ route built: /blog/matt-pocock-software-factory-skills-release-guide/
+[3/5] committing article to git…
+[main 423bcc0d] feat(blog): publish matt-pocock-software-factory-skills-release-guide
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+  ✓ committed
+  推送到 origin main…
+remote:
+To https://github.com/MushroomDAO/blog.git
+   64609ba8..423bcc0d  main -> main
+  ✓ 已进 origin/main @ 423bcc0d
+[3.5/5] deploying to Cloudflare Pages (blog-mushroom)…
+  ✓ 线上 1186 条路由全部包含在本次构建中
+🚀 部署生产：blog-mushroom @ 423bcc0d
+✨ Uploading _redirects
+✨ Uploading Functions bundle
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://75d42e0e.blog-mushroom.pages.dev
+✅ 部署完成 @ 423bcc0d
+[4/5] validating live URL…
+  https://blog.mushroom.cv/blog/matt-pocock-software-factory-skills-release-guide/ → 200
+[4.7] updating semantic search index for matt-pocock-software-factory-skills-release-guide…
+  ⏭  skipped (BLOG_SKIP_INDEX=1)
+[5/5] skipped WeChat (pass --wechat to enable)
+[5.8] refreshing local knowledge base…
+  ⏭  ~/mycelium-kb/kb-refresh.sh 不存在,跳过
+✅ done → https://blog.mushroom.cv/blog/matt-pocock-software-factory-skills-release-guide/
